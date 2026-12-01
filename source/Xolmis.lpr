@@ -89,9 +89,9 @@ begin
   dlgSplash.UpdateProgress(rsLoadingMainWindow, 80);
   Application.CreateForm(TfrmMain, frmMain);
   dlgSplash.UpdateProgress(rsMainWindowLoaded, 100);
-  {$IFDEF WINDOWS}
+  {$PUSH}{$WARN 5044 OFF}
   Application.MainFormOnTaskBar := True;
-  {$ENDIF}
+  {$POP}
   dlgSplash.Free;
   Application.Run;
 end.

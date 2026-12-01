@@ -4147,7 +4147,7 @@ end;
 
 procedure TfrmCustomGrid.dbgRecycleSelectCell(Sender: TObject; aCol, aRow: Integer; var CanSelect: Boolean);
 begin
-  if (dbgRecycle.RowCount > 0) then
+  if (qRecycle.Active) and (dbgRecycle.RowCount > 0) then
     qRecycle.RecNo := aRow + 1;
 end;
 
