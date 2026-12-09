@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, DB, SQLDB, fpcsvexport, atshapelinebgra,
-  BCPanel, Grids, DBGrids, Menus, StdCtrls, xrs_renderer;
+  BCPanel, Grids, DBGrids, Menus, StdCtrls, Buttons, xrs_renderer;
 
 type
 
@@ -34,12 +34,12 @@ type
     dsBandsBalance: TDataSource;
     iPopup: TImageList;
     iPopupDark: TImageList;
-    lineBottom: TShapeLineBGRA;
+    lineTop: TShapeLineBGRA;
+    pToolbar: TPanel;
     pmgPrint: TMenuItem;
     pMsg: TBCPanel;
     pmgRefresh: TMenuItem;
     pmgSavesAs: TMenuItem;
-    pBottom: TPanel;
     pmGrid: TPopupMenu;
     qBandsBalance: TSQLQuery;
     qBandsBalanceband_size: TStringField;
@@ -47,7 +47,10 @@ type
     qBandsBalancemedia_dia: TFloatField;
     qBandsBalancesaldo: TLongintField;
     SaveDlg: TSaveDialog;
-    sbClose: TButton;
+    sbClose: TSpeedButton;
+    sbPrint: TSpeedButton;
+    sbRefresh: TSpeedButton;
+    sbShareRecords: TSpeedButton;
     Separator1: TMenuItem;
     Separator2: TMenuItem;
     TimerLoad: TTimer;
@@ -59,6 +62,7 @@ type
     procedure pmgPrintClick(Sender: TObject);
     procedure pmgRefreshClick(Sender: TObject);
     procedure pmgSavesAsClick(Sender: TObject);
+    procedure sbCloseClick(Sender: TObject);
     procedure TimerLoadTimer(Sender: TObject);
   private
     FReportRenderer: TReportRenderer;
@@ -115,6 +119,9 @@ procedure TdlgBandsBalance.UpdateButtons;
 begin
   pmgSavesAs.Enabled := ActiveUser.HasPermission(PERM_BANDS_EXPORT) and not (qBandsBalance.IsEmpty);
   pmgPrint.Enabled := ActiveUser.HasPermission(PERM_BANDS_PRINT) and not (qBandsBalance.IsEmpty);
+
+  sbShareRecords.Enabled := pmgSavesAs.Enabled;
+  sbPrint.Enabled := pmgPrint.Enabled;
 end;
 
 procedure TdlgBandsBalance.FormDestroy(Sender: TObject);
@@ -133,6 +140,11 @@ begin
   pMsg.Color := dbgSaldo.Color;
 
   pmGrid.Images := iPopupDark;
+
+  sbShareRecords.Images := iPopupDark;
+  sbPrint.Images := iPopupDark;
+  sbRefresh.Images := iPopupDark;
+  sbClose.Images := iPopupDark;
 end;
 
 procedure TdlgBandsBalance.dbgSaldoPrepareCanvas(sender: TObject; DataCol: Integer;
@@ -218,6 +230,11 @@ begin
     CSVExporter1.Execute;
     //dbgSaldo.SaveToFile(SaveDlg.FileName);
   end;
+end;
+
+procedure TdlgBandsBalance.sbCloseClick(Sender: TObject);
+begin
+  ModalResult := mrClose;
 end;
 
 end.

@@ -4,10 +4,12 @@ object lstMoltLimits: TlstMoltLimits
   Top = 33
   Width = 356
   AutoSize = True
+  BorderStyle = bsDialog
   Caption = 'Molt limits'
   ClientHeight = 410
   ClientWidth = 356
-  LCLVersion = '4.6.0.0'
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnKeyPress = FormKeyPress
   OnShow = FormShow

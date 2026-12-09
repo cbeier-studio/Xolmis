@@ -10,7 +10,7 @@ object dlgTaxonNotFound: TdlgTaxonNotFound
   ClientWidth = 498
   Constraints.MinWidth = 498
   Position = poScreenCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnShow = FormShow
   object lblMessage: TLabel
@@ -77,6 +77,7 @@ object dlgTaxonNotFound: TdlgTaxonNotFound
     BorderSpacing.Top = 8
     Caption = 'Select a valid taxon name'
     TabOrder = 0
+    OnChange = rbValidTaxonChange
   end
   object rbAbort: TRadioButton
     AnchorSideLeft.Control = Owner
@@ -117,6 +118,7 @@ object dlgTaxonNotFound: TdlgTaxonNotFound
     Spacing = 0
     TabOrder = 2
     TextHint = 'Select a taxon'
+    Visible = False
     OnButtonClick = eTaxonButtonClick
     OnKeyPress = eTaxonKeyPress
   end

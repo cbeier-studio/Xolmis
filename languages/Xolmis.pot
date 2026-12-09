@@ -4410,6 +4410,21 @@ msgctxt "tdlgbandsbalance.sbclose.caption"
 msgid "Close"
 msgstr ""
 
+#: tdlgbandsbalance.sbprint.hint
+msgctxt "tdlgbandsbalance.sbprint.hint"
+msgid "Print records"
+msgstr ""
+
+#: tdlgbandsbalance.sbrefresh.hint
+msgctxt "tdlgbandsbalance.sbrefresh.hint"
+msgid "Refresh records"
+msgstr ""
+
+#: tdlgbandsbalance.sbsharerecords.hint
+msgctxt "tdlgbandsbalance.sbsharerecords.hint"
+msgid "Export records"
+msgstr ""
+
 #: tdlgbigtip.btnclose.caption
 msgctxt "tdlgbigtip.btnclose.caption"
 msgid "Continue"

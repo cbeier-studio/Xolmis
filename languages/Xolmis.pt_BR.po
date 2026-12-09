@@ -4390,6 +4390,21 @@ msgctxt "tdlgbandsbalance.sbclose.caption"
 msgid "Close"
 msgstr "Fechar"
 
+#: tdlgbandsbalance.sbprint.hint
+msgctxt "tdlgbandsbalance.sbprint.hint"
+msgid "Print records"
+msgstr "Imprimir registros"
+
+#: tdlgbandsbalance.sbrefresh.hint
+msgctxt "tdlgbandsbalance.sbrefresh.hint"
+msgid "Refresh records"
+msgstr "Atualizar registros"
+
+#: tdlgbandsbalance.sbsharerecords.hint
+msgctxt "tdlgbandsbalance.sbsharerecords.hint"
+msgid "Export records"
+msgstr "Exportar registros"
+
 #: tdlgbigtip.btnclose.caption
 msgctxt "tdlgbigtip.btnclose.caption"
 msgid "Continue"

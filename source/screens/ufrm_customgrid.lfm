@@ -11320,7 +11320,7 @@ object frmCustomGrid: TfrmCustomGrid
   object dsLink: TDataSource
     OnStateChange = dsLinkStateChange
     OnDataChange = dsLinkDataChange
-    Left = 568
+    Left = 704
     Top = 64
   end
   object dsLink1: TDataSource
@@ -11357,7 +11357,7 @@ object frmCustomGrid: TfrmCustomGrid
     Scaled = True
     OnGetWidthForPPI = iHeadersGetWidthForPPI
     Left = 360
-    Top = 232
+    Top = 272
     Bitmap = {
       4C7A050000001000000010000000F70100000000000078DAED97BB4A03411486
       5388580816A2A64DAFAD5A78BF146A6119D1C2420BDF206017214ABC62BCBC83
@@ -11493,7 +11493,7 @@ object frmCustomGrid: TfrmCustomGrid
   object dsRecycle: TDataSource
     DataSet = qRecycle
     OnStateChange = dsRecycleStateChange
-    Left = 637
+    Left = 773
     Top = 120
   end
   object qRecycle: TSQLQuery
@@ -11527,7 +11527,7 @@ object frmCustomGrid: TfrmCustomGrid
         ParamType = ptInput
       end>
     MacroCheck = True
-    Left = 637
+    Left = 773
     Top = 64
   end
   object pmRecycle: TPopupMenu
@@ -11559,7 +11559,7 @@ object frmCustomGrid: TfrmCustomGrid
   object iButtons: TImageList
     Scaled = True
     Left = 288
-    Top = 232
+    Top = 272
     Bitmap = {
       4C7A780000001000000010000000E55000000000000078DAED5D077415C5F796
       2216AC880554443A3F3AD26B284A55541005454001692A8A80A228A2A082208A
@@ -18045,7 +18045,7 @@ object frmCustomGrid: TfrmCustomGrid
     Width = 20
     OnGetWidthForPPI = iIconsGetWidthForPPI
     Left = 432
-    Top = 232
+    Top = 272
     Bitmap = {
       4C7A2D0000001400000014000000043700000000000078DAED5D077814D5DA26
       448A0A8282A05C01E9092DF4DE414A040404A95E3A088852A408280822201D45
@@ -26738,7 +26738,7 @@ object frmCustomGrid: TfrmCustomGrid
     end
   end
   object MvBGRADraw: TMvBGRADrawingEngine
-    Left = 488
+    Left = 632
     Top = 120
   end
   object pmColumn: TPopupMenu
@@ -26781,7 +26781,7 @@ object frmCustomGrid: TfrmCustomGrid
     DataSet = qImages
     OnStateChange = dsImagesStateChange
     OnDataChange = dsImagesDataChange
-    Left = 696
+    Left = 832
     Top = 120
   end
   object qImages: TSQLQuery
@@ -27184,7 +27184,7 @@ object frmCustomGrid: TfrmCustomGrid
     )
     Params = <>
     Macros = <>
-    Left = 696
+    Left = 832
     Top = 64
     object qImagesimage_id: TLongintField
       FieldKind = fkData
@@ -28155,7 +28155,7 @@ object frmCustomGrid: TfrmCustomGrid
     )
     Params = <>
     Macros = <>
-    Left = 696
+    Left = 832
     Top = 179
     object qAudiosaudio_id: TLongintField
       DisplayLabel = 'ID'
@@ -28725,14 +28725,14 @@ object frmCustomGrid: TfrmCustomGrid
     DataSet = qAudios
     OnStateChange = dsAudiosStateChange
     OnDataChange = dsAudiosDataChange
-    Left = 696
+    Left = 832
     Top = 232
   end
   object dsDocs: TDataSource
     DataSet = qDocs
     OnStateChange = dsDocsStateChange
     OnDataChange = dsDocsDataChange
-    Left = 637
+    Left = 773
     Top = 232
   end
   object qDocs: TSQLQuery
@@ -28926,7 +28926,7 @@ object frmCustomGrid: TfrmCustomGrid
     )
     Params = <>
     Macros = <>
-    Left = 637
+    Left = 773
     Top = 179
     object qDocsdocument_id: TLongintField
       DisplayLabel = 'ID'
@@ -29423,7 +29423,7 @@ object frmCustomGrid: TfrmCustomGrid
     Top = 64
   end
   object MvPluginManager: TMvPluginManager
-    Left = 488
+    Left = 632
     Top = 179
     object mvMarkerHintPlugin: TMarkerHintPlugin
       MapView = mapGeo
@@ -29669,7 +29669,7 @@ object frmCustomGrid: TfrmCustomGrid
     )
     Params = <>
     Macros = <>
-    Left = 576
+    Left = 712
     Top = 179
     object qVideosvideo_id: TLongintField
       DisplayLabel = 'ID'
@@ -30088,7 +30088,7 @@ object frmCustomGrid: TfrmCustomGrid
     DataSet = qVideos
     OnStateChange = dsVideosStateChange
     OnDataChange = dsVideosDataChange
-    Left = 576
+    Left = 712
     Top = 232
   end
   object pmVideos: TPopupMenu
@@ -30133,7 +30133,7 @@ object frmCustomGrid: TfrmCustomGrid
   object iSearch: TImageList
     Scaled = True
     Left = 496
-    Top = 232
+    Top = 272
     Bitmap = {
       4C7A0200000010000000100000004F0100000000000078DA6360183CC0425797
       09887380F82010BF80D2203E13117A998178A7B59ECEDE206B35F7EA40592510
