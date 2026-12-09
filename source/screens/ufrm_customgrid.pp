@@ -28,7 +28,7 @@ uses
   DBGrids, ExtCtrls, EditBtn, StdCtrls, ComCtrls, Menus, LCLIntf, LCLType, Character, Buttons, CheckLst,
   DBCtrls, laz.VirtualTrees, TAGraph, TASeries, TADbSource, atshapelinebgra, BCPanel, bctypes,
   Types, ImgList, ToggleSwitch, XolmisDBGrid, chipspanel, mvMapViewer, mvDE_BGRA, ColorSpeedButton, LazFileUtils,
-  mvTypes, mvGpsObj, mvDrawingEngine, mvPluginCommon, mvMapScalePlugin, mvPlugins, BGRABitmap, Math,
+  mvTypes, mvGpsObj, mvDrawingEngine, mvPluginCommon, mvMapScalePlugin, mvPlugins, mvMarkerPlugins, BGRABitmap, Math,
   data_types, data_filters, models_media, modules_core, utils_media, xrs_core;
 
 type
@@ -62,6 +62,7 @@ type
     lblHabitatFilter: TLabel;
     lblActivityFilter: TLabel;
     lblEvidenceFilter: TLabel;
+    mvMarkerHintPlugin: TMarkerHintPlugin;
     pDetectionChips: TChipsPanel;
     DBG: TXolmisDBGrid;
     dbgRecycle: TDrawGrid;
@@ -1021,6 +1022,7 @@ type
     procedure iIconsGetWidthForPPI(Sender: TCustomImageList; AImageWidth, APPI: Integer; var AResultWidth: Integer);
     procedure mapGeoCenterMove(Sender: TObject);
     procedure mapGeoDrawGpsPoint(Sender: TObject; ADrawer: TMvCustomDrawingEngine; APoint: TGpsPoint);
+    procedure mvMarkerHintPluginCreateHintWindow(AMapView: TMapView; out AHintWindow: THintWindow);
     procedure pActivityChipsChipClick(Sender: TObject; AChip: TChip);
     procedure pClientResize(Sender: TObject);
     procedure pDetectionChipsChipClick(Sender: TObject; AChip: TChip);
@@ -6171,10 +6173,15 @@ begin
     P.Y := P.Y + Rs;
   end;
 
-  ext := ADrawer.TextExtent(APoint.Name);
-  ADrawer.BrushColor := clWhite;
-  ADrawer.BrushStyle := bsClear;
-  ADrawer.TextOut(P.X - ext.CX div 2, P.Y + 5, APoint.Name);
+  //ext := ADrawer.TextExtent(APoint.Name);
+  //ADrawer.BrushColor := clWhite;
+  //ADrawer.BrushStyle := bsClear;
+  //ADrawer.TextOut(P.X - ext.CX div 2, P.Y + 5, APoint.Name);
+end;
+
+procedure TfrmCustomGrid.mvMarkerHintPluginCreateHintWindow(AMapView: TMapView; out AHintWindow: THintWindow);
+begin
+  AHintWindow := THintWindow.Create(AMapView);
 end;
 
 procedure TfrmCustomGrid.OnAutoAdjustColumnsChanged;
@@ -7855,7 +7862,8 @@ begin
 
   if not (rp.Lon = 0) and not (rp.Lat = 0) then
   begin
-    poi := TGpsPoint.CreateFrom(rp);
+    poi := TGPSPointOfInterest.CreateFrom(rp);
+    poi.Name := dsLink.DataSet.FieldByName(COL_FULL_NAME).AsString;
     mapGeo.GPSItems.Add(poi, 0);
   end;
 
@@ -7903,7 +7911,8 @@ begin
         rp.Lat := FieldByName(COL_LATITUDE).AsFloat;
         if (not (rp.Lon = 0) and not (rp.Lat = 0)) then
         begin
-          poi := TGpsPoint.CreateFrom(rp);
+          poi := TGPSPointOfInterest.CreateFrom(rp);
+          poi.Name := FieldByName(COL_FULL_NAME).AsString;
           mapGeo.GPSItems.Add(poi, 1);
         end;
         Next;
