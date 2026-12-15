@@ -1,150 +1,48 @@
 object lstCycleCode: TlstCycleCode
   Left = 352
-  Height = 255
+  Height = 388
   Top = 33
-  Width = 538
+  Width = 733
   AutoSize = True
   BorderIcons = [biSystemMenu]
   BorderStyle = bsDialog
   Caption = 'Cycle code'
   ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
   ChildSizing.ControlsPerLine = 3
-  ClientHeight = 255
-  ClientWidth = 538
+  ClientHeight = 388
+  ClientWidth = 733
   PopupMode = pmAuto
   Position = poOwnerFormCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object pBottom: TPanel
-    Left = 0
-    Height = 41
-    Top = 214
-    Width = 538
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ClientHeight = 41
-    ClientWidth = 538
-    TabOrder = 0
-    object sbOK: TBitBtn
-      Left = 254
-      Height = 25
-      Top = 8
-      Width = 130
-      Align = alRight
-      Caption = 'Apply'
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      TabOrder = 0
-      OnClick = sbOKClick
-    end
-    object sbCancel: TBitBtn
-      Left = 392
-      Height = 25
-      Top = 8
-      Width = 130
-      Align = alRight
-      Caption = 'Cancel'
-      TabOrder = 1
-      OnClick = sbCancelClick
-    end
-  end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 212
-    Width = 538
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pCode: TBCPanel
-    Left = 8
-    Height = 35
-    Top = 169
-    Width = 522
-    Align = alTop
-    BorderSpacing.Left = 8
-    BorderSpacing.Right = 8
-    BorderSpacing.Bottom = 8
-    Background.Color = 16226706
-    Background.Gradient1.StartColor = clWhite
-    Background.Gradient1.EndColor = clBlack
-    Background.Gradient1.GradientType = gtLinear
-    Background.Gradient1.Point1XPercent = 0
-    Background.Gradient1.Point1YPercent = 0
-    Background.Gradient1.Point2XPercent = 0
-    Background.Gradient1.Point2YPercent = 100
-    Background.Gradient2.StartColor = clWhite
-    Background.Gradient2.EndColor = clBlack
-    Background.Gradient2.GradientType = gtLinear
-    Background.Gradient2.Point1XPercent = 0
-    Background.Gradient2.Point1YPercent = 0
-    Background.Gradient2.Point2XPercent = 0
-    Background.Gradient2.Point2YPercent = 100
-    Background.Gradient1EndPercent = 35
-    Background.Style = bbsColor
-    BevelInner = bvNone
-    BevelOuter = bvNone
-    BevelWidth = 1
-    Border.Style = bboNone
-    BorderBCStyle = bpsBorder
-    FontEx.Color = 9520964
-    FontEx.FontQuality = fqSystemClearType
-    FontEx.Height = 24
-    FontEx.Shadow = False
-    FontEx.ShadowRadius = 5
-    FontEx.ShadowOffsetX = 5
-    FontEx.ShadowOffsetY = 5
-    FontEx.Style = []
-    ParentBackground = False
-    Rounding.RoundX = 8
-    Rounding.RoundY = 8
-    TabOrder = 1
-  end
   object pContent: TPanel
     Left = 0
-    Height = 169
+    Height = 272
     Top = 0
-    Width = 538
+    Width = 733
     Align = alTop
     AutoSize = True
     BevelOuter = bvNone
+    ChildSizing.LeftRightSpacing = 8
+    ChildSizing.TopBottomSpacing = 8
     ChildSizing.HorizontalSpacing = 4
     ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
     ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
     ChildSizing.Layout = cclLeftToRightThenTopToBottom
     ChildSizing.ControlsPerLine = 3
-    ClientHeight = 169
-    ClientWidth = 538
-    TabOrder = 2
-    object rgFirst: TRadioGroup
+    ClientHeight = 272
+    ClientWidth = 733
+    TabOrder = 0
+    object rgFirst: TModernRadioGroup
       Left = 8
-      Height = 153
+      Height = 256
       Top = 8
-      Width = 162
-      AutoFill = True
-      BorderSpacing.Left = 8
-      BorderSpacing.Top = 8
-      BorderSpacing.Right = 8
-      BorderSpacing.Bottom = 8
+      Width = 230
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
       Caption = 'Cycle'
-      ChildSizing.LeftRightSpacing = 6
-      ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
-      ChildSizing.EnlargeVertical = crsHomogenousChildResize
-      ChildSizing.ShrinkHorizontal = crsScaleChilds
-      ChildSizing.ShrinkVertical = crsScaleChilds
-      ChildSizing.Layout = cclLeftToRightThenTopToBottom
-      ChildSizing.ControlsPerLine = 1
-      ClientHeight = 133
-      ClientWidth = 158
-      ItemIndex = 0
       Items.Strings = (
         'U - Unknown molt cycle'
         'D - Definitive molt cycle'
@@ -154,57 +52,33 @@ object lstCycleCode: TlstCycleCode
         '4 - Fourth molt cycle'
         '5 - Fifth molt cycle'
       )
-      TabOrder = 0
-      OnClick = rgFirstClick
-    end
-    object rgSecond: TRadioGroup
-      Left = 178
-      Height = 153
-      Top = 8
-      Width = 170
-      AutoFill = True
-      BorderSpacing.Top = 8
-      BorderSpacing.Right = 8
-      BorderSpacing.Bottom = 8
-      Caption = 'Molt'
-      ChildSizing.LeftRightSpacing = 6
-      ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
-      ChildSizing.EnlargeVertical = crsHomogenousChildResize
-      ChildSizing.ShrinkHorizontal = crsScaleChilds
-      ChildSizing.ShrinkVertical = crsScaleChilds
-      ChildSizing.Layout = cclLeftToRightThenTopToBottom
-      ChildSizing.ControlsPerLine = 1
-      ClientHeight = 133
-      ClientWidth = 166
       ItemIndex = 0
+      OnSelectionChanged = rgFirstSelectionChanged
+    end
+    object rgSecond: TModernRadioGroup
+      Left = 242
+      Height = 256
+      Top = 8
+      Width = 237
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      Caption = 'Molt'
       Items.Strings = (
         'C - not molting (Cycle)'
         'P - molting (Pre)'
         'A - After a given plumage'
       )
-      TabOrder = 1
-      OnClick = rgFirstClick
-    end
-    object rgThird: TRadioGroup
-      Left = 356
-      Height = 153
-      Top = 8
-      Width = 174
-      AutoFill = True
-      BorderSpacing.Top = 8
-      BorderSpacing.Right = 8
-      BorderSpacing.Bottom = 8
-      Caption = 'Plumage'
-      ChildSizing.LeftRightSpacing = 6
-      ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
-      ChildSizing.EnlargeVertical = crsHomogenousChildResize
-      ChildSizing.ShrinkHorizontal = crsScaleChilds
-      ChildSizing.ShrinkVertical = crsScaleChilds
-      ChildSizing.Layout = cclLeftToRightThenTopToBottom
-      ChildSizing.ControlsPerLine = 1
-      ClientHeight = 133
-      ClientWidth = 170
       ItemIndex = 0
+      OnSelectionChanged = rgFirstSelectionChanged
+    end
+    object rgThird: TModernRadioGroup
+      Left = 483
+      Height = 256
+      Top = 8
+      Width = 242
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
+      Caption = 'Plumage'
       Items.Strings = (
         'U - Unknown plumage'
         'J - Juvenal plumage'
@@ -213,8 +87,79 @@ object lstCycleCode: TlstCycleCode
         'B - Basic plumage'
         'A - Alternate plumage'
       )
-      TabOrder = 2
-      OnClick = rgFirstClick
+      ItemIndex = 0
+      OnSelectionChanged = rgFirstSelectionChanged
+    end
+  end
+  object pCode: TModernPanel
+    Left = 8
+    Height = 37
+    Top = 272
+    Width = 717
+    Align = alTop
+    AutoSize = True
+    BorderSpacing.Left = 8
+    BorderSpacing.Right = 8
+    BorderSpacing.Bottom = 8
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    Constraints.MinHeight = 37
+    TabOrder = 1
+    Tone = mstPrimarySurface
+    ThemeManager = DMM.ModernThemes
+    object lblCode: TModernLabel
+      AnchorSideLeft.Control = pCode
+      AnchorSideLeft.Side = asrCenter
+      AnchorSideTop.Control = pCode
+      Left = 341
+      Height = 21
+      Top = 8
+      Width = 34
+      Caption = 'UCU'
+      Font.Height = -16
+      Font.Style = [fsBold]
+      ParentFont = False
+      Tone = mltPrimary
+      ThemeManager = DMM.ModernThemes
+    end
+  end
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 317
+    Width = 733
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    TabOrder = 2
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
+      Left = 587
+      Height = 26
+      Top = 8
+      Width = 130
+      Align = alRight
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbOK: TModernBitButton
+      Left = 449
+      Height = 26
+      Top = 8
+      Width = 130
+      Align = alRight
+      Caption = 'Apply'
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbOKClick
     end
   end
 end

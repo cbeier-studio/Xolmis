@@ -1,27 +1,72 @@
 object lstMoltLimits: TlstMoltLimits
   Left = 352
-  Height = 410
+  Height = 413
   Top = 33
   Width = 356
   AutoSize = True
   BorderStyle = bsDialog
   Caption = 'Molt limits'
-  ClientHeight = 410
+  ClientHeight = 413
   ClientWidth = 356
   Position = poScreenCenter
   LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object cklLimits: TCheckListBox
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 371
+    Width = 356
+    Align = alBottom
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 0
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbOK: TModernBitButton
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 158
+      Caption = 'Apply'
+      Default = True
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbOKClick
+    end
+    object sbCancel: TModernBitButton
+      Left = 182
+      Height = 26
+      Top = 8
+      Width = 158
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+    end
+  end
+  object cklLimits: TModernCheckList
     Left = 8
-    Height = 308
+    Height = 310
     Top = 8
     Width = 340
+    ThemeManager = DMM.ModernThemes
     Align = alClient
     BorderSpacing.Around = 8
     Constraints.MinHeight = 308
     Constraints.MinWidth = 340
+    TabOrder = 1
+    Border.Color = clBtnShadow
     Items.Strings = (
       'N - No molt limits found after examination'
       'U - Molt limits are Undetermined after examination'
@@ -39,104 +84,39 @@ object lstMoltLimits: TlstMoltLimits
       'Y - It has limits, but is not determined where'
     )
     ItemHeight = 21
-    TabOrder = 0
+    Padding.Top = 4
     OnClickCheck = cklLimitsClickCheck
-    Data = {
-      0E0000000000000000000000000000000000
-    }
   end
-  object pBottom: TPanel
-    Left = 0
-    Height = 41
-    Top = 369
-    Width = 356
-    Align = alBottom
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.Layout = cclLeftToRightThenTopToBottom
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 41
-    ClientWidth = 356
-    TabOrder = 1
-    object sbOK: TBitBtn
-      Left = 16
-      Height = 25
-      Top = 8
-      Width = 158
-      Caption = 'Apply'
-      Default = True
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      TabOrder = 0
-      OnClick = sbOKClick
-    end
-    object sbCancel: TBitBtn
-      Left = 182
-      Height = 25
-      Top = 8
-      Width = 158
-      Caption = 'Cancel'
-      TabOrder = 1
-      OnClick = sbCancelClick
-    end
-  end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 367
-    Width = 356
-    Align = alBottom
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pCode: TBCPanel
+  object pCode: TModernPanel
     Left = 8
-    Height = 35
-    Top = 324
+    Height = 37
+    Top = 326
     Width = 340
     Align = alBottom
+    AutoSize = True
     BorderSpacing.Left = 8
     BorderSpacing.Right = 8
     BorderSpacing.Bottom = 8
-    Background.Color = 16226706
-    Background.Gradient1.StartColor = clWhite
-    Background.Gradient1.EndColor = clBlack
-    Background.Gradient1.GradientType = gtLinear
-    Background.Gradient1.Point1XPercent = 0
-    Background.Gradient1.Point1YPercent = 0
-    Background.Gradient1.Point2XPercent = 0
-    Background.Gradient1.Point2YPercent = 100
-    Background.Gradient2.StartColor = clWhite
-    Background.Gradient2.EndColor = clBlack
-    Background.Gradient2.GradientType = gtLinear
-    Background.Gradient2.Point1XPercent = 0
-    Background.Gradient2.Point1YPercent = 0
-    Background.Gradient2.Point2XPercent = 0
-    Background.Gradient2.Point2YPercent = 100
-    Background.Gradient1EndPercent = 35
-    Background.Style = bbsColor
-    BevelInner = bvNone
-    BevelOuter = bvNone
-    BevelWidth = 1
-    Border.Style = bboNone
-    BorderBCStyle = bpsBorder
-    FontEx.Color = 9520964
-    FontEx.FontQuality = fqSystemClearType
-    FontEx.Height = 24
-    FontEx.Shadow = False
-    FontEx.ShadowRadius = 5
-    FontEx.ShadowOffsetX = 5
-    FontEx.ShadowOffsetY = 5
-    FontEx.Style = []
-    ParentBackground = False
-    Rounding.RoundX = 8
-    Rounding.RoundY = 8
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    Constraints.MinHeight = 37
     TabOrder = 2
+    Tone = mstPrimarySurface
+    ThemeManager = DMM.ModernThemes
+    object lblCode: TModernLabel
+      AnchorSideLeft.Control = pCode
+      AnchorSideLeft.Side = asrCenter
+      AnchorSideTop.Control = pCode
+      Left = 167
+      Height = 21
+      Top = 8
+      Width = 6
+      Caption = '-'
+      Font.Height = -16
+      Font.Style = [fsBold]
+      ParentFont = False
+      Tone = mltPrimary
+      ThemeManager = DMM.ModernThemes
+    end
   end
 end

@@ -40,6 +40,8 @@ Ao criar ou editar um registro de pesquisador, os seguintes campos estão dispon
 | **Website** |  | Endereço de site pessoal ou profissional |
 | **Notas** |  | Qualquer outra informação sobre a pessoa |
 
+Use os botões ao lado da foto de perfil para adicioná-la, alterá-la ou removê-la. A foto é salva no banco de dados ao salvar o pesquisador; cancelar descarta a alteração.
+
 ## Boas práticas
 
 - **Use formas de citação consistentes**: garanta que os nomes estejam padronizados para relatórios e publicações.  

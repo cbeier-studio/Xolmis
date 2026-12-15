@@ -21,8 +21,8 @@ unit ucfg_users;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, atshapelinebgra, BCPanel,
-  StdCtrls, Menus, DBCtrls, DBGrids, DB, SQLDB, ColorSpeedButton;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, Menus,
+  DBCtrls, DBGrids, ModernButtonPanel, ModernSearchBox, ModernDivider, ModernButton, ModernPanel, DB, SQLDB;
 
 type
 
@@ -30,40 +30,33 @@ type
 
   TcfgUsers = class(TForm)
     dsUsers: TDataSource;
-    eSearch: TEdit;
+    eSearch: TModernSearchBox;
     gridUsers: TDBGrid;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    iconSearch: TImage;
-    lineBottom: TShapeLineBGRA;
+    pBottom: TModernButtonPanel;
+    pChildToolbar: TModernPanel;
     pmgRefresh: TMenuItem;
     pmgNew: TMenuItem;
-    pChildToolbar: TBCPanel;
     pmgEdit: TMenuItem;
     pmgDelete: TMenuItem;
     pmgChangePassword: TMenuItem;
-    pBottom: TPanel;
     pClient: TPanel;
     pmGrid: TPopupMenu;
-    pSearch: TBCPanel;
-    sbChangePassword: TSpeedButton;
-    sbPermissions: TSpeedButton;
-    sbClearSearch: TColorSpeedButton;
-    sbClose: TButton;
-    sbDelete: TSpeedButton;
-    sbEdit: TSpeedButton;
-    sbNew: TSpeedButton;
-    sbRefreshRecords: TSpeedButton;
+    sbChangePassword: TModernButton;
+    sbDelete: TModernButton;
+    sbEdit: TModernButton;
+    sbNew: TModernButton;
+    sbPermissions: TModernButton;
+    sbRefreshRecords: TModernButton;
     Separator1: TMenuItem;
     Separator2: TMenuItem;
-    Separator7: TShapeLineBGRA;
-    Separator8: TShapeLineBGRA;
+    Separator7: TModernDivider;
+    Separator8: TModernDivider;
     TimerFind: TTimer;
     procedure dsUsersDataChange(Sender: TObject; Field: TField);
     procedure dsUsersStateChange(Sender: TObject);
     procedure eSearchChange(Sender: TObject);
-    procedure eSearchEnter(Sender: TObject);
-    procedure eSearchExit(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
@@ -97,8 +90,6 @@ uses
 
 procedure TcfgUsers.ApplyDarkMode;
 begin
-  pChildToolbar.Background.Color := clCardBGDefaultDark;
-  pChildToolbar.Border.Color := clCardBGSecondaryDark;
   pClient.Color := clSolidBGBaseDark;
 
   sbNew.Images := iButtonsDark;
@@ -109,15 +100,7 @@ begin
   sbDelete.Images := iButtonsDark;
   pmGrid.Images := iButtonsDark;
 
-  pSearch.Background.Color := clCardBGDefaultDark;
-  pSearch.Border.Color := clSolidBGSecondaryDark;
-  pSearch.ParentBackground := True;
-  eSearch.Color := pSearch.Background.Color;
-  iconSearch.Images := iButtonsDark;
-  sbClearSearch.Images := iButtonsDark;
-  sbClearSearch.StateHover.Color := clSolidBGSecondaryDark;
-  sbClearSearch.StateActive.Color := clSolidBGTertiaryDark;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
+  eSearch.Images := iButtonsDark;
 end;
 
 procedure TcfgUsers.dsUsersDataChange(Sender: TObject; Field: TField);
@@ -147,9 +130,8 @@ begin
         sbPermissions.Enabled := False;
         sbDelete.Enabled := False;
         sbRefreshRecords.Enabled := True;
-        sbClose.Enabled := True;
-        eSearch.Enabled := False;
-        sbClearSearch.Enabled := False;
+        pBottom.CloseButton.Enabled := True;
+        //eSearch.Enabled := False;
       end;
     dsBrowse:
       begin
@@ -159,9 +141,8 @@ begin
         sbPermissions.Enabled := not (dsUsers.DataSet.IsEmpty) and ActiveUser.HasPermission(PERM_ROLES_MANAGE);
         sbDelete.Enabled := ActiveUser.HasPermission(PERM_USERS_MANAGE) and not (dsUsers.DataSet.IsEmpty);
         sbRefreshRecords.Enabled := True;
-        sbClose.Enabled := True;
-        eSearch.Enabled := True;
-        sbClearSearch.Enabled := True;
+        pBottom.CloseButton.Enabled := True;
+        //eSearch.Enabled := True;
       end;
     dsEdit, dsInsert:
       begin
@@ -171,9 +152,8 @@ begin
         sbPermissions.Enabled := False;
         sbDelete.Enabled := False;
         sbRefreshRecords.Enabled := False;
-        sbClose.Enabled := False;
-        eSearch.Enabled := False;
-        sbClearSearch.Enabled := False;
+        pBottom.CloseButton.Enabled := False;
+        //eSearch.Enabled := False;
       end;
   end;
   pmgRefresh.Enabled := sbRefreshRecords.Enabled;
@@ -187,32 +167,6 @@ procedure TcfgUsers.eSearchChange(Sender: TObject);
 begin
   TimerFind.Enabled := False;
   TimerFind.Enabled := True;
-
-  sbClearSearch.Visible := Length(eSearch.Text) > 0;
-end;
-
-procedure TcfgUsers.eSearchEnter(Sender: TObject);
-begin
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Border.Color := ActiveTheme.AccentPalette.Dark1;
-  end
-  else
-  begin
-    pSearch.Border.Color := ActiveTheme.AccentFill.Tertiary;
-  end;
-end;
-
-procedure TcfgUsers.eSearchExit(Sender: TObject);
-begin
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Border.Color := ActiveTheme.Background.SolidSecondary;
-  end
-  else
-  begin
-    pSearch.Border.Color := ActiveTheme.Border.Default;
-  end;
 end;
 
 procedure TcfgUsers.FormDestroy(Sender: TObject);

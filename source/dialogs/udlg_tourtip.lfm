@@ -14,10 +14,35 @@ object dlgTourTip: TdlgTourTip
   Constraints.MinWidth = 320
   FormStyle = fsStayOnTop
   ShowInTaskBar = stNever
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnShow = FormShow
-  object lblText: TLabel
+  object icoTip: TImage
+    AnchorSideLeft.Control = lineLeft
+    AnchorSideLeft.Side = asrBottom
+    AnchorSideTop.Control = Owner
+    Left = 16
+    Height = 34
+    Top = 8
+    Width = 35
+    AutoSize = True
+    BorderSpacing.Top = 8
+    ImageWidth = 20
+  end
+  object lineLeft: TShape
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
+    Left = 0
+    Height = 106
+    Top = 0
+    Width = 8
+    Anchors = [akTop, akLeft, akBottom]
+    Brush.Color = 13066075
+    Pen.Style = psClear
+  end
+  object lblText: TModernLabel
     AnchorSideLeft.Control = lineLeft
     AnchorSideLeft.Side = asrBottom
     AnchorSideTop.Control = icoTip
@@ -33,28 +58,17 @@ object dlgTourTip: TdlgTourTip
     BorderSpacing.Right = 16
     Caption = 'Tip text.'
     WordWrap = True
+    ThemeManager = DMM.ModernThemes
   end
-  object icoTip: TImage
-    AnchorSideLeft.Control = lineLeft
-    AnchorSideLeft.Side = asrBottom
-    AnchorSideTop.Control = Owner
-    Left = 16
-    Height = 34
-    Top = 8
-    Width = 35
-    AutoSize = True
-    BorderSpacing.Top = 8
-    ImageWidth = 20
-  end
-  object btnNext: TButton
+  object btnNext: TModernBitButton
     AnchorSideTop.Control = lblText
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
-    Left = 262
-    Height = 25
+    Left = 268
+    Height = 26
     Top = 73
-    Width = 50
+    Width = 44
     Anchors = [akTop, akRight]
     AutoSize = True
     BorderSpacing.Right = 8
@@ -62,35 +76,24 @@ object dlgTourTip: TdlgTourTip
     Caption = 'Next'
     Default = True
     TabOrder = 0
+    ThemeManager = DMM.ModernThemes
     OnClick = btnNextClick
   end
-  object btnClose: TButton
+  object btnClose: TModernBitButton
     AnchorSideTop.Control = lblText
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = btnNext
-    Left = 188
-    Height = 25
+    Left = 200
+    Height = 26
     Top = 73
-    Width = 66
+    Width = 60
     Anchors = [akTop, akRight]
     AutoSize = True
     BorderSpacing.Right = 8
     BorderSpacing.Bottom = 8
     Caption = 'Dismiss'
     TabOrder = 1
+    ThemeManager = DMM.ModernThemes
     OnClick = btnCloseClick
-  end
-  object lineLeft: TShape
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = Owner
-    AnchorSideBottom.Control = Owner
-    AnchorSideBottom.Side = asrBottom
-    Left = 0
-    Height = 106
-    Top = 0
-    Width = 8
-    Anchors = [akTop, akLeft, akBottom]
-    Brush.Color = 13066075
-    Pen.Style = psClear
   end
 end

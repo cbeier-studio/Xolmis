@@ -22,32 +22,31 @@ interface
 
 uses
   atshapelinebgra, Classes, DB, StdCtrls, ExtCtrls, Spin, SysUtils, Forms, Controls, EditBtn,
-  Graphics, Dialogs, Buttons, models_projects;
+  Graphics, Dialogs, Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernNumberBox, models_projects;
 
 type
 
   { TedtProjectRubric }
 
   TedtProjectRubric = class(TForm)
-    btnHelp: TSpeedButton;
-    eRubric: TEdit;
-    eFundingSource: TEdit;
-    eItem: TEdit;
-    eAmount: TFloatSpinEdit;
-    lblAmount1: TLabel;
-    lblRubric: TLabel;
-    lblAmount: TLabel;
-    lblFundingSource: TLabel;
-    lblItem: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    eAmount: TModernNumberBox;
+    eFundingSource: TModernEdit;
+    eItem: TModernEdit;
+    eRubric: TModernEdit;
+    lblAmount: TModernLabel;
+    lblAmount1: TModernLabel;
+    lblFundingSource: TModernLabel;
+    lblItem: TModernLabel;
+    lblRubric: TModernLabel;
+    pBottom: TModernPanel;
     pClient: TPanel;
     pRubric: TPanel;
     pAmount: TPanel;
     pFundingSource: TPanel;
     pItem: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure eFundingSourceChange(Sender: TObject);
     procedure eFundingSourceKeyPress(Sender: TObject; var Key: char);

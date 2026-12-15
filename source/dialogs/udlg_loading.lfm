@@ -14,28 +14,28 @@ object dlgLoading: TdlgLoading
   Constraints.MinWidth = 350
   FormStyle = fsStayOnTop
   Position = poScreenCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnShow = FormShow
-  object ringProgress: TBCFluentProgressRing
+  object ringProgress: TModernProgressRing
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
+    AnchorSideTop.Side = asrCenter
     Left = 16
-    Height = 36
+    Height = 40
     Top = 16
-    Width = 31
-    Color = clWhite
-    ColorOpacity = 128
-    Alignment = taCenter
+    Width = 40
+    ThemeManager = DMM.ModernThemes
   end
-  object lblLoading: TLabel
+  object lblLoading: TModernLabel
     AnchorSideLeft.Control = ringProgress
     AnchorSideLeft.Side = asrBottom
-    AnchorSideTop.Control = ringProgress
+    AnchorSideTop.Control = Owner
     AnchorSideTop.Side = asrCenter
-    Left = 63
+    Left = 72
     Height = 15
-    Top = 27
+    Top = 29
     Width = 52
     Caption = 'Loading...'
+    ThemeManager = DMM.ModernThemes
   end
 end

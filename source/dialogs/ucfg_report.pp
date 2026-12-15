@@ -21,38 +21,34 @@ unit ucfg_report;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, BCPanel, ATShapeLineBGRA, xrs_core,
-  LCLType, data_types;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, xrs_core,
+  LCLType, ModernButtonPanel, ModernButtonGroup, ModernComboBox, ModernPanel, ModernLabel, data_types;
 
 type
 
   { TdlgReportSettings }
 
   TdlgReportSettings = class(TForm)
-    btnHelp: TSpeedButton;
-    cbReportProfile: TComboBox;
-    cbTheme: TComboBox;
-    cbPageOrientation: TComboBox;
-    cbPageSize: TComboBox;
-    cbGroupingField: TComboBox;
-    lblColorTheme: TLabel;
-    lblGroupingField: TLabel;
-    lblReportProfile: TLabel;
-    lblPageSize: TLabel;
-    lblPageOrientation: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
+    bgPageOrientation: TModernButtonGroup;
+    bgPageSize: TModernButtonGroup;
+    bgTheme: TModernButtonGroup;
+    cbGroupingField: TModernComboBox;
+    cbReportProfile: TModernComboBox;
+    lblColorTheme: TModernLabel;
+    lblGroupingField: TModernLabel;
+    lblPageOrientation: TModernLabel;
+    lblPageSize: TModernLabel;
+    lblReportProfile: TModernLabel;
+    pBottom: TModernButtonPanel;
     pClient: TPanel;
-    pColorTheme: TBCPanel;
-    pGroupingField: TBCPanel;
-    pReportProfile: TBCPanel;
-    pPageSize: TBCPanel;
-    pPageOrientation: TBCPanel;
-    sbCancel: TButton;
-    sbOK: TButton;
+    pColorTheme: TModernPanel;
+    pGroupingField: TModernPanel;
+    pPageOrientation: TModernPanel;
+    pPageSize: TModernPanel;
+    pReportProfile: TModernPanel;
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
-    procedure sbOKClick(Sender: TObject);
+    procedure pBottomOKButtonClick(Sender: TObject);
   private
     FTableType: TTableType;
     FPageSize: TXRSPageSize;
@@ -90,39 +86,38 @@ uses
 
 procedure TdlgReportSettings.ApplyDarkMode;
 begin
-  pPageSize.Background.Color := ActiveTheme.Background.CardDefault;
-  pPageSize.Border.Color := ActiveTheme.Border.Default;
-  pPageOrientation.Background.Color := ActiveTheme.Background.CardDefault;
-  pPageOrientation.Border.Color := ActiveTheme.Border.Default;
-  pGroupingField.Background.Color := ActiveTheme.Background.CardDefault;
-  pGroupingField.Border.Color := ActiveTheme.Border.Default;
-  pColorTheme.Background.Color := ActiveTheme.Background.CardDefault;
-  pColorTheme.Border.Color := ActiveTheme.Border.Default;
-  pReportProfile.Background.Color := ActiveTheme.Background.CardDefault;
-  pReportProfile.Border.Color := ActiveTheme.Border.Default;
+
 end;
 
 procedure TdlgReportSettings.FormCreate(Sender: TObject);
+var
+  Btn: TModernButtonGroupItem;
 begin
-  with cbPageSize do
+  with bgPageSize do
   begin
     Items.Clear;
-    Items.Add('A4');
-    Items.Add(rsPageSizeLetter);
+    Btn := Items.Add;
+    Btn.Caption := 'A4';
+    Btn := Items.Add;
+    Btn.Caption := rsPageSizeLetter;
   end;
 
-  with cbPageOrientation do
+  with bgPageOrientation do
   begin
     Items.Clear;
-    Items.Add(rsPageOrientationLandscape);
-    Items.Add(rsPageOrientationPortrait);
+    Btn := Items.Add;
+    Btn.Caption := rsPageOrientationLandscape;
+    Btn := Items.Add;
+    Btn.Caption := rsPageOrientationPortrait;
   end;
 
-  with cbTheme do
+  with bgTheme do
   begin
     Items.Clear;
-    Items.Add(rsReportThemeColored);
-    Items.Add(rsReportThemeGrayscale);
+    Btn := Items.Add;
+    Btn.Caption := rsReportThemeColored;
+    Btn := Items.Add;
+    Btn.Caption := rsReportThemeGrayscale;
   end;
 end;
 
@@ -146,23 +141,15 @@ begin
   pReportProfile.Visible := cbReportProfile.Items.Count > 0;
 end;
 
+procedure TdlgReportSettings.pBottomOKButtonClick(Sender: TObject);
+begin
+  SetSettings;
+end;
+
 procedure TdlgReportSettings.FormShow(Sender: TObject);
 begin
   if IsDarkModeEnabled then
-    ApplyDarkMode
-  else
-  begin
-    cbReportProfile.OnDrawItem := nil;
-    cbReportProfile.Style := csDropDownList;
-    cbPageSize.OnDrawItem := nil;
-    cbPageSize.Style := csDropDownList;
-    cbPageOrientation.OnDrawItem := nil;
-    cbPageOrientation.Style := csDropDownList;
-    cbGroupingField.OnDrawItem := nil;
-    cbGroupingField.Style := csDropDownList;
-    cbTheme.OnDrawItem := nil;
-    cbTheme.Style := csDropDownList;
-  end;
+    ApplyDarkMode;
 
   pGroupingField.Visible := FHasGroupingFields;
   LoadProfiles;
@@ -189,28 +176,21 @@ begin
         end;
   end;
   case FPageSize of
-    xpsA4:      cbPageSize.ItemIndex := 0;
-    xpsLetter:  cbPageSize.ItemIndex := 1;
+    xpsA4:      bgPageSize.ItemIndex := 0;
+    xpsLetter:  bgPageSize.ItemIndex := 1;
   end;
   case FPageOrientation of
-    xpoLandscape: cbPageOrientation.ItemIndex := 0;
-    xpoPortrait:  cbPageOrientation.ItemIndex := 1;
+    xpoLandscape: bgPageOrientation.ItemIndex := 0;
+    xpoPortrait:  bgPageOrientation.ItemIndex := 1;
   end;
   if FGroupingField <> EmptyStr then
     cbGroupingField.ItemIndex := cbGroupingField.Items.IndexOf(FGroupingField)
   else
     cbGroupingField.Clear;
   case FColorTheme of
-    xrtBrand: cbTheme.ItemIndex := 0;
-    xrtPrint: cbTheme.ItemIndex := 1;
+    xrtBrand: bgTheme.ItemIndex := 0;
+    xrtPrint: bgTheme.ItemIndex := 1;
   end;
-end;
-
-procedure TdlgReportSettings.sbOKClick(Sender: TObject);
-begin
-  SetSettings;
-
-  ModalResult := mrOK;
 end;
 
 procedure TdlgReportSettings.SetSettings;
@@ -224,13 +204,13 @@ begin
     if Assigned(ATableSchema) and (cbReportProfile.ItemIndex <= ATableSchema.ReportProfiles.Count) then
       FReportProfile := ATableSchema.ReportProfiles[cbReportProfile.ItemIndex - 1].Name;
   end;
-  FPageSize := TXRSPageSize(cbPageSize.ItemIndex);
-  FPageOrientation := TXRSOrientation(cbPageOrientation.ItemIndex);
+  FPageSize := TXRSPageSize(bgPageSize.ItemIndex);
+  FPageOrientation := TXRSOrientation(bgPageOrientation.ItemIndex);
   if FHasGroupingFields then
     FGroupingField := cbGroupingField.Text
   else
     FGroupingField := EmptyStr;
-  FColorTheme := TXolmisReportTheme(cbTheme.ItemIndex);
+  FColorTheme := TXolmisReportTheme(bgTheme.ItemIndex);
 end;
 
 end.

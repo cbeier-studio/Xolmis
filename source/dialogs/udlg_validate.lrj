@@ -1,4 +1,9 @@
 {"version":1,"strings":[
 {"hash":100021251,"name":"tdlgvalidate.caption","sourcebytes":[88,111,108,109,105,115],"value":"Xolmis"},
-{"hash":1339,"name":"tdlgvalidate.sbok.caption","sourcebytes":[79,75],"value":"OK"}
+{"hash":77089212,"name":"tdlgvalidate.pbottom.cancelbutton.caption","sourcebytes":[67,97,110,99,101,108],"value":"Cancel"},
+{"hash":44709525,"name":"tdlgvalidate.pbottom.closebutton.caption","sourcebytes":[38,67,108,111,115,101],"value":"&Close"},
+{"hash":2812976,"name":"tdlgvalidate.pbottom.helpbutton.caption","sourcebytes":[38,72,101,108,112],"value":"&Help"},
+{"hash":11067,"name":"tdlgvalidate.pbottom.okbutton.caption","sourcebytes":[38,79,75],"value":"&OK"},
+{"hash":2837748,"name":"tdlgvalidate.pbottom.nextbutton.caption","sourcebytes":[38,78,101,120,116],"value":"&Next"},
+{"hash":147647923,"name":"tdlgvalidate.pbottom.previousbutton.caption","sourcebytes":[38,80,114,101,118,105,111,117,115],"value":"&Previous"}
 ]}

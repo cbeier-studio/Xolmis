@@ -22,8 +22,8 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, LCLIntf, Forms, Controls, Graphics, Dialogs, ComCtrls, Menus, DB, SQLDB, Buttons,
-  ActnList, ExtCtrls, StdCtrls, atTabs, BCPanel, BCTypes, ColorSpeedButton, DateUtils, Types, ImgList,
-  DefaultTranslator, ufrm_customgrid, TDICardPanel, udlg_rechistory,
+  ActnList, ExtCtrls, StdCtrls, BCPanel, BCTypes, DateUtils, Types, ImgList, DefaultTranslator, ufrm_customgrid,
+  TDICardPanel, ModernButton, ModernStatusBar, ModernTabs, ModernPanel, ModernPopupMenu, ModernLabel, udlg_rechistory,
   data_types, utils_global, utils_media;
 
 type
@@ -88,6 +88,7 @@ type
     ActList: TActionList;
     AppEvents: TApplicationProperties;
     bStatusBarDark: TImageList;
+    eSkip: TEdit;
     icoEmptyNotifications: TImage;
     iMenuDark: TImageList;
     iPopupDark: TImageList;
@@ -95,9 +96,13 @@ type
     iMenu: TImageList;
     iPopup: TImageList;
     iSearchDark: TImageList;
-    lblEmptyNotifications: TLabel;
-    pmtPriorTab: TMenuItem;
-    pmtNextTab: TMenuItem;
+    lblEmptyNotifications: TModernLabel;
+    lblLoading: TModernLabel;
+    navTabs: TModernTabs;
+    pEmptyNotifications: TModernPanel;
+    pEmptyTabs: TModernPanel;
+    pmAddMenu: TModernPopupMenu;
+    pMainMenu: TModernPanel;
     mmhReleaseNotes: TMenuItem;
     mmhWebsite: TMenuItem;
     mmsEggs: TMenuItem;
@@ -107,26 +112,54 @@ type
     mmsCaptures: TMenuItem;
     mmsIndividuals: TMenuItem;
     mmeBands: TMenuItem;
-    pmaNewFeathersBatch: TMenuItem;
+    pmaNewBand: TMenuItem;
     pmaNewBandsBatch: TMenuItem;
-    pEmptyNotifications: TBCPanel;
+    pmaNewCapture: TMenuItem;
+    pmaNewEgg: TMenuItem;
+    pmaNewExpedition: TMenuItem;
+    pmaNewFeather: TMenuItem;
+    pmaNewFeathersBatch: TMenuItem;
+    pmaNewIndividual: TMenuItem;
+    pmaNewInstitution: TMenuItem;
+    pmaNewNest: TMenuItem;
+    pmaNewNetStation: TMenuItem;
+    pmaNewPermit: TMenuItem;
+    pmaNewProject: TMenuItem;
+    pmaNewResearcher: TMenuItem;
+    pmaNewSighting: TMenuItem;
+    pmaNewSpecimen: TMenuItem;
+    pmaNewSurvey: TMenuItem;
+    pmaNewToponym: TMenuItem;
+    pmTabs: TModernPopupMenu;
+    pmtCloseAllOtherTabs: TMenuItem;
+    pmtCloseAllTabs: TMenuItem;
+    pmtCloseTab: TMenuItem;
+    pmtNextTab: TMenuItem;
+    pmtPriorTab: TMenuItem;
     pNotificationList: TPanel;
-    sbEmptyOpenBands: TSpeedButton;
-    sbEmptyOpenPeople: TSpeedButton;
-    sbEmptyOpenPermits: TSpeedButton;
-    sbEmptyOpenGazetteer: TSpeedButton;
-    sbEmptyOpenGeoConverter: TSpeedButton;
-    sbEmptyOpenSurveys: TSpeedButton;
-    sbEmptyOpenSpecimens: TSpeedButton;
-    sbEmptyOpenIndividuals: TSpeedButton;
-    sbEmptyOpenNests: TSpeedButton;
-    sbEmptyOpenProjects: TSpeedButton;
-    SBar: TStatusBar;
+    sbBackNotifications: TModernButton;
+    sbEmptyOpenBands: TModernButton;
+    sbEmptyOpenGazetteer: TModernButton;
+    sbEmptyOpenGeoConverter: TModernButton;
+    sbEmptyOpenIndividuals: TModernButton;
+    sbEmptyOpenNests: TModernButton;
+    sbEmptyOpenPeople: TModernButton;
+    sbEmptyOpenPermits: TModernButton;
+    sbEmptyOpenProjects: TModernButton;
+    sbEmptyOpenSpecimens: TModernButton;
+    sbEmptyOpenSurveys: TModernButton;
+    sbHome: TModernButton;
+    sbInsertRecord: TModernButton;
+    sbNotifications: TModernButton;
+    Separator11: TMenuItem;
+    Separator12: TMenuItem;
+    Separator13: TMenuItem;
+    Separator14: TMenuItem;
+    Separator15: TMenuItem;
     Separator4: TMenuItem;
     Separator5: TMenuItem;
     Separator6: TMenuItem;
     Separator7: TMenuItem;
-    titleNotifications: TLabel;
     mmfNewDB: TMenuItem;
     mmfImportXolmisMobile: TMenuItem;
     mmhCheckUpdates: TMenuItem;
@@ -170,51 +203,13 @@ type
     mmGeo: TMenuItem;
     mmTaxonomy: TMenuItem;
     mMenu: TMainMenu;
-    navTabs: TATTabs;
     pTitleNotifications: TPanel;
     pNotifications: TPanel;
-    pEmptyTabs: TBCPanel;
-    sbClearSearch: TColorSpeedButton;
     imgSplash: TImage;
-    lblLoading: TLabel;
     pSplash: TPanel;
-    eSkip: TEdit;
-    eSearch: TEdit;
-    iconSearch: TImage;
-    pmaNewExpedition: TMenuItem;
-    pmaNewSighting: TMenuItem;
-    pmaNewSpecimen: TMenuItem;
-    pmaNewBand: TMenuItem;
-    pmaNewIndividual: TMenuItem;
-    pmaNewCapture: TMenuItem;
-    pmaNewFeather: TMenuItem;
-    pmaNewNest: TMenuItem;
-    pmaNewEgg: TMenuItem;
-    pmaNewInstitution: TMenuItem;
-    pmaNewResearcher: TMenuItem;
-    pmaNewProject: TMenuItem;
-    pmaNewPermit: TMenuItem;
-    pmaNewToponym: TMenuItem;
-    pmaNewNetStation: TMenuItem;
-    pmaNewSurvey: TMenuItem;
-    pmAddMenu: TPopupMenu;
-    pSearch: TBCPanel;
-    pMainMenu: TPanel;
-    pmtCloseTab: TMenuItem;
-    pmtCloseAllTabs: TMenuItem;
-    pmtCloseAllOtherTabs: TMenuItem;
-    pmTabs: TPopupMenu;
     bStatusBar: TImageList;
     pLeftTabs: TPanel;
-    sbHome: TSpeedButton;
-    sbNotifications: TSpeedButton;
-    sbInsertRecord: TSpeedButton;
     scrollNotifications: TScrollBox;
-    Separator11: TMenuItem;
-    Separator12: TMenuItem;
-    Separator13: TMenuItem;
-    Separator14: TMenuItem;
-    Separator15: TMenuItem;
     Separator16: TMenuItem;
     Separator19: TMenuItem;
     Separator2: TMenuItem;
@@ -231,10 +226,11 @@ type
     Separator8: TMenuItem;
     Separator9: TMenuItem;
     PGW: TTDICardPanel;
-    sbBackNotifications: TSpeedButton;
     TimerScreen: TTimer;
     TimerAnimSearch: TTimer;
     TimerFind: TTimer;
+    SBar: TModernStatusBar;
+    titleNotifications: TModernLabel;
     procedure actAboutExecute(Sender: TObject);
     procedure actCheckUpdatesExecute(Sender: TObject);
     procedure actCoordinatesConverterExecute(Sender: TObject);
@@ -281,21 +277,16 @@ type
     procedure actViewBandsBalanceExecute(Sender: TObject);
     procedure actWebsiteExecute(Sender: TObject);
     procedure AppEventsException(Sender: TObject; E: Exception);
-    procedure eSearchChange(Sender: TObject);
-    procedure eSearchEnter(Sender: TObject);
-    procedure eSearchExit(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
-    procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
     procedure iSearchGetWidthForPPI(Sender: TCustomImageList; AImageWidth, APPI: Integer;
       var AResultWidth: Integer);
+    procedure navTabsChange(Sender: TObject);
     procedure navTabsContextPopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
-    procedure navTabsTabClick(Sender: TObject);
-    procedure navTabsTabClose(Sender: TObject; ATabIndex: integer; var ACanClose,
-      ACanContinue: boolean);
-    procedure navTabsTabEmpty(Sender: TObject);
+    procedure navTabsTabClosed(Sender: TObject; Index: Integer);
+    procedure navTabsTabClosing(Sender: TObject; Index: Integer; var AllowClose: Boolean);
     procedure pmaNewBandClick(Sender: TObject);
     procedure pmaNewCaptureClick(Sender: TObject);
     procedure pmaNewEggClick(Sender: TObject);
@@ -319,13 +310,10 @@ type
     procedure pmtNextTabClick(Sender: TObject);
     procedure pmtPriorTabClick(Sender: TObject);
     procedure NotificationDismissClick(Sender: TObject);
-    procedure SBarMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
     procedure sbBackNotificationsClick(Sender: TObject);
-    procedure sbClearSearchClick(Sender: TObject);
     procedure sbHomeClick(Sender: TObject);
     procedure sbNotificationsClick(Sender: TObject);
     procedure SBarDrawPanel(StatusBar: TStatusBar; Panel: TStatusPanel; const Rect: TRect);
-    procedure SBarResize(Sender: TObject);
     procedure TimerFindTimer(Sender: TObject);
     procedure TimerScreenTimer(Sender: TObject);
   private
@@ -608,8 +596,8 @@ end;
 
 procedure TfrmMain.actInsertRecordExecute(Sender: TObject);
 begin
-  with sbInsertRecord.ClientToScreen(point(0, sbInsertRecord.Height + 1)) do
-    pmAddMenu.Popup(X, Y);
+  //with sbInsertRecord.ClientToScreen(point(0, sbInsertRecord.Height + 1)) do
+  //  pmAddMenu.Popup(X, Y);
 end;
 
 procedure TfrmMain.actLogoffExecute(Sender: TObject);
@@ -866,12 +854,12 @@ procedure TfrmMain.ApplyDarkMode;
 begin
   pSplash.Color := clSmokeBGDefaultDark;
   pMainMenu.Color := clSolidBGQuaternaryDark;
-  navTabs.ColorBg := clSolidBGQuaternaryDark;
-  navTabs.ColorTabActive := clSolidBGQuaternaryDark;
-  navTabs.ColorTabOver := clSolidBGQuaternaryDark;
-  navTabs.ColorTabPassive := clSolidBGBaseDark;
-  navTabs.ColorFontActive := clTextPrimaryDark;
-  navTabs.ColorFontHot := clTextPrimaryDark;
+  //navTabs.ColorBg := clSolidBGQuaternaryDark;
+  //navTabs.ColorTabActive := clSolidBGQuaternaryDark;
+  //navTabs.ColorTabOver := clSolidBGQuaternaryDark;
+  //navTabs.ColorTabPassive := clSolidBGBaseDark;
+  //navTabs.ColorFontActive := clTextPrimaryDark;
+  //navTabs.ColorFontHot := clTextPrimaryDark;
 
   sbEmptyOpenSurveys.Images := iMenuDark;
   sbEmptyOpenSpecimens.Images := iMenuDark;
@@ -883,38 +871,14 @@ begin
   sbEmptyOpenPermits.Images := iMenuDark;
   sbEmptyOpenGazetteer.Images := iMenuDark;
   sbEmptyOpenGeoConverter.Images := iMenuDark;
-  pEmptyTabs.Background.Color := clCardBGDefaultDark;
-  pEmptyTabs.Border.Color := clSolidBGSecondaryDark;
-  pEmptyTabs.ParentBackground := True;
   icoEmptyNotifications.Images := iPopupDark;
-  pEmptyNotifications.Background.Color := clCardBGDefaultDark;
-  pEmptyNotifications.Border.Color := clSolidBGSecondaryDark;
-  pEmptyNotifications.ParentBackground := True;
 
   mMenu.Images := iMenuDark;
   pmTabs.Images := iPopupDark;
   pmAddMenu.Images := DMM.iAddMenuDark;
   sbNotifications.Images := iMenuDark;
   sbBackNotifications.Images := iMenuDark;
-
-  //icoSbarDatabase.Images := bStatusBarDark;
-  //icoSbarUser.Images := bStatusBarDark;
-  //sbarDatabase.Border.Color := clSolidBGSecondaryDark;
-  //sbarUser.Border.Color := clSolidBGSecondaryDark;
-  //sbarStatus.Border.Color := clSolidBGSecondaryDark;
-  //sbarStatus.FontEx.Color := clTextPrimaryDark;
-  //sbarProgress.Border.Color := clSolidBGSecondaryDark;
-  //sbarVersion.Border.Color := clSolidBGSecondaryDark;
-
-  pSearch.Background.Color := clCardBGDefaultDark;
-  pSearch.Border.Color := clSolidBGSecondaryDark;
-  pSearch.ParentBackground := True;
-  eSearch.Color := pSearch.Background.Color;
-  iconSearch.Images := iSearchDark;
-  sbClearSearch.Images := iSearchDark;
-  sbClearSearch.StateHover.Color := clSolidBGSecondaryDark;
-  sbClearSearch.StateActive.Color := clSolidBGTertiaryDark;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
+  SBar.Images := bStatusBarDark;
 end;
 
 procedure TfrmMain.ApplyFormSettings;
@@ -970,21 +934,21 @@ procedure TfrmMain.CloseAllTabs(ClosePinned: Boolean; ExceptIndex: Integer);
 var
   i: Integer;
 begin
-  if navTabs.TabCount < 1 then
+  if navTabs.Tabs.Count < 1 then
     Exit;
 
   navTabs.Tabs.BeginUpdate;
   try
-    for i := (navTabs.TabCount - 1) downto 0 do
-      if not (navTabs.GetTabData(i).TabPinned) or (ClosePinned) or (isClosing) then
-        if not (navTabs.GetTabData(i).Index = ExceptIndex) then
-          if not navTabs.DeleteTab(i, True, False, aocNone) then
+    for i := (navTabs.Tabs.Count - 1) downto 0 do
+      if not (navTabs.Tabs[i].Closable) or (ClosePinned) or (isClosing) then
+        if not (navTabs.Tabs[i].Index = ExceptIndex) then
+          if not navTabs.CloseTab(i) then
             Break;
   finally
     navTabs.Tabs.EndUpdate;
   end;
 
-  if not (isClosing) and (navTabs.TabCount > 0) then
+  if not (isClosing) and (navTabs.Tabs.Count > 0) then
   begin
     navTabs.TabIndex := PGW.PageIndex;
     UpdateMenu(PGW.ActivePageComponent);
@@ -1017,58 +981,6 @@ begin
   UpdateMenu(PGW.ActivePageComponent);
   UpdateStatusBar;
   ScheduleInitialNotificationChecks;
-end;
-
-procedure TfrmMain.eSearchChange(Sender: TObject);
-begin
-  TimerFind.Enabled := False;
-  TimerFind.Enabled := True;
-
-  sbClearSearch.Visible := Length(eSearch.Text) > 0;
-end;
-
-procedure TfrmMain.eSearchEnter(Sender: TObject);
-begin
-  if xSettings.FirstSearchUse then
-  begin
-    ShowOnboardingBig(obtSearch);
-    xSettings.FirstSearchUse := False;
-    xSettings.SaveOnboarding('/ONBOARDING/FirstSearchUse', False);
-  end;
-
-  if eSearch.Text = EmptyStr then
-    pSearch.Width := ClientWidth div 4;
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Background.Color := clSolidBGBaseDark;
-    pSearch.Border.Color := clAccentDark1; //clSolidBGTertiaryDark;
-  end
-  else
-  begin
-    pSearch.Background.Color := clWhite;
-    pSearch.Border.Color := clAccentFillTertiaryLight;
-  end;
-  eSearch.Color := pSearch.Background.Color;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
-end;
-
-procedure TfrmMain.eSearchExit(Sender: TObject);
-begin
-  if eSearch.Text = EmptyStr then
-    pSearch.Width := 148;
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Background.Color := clCardBGDefaultDark;
-    pSearch.Border.Color := clSolidBGSecondaryDark;
-  end
-  else
-  begin
-    pSearch.Background.Color := $00FAFAFA;
-    pSearch.Border.Color := clDefaultBorderLight;
-  end;
-  pSearch.Border.Width := 1;
-  eSearch.Color := pSearch.Background.Color;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
 end;
 
 procedure TfrmMain.FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -1231,17 +1143,6 @@ begin
   DestroyNotificationList;
 end;
 
-procedure TfrmMain.FormKeyPress(Sender: TObject; var Key: char);
-begin
-  { <ESC> key }
-  if (Key = #27) then
-  begin
-    sbClearSearchClick(nil);  { Clear search }
-
-    Key := #0;
-  end;
-end;
-
 procedure TfrmMain.FormShow(Sender: TObject);
 begin
   // Apply dark mode if enabled
@@ -1264,10 +1165,10 @@ begin
 
   // Adjust to screen resolution
   oldPPI := Self.PixelsPerInch;
-  if oldPPI <> 96 then
-  begin
-    navTabs.OptScalePercents := (oldPPI * 100) div 96;
-  end;
+  //if oldPPI <> 96 then
+  //begin
+  //  navTabs.OptScalePercents := (oldPPI * 100) div 96;
+  //end;
 
   // Show beta version onboarding
   if xSettings.FirstBetaVersion then
@@ -1356,7 +1257,7 @@ begin
      11: actOpenGazetteerExecute(nil);
      12: actCoordinatesConverterExecute(nil);
     end;
-    navTabsTabClick(nil);
+    navTabsChange(nil);
 
     { Check for updates }
     case xSettings.AutoUpdates of
@@ -1411,18 +1312,13 @@ begin
   AResultWidth := AImageWidth * APPI div 96;
 end;
 
-procedure TfrmMain.navTabsContextPopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
-begin
-  pmtCloseTab.Visible := not (navTabs.GetTabData(navTabs.TabIndex).TabPinned);
-end;
-
-procedure TfrmMain.navTabsTabClick(Sender: TObject);
+procedure TfrmMain.navTabsChange(Sender: TObject);
 var
   aPage: TPage;
 begin
   if isClosing then
     Exit;
-  if navTabs.TabCount = 0 then
+  if navTabs.Tabs.Count = 0 then
     Exit;
 
   PGW.PageIndex := navTabs.TabIndex;
@@ -1463,7 +1359,7 @@ begin
     ActiveGrid := nil;
   end;
   UpdateMenu(PGW.ActivePageComponent);
-  pEmptyTabs.Visible := navTabs.TabCount = 0;
+  pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
 
   //if (ActiveGrid <> nil) then
   //begin
@@ -1476,17 +1372,28 @@ begin
   //end;
 end;
 
-procedure TfrmMain.navTabsTabClose(Sender: TObject; ATabIndex: integer; var ACanClose,
-  ACanContinue: boolean);
+procedure TfrmMain.navTabsContextPopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
+begin
+  pmtCloseTab.Visible := (navTabs.Tabs[navTabs.TabIndex].Closable);
+end;
+
+procedure TfrmMain.navTabsTabClosed(Sender: TObject; Index: Integer);
+begin
+  pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
+
+  UpdateMenu;
+end;
+
+procedure TfrmMain.navTabsTabClosing(Sender: TObject; Index: Integer; var AllowClose: Boolean);
 begin
   if isClosing then
-    ACanClose := isClosing
+    AllowClose := isClosing
   else
-    ACanClose := PGW.CanCloseAPage(ATabIndex);
+    AllowClose := PGW.CanCloseAPage(Index);
 
-  if ACanClose then
+  if AllowClose then
   begin
-    case TTableType(PGW.Page[ATabIndex].Tag) of
+    case TTableType(PGW.Page[Index].Tag) of
       //tbNone: ;
       tbGazetteer:      fGazetteer := nil;
       tbSamplingPlots:    fNetStations := nil;
@@ -1517,24 +1424,18 @@ begin
       //tbSamplePreps: ;
       //tbPermanentNets: ;
     end;
-    PGW.CloseTab(ATabIndex);
+    PGW.CloseTab(Index);
   end;
 
   if (PGW.PageCount > 0) and not (isClosing) then
-    UpdateMenu(PGW.ActivePageComponent)
-end;
-
-procedure TfrmMain.navTabsTabEmpty(Sender: TObject);
-begin
-  pEmptyTabs.Visible := navTabs.TabCount = 0;
-
-  UpdateMenu;
+    UpdateMenu(PGW.ActivePageComponent);
 end;
 
 procedure TfrmMain.OpenForm(Sender: TObject; var aForm: TfrmCustomGrid; aTableType: TTableType;
   aCaption: String; aIcon: Integer = -1);
 var
   pag: Integer;
+  Tab: TModernTab;
 begin
   if isOpening then
     Exit;
@@ -1583,14 +1484,16 @@ begin
   Application.ProcessMessages;
   {$IFDEF DEBUG}PerfMark('ProcessMessages after ShowFormInPage (includes OpenAsync if timer fired)');{$ENDIF}
   PGW.ActivePageComponent.Tag := Ord(aTableType);
-  navTabs.AddTab(PGW.PageIndex, PGW.ActivePageComponent.Caption);
-  navTabs.TabIndex := navTabs.TabCount - 1;
-  navTabs.GetTabData(navTabs.TabIndex).TabPopupMenu := pmTabs;
+  Tab := navTabs.Tabs.Add;
+  Tab.Index := PGW.PageIndex;
+  Tab.Caption := PGW.ActivePageComponent.Caption;
+  navTabs.Tabs[PGW.PageIndex].Closable := True;
+  navTabs.TabIndex := navTabs.Tabs.Count - 1;
   //atTabsTabChanged(Sender);
 
   //mMenu.TabIndex := 3;
   UpdateMenu(PGW.ActivePageComponent);
-  pEmptyTabs.Visible := navTabs.TabCount = 0;
+  pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
   SBar.Panels[2].Text := EmptyStr;
   //sbarStatus.Caption := EmptyStr;
   Screen.EndTempCursor(crAppStart);
@@ -1605,6 +1508,7 @@ procedure TfrmMain.OpenTab(Sender: TObject; aForm: TForm; aFormClass: TComponent
   Pinned: Boolean);
 var
   pag: Integer;
+  Tab: TModernTab;
 begin
   if isOpening then
     Exit;
@@ -1637,16 +1541,16 @@ begin
   aForm.Caption := aCaption;
   LogEvent(leaOpen, aForm.Caption);
   PGW.ShowFormInPage(aForm);
-  navTabs.AddTab(PGW.PageIndex, PGW.ActivePageComponent.Caption);
-  navTabs.TabIndex := navTabs.TabCount - 1;
-  navTabs.GetTabData(navTabs.TabIndex).TabPopupMenu := pmTabs;
+  Tab := navTabs.Tabs.Add;
+  Tab.Index := PGW.PageIndex;
+  Tab.Caption := PGW.ActivePageComponent.Caption;
+  navTabs.TabIndex := navTabs.Tabs.Count - 1;
 
-  if Pinned then
-  begin
-    navTabs.GetTabData(PGW.PageIndex).TabPinned := Pinned;
-    navTabs.GetTabData(PGW.PageIndex).TabHideXButton := Pinned;
-  end;
-  pEmptyTabs.Visible := navTabs.TabCount = 0;
+  //if Pinned then
+  //begin
+    navTabs.Tabs[PGW.PageIndex].Closable := not Pinned;
+  //end;
+  pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
   UpdateMenu(PGW.ActivePageComponent);
   SBar.Panels[2].Text := EmptyStr;
   //sbarStatus.Caption := EmptyStr;
@@ -1758,12 +1662,12 @@ end;
 
 procedure TfrmMain.pmtCloseTabClick(Sender: TObject);
 begin
-  navTabs.DeleteTab(navTabs.TabIndex, True, False);
+  navTabs.CloseTab(navTabs.TabIndex);
 end;
 
 procedure TfrmMain.pmtNextTabClick(Sender: TObject);
 begin
-  if navTabs.TabIndex < navTabs.TabCount - 1 then
+  if navTabs.TabIndex < navTabs.Tabs.Count - 1 then
     navTabs.TabIndex := navTabs.TabIndex + 1;
 end;
 
@@ -1950,17 +1854,6 @@ begin
   pNotifications.Visible := False;
 end;
 
-procedure TfrmMain.sbClearSearchClick(Sender: TObject);
-begin
-  LogDebug('Search cleared');
-
-  eSearch.Clear;
-  if eSearch.CanSetFocus then
-    eSearch.SetFocus;
-
-  //ClearSearch;
-end;
-
 procedure TfrmMain.sbHomeClick(Sender: TObject);
 //var
 //  i: Integer;
@@ -1981,7 +1874,7 @@ begin
    11: actOpenGazetteerExecute(nil);
    12: actCoordinatesConverterExecute(nil);
   end;
-  navTabsTabClick(nil);
+  navTabsChange(nil);
 
   //for i := 0 to navTabs.TabCount - 1 do
   //  if navTabs.GetTabData(i).TabCaption = rsHome then
@@ -2015,54 +1908,35 @@ begin
 end;
 
 procedure TfrmMain.SBarDrawPanel(StatusBar: TStatusBar; Panel: TStatusPanel; const Rect: TRect);
-var
-  textTop: Integer;
-  iconTop: LongInt;
+//var
+//  textTop: Integer;
+//  iconTop: LongInt;
 begin
-  with StatusBar.Canvas do
-  begin
-    iconTop := (Rect.Height div 2) - Scale96ToForm(7);
-    if IsDarkModeEnabled then
-      bStatusBarDark.DrawForControl(StatusBar.Canvas, Rect.Left + Scale96ToForm(4), iconTop, Panel.Index, 16, StatusBar)
-    else
-      bStatusBar.DrawForControl(StatusBar.Canvas, Rect.Left + Scale96ToForm(4), iconTop, Panel.Index, 16, StatusBar);
-
-    textTop := (Rect.Height div 2) - (TextHeight('Plq') div 2) + Scale96ToForm(1);
-    Brush.Style := bsClear;
-    TextOut(Rect.Left + 28, textTop, Panel.Text);
-  end;
-end;
-
-procedure TfrmMain.SBarMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
-begin
-  case SBar.GetPanelIndexAt(X, Y) of
-    0: SBar.Hint := Format('%s: %s', [rsCaptionConnection, databaseConnection.Database]);
-    1: SBar.Hint := Format('%s: %s', [rsCaptionUser, ActiveUser.RoleName]);
-  else
-    SBar.Hint := EmptyStr;
-  end;
-end;
-
-procedure TfrmMain.SBarResize(Sender: TObject);
-begin
-  with SBar do
-  begin
-    Panels[2].Width := Width - (Panels[0].Width + Panels[1].Width + Panels[3].Width + Panels[4].Width +
-      Panels[5].Width + Panels[6].Width);
-  end;
+  //with StatusBar.Canvas do
+  //begin
+  //  iconTop := (Rect.Height div 2) - Scale96ToForm(7);
+  //  if IsDarkModeEnabled then
+  //    bStatusBarDark.DrawForControl(StatusBar.Canvas, Rect.Left + Scale96ToForm(4), iconTop, Panel.Index, 16, StatusBar)
+  //  else
+  //    bStatusBar.DrawForControl(StatusBar.Canvas, Rect.Left + Scale96ToForm(4), iconTop, Panel.Index, 16, StatusBar);
+  //
+  //  textTop := (Rect.Height div 2) - (TextHeight('Plq') div 2) + Scale96ToForm(1);
+  //  Brush.Style := bsClear;
+  //  TextOut(Rect.Left + 28, textTop, Panel.Text);
+  //end;
 end;
 
 procedure TfrmMain.TimerFindTimer(Sender: TObject);
 begin
-  TimerFind.Enabled := False;
-
-  if TTDIPage(PGW.ActivePageComponent).FormInPage is TfrmCustomGrid then
-    ActiveGrid.SearchString := eSearch.Text
-  else
-  if TTDIPage(PGW.ActivePageComponent).FormInPage is TfrmTaxa then
-    (TTDIPage(PGW.ActivePageComponent).FormInPage as TfrmTaxa).SearchString := eSearch.Text
-  else
-    Exit;
+  //TimerFind.Enabled := False;
+  //
+  //if TTDIPage(PGW.ActivePageComponent).FormInPage is TfrmCustomGrid then
+  //  ActiveGrid.SearchString := eSearch.Text
+  //else
+  //if TTDIPage(PGW.ActivePageComponent).FormInPage is TfrmTaxa then
+  //  (TTDIPage(PGW.ActivePageComponent).FormInPage as TfrmTaxa).SearchString := eSearch.Text
+  //else
+  //  Exit;
 end;
 
 procedure TfrmMain.TimerScreenTimer(Sender: TObject);
@@ -2075,16 +1949,16 @@ begin
   LogDebug('DPI changed: ' + IntToStr(oldPPI) + '; Monitor: ' + IntToStr(Self.Monitor.MonitorNum));
   //Self.PixelsPerInch := oldPPI;
   //Self.AutoScale;
-  if Self.PixelsPerInch <> 96 then
-  begin
-    navTabs.OptScalePercents := (oldPPI * 100) div 96;
-    navTabs.OptFontScale := (oldPPI * 100) div 96;
-  end
-  else
-  begin
-    navTabs.OptScalePercents := 100;
-    navTabs.OptFontScale := 100;
-  end;
+  //if Self.PixelsPerInch <> 96 then
+  //begin
+  //  navTabs.OptScalePercents := (oldPPI * 100) div 96;
+  //  navTabs.OptFontScale := (oldPPI * 100) div 96;
+  //end
+  //else
+  //begin
+  //  navTabs.OptScalePercents := 100;
+  //  navTabs.OptFontScale := 100;
+  //end;
 end;
 
 function TfrmMain.FindScheduledNotificationCheck(const CheckName: String): Integer;
@@ -2801,7 +2675,9 @@ var
   DaysToBackup: Integer;
 begin
   SBar.Panels[0].Text := databaseConnection.Name;
+  SBar.Panels[0].Hint := Format('%s: %s', [rsCaptionConnection, databaseConnection.Database]);
   SBar.Panels[1].Text := ActiveUser.UserName;
+  SBar.Panels[1].Hint := Format('%s: %s', [rsCaptionUser, ActiveUser.RoleName]);
 
   // Backup scheduled
   case xSettings.AutomaticBackup of

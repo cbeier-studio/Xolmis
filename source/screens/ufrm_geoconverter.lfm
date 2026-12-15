@@ -10,7 +10,7 @@ object frmGeoConverter: TfrmGeoConverter
   OnCreate = FormCreate
   OnResize = FormResize
   OnShow = FormShow
-  object SplitSynEdit: TSplitter
+  object SplitSynEdit: TModernSplitter
     AnchorSideTop.Control = PBar
     AnchorSideTop.Side = asrBottom
     AnchorSideBottom.Control = Owner
@@ -25,22 +25,9 @@ object frmGeoConverter: TfrmGeoConverter
     Color = 16250871
     MinSize = 250
     ParentColor = False
+    ThemeManager = DMM.ModernThemes
   end
-  object PBar: TProgressBar
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = Owner
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 0
-    Height = 8
-    Top = 0
-    Width = 1193
-    Anchors = [akTop, akLeft, akRight]
-    Step = 1
-    TabOrder = 1
-    Visible = False
-  end
-  object pLeft: TPanel
+  object pLeft: TModernPanel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = PBar
     AnchorSideTop.Side = asrBottom
@@ -49,24 +36,22 @@ object frmGeoConverter: TfrmGeoConverter
     Left = 0
     Height = 712
     Top = 8
-    Width = 311
+    Width = 309
     Anchors = [akTop, akLeft, akBottom]
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 8
     ChildSizing.ControlsPerLine = 1
-    ClientHeight = 712
-    ClientWidth = 311
     Color = 16250871
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 2
+    TabOrder = 1
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
     object lblOptions: TLabel
       Left = 16
       Height = 28
-      Top = 214
-      Width = 279
+      Top = 228
+      Width = 277
       Align = alTop
       BorderSpacing.Top = 16
       Caption = 'Options'
@@ -75,364 +60,11 @@ object frmGeoConverter: TfrmGeoConverter
       ParentColor = False
       ParentFont = False
     end
-    object pConvert: TBCPanel
-      Left = 16
-      Height = 130
-      Top = 8
-      Width = 279
-      Align = alTop
-      AutoSize = True
-      BorderSpacing.Top = 8
-      BorderSpacing.Bottom = 8
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 8
-      ChildSizing.HorizontalSpacing = 8
-      ChildSizing.VerticalSpacing = 8
-      Background.Color = 15987699
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      TabOrder = 0
-      object cbConvertFrom: TComboBox
-        AnchorSideLeft.Control = pConvert
-        AnchorSideTop.Control = pConvert
-        AnchorSideRight.Control = pConvert
-        AnchorSideRight.Side = asrBottom
-        Left = 17
-        Height = 23
-        Top = 9
-        Width = 245
-        Anchors = [akTop, akLeft, akRight]
-        AutoComplete = True
-        AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-        Constraints.MinWidth = 245
-        ItemHeight = 15
-        Items.Strings = (
-          'Decimal degrees'
-          'Degrees, minutes and seconds'
-          'UTM'
-        )
-        Style = csDropDownList
-        TabOrder = 0
-        TextHint = 'Formato de origem'
-      end
-      object cbConvertTo: TComboBox
-        AnchorSideLeft.Control = pConvert
-        AnchorSideTop.Control = cbConvertFrom
-        AnchorSideTop.Side = asrBottom
-        AnchorSideRight.Control = pConvert
-        AnchorSideRight.Side = asrBottom
-        Left = 17
-        Height = 23
-        Top = 40
-        Width = 245
-        Anchors = [akTop, akLeft, akRight]
-        AutoComplete = True
-        AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-        Constraints.MinWidth = 245
-        ItemHeight = 15
-        Items.Strings = (
-          'Decimal degrees'
-          'Degrees, minutes and seconds'
-          'UTM'
-        )
-        Style = csDropDownList
-        TabOrder = 1
-        TextHint = 'Formato de destino'
-        OnChange = cbConvertToChange
-      end
-      object sbConvert: TSpeedButton
-        AnchorSideLeft.Control = pConvert
-        AnchorSideLeft.Side = asrCenter
-        AnchorSideTop.Control = cbConvertTo
-        AnchorSideTop.Side = asrBottom
-        Left = 95
-        Height = 42
-        Top = 79
-        Width = 88
-        AutoSize = True
-        BorderSpacing.Top = 16
-        Caption = 'Convert'
-        DisabledImageIndex = 1
-        Flat = True
-        Images = iButtons
-        ImageIndex = 0
-        ImageWidth = 32
-        ParentFont = False
-        OnClick = sbConvertClick
-      end
-    end
-    object pUtmZone: TBCPanel
-      Left = 16
-      Height = 41
-      Top = 250
-      Width = 279
-      Align = alTop
-      AutoSize = True
-      BorderSpacing.Top = 8
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 8
-      ChildSizing.HorizontalSpacing = 8
-      Background.Color = 15987699
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-      TabOrder = 1
-      object lblUTMZone: TLabel
-        AnchorSideLeft.Control = pUtmZone
-        AnchorSideTop.Control = pUtmZone
-        AnchorSideTop.Side = asrCenter
-        Left = 17
-        Height = 15
-        Top = 13
-        Width = 57
-        Caption = 'UTM zone:'
-        Layout = tlCenter
-        ParentColor = False
-      end
-      object eUTMZone: TEdit
-        AnchorSideTop.Control = pUtmZone
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = pUtmZone
-        AnchorSideRight.Side = asrBottom
-        Left = 182
-        Height = 23
-        Top = 9
-        Width = 80
-        Anchors = [akTop, akRight]
-        Constraints.MaxWidth = 80
-        TabOrder = 0
-        TextHint = 'e.g.: 22J'
-      end
-    end
-    object pUtmHemisphere: TBCPanel
-      Left = 16
-      Height = 34
-      Top = 291
-      Width = 279
-      Align = alTop
-      AutoSize = True
-      BorderSpacing.Bottom = 8
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 8
-      ChildSizing.HorizontalSpacing = 8
-      Background.Color = 15987699
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      Color = 15987699
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = True
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-      TabOrder = 2
-      object lblUTMHemisphere: TLabel
-        AnchorSideLeft.Control = pUtmHemisphere
-        AnchorSideTop.Control = pUtmHemisphere
-        AnchorSideTop.Side = asrCenter
-        Left = 17
-        Height = 15
-        Top = 10
-        Width = 67
-        Caption = 'Hemisphere:'
-        Layout = tlCenter
-        ParentColor = False
-      end
-      object pNorthSouth: TPanel
-        Left = 127
-        Height = 16
-        Top = 9
-        Width = 135
-        Align = alRight
-        BevelOuter = bvNone
-        ChildSizing.HorizontalSpacing = 8
-        ChildSizing.Layout = cclLeftToRightThenTopToBottom
-        ChildSizing.ControlsPerLine = 2
-        ClientHeight = 16
-        ClientWidth = 135
-        Color = 15987699
-        ParentBackground = False
-        ParentColor = False
-        TabOrder = 0
-        object rbNorth: TRadioButton
-          AnchorSideTop.Control = pNorthSouth
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = rbSouth
-          Left = 29
-          Height = 19
-          Top = -1
-          Width = 49
-          Anchors = [akTop, akRight]
-          Caption = 'North'
-          Color = 16448250
-          ParentColor = False
-          TabOrder = 0
-        end
-        object rbSouth: TRadioButton
-          AnchorSideTop.Control = pNorthSouth
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = pNorthSouth
-          AnchorSideRight.Side = asrBottom
-          Left = 86
-          Height = 19
-          Top = -1
-          Width = 49
-          Anchors = [akTop, akRight]
-          Caption = 'South'
-          Checked = True
-          Color = 16448250
-          ParentColor = False
-          TabOrder = 1
-          TabStop = True
-        end
-      end
-    end
-    object pAddUnitsZone: TBCPanel
-      Left = 16
-      Height = 37
-      Top = 333
-      Width = 279
-      Align = alTop
-      AutoSize = True
-      BorderSpacing.Top = 8
-      BorderSpacing.Bottom = 8
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 8
-      ChildSizing.HorizontalSpacing = 8
-      Background.Color = 15987699
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      TabOrder = 3
-      object ckAddUnitsZone: TCheckBox
-        Left = 17
-        Height = 19
-        Top = 9
-        Width = 165
-        Align = alLeft
-        Caption = 'Add units/zone to the result'
-        TabOrder = 0
-      end
-    end
     object icoConverter: TImage
       Left = 16
-      Height = 276
-      Top = 378
-      Width = 279
+      Height = 264
+      Top = 390
+      Width = 277
       Align = alClient
       Center = True
       ImageIndex = 4
@@ -441,11 +73,23 @@ object frmGeoConverter: TfrmGeoConverter
       Proportional = True
       Transparent = True
     end
-    object pFormatInfo: TBCPanel
+    object pFormatInfo: TModernAlert
       Left = 16
-      Height = 52
-      Top = 146
-      Width = 279
+      Height = 64
+      Top = 148
+      Width = 277
+      Align = alTop
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      Caption = 'longitude (X axis); latitude (Y axis)'
+      Kind = makInfo
+      Title = 'Use this format:'
+    end
+    object pConvert: TModernPanel
+      Left = 16
+      Height = 132
+      Top = 8
+      Width = 277
       Align = alTop
       AutoSize = True
       BorderSpacing.Top = 8
@@ -453,111 +97,282 @@ object frmGeoConverter: TfrmGeoConverter
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 8
       ChildSizing.HorizontalSpacing = 8
-      ChildSizing.VerticalSpacing = 4
-      Background.Color = 16444392
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      TabOrder = 4
-      object lblUseFormat: TLabel
-        Left = 17
-        Height = 15
-        Top = 9
+      ChildSizing.VerticalSpacing = 8
+      TabOrder = 1
+      Tone = mstTopSurface
+      ThemeManager = DMM.ModernThemes
+      object cbConvertFrom: TModernComboBox
+        AnchorSideLeft.Control = pConvert
+        AnchorSideTop.Control = pConvert
+        AnchorSideRight.Control = pConvert
+        AnchorSideRight.Side = asrBottom
+        Left = 16
+        Height = 25
+        Top = 8
         Width = 245
-        Align = alTop
-        Caption = 'Use this format:'
-        Font.Color = 12017408
-        Font.Style = [fsBold]
-        ParentFont = False
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        TextHint = 'Formato de origem'
+        Anchors = [akTop, akLeft, akRight]
+        AutoSize = True
+        Border.Color = clBtnShadow
+        ReadOnly = True
+        Constraints.MinWidth = 245
+        TabOrder = 0
+        Button.Left = 220
+        Button.Height = 21
+        Button.Top = 2
+        Button.Width = 23
+        Button.Caption = ''
+        Button.Flat = True
+        ButtonWidth = 23
+        Style = csDropDownList
+        Items.Strings = (
+          'Decimal degrees'
+          'Degrees, minutes and seconds'
+          'UTM'
+        )
+        AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
       end
-      object lblFormatInfo: TLabel
-        Left = 17
-        Height = 15
-        Top = 28
+      object cbConvertTo: TModernComboBox
+        AnchorSideLeft.Control = pConvert
+        AnchorSideTop.Control = cbConvertFrom
+        AnchorSideTop.Side = asrBottom
+        AnchorSideRight.Control = pConvert
+        AnchorSideRight.Side = asrBottom
+        Left = 16
+        Height = 25
+        Top = 41
         Width = 245
-        Align = alTop
-        Caption = 'longitude (X axis); latitude (Y axis)'
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        TextHint = 'Formato de destino'
+        Anchors = [akTop, akLeft, akRight]
+        AutoSize = True
+        Border.Color = clBtnShadow
+        ReadOnly = True
+        Constraints.MinWidth = 245
+        TabOrder = 1
+        OnChange = cbConvertToChange
+        Button.Left = 220
+        Button.Height = 21
+        Button.Top = 2
+        Button.Width = 23
+        Button.Caption = ''
+        Button.Flat = True
+        ButtonWidth = 23
+        Style = csDropDownList
+        Items.Strings = (
+          'Decimal degrees'
+          'Degrees, minutes and seconds'
+          'UTM'
+        )
+        AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+      end
+      object sbConvert: TModernBitButton
+        AnchorSideLeft.Control = pConvert
+        AnchorSideLeft.Side = asrCenter
+        AnchorSideTop.Control = cbConvertTo
+        AnchorSideTop.Side = asrBottom
+        Left = 89
+        Height = 42
+        Top = 82
+        Width = 98
+        AutoSize = True
+        BorderSpacing.Top = 16
+        Caption = 'Convert'
+        DisabledImageIndex = 1
+        ImageIndex = 0
+        Images = iButtons
+        ImageWidth = 32
+        ParentFont = False
+        TabOrder = 2
+        ThemeManager = DMM.ModernThemes
+        OnClick = sbConvertClick
       end
     end
-    object pCaretPos: TBCPanel
+    object pUtmZone: TModernPanel
+      Left = 16
+      Height = 42
+      Top = 264
+      Width = 277
+      Align = alTop
+      AutoSize = True
+      BorderSpacing.Top = 8
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 8
+      ChildSizing.HorizontalSpacing = 8
+      TabOrder = 2
+      Corners = [mcTopLeft, mcTopRight]
+      Tone = mstTopSurface
+      ThemeManager = DMM.ModernThemes
+      object eUTMZone: TModernEdit
+        AnchorSideTop.Control = pUtmZone
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = pUtmZone
+        AnchorSideRight.Side = asrBottom
+        Left = 181
+        Height = 25
+        Top = 9
+        Width = 80
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        TextHint = 'e.g.: 22J'
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        Border.Color = clBtnShadow
+        Constraints.MaxWidth = 80
+        TabOrder = 0
+      end
+      object lblUTMZone: TModernLabel
+        AnchorSideLeft.Control = pUtmZone
+        AnchorSideTop.Control = pUtmZone
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 15
+        Top = 14
+        Width = 57
+        Caption = 'UTM zone:'
+        Layout = tlCenter
+        ParentColor = False
+      end
+    end
+    object pUtmHemisphere: TModernPanel
+      Left = 16
+      Height = 34
+      Top = 306
+      Width = 277
+      Align = alTop
+      AutoSize = True
+      BorderSpacing.Bottom = 8
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 8
+      ChildSizing.HorizontalSpacing = 8
+      Color = 15987699
+      TabOrder = 3
+      Corners = [mcBottomLeft, mcBottomRight]
+      Tone = mstTopSurface
+      ThemeManager = DMM.ModernThemes
+      object lblUTMHemisphere: TModernLabel
+        AnchorSideLeft.Control = pUtmHemisphere
+        AnchorSideTop.Control = pUtmHemisphere
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 15
+        Top = 10
+        Width = 67
+        Caption = 'Hemisphere:'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object rbSouth: TModernRadioButton
+        AnchorSideTop.Control = pUtmHemisphere
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = pUtmHemisphere
+        AnchorSideRight.Side = asrBottom
+        Left = 198
+        Height = 18
+        Top = 8
+        Width = 63
+        ThemeManager = DMM.ModernThemes
+        Checked = True
+        Caption = 'South'
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        TabOrder = 0
+      end
+      object rbNorth: TModernRadioButton
+        AnchorSideTop.Control = pUtmHemisphere
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = rbSouth
+        Left = 127
+        Height = 18
+        Top = 8
+        Width = 63
+        ThemeManager = DMM.ModernThemes
+        Caption = 'North'
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        TabOrder = 1
+      end
+    end
+    object pAddUnitsZone: TModernPanel
+      Left = 16
+      Height = 34
+      Top = 348
+      Width = 277
+      Align = alTop
+      AutoSize = True
+      BorderSpacing.Top = 8
+      BorderSpacing.Bottom = 8
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 8
+      ChildSizing.HorizontalSpacing = 8
+      TabOrder = 4
+      Tone = mstTopSurface
+      ThemeManager = DMM.ModernThemes
+      object ckAddUnitsZone: TModernCheckBox
+        Left = 16
+        Height = 18
+        Top = 8
+        Width = 179
+        Caption = 'Add units/zone to the result'
+        Align = alLeft
+        AutoSize = True
+        TabOrder = 0
+      end
+    end
+    object pCaretPos: TModernPanel
       Left = 16
       Height = 42
       Top = 662
-      Width = 279
+      Width = 277
       Align = alBottom
       BorderSpacing.Top = 8
       BorderSpacing.Bottom = 8
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 8
       ChildSizing.HorizontalSpacing = 8
-      Background.Color = 15987699
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
       Constraints.MinHeight = 42
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
       TabOrder = 5
-      object lblLineCol: TLabel
-        Left = 17
-        Height = 24
-        Top = 9
+      Tone = mstTopSurface
+      ThemeManager = DMM.ModernThemes
+      object lblLineCol: TModernLabel
+        Left = 16
+        Height = 26
+        Top = 8
         Width = 245
         Align = alClient
         Alignment = taCenter
@@ -565,7 +380,7 @@ object frmGeoConverter: TfrmGeoConverter
       end
     end
   end
-  object pConvertFrom: TPanel
+  object pConvertFrom: TModernPanel
     AnchorSideLeft.Control = pLeft
     AnchorSideLeft.Side = asrBottom
     AnchorSideTop.Control = PBar
@@ -573,24 +388,29 @@ object frmGeoConverter: TfrmGeoConverter
     AnchorSideRight.Control = SplitSynEdit
     AnchorSideBottom.Control = Owner
     AnchorSideBottom.Side = asrBottom
-    Left = 311
+    Left = 309
     Height = 712
     Top = 8
-    Width = 482
+    Width = 484
     Anchors = [akTop, akLeft, akRight, akBottom]
-    BevelOuter = bvNone
-    ClientHeight = 712
-    ClientWidth = 482
     Color = 16250871
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 3
+    TabOrder = 2
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
     inline seConvertFrom: TSynEdit
+      AnchorSideLeft.Control = pConvertFrom
+      AnchorSideTop.Control = pConvertFromToolbar
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = pConvertFrom
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = pConvertFrom
+      AnchorSideBottom.Side = asrBottom
       Left = 0
-      Height = 644
-      Top = 68
-      Width = 482
-      Align = alClient
+      Height = 646
+      Top = 66
+      Width = 484
+      Anchors = [akTop, akLeft, akRight, akBottom]
       Font.Height = -18
       Font.Name = 'Consolas'
       Font.Pitch = fpFixed
@@ -603,7 +423,7 @@ object frmGeoConverter: TfrmGeoConverter
       OnKeyUp = seConvertFromKeyUp
       Gutter.Color = clWhite
       Gutter.RightOffset = 16
-      Gutter.Width = 61
+      Gutter.Width = 75
       Gutter.MouseActions = <>
       RightGutter.Width = 0
       RightGutter.MouseActions = <>
@@ -1069,16 +889,15 @@ object frmGeoConverter: TfrmGeoConverter
         object SynGutterLineNumber1: TSynGutterLineNumber
           Width = 21
           MouseActions = <>
-          MarkupInfo.Background = clWhite
-          MarkupInfo.Foreground = clSilver
+          MarkupInfo.Background = clBtnFace
+          MarkupInfo.Foreground = clNone
           DigitCount = 2
           ShowOnlyLineNumbersMultiplesOf = 1
           ZeroStart = False
           LeadingZeros = False
         end
         object SynGutterChanges1: TSynGutterChanges
-          Width = 5
-          Visible = False
+          Width = 4
           MouseActions = <>
           ModifiedColor = 59900
           SavedColor = clGreen
@@ -1090,11 +909,10 @@ object frmGeoConverter: TfrmGeoConverter
           Width = 2
           Visible = False
           MouseActions = <>
-          MarkupInfo.Background = clNone
-          MarkupInfo.Foreground = clNone
+          MarkupInfo.Background = clWhite
+          MarkupInfo.Foreground = clGray
         end
         object SynGutterCodeFolding1: TSynGutterCodeFolding
-          Visible = False
           MouseActions = <>
           MarkupInfo.Background = clNone
           MarkupInfo.Foreground = clGray
@@ -1103,95 +921,33 @@ object frmGeoConverter: TfrmGeoConverter
         end
       end
     end
-    object pConvertFromToolbar: TBCPanel
+    object pConvertFromToolbar: TModernPanel
+      AnchorSideLeft.Control = pConvertFrom
+      AnchorSideTop.Control = pConvertFrom
+      AnchorSideRight.Control = pConvertFrom
+      AnchorSideRight.Side = asrBottom
       Left = 0
-      Height = 52
+      Height = 50
       Top = 8
-      Width = 482
-      Align = alTop
+      Width = 484
+      Anchors = [akTop, akLeft, akRight]
       AutoSize = True
       BorderSpacing.Top = 8
       BorderSpacing.Bottom = 8
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 8
       ChildSizing.HorizontalSpacing = 8
-      Background.Color = 15987699
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
       TabOrder = 1
-      object sbOpenFile: TSpeedButton
-        AnchorSideLeft.Control = pConvertFromToolbar
-        AnchorSideTop.Control = pConvertFromToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 17
-        Height = 34
-        Top = 9
-        Width = 67
-        AutoSize = True
-        Caption = 'Open'
-        DisabledImageIndex = 3
-        Flat = True
-        Images = iButtons
-        ImageIndex = 2
-        ImageWidth = 24
-        OnClick = sbOpenFileClick
-      end
-      object sbPaste: TSpeedButton
-        AnchorSideLeft.Control = sbOpenFile
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pConvertFromToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 92
-        Height = 34
-        Top = 9
-        Width = 66
-        AutoSize = True
-        Caption = 'Paste'
-        DisabledImageIndex = 5
-        Flat = True
-        Images = iButtons
-        ImageIndex = 4
-        ImageWidth = 24
-        OnClick = sbPasteClick
-      end
-      object sbClear: TSpeedButton
+      Tone = mstTopSurface
+      ThemeManager = DMM.ModernThemes
+      object sbClear: TModernButton
         AnchorSideTop.Control = pConvertFromToolbar
         AnchorSideTop.Side = asrCenter
         AnchorSideRight.Control = pConvertFromToolbar
         AnchorSideRight.Side = asrBottom
-        Left = 385
+        Left = 388
         Height = 34
-        Top = 9
+        Top = 8
         Width = 80
         Anchors = [akTop, akRight]
         AutoSize = True
@@ -1202,16 +958,54 @@ object frmGeoConverter: TfrmGeoConverter
         ImageIndex = 6
         ImageWidth = 24
         OnClick = sbClearClick
+        ThemeManager = DMM.ModernThemes
       end
-      object sbSwapValues: TSpeedButton
+      object sbOpenFile: TModernButton
+        AnchorSideLeft.Control = pConvertFromToolbar
+        AnchorSideTop.Control = pConvertFromToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 34
+        Top = 8
+        Width = 67
+        AutoSize = True
+        Caption = 'Open'
+        DisabledImageIndex = 3
+        Flat = True
+        Images = iButtons
+        ImageIndex = 2
+        ImageWidth = 24
+        OnClick = sbOpenFileClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbPaste: TModernButton
+        AnchorSideLeft.Control = sbOpenFile
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pConvertFromToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 91
+        Height = 34
+        Top = 8
+        Width = 66
+        AutoSize = True
+        Caption = 'Paste'
+        DisabledImageIndex = 5
+        Flat = True
+        Images = iButtons
+        ImageIndex = 4
+        ImageWidth = 24
+        OnClick = sbPasteClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbSwapValues: TModernButton
         AnchorSideLeft.Control = sbPaste
         AnchorSideLeft.Side = asrBottom
         AnchorSideTop.Control = pConvertFromToolbar
         AnchorSideTop.Side = asrCenter
-        Left = 174
+        Left = 173
         Height = 34
         Hint = 'Swap longitude and latitude values'
-        Top = 9
+        Top = 8
         Width = 102
         AutoSize = True
         BorderSpacing.Left = 16
@@ -1224,10 +1018,11 @@ object frmGeoConverter: TfrmGeoConverter
         ShowHint = True
         ParentShowHint = False
         OnClick = sbSwapValuesClick
+        ThemeManager = DMM.ModernThemes
       end
     end
   end
-  object pConverted: TPanel
+  object pConverted: TModernPanel
     AnchorSideLeft.Control = SplitSynEdit
     AnchorSideLeft.Side = asrBottom
     AnchorSideTop.Control = PBar
@@ -1241,20 +1036,25 @@ object frmGeoConverter: TfrmGeoConverter
     Top = 8
     Width = 394
     Anchors = [akTop, akLeft, akRight, akBottom]
-    BevelOuter = bvNone
-    ClientHeight = 712
-    ClientWidth = 394
     Color = 16250871
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 4
+    TabOrder = 3
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
     inline seConverted: TSynEdit
+      AnchorSideLeft.Control = pConverted
+      AnchorSideTop.Control = pConvertedToolbar
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = pConverted
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = pConverted
+      AnchorSideBottom.Side = asrBottom
       Left = 0
-      Height = 644
-      Top = 68
+      Height = 646
+      Top = 66
       Width = 386
-      Align = alClient
       BorderSpacing.Right = 8
+      Anchors = [akTop, akLeft, akRight, akBottom]
       Font.Height = -18
       Font.Name = 'Consolas'
       Font.Pitch = fpFixed
@@ -1764,12 +1564,16 @@ object frmGeoConverter: TfrmGeoConverter
         end
       end
     end
-    object pConvertedToolbar: TBCPanel
+    object pConvertedToolbar: TModernPanel
+      AnchorSideLeft.Control = pConverted
+      AnchorSideTop.Control = pConverted
+      AnchorSideRight.Control = pConverted
+      AnchorSideRight.Side = asrBottom
       Left = 0
-      Height = 52
+      Height = 50
       Top = 8
       Width = 386
-      Align = alTop
+      Anchors = [akTop, akLeft, akRight]
       AutoSize = True
       BorderSpacing.Top = 8
       BorderSpacing.Right = 8
@@ -1777,47 +1581,16 @@ object frmGeoConverter: TfrmGeoConverter
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 8
       ChildSizing.HorizontalSpacing = 8
-      Background.Color = 15987699
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
       TabOrder = 1
-      object sbSaveFile: TSpeedButton
+      Tone = mstTopSurface
+      ThemeManager = DMM.ModernThemes
+      object sbSaveFile: TModernButton
         AnchorSideLeft.Control = pConvertedToolbar
         AnchorSideTop.Control = pConvertedToolbar
         AnchorSideTop.Side = asrCenter
-        Left = 17
+        Left = 16
         Height = 34
-        Top = 9
+        Top = 8
         Width = 62
         AutoSize = True
         Caption = 'Save'
@@ -1827,15 +1600,16 @@ object frmGeoConverter: TfrmGeoConverter
         ImageIndex = 8
         ImageWidth = 24
         OnClick = sbSaveFileClick
+        ThemeManager = DMM.ModernThemes
       end
-      object sbCopy: TSpeedButton
+      object sbCopy: TModernButton
         AnchorSideLeft.Control = sbSaveFile
         AnchorSideLeft.Side = asrBottom
         AnchorSideTop.Control = pConvertedToolbar
         AnchorSideTop.Side = asrCenter
-        Left = 87
+        Left = 86
         Height = 34
-        Top = 9
+        Top = 8
         Width = 66
         AutoSize = True
         Caption = 'Copy'
@@ -1845,15 +1619,16 @@ object frmGeoConverter: TfrmGeoConverter
         ImageIndex = 10
         ImageWidth = 24
         OnClick = sbCopyClick
+        ThemeManager = DMM.ModernThemes
       end
-      object sbAddToGeoEditor: TSpeedButton
+      object sbAddToGeoEditor: TModernButton
         AnchorSideLeft.Control = sbCopy
         AnchorSideLeft.Side = asrBottom
         AnchorSideTop.Control = pConvertedToolbar
         AnchorSideTop.Side = asrCenter
-        Left = 161
+        Left = 160
         Height = 34
-        Top = 9
+        Top = 8
         Width = 128
         AutoSize = True
         Caption = 'Add to GeoAssist'
@@ -1863,8 +1638,22 @@ object frmGeoConverter: TfrmGeoConverter
         ImageIndex = 12
         ImageWidth = 24
         OnClick = sbAddToGeoEditorClick
+        ThemeManager = DMM.ModernThemes
       end
     end
+  end
+  object PBar: TModernProgressBar
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 8
+    Top = 0
+    Width = 1193
+    Anchors = [akTop, akLeft, akRight]
+    Visible = False
+    ThemeManager = DMM.ModernThemes
   end
   object imgSBar: TImageList
     Scaled = True
@@ -1934,61 +1723,6 @@ object frmGeoConverter: TfrmGeoConverter
     Filter = 'All files (*.*)|*.*|CSV file (*.csv)|*.csv|Text file (*.txt)|*.txt'
     Left = 456
     Top = 200
-  end
-  object pmConvertFrom: TPopupMenu
-    Images = iButtons
-    Left = 352
-    Top = 184
-    object pmfOpenFile: TMenuItem
-      Caption = 'Open file'
-      ImageIndex = 2
-      OnClick = sbOpenFileClick
-    end
-    object pmfPaste: TMenuItem
-      Caption = 'Paste'
-      ImageIndex = 4
-      OnClick = sbPasteClick
-    end
-    object Separator1: TMenuItem
-      Caption = '-'
-    end
-    object pmfSwapValues: TMenuItem
-      Caption = 'Swap values'
-      ImageIndex = 14
-      OnClick = sbSwapValuesClick
-    end
-    object Separator3: TMenuItem
-      Caption = '-'
-    end
-    object pmfClear: TMenuItem
-      Caption = 'Clear'
-      ImageIndex = 6
-      OnClick = sbClearClick
-    end
-  end
-  object pmConverted: TPopupMenu
-    Images = iButtons
-    Left = 600
-    Top = 192
-    object pmtSaveFile: TMenuItem
-      Caption = 'Save file'
-      ImageIndex = 8
-    end
-    object pmtCopy: TMenuItem
-      Caption = 'Copy'
-      ImageIndex = 10
-    end
-    object pmtAddToGeoBank: TMenuItem
-      Caption = 'Add to GeoAssist'
-      ImageIndex = 12
-    end
-    object Separator2: TMenuItem
-      Caption = '-'
-    end
-    object pmtClear: TMenuItem
-      Caption = 'Clear'
-      ImageIndex = 6
-    end
   end
   object iButtons: TImageList
     Scaled = True
@@ -3102,5 +2836,64 @@ object frmGeoConverter: TfrmGeoConverter
       E1FB6799C0FE3FE2D8C6F7D4DF9D176CFB912DE04FA07AFCE876842921DFF726
       06F718D6C4E01B03637892FCD362F89D755A2CBEB17EABE9FF9949324B
     }
+  end
+  object pmConvertFrom: TModernPopupMenu
+    Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
+    Left = 352
+    Top = 184
+    object pmfOpenFile: TMenuItem
+      Caption = 'Open file'
+      ImageIndex = 2
+      OnClick = sbOpenFileClick
+    end
+    object pmfPaste: TMenuItem
+      Caption = 'Paste'
+      ImageIndex = 4
+      OnClick = sbPasteClick
+    end
+    object Separator1: TMenuItem
+      Caption = '-'
+    end
+    object pmfSwapValues: TMenuItem
+      Caption = 'Swap values'
+      ImageIndex = 14
+      OnClick = sbSwapValuesClick
+    end
+    object Separator3: TMenuItem
+      Caption = '-'
+    end
+    object pmfClear: TMenuItem
+      Caption = 'Clear'
+      ImageIndex = 6
+      OnClick = sbClearClick
+    end
+  end
+  object pmConverted: TModernPopupMenu
+    Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
+    Left = 600
+    Top = 192
+    object pmtSaveFile: TMenuItem
+      Caption = 'Save file'
+      ImageIndex = 8
+    end
+    object pmtCopy: TMenuItem
+      Caption = 'Copy'
+      ImageIndex = 10
+    end
+    object pmtAddToGeoBank: TMenuItem
+      Caption = 'Add to GeoAssist'
+      ImageIndex = 12
+    end
+    object Separator2: TMenuItem
+      Caption = '-'
+    end
+    object pmtClear: TMenuItem
+      Caption = 'Clear'
+      ImageIndex = 6
+    end
   end
 end

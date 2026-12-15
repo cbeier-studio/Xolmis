@@ -7,7 +7,7 @@ object dlgOnboarding: TdlgOnboarding
   Caption = 'Setup Xolmis'
   ClientHeight = 444
   ClientWidth = 498
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnDestroy = FormDestroy
   OnShow = FormShow
   object nbPages: TNotebook
@@ -15,7 +15,7 @@ object dlgOnboarding: TdlgOnboarding
     Height = 330
     Top = 0
     Width = 498
-    PageIndex = 0
+    PageIndex = 1
     Align = alTop
     AutoSize = True
     Constraints.MinHeight = 330
@@ -24,50 +24,6 @@ object dlgOnboarding: TdlgOnboarding
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 16
       ChildSizing.VerticalSpacing = 8
-      object lblWelcomeInstruction: TLabel
-        AnchorSideLeft.Control = pgWelcome
-        AnchorSideTop.Control = lblTitleWelcome
-        AnchorSideTop.Side = asrBottom
-        AnchorSideRight.Control = pgWelcome
-        AnchorSideRight.Side = asrBottom
-        Left = 16
-        Height = 60
-        Top = 52
-        Width = 466
-        Anchors = [akTop, akLeft, akRight]
-        BorderSpacing.Bottom = 16
-        Caption = 'Xolmis helps you manage and organize ornithological data.'#13#10#13#10'This quick setup will prepare your database, backups, and basic preferences so you can start using the system smoothly.'
-        WordWrap = True
-      end
-      object lblTitleWelcome: TLabel
-        AnchorSideLeft.Control = pgWelcome
-        AnchorSideTop.Control = pgWelcome
-        Left = 16
-        Height = 28
-        Top = 16
-        Width = 169
-        Caption = 'Welcome to Xolmis'
-        Font.Color = 13066075
-        Font.Height = -20
-        ParentFont = False
-      end
-      object btnStart: TBitBtn
-        AnchorSideLeft.Control = pgWelcome
-        AnchorSideLeft.Side = asrCenter
-        AnchorSideTop.Control = imgWelcome
-        AnchorSideTop.Side = asrBottom
-        Left = 198
-        Height = 26
-        Top = 240
-        Width = 102
-        AutoSize = True
-        BorderSpacing.Top = 16
-        Caption = 'Start setup'
-        Images = iButtons
-        ImageIndex = 0
-        TabOrder = 0
-        OnClick = btnStartClick
-      end
       object imgWelcome: TImage
         AnchorSideLeft.Control = pgWelcome
         AnchorSideLeft.Side = asrCenter
@@ -81,12 +37,60 @@ object dlgOnboarding: TdlgOnboarding
         ImageIndex = 2
         Images = iFinished
       end
+      object lblTitleWelcome: TModernLabel
+        AnchorSideLeft.Control = pgWelcome
+        AnchorSideTop.Control = pgWelcome
+        Left = 16
+        Height = 28
+        Top = 16
+        Width = 169
+        Caption = 'Welcome to Xolmis'
+        Font.Color = 13066075
+        Font.Height = -20
+        ParentFont = False
+        Tone = mltCustom
+        ThemeManager = DMM.ModernThemes
+      end
+      object lblWelcomeInstruction: TModernLabel
+        AnchorSideLeft.Control = pgWelcome
+        AnchorSideTop.Control = lblTitleWelcome
+        AnchorSideTop.Side = asrBottom
+        AnchorSideRight.Control = pgWelcome
+        AnchorSideRight.Side = asrBottom
+        Left = 16
+        Height = 60
+        Top = 52
+        Width = 466
+        Anchors = [akTop, akLeft, akRight]
+        BorderSpacing.Bottom = 16
+        Caption = 'Xolmis helps you manage and organize ornithological data.'#13#10#13#10'This quick setup will prepare your database, backups, and basic preferences so you can start using the system smoothly.'
+        WordWrap = True
+        ThemeManager = DMM.ModernThemes
+      end
+      object btnStart: TModernBitButton
+        AnchorSideLeft.Control = pgWelcome
+        AnchorSideLeft.Side = asrCenter
+        AnchorSideTop.Control = imgWelcome
+        AnchorSideTop.Side = asrBottom
+        Left = 201
+        Height = 26
+        Top = 240
+        Width = 96
+        AutoSize = True
+        BorderSpacing.Top = 16
+        Caption = 'Start setup'
+        ImageIndex = 0
+        Images = iButtons
+        TabOrder = 0
+        ThemeManager = DMM.ModernThemes
+        OnClick = btnStartClick
+      end
     end
     object pgDatabase: TPage
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 16
       ChildSizing.VerticalSpacing = 8
-      object lblTitleDatabase: TLabel
+      object lblTitleDatabase: TModernLabel
         AnchorSideLeft.Control = pgDatabase
         AnchorSideTop.Control = pgDatabase
         Left = 16
@@ -97,8 +101,10 @@ object dlgOnboarding: TdlgOnboarding
         Font.Color = 13066075
         Font.Height = -20
         ParentFont = False
+        Tone = mltCustom
+        ThemeManager = DMM.ModernThemes
       end
-      object lblDatabaseInstruction: TLabel
+      object lblDatabaseInstruction: TModernLabel
         AnchorSideLeft.Control = pgDatabase
         AnchorSideTop.Control = lblTitleDatabase
         AnchorSideTop.Side = asrBottom
@@ -113,283 +119,75 @@ object dlgOnboarding: TdlgOnboarding
         Caption = 'Select an option to setup your database.'
         WordWrap = True
       end
-      object pNewDatabase: TBCPanel
+      object btnNextDatabase: TModernBitButton
+        AnchorSideLeft.Side = asrCenter
+        AnchorSideTop.Control = btnOpenDatabase
+        AnchorSideTop.Side = asrBottom
+        AnchorSideRight.Control = pgDatabase
+        AnchorSideRight.Side = asrBottom
+        Left = 418
+        Height = 26
+        Top = 239
+        Width = 64
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        Caption = 'Next'
+        ImageIndex = 17
+        Images = iButtons
+        Layout = blGlyphRight
+        TabOrder = 0
+        ThemeManager = DMM.ModernThemes
+        Visible = False
+        OnClick = btnNextDatabaseClick
+      end
+      object btnNewDatabase: TModernCommandButton
         AnchorSideLeft.Control = pgDatabase
         AnchorSideTop.Control = lblDatabaseInstruction
         AnchorSideTop.Side = asrBottom
         AnchorSideRight.Control = pgDatabase
         AnchorSideRight.Side = asrBottom
-        Cursor = crHandPoint
         Left = 16
-        Height = 91
+        Height = 70
         Top = 83
         Width = 466
         Anchors = [akTop, akLeft, akRight]
-        AutoSize = True
-        ChildSizing.LeftRightSpacing = 16
-        ChildSizing.TopBottomSpacing = 16
-        ChildSizing.HorizontalSpacing = 16
-        ChildSizing.VerticalSpacing = 8
-        Background.Color = 16448250
-        Background.Gradient1.StartColor = clWhite
-        Background.Gradient1.EndColor = clBlack
-        Background.Gradient1.GradientType = gtLinear
-        Background.Gradient1.Point1XPercent = 0
-        Background.Gradient1.Point1YPercent = 0
-        Background.Gradient1.Point2XPercent = 0
-        Background.Gradient1.Point2YPercent = 100
-        Background.Gradient2.StartColor = clWhite
-        Background.Gradient2.EndColor = clBlack
-        Background.Gradient2.GradientType = gtLinear
-        Background.Gradient2.Point1XPercent = 0
-        Background.Gradient2.Point1YPercent = 0
-        Background.Gradient2.Point2XPercent = 0
-        Background.Gradient2.Point2YPercent = 100
-        Background.Gradient1EndPercent = 35
-        Background.Style = bbsColor
-        BevelInner = bvNone
-        BevelOuter = bvNone
-        BevelWidth = 1
-        Border.Color = 13750737
-        Border.Style = bboSolid
-        BorderBCStyle = bpsBorder
-        Constraints.MinWidth = 432
-        FontEx.Color = clDefault
-        FontEx.FontQuality = fqSystemClearType
-        FontEx.Shadow = False
-        FontEx.ShadowRadius = 5
-        FontEx.ShadowOffsetX = 5
-        FontEx.ShadowOffsetY = 5
-        FontEx.Style = []
-        ParentBackground = False
-        Rounding.RoundX = 8
-        Rounding.RoundY = 8
-        TabOrder = 0
-        OnClick = pNewDatabaseClick
-        OnMouseEnter = pNewDatabaseMouseEnter
-        OnMouseLeave = pNewDatabaseMouseLeave
-        object icoNewDatabase: TImage
-          AnchorSideLeft.Control = pNewDatabase
-          AnchorSideTop.Control = pNewDatabase
-          Cursor = crHandPoint
-          Left = 16
-          Height = 24
-          Top = 16
-          Width = 24
-          AutoSize = True
-          ImageIndex = 3
-          ImageWidth = 24
-          Images = iButtons
-          OnClick = pNewDatabaseClick
-          OnMouseEnter = pNewDatabaseMouseEnter
-          OnMouseLeave = pNewDatabaseMouseLeave
-        end
-        object lblNewDatabase: TLabel
-          AnchorSideLeft.Control = icoNewDatabase
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = pNewDatabase
-          Cursor = crHandPoint
-          Left = 56
-          Height = 21
-          Top = 16
-          Width = 98
-          Caption = 'New database'
-          Font.Height = -16
-          ParentFont = False
-          OnClick = pNewDatabaseClick
-          OnMouseEnter = pNewDatabaseMouseEnter
-          OnMouseLeave = pNewDatabaseMouseLeave
-        end
-        object txtNewDatabase: TLabel
-          AnchorSideLeft.Control = lblNewDatabase
-          AnchorSideTop.Control = lblNewDatabase
-          AnchorSideTop.Side = asrBottom
-          AnchorSideRight.Control = arrowNewDatabase
-          Cursor = crHandPoint
-          Left = 56
-          Height = 30
-          Top = 45
-          Width = 354
-          Anchors = [akTop, akLeft, akRight]
-          Caption = 'Create a new database file. Recommended if you never used Xolmis or want a fresh start.'
-          Font.Color = 6579300
-          ParentFont = False
-          WordWrap = True
-          OnClick = pNewDatabaseClick
-          OnMouseEnter = pNewDatabaseMouseEnter
-          OnMouseLeave = pNewDatabaseMouseLeave
-        end
-        object arrowNewDatabase: TImage
-          AnchorSideTop.Control = pNewDatabase
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = pNewDatabase
-          AnchorSideRight.Side = asrBottom
-          Cursor = crHandPoint
-          Left = 426
-          Height = 24
-          Top = 33
-          Width = 24
-          Anchors = [akTop, akRight]
-          AutoSize = True
-          ImageIndex = 1
-          ImageWidth = 24
-          Images = iButtons
-          OnClick = pNewDatabaseClick
-          OnMouseEnter = pNewDatabaseMouseEnter
-          OnMouseLeave = pNewDatabaseMouseLeave
-        end
+        Caption = 'New database'
+        DisabledImageIndex = 4
+        ImageIndex = 3
+        Images = iButtons
+        ImageWidth = 24
+        TabOrder = 1
+        ThemeManager = DMM.ModernThemes
+        OnClick = btnNewDatabaseClick
+        Description = 'Create a new database file. Recommended if you never used Xolmis or want a fresh start.'
+        DescriptionWordWrap = True
       end
-      object pOpenDatabase: TBCPanel
+      object btnOpenDatabase: TModernCommandButton
         AnchorSideLeft.Control = pgDatabase
-        AnchorSideTop.Control = pNewDatabase
+        AnchorSideTop.Control = btnNewDatabase
         AnchorSideTop.Side = asrBottom
         AnchorSideRight.Control = pgDatabase
         AnchorSideRight.Side = asrBottom
-        Cursor = crHandPoint
         Left = 16
-        Height = 91
-        Top = 182
+        Height = 70
+        Top = 161
         Width = 466
         Anchors = [akTop, akLeft, akRight]
-        AutoSize = True
-        ChildSizing.LeftRightSpacing = 16
-        ChildSizing.TopBottomSpacing = 16
-        ChildSizing.HorizontalSpacing = 16
-        ChildSizing.VerticalSpacing = 8
-        Background.Color = 16448250
-        Background.Gradient1.StartColor = clWhite
-        Background.Gradient1.EndColor = clBlack
-        Background.Gradient1.GradientType = gtLinear
-        Background.Gradient1.Point1XPercent = 0
-        Background.Gradient1.Point1YPercent = 0
-        Background.Gradient1.Point2XPercent = 0
-        Background.Gradient1.Point2YPercent = 100
-        Background.Gradient2.StartColor = clWhite
-        Background.Gradient2.EndColor = clBlack
-        Background.Gradient2.GradientType = gtLinear
-        Background.Gradient2.Point1XPercent = 0
-        Background.Gradient2.Point1YPercent = 0
-        Background.Gradient2.Point2XPercent = 0
-        Background.Gradient2.Point2YPercent = 100
-        Background.Gradient1EndPercent = 35
-        Background.Style = bbsColor
-        BevelInner = bvNone
-        BevelOuter = bvNone
-        BevelWidth = 1
-        Border.Color = 13750737
-        Border.Style = bboSolid
-        BorderBCStyle = bpsBorder
-        Constraints.MinWidth = 432
-        FontEx.Color = clDefault
-        FontEx.FontQuality = fqSystemClearType
-        FontEx.Shadow = False
-        FontEx.ShadowRadius = 5
-        FontEx.ShadowOffsetX = 5
-        FontEx.ShadowOffsetY = 5
-        FontEx.Style = []
-        ParentBackground = False
-        Rounding.RoundX = 8
-        Rounding.RoundY = 8
-        TabOrder = 1
-        OnClick = pOpenDatabaseClick
-        OnMouseEnter = pOpenDatabaseMouseEnter
-        OnMouseLeave = pOpenDatabaseMouseLeave
-        object icoOpenDatabase: TImage
-          AnchorSideLeft.Control = pOpenDatabase
-          AnchorSideTop.Control = pOpenDatabase
-          Cursor = crHandPoint
-          Left = 16
-          Height = 24
-          Top = 16
-          Width = 24
-          AutoSize = True
-          ImageIndex = 2
-          ImageWidth = 24
-          Images = iButtons
-          OnClick = pOpenDatabaseClick
-          OnMouseEnter = pOpenDatabaseMouseEnter
-          OnMouseLeave = pOpenDatabaseMouseLeave
-        end
-        object lblOpenDatabase: TLabel
-          AnchorSideLeft.Control = icoOpenDatabase
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = pOpenDatabase
-          Cursor = crHandPoint
-          Left = 56
-          Height = 21
-          Top = 16
-          Width = 182
-          Caption = 'Open an existing database'
-          Font.Height = -16
-          ParentFont = False
-          OnClick = pOpenDatabaseClick
-          OnMouseEnter = pOpenDatabaseMouseEnter
-          OnMouseLeave = pOpenDatabaseMouseLeave
-        end
-        object txtOpenDatabase: TLabel
-          AnchorSideLeft.Control = lblOpenDatabase
-          AnchorSideTop.Control = lblOpenDatabase
-          AnchorSideTop.Side = asrBottom
-          AnchorSideRight.Control = arrowOpenDatabase
-          Cursor = crHandPoint
-          Left = 56
-          Height = 30
-          Top = 45
-          Width = 354
-          Anchors = [akTop, akLeft, akRight]
-          Caption = 'Add a connection to an existing Xolmis database. Recommended if you are just reinstalling Xolmis.'
-          Font.Color = 6579300
-          ParentFont = False
-          WordWrap = True
-          OnClick = pOpenDatabaseClick
-          OnMouseEnter = pOpenDatabaseMouseEnter
-          OnMouseLeave = pOpenDatabaseMouseLeave
-        end
-        object arrowOpenDatabase: TImage
-          AnchorSideTop.Control = pOpenDatabase
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = pOpenDatabase
-          AnchorSideRight.Side = asrBottom
-          Cursor = crHandPoint
-          Left = 426
-          Height = 24
-          Top = 33
-          Width = 24
-          Anchors = [akTop, akRight]
-          AutoSize = True
-          ImageIndex = 1
-          ImageWidth = 24
-          Images = iButtons
-          OnClick = pOpenDatabaseClick
-          OnMouseEnter = pOpenDatabaseMouseEnter
-          OnMouseLeave = pOpenDatabaseMouseLeave
-        end
-      end
-      object btnNextDatabase: TBitBtn
-        AnchorSideLeft.Side = asrCenter
-        AnchorSideTop.Control = pOpenDatabase
-        AnchorSideTop.Side = asrBottom
-        AnchorSideRight.Control = pgDatabase
-        AnchorSideRight.Side = asrBottom
-        Left = 412
-        Height = 26
-        Top = 281
-        Width = 70
-        Anchors = [akTop, akRight]
-        AutoSize = True
-        Caption = 'Next'
-        Layout = blGlyphRight
+        Caption = 'Open an existing database'
+        ImageIndex = 2
         Images = iButtons
-        ImageIndex = 17
+        ImageWidth = 24
         TabOrder = 2
-        Visible = False
-        OnClick = btnNextDatabaseClick
+        ThemeManager = DMM.ModernThemes
+        OnClick = btnOpenDatabaseClick
+        Description = 'Add a connection to an existing Xolmis database. Recommended if you are just reinstalling Xolmis.'
+        DescriptionWordWrap = True
       end
     end
     object pgBackup: TPage
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 16
-      object lblTitleBackup: TLabel
+      object lblTitleBackup: TModernLabel
         Left = 16
         Height = 28
         Top = 16
@@ -398,8 +196,227 @@ object dlgOnboarding: TdlgOnboarding
         Font.Color = 13066075
         Font.Height = -20
         ParentFont = False
+        Tone = mltCustom
+        ThemeManager = DMM.ModernThemes
       end
-      object lblBackupInstruction: TLabel
+      object pBackupPath: TModernPanel
+        AnchorSideLeft.Control = pgBackup
+        AnchorSideTop.Control = lblBackupInstruction
+        AnchorSideTop.Side = asrBottom
+        AnchorSideRight.Control = pgBackup
+        AnchorSideRight.Side = asrBottom
+        Left = 16
+        Height = 49
+        Top = 83
+        Width = 466
+        Anchors = [akTop, akLeft, akRight]
+        AutoSize = True
+        ChildSizing.LeftRightSpacing = 16
+        ChildSizing.TopBottomSpacing = 12
+        ChildSizing.HorizontalSpacing = 8
+        TabOrder = 0
+        Corners = [mcTopLeft, mcTopRight]
+        ThemeManager = DMM.ModernThemes
+        object icoBackupPath: TImage
+          AnchorSideLeft.Control = pBackupPath
+          AnchorSideTop.Control = pBackupPath
+          AnchorSideTop.Side = asrCenter
+          Left = 16
+          Height = 20
+          Top = 14
+          Width = 20
+          AutoSize = True
+          Center = True
+          ImageIndex = 11
+          ImageWidth = 20
+          Images = iButtons
+          Proportional = True
+        end
+        object lblBackupPath: TModernLabel
+          AnchorSideLeft.Control = icoBackupPath
+          AnchorSideLeft.Side = asrBottom
+          AnchorSideTop.Control = pBackupPath
+          AnchorSideTop.Side = asrCenter
+          Left = 44
+          Height = 15
+          Top = 17
+          Width = 97
+          Caption = 'Backup files folder'
+          Layout = tlCenter
+          ParentColor = False
+          ThemeManager = DMM.ModernThemes
+        end
+        object eBackupPath: TModernDirectoryEdit
+          AnchorSideLeft.Control = lblBackupPath
+          AnchorSideLeft.Side = asrBottom
+          AnchorSideTop.Control = pBackupPath
+          AnchorSideTop.Side = asrCenter
+          AnchorSideRight.Control = pBackupPath
+          AnchorSideRight.Side = asrBottom
+          Left = 157
+          Height = 25
+          Top = 12
+          Width = 293
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          Images = DMM.iEdits
+          Anchors = [akTop, akLeft, akRight]
+          BorderSpacing.Left = 16
+          AutoSize = True
+          Border.Color = clBtnShadow
+          TabOrder = 0
+          Button.Left = 267
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 6
+          ButtonWidth = 24
+          DirectInput = False
+          DialogOptions = [ofPathMustExist, ofEnableSizing]
+        end
+      end
+      object pBackupWhenClosing: TModernPanel
+        AnchorSideLeft.Control = pgBackup
+        AnchorSideTop.Control = pBackupPath
+        AnchorSideTop.Side = asrBottom
+        AnchorSideRight.Control = pgBackup
+        AnchorSideRight.Side = asrBottom
+        Left = 16
+        Height = 49
+        Top = 132
+        Width = 466
+        Anchors = [akTop, akLeft, akRight]
+        AutoSize = True
+        BorderSpacing.Bottom = 16
+        ChildSizing.LeftRightSpacing = 16
+        ChildSizing.TopBottomSpacing = 12
+        ChildSizing.HorizontalSpacing = 8
+        TabOrder = 1
+        Corners = [mcBottomLeft, mcBottomRight]
+        ThemeManager = DMM.ModernThemes
+        object icoBackupWhenClosing: TImage
+          AnchorSideLeft.Control = pBackupWhenClosing
+          AnchorSideTop.Control = pBackupWhenClosing
+          AnchorSideTop.Side = asrCenter
+          Left = 16
+          Height = 20
+          Top = 14
+          Width = 20
+          AutoSize = True
+          Center = True
+          ImageIndex = 13
+          ImageWidth = 20
+          Images = iButtons
+          Proportional = True
+        end
+        object lblBackupWhenClosing: TModernLabel
+          AnchorSideLeft.Control = icoBackupWhenClosing
+          AnchorSideLeft.Side = asrBottom
+          AnchorSideTop.Control = pBackupWhenClosing
+          AnchorSideTop.Side = asrCenter
+          Left = 44
+          Height = 15
+          Top = 17
+          Width = 182
+          Caption = 'Create backup when Xolmis closes'
+          Layout = tlCenter
+          ParentColor = False
+          ThemeManager = DMM.ModernThemes
+        end
+        object cbBackupWhenClosing: TModernComboBox
+          AnchorSideLeft.Side = asrBottom
+          AnchorSideTop.Control = pBackupWhenClosing
+          AnchorSideTop.Side = asrCenter
+          AnchorSideRight.Control = pBackupWhenClosing
+          AnchorSideRight.Side = asrBottom
+          Left = 275
+          Height = 25
+          Top = 12
+          Width = 175
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          Anchors = [akTop, akRight]
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 0
+          Button.Left = 149
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
+          Items.Strings = (
+            'Never'
+            'Daily'
+            'Weekly'
+            'Monthly'
+          )
+        end
+      end
+      object btnBackBackup: TModernBitButton
+        AnchorSideLeft.Control = pgBackup
+        AnchorSideTop.Control = pBackupWhenClosing
+        AnchorSideTop.Side = asrBottom
+        Left = 16
+        Height = 26
+        Top = 197
+        Width = 65
+        AutoSize = True
+        Caption = 'Prior'
+        ImageIndex = 18
+        Images = iButtons
+        TabOrder = 2
+        ThemeManager = DMM.ModernThemes
+        OnClick = btnBackBackupClick
+      end
+      object btnSaveBackup: TModernBitButton
+        AnchorSideLeft.Side = asrCenter
+        AnchorSideTop.Control = pBackupWhenClosing
+        AnchorSideTop.Side = asrBottom
+        AnchorSideRight.Control = pgBackup
+        AnchorSideRight.Side = asrBottom
+        Left = 418
+        Height = 26
+        Top = 197
+        Width = 64
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        Caption = 'Next'
+        ImageIndex = 17
+        Images = iButtons
+        Layout = blGlyphRight
+        TabOrder = 3
+        ThemeManager = DMM.ModernThemes
+        OnClick = btnSaveBackupClick
+      end
+      object lblBackupInstruction: TModernLabel
         AnchorSideTop.Control = lblTitleBackup
         AnchorSideTop.Side = asrBottom
         AnchorSideRight.Side = asrBottom
@@ -412,251 +429,13 @@ object dlgOnboarding: TdlgOnboarding
         BorderSpacing.Bottom = 16
         Caption = 'Set the backup folder and how often backups should run.'
         WordWrap = True
-      end
-      object pBackupPath: TBCPanel
-        AnchorSideLeft.Control = pgBackup
-        AnchorSideTop.Control = lblBackupInstruction
-        AnchorSideTop.Side = asrBottom
-        AnchorSideRight.Control = pgBackup
-        AnchorSideRight.Side = asrBottom
-        Left = 16
-        Height = 47
-        Top = 83
-        Width = 466
-        Anchors = [akTop, akLeft, akRight]
-        AutoSize = True
-        ChildSizing.LeftRightSpacing = 16
-        ChildSizing.TopBottomSpacing = 12
-        ChildSizing.HorizontalSpacing = 8
-        Background.Color = 16448250
-        Background.Gradient1.StartColor = clWhite
-        Background.Gradient1.EndColor = clBlack
-        Background.Gradient1.GradientType = gtLinear
-        Background.Gradient1.Point1XPercent = 0
-        Background.Gradient1.Point1YPercent = 0
-        Background.Gradient1.Point2XPercent = 0
-        Background.Gradient1.Point2YPercent = 100
-        Background.Gradient2.StartColor = clWhite
-        Background.Gradient2.EndColor = clBlack
-        Background.Gradient2.GradientType = gtLinear
-        Background.Gradient2.Point1XPercent = 0
-        Background.Gradient2.Point1YPercent = 0
-        Background.Gradient2.Point2XPercent = 0
-        Background.Gradient2.Point2YPercent = 100
-        Background.Gradient1EndPercent = 35
-        Background.Style = bbsColor
-        BevelInner = bvNone
-        BevelOuter = bvNone
-        BevelWidth = 1
-        Border.Color = 13750737
-        Border.Style = bboSolid
-        BorderBCStyle = bpsBorder
-        FontEx.Color = clDefault
-        FontEx.FontQuality = fqSystemClearType
-        FontEx.Shadow = False
-        FontEx.ShadowRadius = 5
-        FontEx.ShadowOffsetX = 5
-        FontEx.ShadowOffsetY = 5
-        FontEx.Style = []
-        ParentBackground = True
-        Rounding.RoundX = 8
-        Rounding.RoundY = 8
-        Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-        TabOrder = 0
-        object icoBackupPath: TImage
-          AnchorSideLeft.Control = pBackupPath
-          AnchorSideTop.Control = pBackupPath
-          AnchorSideTop.Side = asrCenter
-          Left = 16
-          Height = 20
-          Top = 13
-          Width = 20
-          AutoSize = True
-          Center = True
-          ImageIndex = 11
-          ImageWidth = 20
-          Images = iButtons
-          Proportional = True
-        end
-        object lblBackupPath: TLabel
-          AnchorSideLeft.Control = icoBackupPath
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = pBackupPath
-          AnchorSideTop.Side = asrCenter
-          Left = 44
-          Height = 15
-          Top = 16
-          Width = 97
-          Caption = 'Backup files folder'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eBackupPath: TDirectoryEdit
-          AnchorSideLeft.Control = lblBackupPath
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = pBackupPath
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = pBackupPath
-          AnchorSideRight.Side = asrBottom
-          Left = 157
-          Height = 23
-          Top = 12
-          Width = 293
-          DialogOptions = [ofPathMustExist, ofEnableSizing]
-          ShowHidden = False
-          ButtonWidth = 24
-          DirectInput = False
-          NumGlyphs = 1
-          Images = DMM.iEdits
-          ImageIndex = 6
-          Anchors = [akTop, akLeft, akRight]
-          BorderSpacing.Left = 16
-          MaxLength = 0
-          TabOrder = 0
-          Spacing = 0
-        end
-      end
-      object pBackupWhenClosing: TBCPanel
-        AnchorSideLeft.Control = pgBackup
-        AnchorSideTop.Control = pBackupPath
-        AnchorSideTop.Side = asrBottom
-        AnchorSideRight.Control = pgBackup
-        AnchorSideRight.Side = asrBottom
-        Left = 16
-        Height = 47
-        Top = 130
-        Width = 466
-        Anchors = [akTop, akLeft, akRight]
-        AutoSize = True
-        BorderSpacing.Bottom = 16
-        ChildSizing.LeftRightSpacing = 16
-        ChildSizing.TopBottomSpacing = 12
-        ChildSizing.HorizontalSpacing = 8
-        Background.Color = 16448250
-        Background.Gradient1.StartColor = clWhite
-        Background.Gradient1.EndColor = clBlack
-        Background.Gradient1.GradientType = gtLinear
-        Background.Gradient1.Point1XPercent = 0
-        Background.Gradient1.Point1YPercent = 0
-        Background.Gradient1.Point2XPercent = 0
-        Background.Gradient1.Point2YPercent = 100
-        Background.Gradient2.StartColor = clWhite
-        Background.Gradient2.EndColor = clBlack
-        Background.Gradient2.GradientType = gtLinear
-        Background.Gradient2.Point1XPercent = 0
-        Background.Gradient2.Point1YPercent = 0
-        Background.Gradient2.Point2XPercent = 0
-        Background.Gradient2.Point2YPercent = 100
-        Background.Gradient1EndPercent = 35
-        Background.Style = bbsColor
-        BevelInner = bvNone
-        BevelOuter = bvNone
-        BevelWidth = 1
-        Border.Color = 13750737
-        Border.Style = bboSolid
-        BorderBCStyle = bpsBorder
-        FontEx.Color = clDefault
-        FontEx.FontQuality = fqSystemClearType
-        FontEx.Shadow = False
-        FontEx.ShadowRadius = 5
-        FontEx.ShadowOffsetX = 5
-        FontEx.ShadowOffsetY = 5
-        FontEx.Style = []
-        ParentBackground = True
-        Rounding.RoundX = 8
-        Rounding.RoundY = 8
-        Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-        TabOrder = 1
-        object icoBackupWhenClosing: TImage
-          AnchorSideLeft.Control = pBackupWhenClosing
-          AnchorSideTop.Control = pBackupWhenClosing
-          AnchorSideTop.Side = asrCenter
-          Left = 16
-          Height = 20
-          Top = 13
-          Width = 20
-          AutoSize = True
-          Center = True
-          ImageIndex = 13
-          ImageWidth = 20
-          Images = iButtons
-          Proportional = True
-        end
-        object lblBackupWhenClosing: TLabel
-          AnchorSideLeft.Control = icoBackupWhenClosing
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = pBackupWhenClosing
-          AnchorSideTop.Side = asrCenter
-          Left = 44
-          Height = 15
-          Top = 16
-          Width = 182
-          Caption = 'Create backup when Xolmis closes'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object cbBackupWhenClosing: TComboBox
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = pBackupWhenClosing
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = pBackupWhenClosing
-          AnchorSideRight.Side = asrBottom
-          Left = 275
-          Height = 23
-          Top = 12
-          Width = 175
-          Anchors = [akTop, akRight]
-          ItemHeight = 15
-          Items.Strings = (
-            'Never'
-            'Daily'
-            'Weekly'
-            'Monthly'
-          )
-          Style = csDropDownList
-          TabOrder = 0
-        end
-      end
-      object btnSaveBackup: TBitBtn
-        AnchorSideLeft.Control = pgBackup
-        AnchorSideLeft.Side = asrCenter
-        AnchorSideTop.Control = pBackupWhenClosing
-        AnchorSideTop.Side = asrBottom
-        AnchorSideRight.Control = pgBackup
-        AnchorSideRight.Side = asrBottom
-        Left = 412
-        Height = 26
-        Top = 193
-        Width = 70
-        Anchors = [akTop, akRight]
-        AutoSize = True
-        Caption = 'Next'
-        Layout = blGlyphRight
-        Images = iButtons
-        ImageIndex = 17
-        TabOrder = 2
-        OnClick = btnSaveBackupClick
-      end
-      object btnBackBackup: TBitBtn
-        AnchorSideLeft.Control = pgBackup
-        AnchorSideTop.Control = pBackupWhenClosing
-        AnchorSideTop.Side = asrBottom
-        Left = 16
-        Height = 26
-        Top = 193
-        Width = 71
-        AutoSize = True
-        Caption = 'Prior'
-        Images = iButtons
-        ImageIndex = 18
-        TabOrder = 3
-        OnClick = btnBackBackupClick
+        ThemeManager = DMM.ModernThemes
       end
     end
     object pgPreferences: TPage
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 16
-      object lblTitlePreferences: TLabel
+      object lblTitlePreferences: TModernLabel
         Left = 16
         Height = 28
         Top = 16
@@ -665,8 +444,10 @@ object dlgOnboarding: TdlgOnboarding
         Font.Color = 13066075
         Font.Height = -20
         ParentFont = False
+        Tone = mltCustom
+        ThemeManager = DMM.ModernThemes
       end
-      object lblPreferencesInstruction: TLabel
+      object lblPreferencesInstruction: TModernLabel
         AnchorSideTop.Control = lblTitlePreferences
         AnchorSideTop.Side = asrBottom
         AnchorSideRight.Side = asrBottom
@@ -680,14 +461,14 @@ object dlgOnboarding: TdlgOnboarding
         Caption = 'Set some basic use preferences.'
         WordWrap = True
       end
-      object pStartPage: TBCPanel
+      object pStartPage: TModernPanel
         AnchorSideLeft.Control = pgPreferences
         AnchorSideTop.Control = lblPreferencesInstruction
         AnchorSideTop.Side = asrBottom
         AnchorSideRight.Control = pgPreferences
         AnchorSideRight.Side = asrBottom
         Left = 16
-        Height = 47
+        Height = 49
         Top = 83
         Width = 466
         Anchors = [akTop, akLeft, akRight]
@@ -696,47 +477,15 @@ object dlgOnboarding: TdlgOnboarding
         ChildSizing.LeftRightSpacing = 16
         ChildSizing.TopBottomSpacing = 12
         ChildSizing.HorizontalSpacing = 8
-        Background.Color = 16448250
-        Background.Gradient1.StartColor = clWhite
-        Background.Gradient1.EndColor = clBlack
-        Background.Gradient1.GradientType = gtLinear
-        Background.Gradient1.Point1XPercent = 0
-        Background.Gradient1.Point1YPercent = 0
-        Background.Gradient1.Point2XPercent = 0
-        Background.Gradient1.Point2YPercent = 100
-        Background.Gradient2.StartColor = clWhite
-        Background.Gradient2.EndColor = clBlack
-        Background.Gradient2.GradientType = gtLinear
-        Background.Gradient2.Point1XPercent = 0
-        Background.Gradient2.Point1YPercent = 0
-        Background.Gradient2.Point2XPercent = 0
-        Background.Gradient2.Point2YPercent = 100
-        Background.Gradient1EndPercent = 35
-        Background.Style = bbsColor
-        BevelInner = bvNone
-        BevelOuter = bvNone
-        BevelWidth = 1
-        Border.Color = 13750737
-        Border.Style = bboSolid
-        BorderBCStyle = bpsBorder
-        FontEx.Color = clDefault
-        FontEx.FontQuality = fqSystemClearType
-        FontEx.Shadow = False
-        FontEx.ShadowRadius = 5
-        FontEx.ShadowOffsetX = 5
-        FontEx.ShadowOffsetY = 5
-        FontEx.Style = []
-        ParentBackground = True
-        Rounding.RoundX = 8
-        Rounding.RoundY = 8
         TabOrder = 0
+        ThemeManager = DMM.ModernThemes
         object icoStartPage: TImage
           AnchorSideLeft.Control = pStartPage
           AnchorSideTop.Control = pStartPage
           AnchorSideTop.Side = asrCenter
           Left = 16
           Height = 20
-          Top = 13
+          Top = 14
           Width = 20
           AutoSize = True
           Center = True
@@ -745,31 +494,56 @@ object dlgOnboarding: TdlgOnboarding
           Images = iButtons
           Proportional = True
         end
-        object lblStartPage: TLabel
+        object lblStartPage: TModernLabel
           AnchorSideLeft.Control = icoStartPage
           AnchorSideLeft.Side = asrBottom
           AnchorSideTop.Control = pStartPage
           AnchorSideTop.Side = asrCenter
           Left = 44
           Height = 15
-          Top = 16
+          Top = 17
           Width = 53
           Caption = 'Start page'
           Layout = tlCenter
           ParentColor = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbStartPage: TComboBox
+        object cbStartPage: TModernComboBox
           AnchorSideTop.Control = pStartPage
           AnchorSideTop.Side = asrCenter
           AnchorSideRight.Control = pStartPage
           AnchorSideRight.Side = asrBottom
           Left = 184
-          Height = 23
+          Height = 25
           Top = 12
           Width = 266
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Anchors = [akTop, akRight]
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           Color = clWhite
-          ItemHeight = 15
+          TabOrder = 0
+          Button.Left = 240
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
           Items.Strings = (
             'Expeditions'
             'Surveys'
@@ -785,19 +559,17 @@ object dlgOnboarding: TdlgOnboarding
             'Gazetteer'
             'Coordinates Converter'
           )
-          Style = csDropDownList
-          TabOrder = 0
         end
       end
-      object pClearDeleted: TBCPanel
+      object pClearDeleted: TModernPanel
         AnchorSideLeft.Control = pgPreferences
         AnchorSideTop.Control = pStartPage
         AnchorSideTop.Side = asrBottom
         AnchorSideRight.Control = pgPreferences
         AnchorSideRight.Side = asrBottom
         Left = 16
-        Height = 47
-        Top = 138
+        Height = 49
+        Top = 140
         Width = 466
         Anchors = [akTop, akLeft, akRight]
         AutoSize = True
@@ -805,47 +577,15 @@ object dlgOnboarding: TdlgOnboarding
         ChildSizing.LeftRightSpacing = 16
         ChildSizing.TopBottomSpacing = 12
         ChildSizing.HorizontalSpacing = 8
-        Background.Color = 16448250
-        Background.Gradient1.StartColor = clWhite
-        Background.Gradient1.EndColor = clBlack
-        Background.Gradient1.GradientType = gtLinear
-        Background.Gradient1.Point1XPercent = 0
-        Background.Gradient1.Point1YPercent = 0
-        Background.Gradient1.Point2XPercent = 0
-        Background.Gradient1.Point2YPercent = 100
-        Background.Gradient2.StartColor = clWhite
-        Background.Gradient2.EndColor = clBlack
-        Background.Gradient2.GradientType = gtLinear
-        Background.Gradient2.Point1XPercent = 0
-        Background.Gradient2.Point1YPercent = 0
-        Background.Gradient2.Point2XPercent = 0
-        Background.Gradient2.Point2YPercent = 100
-        Background.Gradient1EndPercent = 35
-        Background.Style = bbsColor
-        BevelInner = bvNone
-        BevelOuter = bvNone
-        BevelWidth = 1
-        Border.Color = 13750737
-        Border.Style = bboSolid
-        BorderBCStyle = bpsBorder
-        FontEx.Color = clDefault
-        FontEx.FontQuality = fqSystemClearType
-        FontEx.Shadow = False
-        FontEx.ShadowRadius = 5
-        FontEx.ShadowOffsetX = 5
-        FontEx.ShadowOffsetY = 5
-        FontEx.Style = []
-        ParentBackground = True
-        Rounding.RoundX = 8
-        Rounding.RoundY = 8
         TabOrder = 1
+        ThemeManager = DMM.ModernThemes
         object icoClearDeleted: TImage
           AnchorSideLeft.Control = pClearDeleted
           AnchorSideTop.Control = pClearDeleted
           AnchorSideTop.Side = asrCenter
           Left = 16
           Height = 20
-          Top = 13
+          Top = 14
           Width = 20
           AutoSize = True
           Center = True
@@ -854,31 +594,56 @@ object dlgOnboarding: TdlgOnboarding
           Images = iButtons
           Proportional = True
         end
-        object lblClearDeleted: TLabel
+        object lblClearDeleted: TModernLabel
           AnchorSideLeft.Control = icoClearDeleted
           AnchorSideLeft.Side = asrBottom
           AnchorSideTop.Control = pClearDeleted
           AnchorSideTop.Side = asrCenter
           Left = 44
           Height = 15
-          Top = 16
+          Top = 17
           Width = 234
           Caption = 'Clear deleted records automatically (in days)'
           Layout = tlCenter
           ParentColor = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbClearDeleted: TComboBox
+        object cbClearDeleted: TModernComboBox
           AnchorSideTop.Control = pClearDeleted
           AnchorSideTop.Side = asrCenter
           AnchorSideRight.Control = pClearDeleted
           AnchorSideRight.Side = asrBottom
           Left = 320
-          Height = 23
+          Height = 25
           Top = 12
           Width = 130
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Anchors = [akTop, akRight]
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           Color = clWhite
-          ItemHeight = 15
+          TabOrder = 0
+          Button.Left = 104
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
           Items.Strings = (
             'Never'
             '30'
@@ -886,19 +651,17 @@ object dlgOnboarding: TdlgOnboarding
             '90'
             '120'
           )
-          Style = csDropDownList
-          TabOrder = 0
         end
       end
-      object pCheckUpdates: TBCPanel
+      object pCheckUpdates: TModernPanel
         AnchorSideLeft.Control = pgPreferences
         AnchorSideTop.Control = pClearDeleted
         AnchorSideTop.Side = asrBottom
         AnchorSideRight.Control = pgPreferences
         AnchorSideRight.Side = asrBottom
         Left = 16
-        Height = 48
-        Top = 193
+        Height = 50
+        Top = 197
         Width = 466
         Anchors = [akTop, akLeft, akRight]
         AutoSize = True
@@ -906,47 +669,15 @@ object dlgOnboarding: TdlgOnboarding
         ChildSizing.LeftRightSpacing = 16
         ChildSizing.TopBottomSpacing = 12
         ChildSizing.HorizontalSpacing = 8
-        Background.Color = 16448250
-        Background.Gradient1.StartColor = clWhite
-        Background.Gradient1.EndColor = clBlack
-        Background.Gradient1.GradientType = gtLinear
-        Background.Gradient1.Point1XPercent = 0
-        Background.Gradient1.Point1YPercent = 0
-        Background.Gradient1.Point2XPercent = 0
-        Background.Gradient1.Point2YPercent = 100
-        Background.Gradient2.StartColor = clWhite
-        Background.Gradient2.EndColor = clBlack
-        Background.Gradient2.GradientType = gtLinear
-        Background.Gradient2.Point1XPercent = 0
-        Background.Gradient2.Point1YPercent = 0
-        Background.Gradient2.Point2XPercent = 0
-        Background.Gradient2.Point2YPercent = 100
-        Background.Gradient1EndPercent = 35
-        Background.Style = bbsColor
-        BevelInner = bvNone
-        BevelOuter = bvNone
-        BevelWidth = 1
-        Border.Color = 13750737
-        Border.Style = bboSolid
-        BorderBCStyle = bpsBorder
-        FontEx.Color = clDefault
-        FontEx.FontQuality = fqSystemClearType
-        FontEx.Shadow = False
-        FontEx.ShadowRadius = 5
-        FontEx.ShadowOffsetX = 5
-        FontEx.ShadowOffsetY = 5
-        FontEx.Style = []
-        ParentBackground = True
-        Rounding.RoundX = 8
-        Rounding.RoundY = 8
         TabOrder = 2
+        ThemeManager = DMM.ModernThemes
         object icoCheckUpdates: TImage
           AnchorSideLeft.Control = pCheckUpdates
           AnchorSideTop.Control = pCheckUpdates
           AnchorSideTop.Side = asrCenter
           Left = 16
           Height = 20
-          Top = 14
+          Top = 15
           Width = 20
           AutoSize = True
           Center = True
@@ -955,108 +686,105 @@ object dlgOnboarding: TdlgOnboarding
           Images = iButtons
           Proportional = True
         end
-        object lblCheckUpdates: TLabel
+        object lblCheckUpdates: TModernLabel
           AnchorSideLeft.Control = icoCheckUpdates
           AnchorSideLeft.Side = asrBottom
           AnchorSideTop.Control = pCheckUpdates
           AnchorSideTop.Side = asrCenter
           Left = 44
           Height = 15
-          Top = 17
+          Top = 18
           Width = 135
           Caption = 'Check for Xolmis updates'
           Layout = tlCenter
           ParentColor = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbCheckUpdates: TComboBox
+        object cbCheckUpdates: TModernComboBox
           AnchorSideTop.Control = pCheckUpdates
           AnchorSideTop.Side = asrCenter
           AnchorSideRight.Control = pCheckUpdates
           AnchorSideRight.Side = asrBottom
           Left = 320
-          Height = 23
+          Height = 25
           Top = 13
           Width = 130
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Anchors = [akTop, akRight]
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           Color = clWhite
-          ItemHeight = 15
+          TabOrder = 0
+          Button.Left = 104
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
           Items.Strings = (
             'Manually'
             'Daily'
             'Weekly'
             'Monthly'
           )
-          Style = csDropDownList
-          TabOrder = 0
         end
       end
-      object btnSavePreferences: TBitBtn
-        AnchorSideLeft.Control = pgPreferences
-        AnchorSideLeft.Side = asrCenter
-        AnchorSideTop.Control = pCheckUpdates
-        AnchorSideTop.Side = asrBottom
-        AnchorSideRight.Control = pgPreferences
-        AnchorSideRight.Side = asrBottom
-        Left = 412
-        Height = 26
-        Top = 257
-        Width = 70
-        Anchors = [akTop, akRight]
-        AutoSize = True
-        Caption = 'Next'
-        Layout = blGlyphRight
-        Images = iButtons
-        ImageIndex = 17
-        TabOrder = 3
-        OnClick = btnSavePreferencesClick
-      end
-      object btnBackPreferences: TBitBtn
+      object btnBackPreferences: TModernBitButton
         AnchorSideLeft.Control = pgPreferences
         AnchorSideTop.Control = pCheckUpdates
         AnchorSideTop.Side = asrBottom
         Left = 16
         Height = 26
-        Top = 257
-        Width = 71
+        Top = 263
+        Width = 65
         AutoSize = True
         Caption = 'Prior'
-        Images = iButtons
         ImageIndex = 18
-        TabOrder = 4
+        Images = iButtons
+        TabOrder = 3
+        ThemeManager = DMM.ModernThemes
         OnClick = btnBackPreferencesClick
+      end
+      object btnSavePreferences: TModernBitButton
+        AnchorSideLeft.Side = asrCenter
+        AnchorSideTop.Control = pCheckUpdates
+        AnchorSideTop.Side = asrBottom
+        AnchorSideRight.Control = pgPreferences
+        AnchorSideRight.Side = asrBottom
+        Left = 418
+        Height = 26
+        Top = 263
+        Width = 64
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        Caption = 'Next'
+        ImageIndex = 17
+        Images = iButtons
+        Layout = blGlyphRight
+        TabOrder = 4
+        ThemeManager = DMM.ModernThemes
+        OnClick = btnSavePreferencesClick
       end
     end
     object pgFinished: TPage
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 16
       ChildSizing.VerticalSpacing = 8
-      object lblTitleFinished: TLabel
-        AnchorSideLeft.Control = pgFinished
-        AnchorSideTop.Control = pgFinished
-        Left = 16
-        Height = 28
-        Top = 16
-        Width = 141
-        Caption = 'Setup Complete'
-        Font.Color = 13066075
-        Font.Height = -20
-        ParentFont = False
-      end
-      object lblFinishedInstruction: TLabel
-        AnchorSideLeft.Control = pgFinished
-        AnchorSideTop.Control = lblTitleFinished
-        AnchorSideTop.Side = asrBottom
-        AnchorSideRight.Control = pgFinished
-        AnchorSideRight.Side = asrBottom
-        Left = 16
-        Height = 105
-        Top = 52
-        Width = 466
-        Anchors = [akTop, akLeft, akRight]
-        BorderSpacing.Bottom = 16
-        Caption = 'Your configuration is done!'#13#10'You can start using Xolmis and all its features.'#13#10#13#10'To get started, you should enter the core information in the following order:'#13#10'1. Gazetteer → 2. Sampling plots → 3. Institutions → 4. Researchers'#13#10#13#10'Optionally, you may also add: Projects, Permits, Bands, and Methods.'
-        WordWrap = True
-      end
       object icoFinished: TImage
         AnchorSideLeft.Control = pgFinished
         AnchorSideLeft.Side = asrCenter
@@ -1071,36 +799,56 @@ object dlgOnboarding: TdlgOnboarding
         Images = iFinished
         Proportional = True
       end
+      object lblTitleFinished: TModernLabel
+        AnchorSideLeft.Control = pgFinished
+        AnchorSideTop.Control = pgFinished
+        Left = 16
+        Height = 28
+        Top = 16
+        Width = 141
+        Caption = 'Setup Complete'
+        Font.Color = 13066075
+        Font.Height = -20
+        ParentFont = False
+        Tone = mltCustom
+        ThemeManager = DMM.ModernThemes
+      end
+      object lblFinishedInstruction: TModernLabel
+        AnchorSideLeft.Control = pgFinished
+        AnchorSideTop.Control = lblTitleFinished
+        AnchorSideTop.Side = asrBottom
+        AnchorSideRight.Control = pgFinished
+        AnchorSideRight.Side = asrBottom
+        Left = 16
+        Height = 105
+        Top = 52
+        Width = 466
+        Anchors = [akTop, akLeft, akRight]
+        BorderSpacing.Bottom = 16
+        Caption = 'Your configuration is done!'#13#10'You can start using Xolmis and all its features.'#13#10#13#10'To get started, you should enter the core information in the following order:'#13#10'1. Gazetteer → 2. Sampling plots → 3. Institutions → 4. Researchers'#13#10#13#10'Optionally, you may also add: Projects, Permits, Bands, and Methods.'
+        WordWrap = True
+        ThemeManager = DMM.ModernThemes
+      end
     end
   end
-  object lineBottom: TShapeLineBGRA
+  object pBottom: TModernPanel
     Left = 0
-    Height = 2
+    Height = 42
     Top = 330
     Width = 498
     Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 332
-    Width = 498
-    Align = alTop
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 8
     ChildSizing.HorizontalSpacing = 8
     ChildSizing.EnlargeHorizontal = crsScaleChilds
     ChildSizing.ShrinkHorizontal = crsScaleChilds
     ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 498
     TabOrder = 1
-    object sbCancel: TButton
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
@@ -1115,24 +863,9 @@ object dlgOnboarding: TdlgOnboarding
       Caption = '&Cancel'
       ModalResult = 2
       TabOrder = 0
+      ThemeManager = DMM.ModernThemes
     end
-    object btnHelp: TBitBtn
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 71
-      AutoSize = True
-      Caption = '&Help'
-      DisabledImageIndex = 6
-      Images = iButtons
-      ImageIndex = 5
-      TabOrder = 1
-      OnClick = btnHelpClick
-    end
-    object sbClose: TButton
+    object sbClose: TModernBitButton
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
@@ -1145,8 +878,26 @@ object dlgOnboarding: TdlgOnboarding
       BorderSpacing.Left = 16
       Caption = '&Start Xolmis'
       ModalResult = 1
-      TabOrder = 2
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
       Visible = False
+    end
+    object btnHelp: TModernBitButton
+      AnchorSideLeft.Control = pBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 65
+      AutoSize = True
+      Caption = '&Help'
+      DisabledImageIndex = 6
+      ImageIndex = 5
+      Images = iButtons
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnHelpClick
     end
   end
   object iButtons: TImageList

@@ -17,78 +17,9 @@ object edtDatabase: TedtDatabase
   OnKeyDown = FormKeyDown
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 447
-    Width = 390
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 390
-    TabOrder = 1
-    object sbSave: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 126
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
-      Default = True
-      Enabled = False
-      TabOrder = 0
-      OnClick = sbSaveClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 254
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      ModalResult = 2
-      TabOrder = 1
-      OnClick = sbCancelClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-      OnClick = btnHelpClick
-    end
-  end
   object pMain: TPanel
     Left = 0
-    Height = 445
+    Height = 458
     Top = 0
     Width = 390
     Align = alTop
@@ -96,14 +27,14 @@ object edtDatabase: TedtDatabase
     BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 16
-    ClientHeight = 445
+    ClientHeight = 458
     ClientWidth = 390
     Constraints.MinWidth = 390
     TabOrder = 0
     object pTitleAuthentication: TPanel
       Left = 16
       Height = 28
-      Top = 301
+      Top = 310
       Width = 358
       Align = alTop
       Alignment = taLeftJustify
@@ -117,246 +48,360 @@ object edtDatabase: TedtDatabase
       Font.Height = -20
       ParentBackground = False
       ParentFont = False
-      TabOrder = 6
+      TabOrder = 0
       Visible = False
-      object lblTitleAuthentication: TLabel
+      object lblTitleAuthentication: TModernLabel
         Left = 0
         Height = 28
         Top = 0
         Width = 129
         Align = alLeft
         Caption = 'Authentication'
+        Tone = mltCustom
+        ThemeManager = DMM.ModernThemes
       end
     end
-    object lblDBManager: TLabel
+    object eName: TModernDBEdit
       Left = 16
-      Height = 15
-      Top = 66
-      Width = 358
-      Align = alTop
-      BorderSpacing.Bottom = 4
-      Caption = 'Database type: *'
-      Layout = tlCenter
-      ParentColor = False
-    end
-    object lblDBServer: TLabel
-      Left = 16
-      Height = 15
-      Top = 143
-      Width = 358
-      Align = alTop
-      BorderSpacing.Top = 8
-      BorderSpacing.Bottom = 4
-      Caption = 'Server:'
-      Layout = tlCenter
-      ParentColor = False
-      Visible = False
-    end
-    object lblDBPort: TLabel
-      Left = 16
-      Height = 15
-      Top = 193
-      Width = 358
-      Align = alTop
-      BorderSpacing.Bottom = 4
-      Caption = 'Port:'
-      Layout = tlCenter
-      ParentColor = False
-      Visible = False
-    end
-    object lblDBFile: TLabel
-      Left = 16
-      Height = 15
-      Top = 243
-      Width = 358
-      Align = alTop
-      BorderSpacing.Bottom = 4
-      Caption = 'Database file: *'
-      Layout = tlCenter
-      ParentColor = False
-    end
-    object lblDBUser: TLabel
-      Left = 16
-      Height = 15
-      Top = 337
-      Width = 358
-      Align = alTop
-      BorderSpacing.Bottom = 4
-      Caption = 'Username:'
-      Layout = tlCenter
-      ParentColor = False
-      Visible = False
-    end
-    object eDBPass: TEditButton
-      Left = 16
-      Height = 23
-      Top = 406
-      Width = 358
-      Align = alTop
-      ButtonWidth = 24
-      EchoMode = emPassword
-      Images = iButtons
-      ImageIndex = 0
-      MaxLength = 0
-      NumGlyphs = 1
-      PasswordChar = '*'
-      Spacing = 0
-      TabOrder = 8
-      Visible = False
-      OnButtonClick = eDBPassButtonClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = eNameKeyPress
-    end
-    object lblDBPass: TLabel
-      Left = 16
-      Height = 15
-      Top = 387
-      Width = 358
-      Align = alTop
-      BorderSpacing.Bottom = 4
-      Caption = 'Password:'
-      Layout = tlCenter
-      ParentColor = False
-      Visible = False
-    end
-    object lblName: TLabel
-      Left = 16
-      Height = 15
+      Height = 44
       Top = 16
       Width = 358
-      Align = alTop
-      BorderSpacing.Bottom = 4
-      Caption = 'Connection name: *'
-      Layout = tlCenter
-      ParentColor = False
-    end
-    object eName: TDBEdit
-      Left = 16
-      Height = 23
-      Top = 35
-      Width = 358
-      DataField = 'connection_name'
-      DataSource = dsConn
-      Align = alTop
-      BorderSpacing.Bottom = 8
-      MaxLength = 0
-      TabOrder = 0
-      OnKeyDown = FormKeyDown
-      OnKeyPress = eNameKeyPress
-    end
-    object eDBServer: TDBEdit
-      Left = 16
-      Height = 23
-      Top = 162
-      Width = 358
-      DataField = 'database_server'
-      DataSource = dsConn
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 106
+      EditLabel.Caption = 'Connection name: *'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
       Align = alTop
       BorderSpacing.Bottom = 8
-      MaxLength = 0
-      TabOrder = 3
-      Visible = False
-      OnKeyDown = FormKeyDown
-      OnKeyPress = eNameKeyPress
-    end
-    object eDBPort: TDBEdit
-      Left = 16
-      Height = 23
-      Top = 212
-      Width = 358
-      DataField = 'database_port'
-      DataSource = dsConn
-      Align = alTop
-      BorderSpacing.Bottom = 8
-      MaxLength = 0
-      TabOrder = 4
-      Visible = False
-      OnKeyDown = FormKeyDown
-      OnKeyPress = eNameKeyPress
-    end
-    object eDBUser: TDBEdit
-      Left = 16
-      Height = 23
-      Top = 356
-      Width = 358
-      DataField = 'user_name'
-      DataSource = dsConn
-      Align = alTop
-      BorderSpacing.Bottom = 8
-      MaxLength = 0
-      TabOrder = 7
-      Visible = False
-      OnKeyDown = FormKeyDown
-      OnKeyPress = eNameKeyPress
-    end
-    object ckRemoteDB: TCheckBox
-      Left = 16
-      Height = 19
-      Top = 116
-      Width = 358
-      Align = alTop
-      BorderSpacing.Bottom = 8
-      Caption = 'Remote database'
-      Enabled = False
-      TabOrder = 2
-      Visible = False
-      OnChange = ckRemoteDBChange
-      OnKeyPress = eNameKeyPress
-      OnKeyDown = FormKeyDown
-    end
-    object cbDBManager: TDBComboBox
-      Left = 16
-      Height = 23
-      Top = 85
-      Width = 358
-      Align = alTop
-      AutoComplete = True
-      AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-      BorderSpacing.Bottom = 8
-      DataField = 'database_type'
-      DataSource = dsConn
-      ItemHeight = 15
-      Items.Strings = (
-        'SQLite'
-      )
-      MaxLength = 0
-      Style = csDropDownList
+      AutoSize = True
+      Border.Color = clBtnShadow
       TabOrder = 1
       OnKeyDown = FormKeyDown
       OnKeyPress = eNameKeyPress
-      OnSelect = cbDBManagerSelect
+      DataSource = dsConn
+      DataField = 'connection_name'
     end
-    object eDBFile: TDBEditButton
+    object cbDBManager: TModernDBComboBox
+      Left = 16
+      Height = 44
+      Top = 68
+      Width = 358
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 85
+      EditLabel.Caption = 'Database type: *'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      Align = alTop
+      BorderSpacing.Bottom = 8
+      AutoSize = True
+      Border.Color = clBtnShadow
+      TabOrder = 2
+      OnKeyDown = FormKeyDown
+      OnKeyPress = eNameKeyPress
+      Button.Left = 332
+      Button.Height = 21
+      Button.Top = 21
+      Button.Width = 24
+      Button.Caption = ''
+      Button.Flat = True
+      ButtonWidth = 24
+      OnSelect = cbDBManagerSelect
+      Style = csDropDownList
+      Items.Strings = (
+        'SQLite'
+      )
+      AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+      DataSource = dsConn
+      DataField = 'database_type'
+    end
+    object ckRemoteDB: TModernCheckBox
+      Left = 16
+      Height = 18
+      Top = 120
+      Width = 358
+      ThemeManager = DMM.ModernThemes
+      Caption = 'Remote database'
+      Align = alTop
+      AutoSize = True
+      BorderSpacing.Bottom = 8
+      Enabled = False
+      TabOrder = 3
+      Visible = False
+      OnChange = ckRemoteDBChange
+      OnKeyDown = FormKeyDown
+      OnKeyPress = eNameKeyPress
+    end
+    object eDBServer: TModernDBEdit
+      Left = 16
+      Height = 44
+      Top = 146
+      Width = 358
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 35
+      EditLabel.Caption = 'Server:'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      Align = alTop
+      BorderSpacing.Bottom = 8
+      AutoSize = True
+      Border.Color = clBtnShadow
+      Visible = False
+      TabOrder = 4
+      OnKeyDown = FormKeyDown
+      OnKeyPress = eNameKeyPress
+      DataSource = dsConn
+      DataField = 'database_server'
+    end
+    object eDBPort: TModernDBEdit
+      Left = 16
+      Height = 44
+      Top = 198
+      Width = 358
+      ThemeManager = DMM.ModernThemes
+      NumbersOnly = True
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 25
+      EditLabel.Caption = 'Port:'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      Align = alTop
+      BorderSpacing.Bottom = 8
+      AutoSize = True
+      Border.Color = clBtnShadow
+      Visible = False
+      TabOrder = 5
+      OnKeyDown = FormKeyDown
+      OnKeyPress = eNameKeyPress
+      DataSource = dsConn
+      DataField = 'database_port'
+    end
+    object eDBFile: TModernDBEditButton
       Cursor = crDefault
       Left = 16
-      Height = 23
-      Top = 262
+      Height = 44
+      Top = 250
       Width = 358
-      Align = alTop
-      BorderStyle = bsSingle
-      ButtonCursor = crDefault
-      ButtonWidth = 24
-      Color = clDefault
-      Constraints.MaxHeight = 28
-      CustomEditMask = False
-      DataField = 'database_name'
-      DataSource = dsConn
-      DirectInput = False
-      ImageIndex = 6
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 78
+      EditLabel.Caption = 'Database file: *'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
       Images = DMM.iEdits
-      TabOrder = 5
+      Align = alTop
+      AutoSize = True
+      Border.Color = clBtnShadow
+      Color = clDefault
+      TabOrder = 6
+      Button.Left = 332
+      Button.Height = 21
+      Button.Top = 21
+      Button.Width = 24
+      Button.Caption = ''
+      Button.Images = DMM.iEdits
+      Button.ImageIndex = 6
       OnButtonClick = eDBFileButtonClick
+      ButtonWidth = 24
+      DataSource = dsConn
+      DataField = 'database_name'
+    end
+    object eDBUser: TModernDBEdit
+      Left = 16
+      Height = 44
+      Top = 346
+      Width = 358
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 56
+      EditLabel.Caption = 'Username:'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      Align = alTop
+      BorderSpacing.Bottom = 8
+      AutoSize = True
+      Border.Color = clBtnShadow
+      Visible = False
+      TabOrder = 7
+      OnKeyDown = FormKeyDown
+      OnKeyPress = eNameKeyPress
+      DataSource = dsConn
+      DataField = 'user_name'
+    end
+    object eDBPass: TModernEditButton
+      Left = 16
+      Height = 44
+      Top = 398
+      Width = 358
+      ThemeManager = DMM.ModernThemes
+      EchoMode = emPassword
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 53
+      EditLabel.Caption = 'Password:'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      PasswordChar = '*'
+      Images = iButtons
+      Align = alTop
+      AutoSize = True
+      Border.Color = clBtnShadow
+      Visible = False
+      TabOrder = 8
+      OnKeyDown = FormKeyDown
+      OnKeyPress = eNameKeyPress
+      Button.Left = 332
+      Button.Height = 21
+      Button.Top = 21
+      Button.Width = 24
+      Button.Caption = ''
+      Button.Images = iButtons
+      Button.ImageIndex = 0
+      OnButtonClick = eDBPassButtonClick
+      ButtonWidth = 24
     end
   end
-  object lineBottom: TShapeLineBGRA
+  object pBottom: TModernButtonPanel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = pMain
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
     Left = 0
-    Height = 2
-    Top = 445
+    Height = 47
+    Top = 458
     Width = 390
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
+    Align = alNone
+    Anchors = [akTop, akLeft, akRight]
+    TabOrder = 1
+    ThemeManager = DMM.ModernThemes
+    Border.Color = clDefault
+    CancelButton.Left = 282
+    CancelButton.Height = 30
+    CancelButton.Top = 9
+    CancelButton.Width = 100
+    CancelButton.Align = alCustom
+    CancelButton.Cancel = True
+    CancelButton.Caption = 'Cancel'
+    CancelButton.Images = DMM.iEdits
+    CancelButton.ModalResult = 2
+    CancelButton.TabOrder = 4
+    CancelButton.ThemeManager = DMM.ModernThemes
+    CloseButton.Left = 0
+    CloseButton.Height = 30
+    CloseButton.Top = 0
+    CloseButton.Width = 100
+    CloseButton.Align = alCustom
+    CloseButton.Caption = '&Close'
+    CloseButton.Images = DMM.iEdits
+    CloseButton.ModalResult = 11
+    CloseButton.TabOrder = 5
+    CloseButton.ThemeManager = DMM.ModernThemes
+    CloseButton.Visible = False
+    HelpButton.Left = 8
+    HelpButton.Height = 30
+    HelpButton.Top = 9
+    HelpButton.Width = 100
+    HelpButton.Align = alCustom
+    HelpButton.Caption = '&Help'
+    HelpButton.ImageIndex = 9
+    HelpButton.Images = DMM.iEdits
+    HelpButton.TabOrder = 0
+    HelpButton.ThemeManager = DMM.ModernThemes
+    HelpButton.OnClick = pBottomHelpButtonClick
+    OKButton.Left = 174
+    OKButton.Height = 30
+    OKButton.Top = 9
+    OKButton.Width = 100
+    OKButton.Align = alCustom
+    OKButton.Caption = '&Save'
+    OKButton.Default = True
+    OKButton.Images = DMM.iEdits
+    OKButton.ModalResult = 1
+    OKButton.TabOrder = 3
+    OKButton.ThemeManager = DMM.ModernThemes
+    OKButton.OnClick = pBottomOKButtonClick
+    NextButton.Left = 0
+    NextButton.Height = 30
+    NextButton.Top = 0
+    NextButton.Width = 100
+    NextButton.Align = alCustom
+    NextButton.Caption = '&Next'
+    NextButton.Images = DMM.iEdits
+    NextButton.TabOrder = 2
+    NextButton.ThemeManager = DMM.ModernThemes
+    NextButton.Visible = False
+    PreviousButton.Left = 0
+    PreviousButton.Height = 30
+    PreviousButton.Top = 0
+    PreviousButton.Width = 100
+    PreviousButton.Align = alCustom
+    PreviousButton.Caption = '&Previous'
+    PreviousButton.Images = DMM.iEdits
+    PreviousButton.TabOrder = 1
+    PreviousButton.ThemeManager = DMM.ModernThemes
+    PreviousButton.Visible = False
+    ShowButtons = [mpbCancel, mpbHelp, mpbOK]
+    ButtonOrder = mbpoOKCancelClose
+    ButtonWidth = 100
+    Images = DMM.iEdits
   end
   object dsConn: TDataSource
     DataSet = DMM.qsConn

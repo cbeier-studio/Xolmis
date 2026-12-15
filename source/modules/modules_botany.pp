@@ -80,13 +80,14 @@ begin
             crEqual, True, IntToStr(GetRankKey(clbTaxonRanksFilter.Items[i], ncBotanical))));
     end;
     // Is synonym
-    if rbIsSynonymYes.Checked then
+    if bgIsSynonymFilter.ItemIndex = 1 then
     begin
       sf := SearchConfig.QuickFilters.Add(TSearchGroup.Create);
       SearchConfig.QuickFilters[sf].Fields.Add(TSearchField.Create(COL_VALID_ID, rscValidName, sdtInteger,
         crNotEqual, True, '0'));
-    end;
-    if rbIsSynonymNo.Checked then
+    end
+    else
+    if bgIsSynonymFilter.ItemIndex = 2 then
     begin
       sf := SearchConfig.QuickFilters.Add(TSearchGroup.Create);
       SearchConfig.QuickFilters[sf].Fields.Add(TSearchField.Create(COL_VALID_ID, rscValidName, sdtInteger,
@@ -115,8 +116,8 @@ begin
     lblCountTaxonRanksFilter.Caption := rsNoneSelected;
     clbTaxonRanksFilter.CheckAll(cbUnchecked, False);
 
-    rbIsSynonymAll.Checked := True;
-    rbHasSynonymsAll.Checked := True;
+    bgIsSynonymFilter.ItemIndex := 0;
+    bgHasSynonymsFilter.ItemIndex := 0;
   end;
 end;
 

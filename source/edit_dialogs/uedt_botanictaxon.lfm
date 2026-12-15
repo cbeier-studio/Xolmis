@@ -14,114 +14,37 @@ object edtBotanicTaxon: TedtBotanicTaxon
   OnKeyDown = FormKeyDown
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 324
-    Width = 365
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 326
-    Width = 365
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 365
-    TabOrder = 1
-    object sbSave: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 101
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
-      Enabled = False
-      TabOrder = 0
-      OnClick = sbSaveClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 229
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      ModalResult = 2
-      TabOrder = 1
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-      OnClick = btnHelpClick
-    end
-  end
   object SBox: TScrollBox
     Left = 0
-    Height = 324
+    Height = 336
     Top = 0
     Width = 365
     HorzScrollBar.Page = 365
-    VertScrollBar.Page = 324
+    VertScrollBar.Page = 336
     Align = alTop
     AutoSize = True
     BorderStyle = bsNone
-    ClientHeight = 324
+    ClientHeight = 336
     ClientWidth = 365
     Constraints.MinWidth = 220
     TabOrder = 0
     object pClient: TPanel
       Left = 0
-      Height = 324
+      Height = 336
       Top = 0
       Width = 365
       Align = alTop
       AutoSize = True
       BevelOuter = bvNone
       ChildSizing.TopBottomSpacing = 16
-      ClientHeight = 324
+      ClientHeight = 336
       ClientWidth = 365
       Constraints.MinWidth = 365
       TabOrder = 0
       object pParentTaxon: TPanel
         Left = 0
-        Height = 46
-        Top = 216
+        Height = 48
+        Top = 224
         Width = 365
         Align = alTop
         AutoSize = True
@@ -134,11 +57,11 @@ object edtBotanicTaxon: TedtBotanicTaxon
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 365
         ParentBackground = False
         TabOrder = 4
-        object lblParentTaxon: TLabel
+        object lblParentTaxon: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -147,29 +70,49 @@ object edtBotanicTaxon: TedtBotanicTaxon
           Caption = 'Parent taxon:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eParentTaxon: TEditButton
+        object eParentTaxon: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 333
-          ButtonHint = 'Find parent taxon'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          PasswordChar = #0
-          Spacing = 0
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
-          OnButtonClick = eParentTaxonButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eParentTaxonKeyPress
+          Button.Left = 308
+          Button.Height = 21
+          Button.Hint = 'Find parent taxon'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eParentTaxonButtonClick
+          ButtonWidth = 23
         end
       end
       object pName: TPanel
         Left = 0
-        Height = 46
+        Height = 48
         Top = 16
         Width = 365
         Align = alTop
@@ -182,11 +125,11 @@ object edtBotanicTaxon: TedtBotanicTaxon
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 365
         ParentBackground = False
         TabOrder = 0
-        object lblName: TLabel
+        object lblName: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -195,31 +138,51 @@ object edtBotanicTaxon: TedtBotanicTaxon
           Caption = 'Scientific name: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eName: TEditButton
+        object eName: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 333
-          ButtonHint = 'Check name on Plantminer'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 5
-          MaxLength = 0
-          NumGlyphs = 1
-          PasswordChar = #0
-          Spacing = 0
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
-          OnButtonClick = eNameButtonClick
           OnChange = eNameChange
           OnKeyDown = FormKeyDown
           OnKeyPress = eAuthorshipKeyPress
+          Button.Left = 308
+          Button.Height = 21
+          Button.Hint = 'Check name on Plantminer'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 5
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eNameButtonClick
+          ButtonWidth = 23
         end
       end
       object pAuthorship: TPanel
         Left = 0
-        Height = 46
-        Top = 62
+        Height = 48
+        Top = 64
         Width = 365
         Align = alTop
         AutoSize = True
@@ -231,11 +194,11 @@ object edtBotanicTaxon: TedtBotanicTaxon
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 365
         ParentBackground = False
         TabOrder = 1
-        object lblAuthorship: TLabel
+        object lblAuthorship: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -244,12 +207,28 @@ object edtBotanicTaxon: TedtBotanicTaxon
           Caption = 'Authorship:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eAuthorship: TEdit
+        object eAuthorship: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 333
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = eAuthorshipKeyPress
@@ -257,8 +236,8 @@ object edtBotanicTaxon: TedtBotanicTaxon
       end
       object pVernacularName: TPanel
         Left = 0
-        Height = 46
-        Top = 154
+        Height = 48
+        Top = 160
         Width = 365
         Align = alTop
         AutoSize = True
@@ -270,11 +249,11 @@ object edtBotanicTaxon: TedtBotanicTaxon
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 365
         ParentBackground = False
         TabOrder = 3
-        object lblVernacularName: TLabel
+        object lblVernacularName: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -283,12 +262,28 @@ object edtBotanicTaxon: TedtBotanicTaxon
           Caption = 'Vernacular name:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eVernacularName: TEdit
+        object eVernacularName: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 333
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = eAuthorshipKeyPress
@@ -296,8 +291,8 @@ object edtBotanicTaxon: TedtBotanicTaxon
       end
       object pValidName: TPanel
         Left = 0
-        Height = 46
-        Top = 262
+        Height = 48
+        Top = 272
         Width = 365
         Align = alTop
         AutoSize = True
@@ -310,11 +305,11 @@ object edtBotanicTaxon: TedtBotanicTaxon
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 365
         ParentBackground = False
         TabOrder = 5
-        object lblValidName: TLabel
+        object lblValidName: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -323,30 +318,50 @@ object edtBotanicTaxon: TedtBotanicTaxon
           Caption = 'Valid name:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eValidName: TEditButton
+        object eValidName: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 333
-          ButtonHint = 'Find valid name'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          PasswordChar = #0
-          Spacing = 0
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
-          OnButtonClick = eValidNameButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eValidNameKeyPress
+          Button.Left = 308
+          Button.Height = 21
+          Button.Hint = 'Find valid name'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eValidNameButtonClick
+          ButtonWidth = 23
         end
       end
       object pRank: TPanel
         Left = 0
-        Height = 46
-        Top = 108
+        Height = 48
+        Top = 112
         Width = 365
         Align = alTop
         AutoSize = True
@@ -356,11 +371,11 @@ object edtBotanicTaxon: TedtBotanicTaxon
         ChildSizing.VerticalSpacing = 4
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 365
         ParentBackground = False
         TabOrder = 2
-        object lblRank: TLabel
+        object lblRank: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -369,22 +384,117 @@ object edtBotanicTaxon: TedtBotanicTaxon
           Caption = 'Taxonomic rank: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbRank: TComboBox
+        object cbRank: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 220
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           Constraints.MinWidth = 220
-          DropDownCount = 12
-          ItemHeight = 15
-          Style = csDropDownList
           TabOrder = 0
           OnChange = eNameChange
           OnKeyDown = FormKeyDown
           OnKeyPress = eAuthorshipKeyPress
+          Button.Left = 194
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          DropDownCount = 12
+          Style = csDropDownList
+          ItemHeight = 15
         end
       end
+    end
+  end
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 336
+    Width = 365
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 249
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Cancel'
+      Constraints.MinWidth = 100
+      ModalResult = 2
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object sbSave: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbCancel
+      Left = 141
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Save'
+      Constraints.MinWidth = 100
+      Enabled = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveClick
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object btnHelp: TModernBitButton
+      AnchorSideLeft.Control = pBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 36
+      AutoSize = True
+      ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnHelpClick
     end
   end
 end

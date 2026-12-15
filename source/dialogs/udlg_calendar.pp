@@ -21,35 +21,35 @@ unit udlg_calendar;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Calendar, DBCtrls, StdCtrls,
-  Spin, ExtCtrls, Buttons, SpinEx, DateUtils, utils_system, atshapelinebgra, BCPanel;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Calendar, DBCtrls, StdCtrls, Spin, ExtCtrls, Buttons,
+  ModernCalendar, ModernPanel, ModernBitButton, ModernButton, ModernLabel, ModernNumberBox, SpinEx, DateUtils,
+  utils_system, atshapelinebgra, BCPanel;
 
 type
 
   { TdlgCalendar }
 
   TdlgCalendar = class(TForm)
-    Cal: TCalendar;
+    Cal: TModernCalendar;
+    eDays: TModernNumberBox;
+    eMonths: TModernNumberBox;
+    eYears: TModernNumberBox;
     iCalendar: TImageList;
     iCalendarDark: TImageList;
+    lblDays: TModernLabel;
+    lblMonths: TModernLabel;
+    lblYears: TModernLabel;
+    pBottom: TModernPanel;
     pCalendar: TBCPanel;
+    pDays: TModernPanel;
+    pMonths: TModernPanel;
+    pOperations: TModernPanel;
     pRight: TBCPanel;
-    pOperations: TBCPanel;
-    pYears: TBCPanel;
-    pMonths: TBCPanel;
-    pDays: TBCPanel;
-    lblYears: TLabel;
-    lblMonths: TLabel;
-    lblDays: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
-    rbAdd: TSpeedButton;
-    rbSubtract: TSpeedButton;
-    sbCancel: TBitBtn;
-    sbOK: TBitBtn;
-    eYears: TSpinEdit;
-    eMonths: TSpinEdit;
-    eDays: TSpinEdit;
+    pYears: TModernPanel;
+    rbAdd: TModernButton;
+    rbSubtract: TModernButton;
+    sbCancel: TModernBitButton;
+    sbOK: TModernBitButton;
     procedure CalDblClick(Sender: TObject);
     procedure eYearsChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -82,15 +82,6 @@ uses
 
 procedure TdlgCalendar.ApplyDarkMode;
 begin
-  pOperations.Background.Color := ActiveTheme.Background.CardDefault;
-  pOperations.Border.Color := ActiveTheme.Border.Default;
-  pYears.Background.Color := ActiveTheme.Background.CardDefault;
-  pYears.Border.Color := ActiveTheme.Border.Default;
-  pMonths.Background.Color := ActiveTheme.Background.CardDefault;
-  pMonths.Border.Color := ActiveTheme.Border.Default;
-  pDays.Background.Color := ActiveTheme.Background.CardDefault;
-  pDays.Border.Color := ActiveTheme.Border.Default;
-
   rbAdd.Images := iCalendarDark;
   rbSubtract.Images := iCalendarDark;
 end;

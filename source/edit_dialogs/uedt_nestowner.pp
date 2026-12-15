@@ -21,29 +21,29 @@ unit uedt_nestowner;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs,
-  StdCtrls, ExtCtrls, Buttons, Menus, atshapelinebgra, models_breeding;
+  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus,
+  ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernComboBox, ModernEditButton, atshapelinebgra,
+  models_breeding;
 
 type
 
   { TedtNestOwner }
 
   TedtNestOwner = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbRole: TComboBox;
-    eIndividual: TEditButton;
-    lblRole: TLabel;
-    lblIndividual: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewIndividual: TMenuItem;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbRole: TModernComboBox;
+    eIndividual: TModernEditButton;
+    lblIndividual: TModernLabel;
+    lblRole: TModernLabel;
+    pBottom: TModernPanel;
     pContent: TPanel;
-    pmNew: TPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewIndividual: TMenuItem;
     pRole: TPanel;
     pIndividual: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure cbRoleChange(Sender: TObject);
@@ -100,8 +100,8 @@ end;
 
 procedure TedtNestOwner.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtNestOwner.cbRoleChange(Sender: TObject);

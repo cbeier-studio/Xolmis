@@ -13,101 +13,6 @@ object edtVideoInfo: TedtVideoInfo
   OnKeyDown = FormKeyDown
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 622
-    Width = 416
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 624
-    Width = 416
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 416
-    TabOrder = 2
-    object sbSave: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 152
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
-      Enabled = False
-      TabOrder = 1
-      OnClick = sbSaveClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 280
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      ModalResult = 2
-      TabOrder = 2
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-      OnClick = btnHelpClick
-    end
-    object btnNew: TBitBtn
-      AnchorSideLeft.Control = btnHelp
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      Left = 58
-      Height = 26
-      Top = 8
-      Width = 70
-      AutoSize = True
-      BorderSpacing.Left = 16
-      Caption = 'New'
-      Images = DMM.iEdits
-      ImageIndex = 8
-      TabOrder = 0
-      OnClick = btnNewClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-  end
   object SBox: TScrollBox
     Left = 0
     Height = 585
@@ -124,20 +29,20 @@ object edtVideoInfo: TedtVideoInfo
     TabOrder = 1
     object pClient: TPanel
       Left = 0
-      Height = 847
+      Height = 877
       Top = 0
       Width = 399
       Align = alTop
       AutoSize = True
       BevelOuter = bvNone
       ChildSizing.TopBottomSpacing = 16
-      ClientHeight = 847
+      ClientHeight = 877
       ClientWidth = 399
       TabOrder = 0
       object pLocality: TPanel
         Left = 0
-        Height = 45
-        Top = 252
+        Height = 47
+        Top = 258
         Width = 399
         Align = alTop
         AutoSize = True
@@ -150,11 +55,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 4
-        object lblLocality: TLabel
+        object lblLocality: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -163,32 +68,52 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Locality:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eLocality: TEditButton
+        object eLocality: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
-          ButtonHint = 'Find locality'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eLocalityButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eLocalityKeyPress
+          Button.Left = 342
+          Button.Height = 21
+          Button.Hint = 'Find locality'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eLocalityButtonClick
+          ButtonWidth = 23
         end
       end
       object pAuthor: TPanel
         Left = 0
-        Height = 45
+        Height = 47
         Top = 104
         Width = 399
         Align = alTop
@@ -201,11 +126,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 1
-        object lblAuthor: TLabel
+        object lblAuthor: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -214,27 +139,47 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Author:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eAuthor: TEditButton
+        object eAuthor: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
-          ButtonHint = 'Find author'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eAuthorButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eAuthorKeyPress
+          Button.Left = 342
+          Button.Height = 21
+          Button.Hint = 'Find author'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eAuthorButtonClick
+          ButtonWidth = 23
         end
       end
       object pSubtitle: TPanel
@@ -253,7 +198,7 @@ object edtVideoInfo: TedtVideoInfo
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 0
-        object lblNotes1: TLabel
+        object lblNotes1: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -263,15 +208,18 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Subtitle:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object mSubtitle: TMemo
+        object mSubtitle: TModernMemo
+          Cursor = crIBeam
           Left = 16
           Height = 66
           Top = 22
           Width = 367
+          UseLocalThemeBackgroundColor = False
+          ThemeManager = DMM.ModernThemes
           Align = alTop
           Constraints.MinWidth = 365
-          ScrollBars = ssAutoVertical
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -280,8 +228,8 @@ object edtVideoInfo: TedtVideoInfo
       end
       object pDateTime: TPanel
         Left = 0
-        Height = 45
-        Top = 149
+        Height = 47
+        Top = 151
         Width = 399
         Align = alTop
         AutoSize = True
@@ -293,11 +241,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 2
-        object lblRecordingDate: TLabel
+        object lblRecordingDate: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -306,8 +254,9 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Recording date: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblRecordingTime: TLabel
+        object lblRecordingTime: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -316,45 +265,89 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Recording time:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eRecordingDate: TEditButton
+        object eRecordingDate: TModernDateEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
-          ButtonHint = 'Open calendar'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 1
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 0
           TextHint = 'DD/MM/YYYY'
-          OnButtonClick = eRecordingDateButtonClick
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 0
           OnChange = eRecordingDateChange
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
+          Button.Left = 151
+          Button.Height = 21
+          Button.Hint = 'Open calendar'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 1
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          ButtonWidth = 23
+          DisplayFormat = 'dd/mm/yyyy'
         end
-        object eRecordingTime: TEdit
+        object eRecordingTime: TModernTimeEdit
           Left = 208
-          Height = 23
+          Height = 25
           Top = 22
           Width = 175
-          TabOrder = 1
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          Images = DMM.iEdits
           TextHint = 'HH:MM'
+          AutoSize = True
+          Border.Color = clBtnShadow
+          TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eRecordingTimeKeyPress
+          Button.Left = 150
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 2
+          ButtonWidth = 23
         end
       end
       object pVideoType: TPanel
         Left = 0
-        Height = 45
-        Top = 194
+        Height = 47
+        Top = 198
         Width = 399
         Align = alTop
         AutoSize = True
@@ -366,11 +359,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 3
-        object lblVideoType: TLabel
+        object lblVideoType: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -379,24 +372,47 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Recording type:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbVideoType: TComboBox
+        object cbVideoType: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eRecordingTimeKeyPress
+          Button.Left = 341
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
       end
       object pLongitudeLatitude: TPanel
         Left = 0
-        Height = 45
-        Top = 297
+        Height = 47
+        Top = 305
         Width = 399
         Align = alTop
         AutoSize = True
@@ -408,11 +424,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 5
-        object lblLongitude: TLabel
+        object lblLongitude: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -421,8 +437,9 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Longitude:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblLatitude: TLabel
+        object lblLatitude: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -431,54 +448,93 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Latitude:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eLongitude: TEditButton
+        object eLongitude: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
-          ButtonHint = 'Edit/import coordinate'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 3
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eLongitudeButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eLongitudeKeyPress
+          Button.Left = 151
+          Button.Height = 21
+          Button.Hint = 'Edit/import coordinate'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 3
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eLongitudeButtonClick
+          ButtonWidth = 23
         end
-        object eLatitude: TEditButton
+        object eLatitude: TModernEditButton
           Left = 208
-          Height = 23
+          Height = 25
           Top = 22
           Width = 175
-          ButtonHint = 'Edit/import coordinate'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 3
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 1
-          OnButtonClick = eLongitudeButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eLongitudeKeyPress
+          Button.Left = 150
+          Button.Height = 21
+          Button.Hint = 'Edit/import coordinate'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 3
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eLongitudeButtonClick
+          ButtonWidth = 23
         end
       end
       object pTaxon: TPanel
         Left = 0
-        Height = 45
-        Top = 400
+        Height = 47
+        Top = 412
         Width = 399
         Align = alTop
         AutoSize = True
@@ -491,11 +547,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 7
-        object lblTaxon: TLabel
+        object lblTaxon: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -504,33 +560,53 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Taxon:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eTaxon: TEditButton
+        object eTaxon: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
-          ButtonHint = 'Find taxon'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eTaxonButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eTaxonKeyPress
+          Button.Left = 342
+          Button.Height = 21
+          Button.Hint = 'Find taxon'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eTaxonButtonClick
+          ButtonWidth = 23
         end
       end
       object pCameraModel: TPanel
         Left = 0
-        Height = 45
-        Top = 458
+        Height = 47
+        Top = 472
         Width = 399
         Align = alTop
         AutoSize = True
@@ -543,11 +619,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 8
-        object lblCameraModel: TLabel
+        object lblCameraModel: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -556,12 +632,28 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Camera model:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eCameraModel: TEdit
+        object eCameraModel: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -570,8 +662,8 @@ object edtVideoInfo: TedtVideoInfo
       end
       object pDistance: TPanel
         Left = 0
-        Height = 45
-        Top = 548
+        Height = 47
+        Top = 566
         Width = 399
         Align = alTop
         AutoSize = True
@@ -583,11 +675,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 10
-        object lblDistance: TLabel
+        object lblDistance: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -596,8 +688,9 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Distance (m):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblDistance1: TLabel
+        object lblDistance1: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -605,23 +698,43 @@ object edtVideoInfo: TedtVideoInfo
           BorderSpacing.Top = 3
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eDistance: TFloatSpinEdit
+        object eDistance: TModernNumberBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
-          DecimalPlaces = 1
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eRecordingTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
       end
       object pRecordingContext: TPanel
         Left = 0
-        Height = 45
-        Top = 503
+        Height = 47
+        Top = 519
         Width = 399
         Align = alTop
         AutoSize = True
@@ -633,11 +746,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 9
-        object lblRecordingContext: TLabel
+        object lblRecordingContext: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -646,12 +759,28 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Context of the recording:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eRecordingContext: TEdit
+        object eRecordingContext: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -660,8 +789,8 @@ object edtVideoInfo: TedtVideoInfo
       end
       object pHabitat: TPanel
         Left = 0
-        Height = 45
-        Top = 593
+        Height = 47
+        Top = 613
         Width = 399
         Align = alTop
         AutoSize = True
@@ -673,11 +802,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 11
-        object lblHabitat: TLabel
+        object lblHabitat: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -686,12 +815,28 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Habitat:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eHabitat: TEdit
+        object eHabitat: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -700,8 +845,8 @@ object edtVideoInfo: TedtVideoInfo
       end
       object pLicenseTypeYear: TPanel
         Left = 0
-        Height = 45
-        Top = 651
+        Height = 47
+        Top = 673
         Width = 399
         Align = alTop
         AutoSize = True
@@ -714,11 +859,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 12
-        object lblLicenseType: TLabel
+        object lblLicenseType: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -727,8 +872,9 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'License type:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblLicenseYear: TLabel
+        object lblLicenseYear: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -737,25 +883,63 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'License year:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbLicenseType: TComboBox
+        object cbLicenseType: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eRecordingTimeKeyPress
+          Button.Left = 150
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
-        object eLicenseYear: TEdit
+        object eLicenseYear: TModernEdit
           Left = 208
-          Height = 23
+          Height = 25
           Top = 22
           Width = 175
+          ThemeManager = DMM.ModernThemes
           NumbersOnly = True
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -764,8 +948,8 @@ object edtVideoInfo: TedtVideoInfo
       end
       object pLicenseOwner: TPanel
         Left = 0
-        Height = 45
-        Top = 696
+        Height = 47
+        Top = 720
         Width = 399
         Align = alTop
         AutoSize = True
@@ -777,11 +961,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 13
-        object lblLicenseOwner: TLabel
+        object lblLicenseOwner: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -790,12 +974,28 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'License owner:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eLicenseOwner: TEdit
+        object eLicenseOwner: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -804,8 +1004,8 @@ object edtVideoInfo: TedtVideoInfo
       end
       object pLicenseNotes: TPanel
         Left = 0
-        Height = 45
-        Top = 741
+        Height = 47
+        Top = 767
         Width = 399
         Align = alTop
         AutoSize = True
@@ -817,11 +1017,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 14
-        object lblLicenseNotes: TLabel
+        object lblLicenseNotes: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -830,12 +1030,28 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'License notes:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eLicenseNotes: TEdit
+        object eLicenseNotes: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -844,8 +1060,8 @@ object edtVideoInfo: TedtVideoInfo
       end
       object pLicenseUri: TPanel
         Left = 0
-        Height = 45
-        Top = 786
+        Height = 47
+        Top = 814
         Width = 399
         Align = alTop
         AutoSize = True
@@ -857,11 +1073,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 15
-        object lblLicenseUri: TLabel
+        object lblLicenseUri: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -870,12 +1086,28 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'License URL:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eLicenseUri: TEdit
+        object eLicenseUri: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -884,8 +1116,8 @@ object edtVideoInfo: TedtVideoInfo
       end
       object pCoordinatesPrecision: TPanel
         Left = 0
-        Height = 45
-        Top = 342
+        Height = 47
+        Top = 352
         Width = 399
         Align = alTop
         AutoSize = True
@@ -897,11 +1129,11 @@ object edtVideoInfo: TedtVideoInfo
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 399
         ParentBackground = False
         TabOrder = 6
-        object lblCoordinatesPrecision: TLabel
+        object lblCoordinatesPrecision: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -910,17 +1142,40 @@ object edtVideoInfo: TedtVideoInfo
           Caption = 'Coordinates precision:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbCoordinatePrecision: TComboBox
+        object cbCoordinatePrecision: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 367
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
+          Button.Left = 341
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
       end
     end
@@ -939,20 +1194,6 @@ object edtVideoInfo: TedtVideoInfo
     ClientHeight = 37
     ClientWidth = 416
     TabOrder = 0
-    object txtOriginalFilename: TLabel
-      AnchorSideLeft.Control = pHeader
-      AnchorSideTop.Control = pHeader
-      AnchorSideRight.Control = icoFileError
-      Left = 16
-      Height = 21
-      Top = 8
-      Width = 356
-      Anchors = [akTop, akLeft, akRight]
-      Caption = 'OriginalFilename.mov'
-      Font.Height = -16
-      ParentFont = False
-      WordWrap = True
-    end
     object icoFileError: TImage
       AnchorSideTop.Control = pHeader
       AnchorSideTop.Side = asrCenter
@@ -971,8 +1212,116 @@ object edtVideoInfo: TedtVideoInfo
       ShowHint = True
       Visible = False
     end
+    object txtOriginalFilename: TModernLabel
+      AnchorSideLeft.Control = pHeader
+      AnchorSideTop.Control = pHeader
+      AnchorSideRight.Control = icoFileError
+      Left = 16
+      Height = 21
+      Top = 8
+      Width = 356
+      Anchors = [akTop, akLeft, akRight]
+      Caption = 'OriginalFilename.mov'
+      Font.Height = -16
+      ParentFont = False
+      WordWrap = True
+      ThemeManager = DMM.ModernThemes
+    end
   end
-  object pmNew: TPopupMenu
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 622
+    Width = 416
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 2
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 300
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Cancel'
+      Constraints.MinWidth = 100
+      ModalResult = 2
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object sbSave: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbCancel
+      Left = 192
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Save'
+      Constraints.MinWidth = 100
+      Enabled = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveClick
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object btnHelp: TModernBitButton
+      AnchorSideLeft.Control = pBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 36
+      AutoSize = True
+      ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnHelpClick
+    end
+    object btnNew: TModernBitButton
+      AnchorSideLeft.Control = btnHelp
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pBottom
+      Left = 68
+      Height = 26
+      Top = 8
+      Width = 80
+      AutoSize = True
+      BorderSpacing.Left = 16
+      Caption = 'New'
+      DropDownMenu = pmNew
+      ImageIndex = 8
+      Images = DMM.iEdits
+      TabOrder = 3
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnNewClick
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+  end
+  object pmNew: TModernPopupMenu
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
     Left = 155
     Top = 525
     object pmnNewPerson: TMenuItem

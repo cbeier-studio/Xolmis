@@ -21,15 +21,16 @@ unit udlg_loading;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, BCFluentProgressRing;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ModernProgressRing, ModernLabel,
+  BCFluentProgressRing;
 
 type
 
   { TdlgLoading }
 
   TdlgLoading = class(TForm)
-    ringProgress: TBCFluentProgressRing;
-    lblLoading: TLabel;
+    lblLoading: TModernLabel;
+    ringProgress: TModernProgressRing;
     procedure FormShow(Sender: TObject);
     procedure BackupProgress(Sender: TObject; Remaining, PageCount: integer);
     procedure ZipperProgress(Sender: TObject; const Pct: Double);
@@ -72,42 +73,41 @@ end;
 
 function TdlgLoading.GetMax: Integer;
 begin
-  Result := ringProgress.MaxValue;
+  Result := ringProgress.Max;
 end;
 
 function TdlgLoading.GetMin: Integer;
 begin
-  Result := ringProgress.MinValue;
+  Result := ringProgress.Min;
 end;
 
 function TdlgLoading.GetProgress: Integer;
 begin
-  Result := ringProgress.Value;
+  Result := ringProgress.Position;
 end;
 
 procedure TdlgLoading.SetMax(aValue: Integer);
 begin
-  ringProgress.MaxValue := aValue;
+  ringProgress.Max := aValue;
 end;
 
 procedure TdlgLoading.SetMin(aValue: Integer);
 begin
-  ringProgress.MinValue := aValue;
+  ringProgress.Min := aValue;
 end;
 
 procedure TdlgLoading.SetProgress(aValue: Integer);
 begin
-  ringProgress.Value := aValue;
+  ringProgress.Position := aValue;
 end;
 
 procedure TdlgLoading.ApplyDarkMode;
 begin
-  ringProgress.LineColor := ActiveTheme.Interactive.WindowTitle;
 end;
 
 procedure TdlgLoading.BackupProgress(Sender: TObject; Remaining, PageCount: integer);
 begin
-  ringProgress.Value := 100 * (Remaining - PageCount) div PageCount;
+  ringProgress.Position := 100 * (Remaining - PageCount) div PageCount;
   Application.ProcessMessages;
 end;
 
@@ -121,14 +121,14 @@ begin
   else
   begin
     ringProgress.Indeterminate := False;
-    ringProgress.Value := aPercent;
+    ringProgress.Position := aPercent;
   end;
   Application.ProcessMessages;
 end;
 
 procedure TdlgLoading.ZipperProgress(Sender: TObject; const Pct: Double);
 begin
-  ringProgress.Value := Round(Pct);
+  ringProgress.Position := Round(Pct);
   Application.ProcessMessages;
 end;
 

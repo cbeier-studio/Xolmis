@@ -21,47 +21,46 @@ unit uedt_project;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, DateUtils, LResources, Forms, Controls,
-  Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, atshapelinebgra,
-  models_projects;
+  Classes, EditBtn, SysUtils, DB, DateUtils, LResources, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
+  Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernComboBox, ModernDateEdit, ModernMemo,
+  atshapelinebgra, models_projects;
 
 type
 
   { TedtProject }
 
   TedtProject = class(TForm)
-    btnHelp: TSpeedButton;
-    cbStatus: TComboBox;
-    eProtocolNumber: TEdit;
-    eTitle: TEdit;
-    eShortTitle: TEdit;
-    eWebsite: TEdit;
-    eEmail: TEdit;
-    eContactName: TEdit;
-    eStartDate: TEditButton;
-    eEndDate: TEditButton;
-    lblRisks: TLabel;
-    lblMainGoal: TLabel;
-    lblStatus: TLabel;
-    lblStartDate: TLabel;
-    lblEndDate: TLabel;
-    lblShortTitle: TLabel;
-    lblContactName: TLabel;
-    lblProtocolNumber: TLabel;
-    lblWebsite: TLabel;
-    lblEmail: TLabel;
-    lblNotes: TLabel;
-    lblAbstract: TLabel;
-    lblTitle: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mAbstract: TMemo;
-    mRisks: TMemo;
-    mMainGoal: TMemo;
-    mNotes: TMemo;
+    btnHelp: TModernBitButton;
+    cbStatus: TModernComboBox;
+    eContactName: TModernEdit;
+    eEmail: TModernEdit;
+    eEndDate: TModernDateEdit;
+    eProtocolNumber: TModernEdit;
+    eShortTitle: TModernEdit;
+    eStartDate: TModernDateEdit;
+    eTitle: TModernEdit;
+    eWebsite: TModernEdit;
+    lblAbstract: TModernLabel;
+    lblContactName: TModernLabel;
+    lblEmail: TModernLabel;
+    lblEndDate: TModernLabel;
+    lblMainGoal: TModernLabel;
+    lblNotes: TModernLabel;
+    lblProtocolNumber: TModernLabel;
+    lblRisks: TModernLabel;
+    lblShortTitle: TModernLabel;
+    lblStartDate: TModernLabel;
+    lblStatus: TModernLabel;
+    lblTitle: TModernLabel;
+    lblWebsite: TModernLabel;
+    mAbstract: TModernMemo;
+    mMainGoal: TModernMemo;
+    mNotes: TModernMemo;
+    mRisks: TModernMemo;
+    pBottom: TModernPanel;
     pMainGoal: TPanel;
     pRisks: TPanel;
     pStartEndDate: TPanel;
-    pBottom: TPanel;
     pClient: TPanel;
     pNotes: TPanel;
     pAbstract: TPanel;
@@ -71,12 +70,10 @@ type
     pContactName: TPanel;
     pWebsite: TPanel;
     pEmail: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
-    procedure eEndDateButtonClick(Sender: TObject);
-    procedure eStartDateButtonClick(Sender: TObject);
     procedure eTitleChange(Sender: TObject);
     procedure eTitleKeyPress(Sender: TObject; var Key: char);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -140,20 +137,6 @@ begin
   else
   if R.Top < 0 then
     SBox.VertScrollBar.Position := SBox.VertScrollBar.Position + R.Top - 8 - lblContactName.Height;
-end;
-
-procedure TedtProject.eEndDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eEndDate.Text, eEndDate, Dt);
-end;
-
-procedure TedtProject.eStartDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eStartDate.Text, eStartDate, Dt);
 end;
 
 procedure TedtProject.eTitleChange(Sender: TObject);

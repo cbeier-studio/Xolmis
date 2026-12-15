@@ -21,29 +21,29 @@ unit uedt_botanictaxon;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs,
-  StdCtrls, ExtCtrls, Buttons, atshapelinebgra, models_botany;
+  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons,
+  ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernEdit, ModernComboBox, atshapelinebgra,
+  models_botany;
 
 type
 
   { TedtBotanicTaxon }
 
   TedtBotanicTaxon = class(TForm)
-    btnHelp: TSpeedButton;
-    cbRank: TComboBox;
-    eAuthorship: TEdit;
-    eVernacularName: TEdit;
-    eName: TEditButton;
-    eParentTaxon: TEditButton;
-    eValidName: TEditButton;
-    lblAuthorship: TLabel;
-    lblVernacularName: TLabel;
-    lblValidName: TLabel;
-    lblRank: TLabel;
-    lblName: TLabel;
-    lblParentTaxon: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    cbRank: TModernComboBox;
+    eAuthorship: TModernEdit;
+    eName: TModernEditButton;
+    eParentTaxon: TModernEditButton;
+    eValidName: TModernEditButton;
+    eVernacularName: TModernEdit;
+    lblAuthorship: TModernLabel;
+    lblName: TModernLabel;
+    lblParentTaxon: TModernLabel;
+    lblRank: TModernLabel;
+    lblValidName: TModernLabel;
+    lblVernacularName: TModernLabel;
+    pBottom: TModernPanel;
     pClient: TPanel;
     pVernacularName: TPanel;
     pValidName: TPanel;
@@ -51,9 +51,9 @@ type
     pName: TPanel;
     pAuthorship: TPanel;
     pParentTaxon: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure eAuthorshipKeyPress(Sender: TObject; var Key: char);
     procedure eNameButtonClick(Sender: TObject);

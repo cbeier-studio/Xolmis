@@ -21,20 +21,19 @@ unit ulst_multichips;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, chipspanel,
-  atshapelinebgra, fpjson, jsonparser, utils_dialogs;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, chipspanel, ModernPanel,
+  ModernBitButton, ModernLabel, atshapelinebgra, fpjson, jsonparser, utils_dialogs;
 
 type
 
   { TlstMultiChips }
 
   TlstMultiChips = class(TForm)
-    lblChips: TLabel;
+    lblChips: TModernLabel;
+    pBottom: TModernPanel;
     pChips: TChipsPanel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
-    sbCancel: TBitBtn;
-    sbOK: TBitBtn;
+    sbCancel: TModernBitButton;
+    sbOK: TModernBitButton;
     procedure FormCreate(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);

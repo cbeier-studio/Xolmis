@@ -21,25 +21,24 @@ unit ulst_moltlimits;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, CheckLst, ExtCtrls, Buttons,
-  atshapelinebgra, BCPanel;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, CheckLst, ExtCtrls, Buttons, ModernPanel, ModernBitButton,
+  ModernCheckList, ModernLabel;
 
 type
 
   { TlstMoltLimits }
 
   TlstMoltLimits = class(TForm)
-    pCode: TBCPanel;
-    cklLimits: TCheckListBox;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
-    sbCancel: TBitBtn;
-    sbOK: TBitBtn;
+    cklLimits: TModernCheckList;
+    lblCode: TModernLabel;
+    pBottom: TModernPanel;
+    pCode: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbOK: TModernBitButton;
     procedure cklLimitsClickCheck(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
-    procedure sbCancelClick(Sender: TObject);
     procedure sbOKClick(Sender: TObject);
   private
     xLimits: String;
@@ -62,18 +61,17 @@ uses utils_locale, utils_global, utils_dialogs, utils_themes, uDarkStyleParams;
 
 procedure TlstMoltLimits.ApplyDarkMode;
 begin
-  pCode.Background.Color := ActiveTheme.Interactive.SelectionBackground;
+
 end;
 
 procedure TlstMoltLimits.cklLimitsClickCheck(Sender: TObject);
 begin
-  GravaStat(Name, 'cklLimits', 'clickcheck');
-  pCode.Caption := LimitsCode;
+  lblCode.Caption := LimitsCode;
 end;
 
 procedure TlstMoltLimits.FormCreate(Sender: TObject);
 begin
-  Limites := '';
+  xLimits := '';
 end;
 
 procedure TlstMoltLimits.FormKeyPress(Sender: TObject; var Key: char);
@@ -81,7 +79,6 @@ begin
   { CANCELAR = Esc }
   if Key = #27 then
   begin
-    GravaStat(Name, '', 'Esc');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Esc');
     {$ENDIF}
@@ -91,7 +88,6 @@ begin
   { APLICAR = Enter }
   if Key = #13 then
   begin
-    GravaStat(Name, '', 'Enter');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Enter/Return');
     {$ENDIF}
@@ -110,9 +106,9 @@ begin
 
   cklLimits.Items.CommaText := rsMoltLimitsList;
 
-  if Length(Limites) > 0 then
+  if Length(xLimits) > 0 then
   begin
-    for i := 1 to Length(Limites) do
+    for i := 1 to Length(xLimits) do
     begin
       C := Limites[i];
       case C of
@@ -132,26 +128,19 @@ begin
         'Y': cklLimits.Checked[13] := True;
       end;
     end;
-    pCode.Caption := Limites;
+    lblCode.Caption := xLimits;
   end;
-end;
-
-procedure TlstMoltLimits.sbCancelClick(Sender: TObject);
-begin
-  GravaStat(Name, 'SBCancel', 'click');
-  ModalResult := mrCancel;
 end;
 
 procedure TlstMoltLimits.sbOKClick(Sender: TObject);
 begin
-  GravaStat(Name, 'SBSave', 'click');
   if LimitsCode = '' then
   begin
     MsgDlg('', rsListCheckedNone, mtError);
     Exit;
   end;
 
-  Limites := LimitsCode;
+  xLimits := LimitsCode;
 
   ModalResult := mrOK;
 end;

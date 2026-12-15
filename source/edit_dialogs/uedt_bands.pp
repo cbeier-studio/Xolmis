@@ -21,51 +21,51 @@ unit uedt_bands;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Types, DB, Forms, Controls, Graphics, Dialogs,
-  ExtCtrls, StdCtrls, Buttons, Menus, Character,
-  atshapelinebgra, models_bands;
+  Classes, EditBtn, SysUtils, Types, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Menus,
+  ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernEdit, ModernEditButton, ModernMemo,
+  Character, atshapelinebgra, models_bands;
 
 type
 
   { TedtBands }
 
   TedtBands = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbBandSource: TComboBox;
-    cbBandSize: TComboBox;
-    cbBandType: TComboBox;
-    cbBandColor: TComboBox;
-    cbBandStatus: TComboBox;
-    eBandNumber: TEdit;
-    eRequester: TEditButton;
-    ePrefix: TEdit;
-    eSuffix: TEdit;
-    eProject: TEditButton;
-    eCarrier: TEditButton;
-    eSupplier: TEditButton;
-    lblBandColor: TLabel;
-    lblBandNumber: TLabel;
-    lblBandPrefix: TLabel;
-    lblBandSize: TLabel;
-    lblBandSource: TLabel;
-    lblBandSource1: TLabel;
-    lblBandStatus: TLabel;
-    lblBandSuffix: TLabel;
-    lblBandType: TLabel;
-    lblCarrier: TLabel;
-    lblRequester: TLabel;
-    lblNotes: TLabel;
-    lblPlaceholder1: TLabel;
-    lblProject: TLabel;
-    lblSupplier: TLabel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbBandColor: TModernComboBox;
+    cbBandSize: TModernComboBox;
+    cbBandSource: TModernComboBox;
+    cbBandStatus: TModernComboBox;
+    cbBandType: TModernComboBox;
+    eBandNumber: TModernEdit;
+    eCarrier: TModernEditButton;
+    ePrefix: TModernEdit;
+    eProject: TModernEditButton;
+    eRequester: TModernEditButton;
+    eSuffix: TModernEdit;
+    eSupplier: TModernEditButton;
+    lblBandColor: TModernLabel;
+    lblBandNumber: TModernLabel;
+    lblBandPrefix: TModernLabel;
+    lblBandSize: TModernLabel;
+    lblBandSource: TModernLabel;
+    lblBandSource1: TModernLabel;
+    lblBandStatus: TModernLabel;
+    lblBandSuffix: TModernLabel;
+    lblBandType: TModernLabel;
+    lblCarrier: TModernLabel;
+    lblNotes: TModernLabel;
+    lblPlaceholder1: TModernLabel;
+    lblProject: TModernLabel;
+    lblRequester: TModernLabel;
+    lblSupplier: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
+    pCarrier: TPanel;
+    pmNew: TModernPopupMenu;
     pmnNewInstitution: TMenuItem;
     pmnNewPerson: TMenuItem;
     pmnNewProject: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
-    pCarrier: TPanel;
-    pmNew: TPopupMenu;
     pRequester: TPanel;
     pClient: TPanel;
     pNotes: TPanel;
@@ -76,10 +76,9 @@ type
     pStatus: TPanel;
     pSupplier: TPanel;
     pTypeColor: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
-    lineBottom: TShapeLineBGRA;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure cbBandColorDrawItem(Control: TWinControl; Index: Integer; ARect: TRect; State: TOwnerDrawState);
@@ -149,8 +148,8 @@ end;
 
 procedure TedtBands.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtBands.cbBandColorDrawItem(Control: TWinControl; Index: Integer; ARect: TRect; State: TOwnerDrawState);

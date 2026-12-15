@@ -100,11 +100,11 @@ begin
     // Individual
     AddLookupFilter(SearchConfig, [COL_INDIVIDUAL_ID], [rscIndividual], IndividualIdFilter);
     // Is in eBird
-    AddBooleanFilter(SearchConfig, COL_EBIRD_AVAILABLE, rscIsInEBird, rbRecordInEbirdYes.Checked, rbRecordInEbirdNo.Checked);
+    AddBooleanFilter(SearchConfig, COL_EBIRD_AVAILABLE, rscIsInEBird, bgRecordInEbirdFilter.ItemIndex);
     // Out of sample
-    AddBooleanFilter(SearchConfig, COL_OUT_OF_SAMPLE, rscOutOfSample, rbOutOfSampleYes.Checked, rbOutOfSampleNo.Checked);
+    AddBooleanFilter(SearchConfig, COL_OUT_OF_SAMPLE, rscOutOfSample, bgOutOfSampleFilter.ItemIndex);
     // Is doubtful
-    AddBooleanFilter(SearchConfig, COL_IS_DOUBTFUL, rscIsDoubtful, rbIsDoubtfulYes.Checked, rbIsDoubtfulNo.Checked);
+    AddBooleanFilter(SearchConfig, COL_IS_DOUBTFUL, rscIsDoubtful, bgIsDoubtfulFilter.ItemIndex);
     // Detection modes
     SLDetection := TStringList.Create;
     SLEvidences := TStringList.Create;
@@ -161,9 +161,9 @@ begin
     eIndividualFilter.Clear;
     IndividualIdFilter := 0;
 
-    rbRecordInEbirdAll.Checked := True;
-    rbOutOfSampleAll.Checked := True;
-    rbIsDoubtfulAll.Checked := True;
+    bgRecordInEbirdFilter.ItemIndex := 0;
+    bgOutOfSampleFilter.ItemIndex := 0;
+    bgIsDoubtfulFilter.ItemIndex := 0;
 
     pDetectionChips.ClearSelection;
     pEvidenceChips.ClearSelection;

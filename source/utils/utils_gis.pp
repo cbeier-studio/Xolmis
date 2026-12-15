@@ -23,7 +23,7 @@ interface
 
 uses
   { System }
-  Classes, Types, SysUtils, Math, LazUTF8, StrUtils, RegExpr, XMLRead, XMLWrite, DOM, Zipper, fgl,
+  Classes, Types, SysUtils, Math, LazUTF8, StrUtils, RegExpr, XMLRead, XMLWrite, DOM, Zipper, fgl, ModernEditButton,
   fpjson, jsonparser, jsonscanner, CSVDocument, DateUtils, TypInfo,
   { VCL }
   Forms, Controls, ExtCtrls, laz.VirtualTrees, mvMapViewer, EditBtn,
@@ -288,6 +288,8 @@ var
   function GeoAssistDlg(aControl: TControl; aDataSet: TDataSet; LongitudeField, LatitudeField: String)
     : Boolean; overload;
   function GeoAssistDlg(aControl: TControl; LongitudeEdit, LatitudeEdit: TCustomEditButton)
+    : Boolean; overload;
+  function GeoAssistDlg(aControl: TControl; LongitudeEdit, LatitudeEdit: TModernEditButton)
     : Boolean; overload;
 
   { Gazetteer Autofill }
@@ -1250,6 +1252,37 @@ begin
 end;
 
 function GeoAssistDlg(aControl: TControl; LongitudeEdit, LatitudeEdit: TCustomEditButton): Boolean;
+begin
+  Result := False;
+  LogEvent(leaOpen, 'GeoAssist');
+
+  dlgGeoAssist := TdlgGeoAssist.Create(nil);
+  with dlgGeoAssist do
+  try
+    PointStr := EmptyStr;
+    DecimalPoint.FromString(LongitudeEdit.Text + '; ' + LatitudeEdit.Text);
+    //if Assigned(aControl) then
+    //begin
+      //PControl := aControl.ClientToScreen(Point(aControl.Left, aControl.Top));
+    //  PControl := aControl.ClientOrigin;
+    //  SetDialogPosition(PControl.X, PControl.Y, aControl.Width, aControl.Height);
+    //end
+    //else
+    //  Position := poScreenCenter;
+    //SetDialogPosition(PControl.X, PControl.Y, aControl.Width, aControl.Height);
+    if ShowModal = mrOK then
+    begin
+      LongitudeEdit.Text := FormatFloat(MASK_LONGITUDE_ZERO_BLANK, DecimalPoint.X);
+      LatitudeEdit.Text := FormatFloat(MASK_LATITUDE_ZERO_BLANK, DecimalPoint.Y);
+      Result := True;
+    end;
+  finally
+    FreeAndNil(dlgGeoAssist);
+    LogEvent(leaClose, 'GeoAssist');
+  end;
+end;
+
+function GeoAssistDlg(aControl: TControl; LongitudeEdit, LatitudeEdit: TModernEditButton): Boolean;
 begin
   Result := False;
   LogEvent(leaOpen, 'GeoAssist');

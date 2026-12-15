@@ -15,40 +15,10 @@ object dlgBigTip: TdlgBigTip
   Constraints.MinWidth = 430
   PopupMode = pmAuto
   Position = poScreenCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnShow = FormShow
-  object lblTitle: TLabel
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = Owner
-    Left = 16
-    Height = 28
-    Top = 16
-    Width = 59
-    Caption = 'lblTitle'
-    Font.Color = 13066075
-    Font.Height = -20
-    ParentFont = False
-  end
-  object btnClose: TButton
-    AnchorSideTop.Control = lblText
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 339
-    Height = 25
-    Top = 203
-    Width = 75
-    Anchors = [akTop, akRight]
-    AutoSize = True
-    Caption = 'Continue'
-    Default = True
-    ModalResult = 1
-    TabOrder = 0
-    OnClick = btnCloseClick
-  end
   object imgTip: TImage
     AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = lblTitle
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
@@ -61,7 +31,21 @@ object dlgBigTip: TdlgBigTip
     Images = iTip
     Proportional = True
   end
-  object lblText: TLabel
+  object lblTitle: TModernLabel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    Left = 16
+    Height = 28
+    Top = 16
+    Width = 59
+    Caption = 'lblTitle'
+    Font.Color = 13066075
+    Font.Height = -20
+    ParentFont = False
+    Tone = mltCustom
+    ThemeManager = DMM.ModernThemes
+  end
+  object lblText: TModernLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = imgTip
     AnchorSideTop.Side = asrBottom
@@ -74,6 +58,25 @@ object dlgBigTip: TdlgBigTip
     Anchors = [akTop, akLeft, akRight]
     Caption = 'lblText'
     WordWrap = True
+    ThemeManager = DMM.ModernThemes
+  end
+  object btnClose: TModernBitButton
+    AnchorSideTop.Control = lblText
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 345
+    Height = 26
+    Top = 203
+    Width = 69
+    Anchors = [akTop, akRight]
+    AutoSize = True
+    Caption = 'Continue'
+    Default = True
+    ModalResult = 1
+    TabOrder = 0
+    ThemeManager = DMM.ModernThemes
+    OnClick = btnCloseClick
   end
   object iTip: TImageList
     Height = 96

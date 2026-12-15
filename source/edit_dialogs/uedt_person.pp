@@ -21,91 +21,90 @@ unit uedt_person;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, DateUtils,
-  StdCtrls, ExtCtrls, DBCtrls, Menus, Buttons, atshapelinebgra,
-  BCPanel, models_people;
+  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, DateUtils, StdCtrls, ExtCtrls, Clipbrd,
+  Menus, Buttons, ExtDlgs, ModernPopupMenu, ModernPanel, ModernBitButton, ModernButton, ModernAvatar, ModernLabel,
+  ModernEdit, ModernComboBox, ModernDateEdit, ModernMaskEdit, ModernMemo, ModernEditButton, models_people;
 
 type
 
   { TedtPerson }
 
   TedtPerson = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbTreatment: TComboBox;
-    cbGender: TComboBox;
-    eDepartment: TEdit;
-    eAddress1: TEdit;
-    eBirthDate: TEditButton;
-    eDeathDate: TEditButton;
-    eRG: TEdit;
-    eCPF: TEdit;
-    eEmail: TEdit;
-    ePhone1: TEdit;
-    ePhone2: TEdit;
-    eFullname: TEdit;
-    eCitation: TEdit;
-    eAbbreviation: TEdit;
-    eZipCode: TEdit;
-    eMunicipality: TEditButton;
-    eState: TEditButton;
-    eCountry: TEditButton;
-    eInstitution: TEditButton;
-    eJobRole: TEdit;
-    eNeighborhood: TEdit;
-    eAddress2: TEdit;
-    eLattes: TEdit;
-    eOrcid: TEdit;
-    eTwitter: TEdit;
-    eInstagram: TEdit;
-    eWebsite: TEdit;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbGender: TModernComboBox;
+    cbTreatment: TModernComboBox;
+    eAbbreviation: TModernEdit;
+    eAddress1: TModernEdit;
+    eAddress2: TModernEdit;
+    eBirthDate: TModernDateEdit;
+    eCitation: TModernEdit;
+    eCountry: TModernEditButton;
+    eCPF: TModernMaskEdit;
+    eDeathDate: TModernDateEdit;
+    eDepartment: TModernEdit;
+    eEmail: TModernEdit;
+    eFullname: TModernEdit;
+    eInstagram: TModernEdit;
+    eInstitution: TModernEditButton;
+    eJobRole: TModernEdit;
+    eLattes: TModernEdit;
+    eMunicipality: TModernEditButton;
+    eNeighborhood: TModernEdit;
+    eOrcid: TModernEdit;
+    ePhone1: TModernMaskEdit;
+    ePhone2: TModernMaskEdit;
+    eRG: TModernEdit;
+    eState: TModernEditButton;
+    eTwitter: TModernEdit;
+    eWebsite: TModernEdit;
+    eZipCode: TModernMaskEdit;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    imgProfile: TImage;
-    lblAbbreviation1: TLabel;
-    lblCPF: TLabel;
-    lblDeathDate: TLabel;
-    lblGender: TLabel;
-    lblInstagram: TLabel;
-    lblOrcid: TLabel;
-    lblPhone2: TLabel;
-    lblZipCode1: TLabel;
-    pmnNewInstitution: TMenuItem;
-    pmnNewToponym: TMenuItem;
-    mNotes: TMemo;
-    pImageToolbar: TBCPanel;
-    lblTreatment: TLabel;
-    lblLattes: TLabel;
-    lblTwitter: TLabel;
-    lblAbbreviation: TLabel;
-    lblZipCode: TLabel;
-    lblBirthDate: TLabel;
-    lblRG: TLabel;
-    lblPhone1: TLabel;
-    lblNotes: TLabel;
-    lblAddress2: TLabel;
-    lblAddress1: TLabel;
-    lblNeighborhood: TLabel;
-    lblDepartment: TLabel;
-    lblJobRole: TLabel;
-    lblWebsite: TLabel;
-    lblFullname: TLabel;
-    lblCitation: TLabel;
-    lblEmail: TLabel;
-    lblMunicipality: TLabel;
-    lblState: TLabel;
-    lblCountry: TLabel;
-    lblInstitution: TLabel;
-    lineBottom: TShapeLineBGRA;
+    imgProfile: TModernAvatar;
+    lblAbbreviation: TModernLabel;
+    lblAbbreviation1: TModernLabel;
+    lblAddress1: TModernLabel;
+    lblAddress2: TModernLabel;
+    lblBirthDate: TModernLabel;
+    lblCitation: TModernLabel;
+    lblCountry: TModernLabel;
+    lblCPF: TModernLabel;
+    lblDeathDate: TModernLabel;
+    lblDepartment: TModernLabel;
+    lblEmail: TModernLabel;
+    lblFullname: TModernLabel;
+    lblGender: TModernLabel;
+    lblInstagram: TModernLabel;
+    lblInstitution: TModernLabel;
+    lblJobRole: TModernLabel;
+    lblLattes: TModernLabel;
+    lblMunicipality: TModernLabel;
+    lblNeighborhood: TModernLabel;
+    lblNotes: TModernLabel;
+    lblOrcid: TModernLabel;
+    lblPhone1: TModernLabel;
+    lblPhone2: TModernLabel;
+    lblRG: TModernLabel;
+    lblState: TModernLabel;
+    lblTreatment: TModernLabel;
+    lblTwitter: TModernLabel;
+    lblWebsite: TModernLabel;
+    lblZipCode: TModernLabel;
+    lblZipCode1: TModernLabel;
     mmAddImageFromFile: TMenuItem;
-    mmSaveImageAs: TMenuItem;
     mmCopyImage: TMenuItem;
     mmPasteImage: TMenuItem;
     mmRemoveImage: TMenuItem;
-    pmImage: TPopupMenu;
-    pmNew: TPopupMenu;
+    mmSaveImageAs: TMenuItem;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
+    pImageToolbar: TModernPanel;
+    pmImage: TModernPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewInstitution: TMenuItem;
+    pmnNewToponym: TMenuItem;
     pTreatment: TPanel;
-    pBottom: TPanel;
     pContent: TPanel;
     pNotes: TPanel;
     pAddress2: TPanel;
@@ -129,19 +128,19 @@ type
     pState: TPanel;
     pCountry: TPanel;
     pInstitution: TPanel;
-    sbCancel: TButton;
+    SavePicDlg: TSavePictureDialog;
+    sbAddImage: TModernButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbRemoveImage: TModernButton;
+    sbSave: TModernBitButton;
     Separator1: TMenuItem;
     Separator2: TMenuItem;
-    sbAddImage: TSpeedButton;
-    sbRemoveImage: TSpeedButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
-    procedure eBirthDateButtonClick(Sender: TObject);
+    procedure eAbbreviationEditingDone(Sender: TObject);
     procedure eCountryButtonClick(Sender: TObject);
     procedure eCountryKeyPress(Sender: TObject; var Key: char);
-    procedure eDeathDateButtonClick(Sender: TObject);
     procedure eFullnameChange(Sender: TObject);
     procedure eFullnameEditingDone(Sender: TObject);
     procedure eFullnameKeyPress(Sender: TObject; var Key: char);
@@ -156,6 +155,8 @@ type
     procedure FormShow(Sender: TObject);
     procedure mmCopyImageClick(Sender: TObject);
     procedure mmPasteImageClick(Sender: TObject);
+    procedure mmSaveImageAsClick(Sender: TObject);
+    procedure pmImagePopup(Sender: TObject);
     procedure pmnNewInstitutionClick(Sender: TObject);
     procedure pmnNewToponymClick(Sender: TObject);
     procedure sbAddImageClick(Sender: TObject);
@@ -196,9 +197,9 @@ uses
 
 procedure TedtPerson.ApplyDarkMode;
 begin
-  pImageToolbar.Background.Color := clCardBGDefaultDark;
   sbAddImage.Images := iButtonsDark;
   sbRemoveImage.Images := iButtonsDark;
+  pmImage.Images := iButtonsDark;
 
   eBirthDate.Images := DMM.iEditsDark;
   eDeathDate.Images := DMM.iEditsDark;
@@ -217,8 +218,8 @@ end;
 
 procedure TedtPerson.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtPerson.ControlEnter(Sender: TObject);
@@ -242,11 +243,10 @@ begin
     SBox.VertScrollBar.Position := SBox.VertScrollBar.Position + R.Top - 8 - lblMunicipality.Height;
 end;
 
-procedure TedtPerson.eBirthDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
+procedure TedtPerson.eAbbreviationEditingDone(Sender: TObject);
 begin
-  CalendarDlg(eBirthDate.Text, eBirthDate, Dt);
+  if Trim(eAbbreviation.Text) <> EmptyStr then
+    imgProfile.Initials := eAbbreviation.Text;
 end;
 
 procedure TedtPerson.eCountryButtonClick(Sender: TObject);
@@ -280,13 +280,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtPerson.eDeathDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDeathDate.Text, eDeathDate, Dt);
 end;
 
 procedure TedtPerson.eFullnameChange(Sender: TObject);
@@ -454,7 +447,6 @@ begin
   if FIsNew then
   begin
     Caption := Format(rsTitleNew, [AnsiLowerCase(rsCaptionPerson)]);
-    pProfileImage.Visible := False;
   end
   else
   begin
@@ -463,8 +455,7 @@ begin
     sbSave.Enabled := IsRequiredFilled;
   end;
 
-  // Temporarily disabled
-  pProfileImage.Visible := False;
+  pProfileImage.Visible := True;
 end;
 
 procedure TedtPerson.GetCitationAbbrev;
@@ -476,13 +467,38 @@ begin
     eCitation.Text := GenerateCitation(Trim(eFullname.Text), True);
   if Trim(eAbbreviation.Text) = EmptyStr then
     eAbbreviation.Text := GenerateAbbreviation(Trim(eFullname.Text));
+
+  if Trim(eAbbreviation.Text) <> EmptyStr then
+    imgProfile.Initials := eAbbreviation.Text;
 end;
 
 procedure TedtPerson.GetRecord;
+var
+  ImageStream: TMemoryStream;
 begin
   eFullname.Text := FPerson.FullName;
   eCitation.Text := FPerson.Citation;
   eAbbreviation.Text := FPerson.Abbreviation;
+  imgProfile.Initials := FPerson.Abbreviation;
+  if FPerson.ProfileImage <> '' then
+  begin
+    ImageStream := TMemoryStream.Create;
+    try
+      try
+        ImageStream.WriteBuffer(FPerson.ProfileImage[1], Length(FPerson.ProfileImage));
+        ImageStream.Position := 0;
+        imgProfile.Picture.LoadFromStream(ImageStream);
+      except
+        on E: Exception do
+        begin
+          LogError(Format('Loading profile picture failed (%s): %s', [E.ClassName, E.Message]));
+          MsgDlg(rsTitleProfilePicture, rsErrorLoadingImageThumbnail, mtError);
+        end;
+      end;
+    finally
+      FreeAndNil(ImageStream);
+    end;
+  end;
   cbTreatment.ItemIndex := cbTreatment.Items.IndexOf(FPerson.TitleTreatment);
   cbGender.ItemIndex := cbGender.Items.IndexOf(FPerson.Gender);
   if not DateIsNull(FPerson.BirthDate) then
@@ -591,13 +607,65 @@ begin
 end;
 
 procedure TedtPerson.mmCopyImageClick(Sender: TObject);
+var
+  Bitmap: TBitmap;
 begin
-  //imgProfile.CopyToClipboard;
+  if Assigned(imgProfile.Picture.Graphic) and not imgProfile.Picture.Graphic.Empty then
+  begin
+    Bitmap := TBitmap.Create;
+    try
+      Bitmap.Assign(imgProfile.Picture.Graphic);
+      Clipboard.Assign(Bitmap);
+    finally
+      FreeAndNil(Bitmap);
+    end;
+  end;
 end;
 
 procedure TedtPerson.mmPasteImageClick(Sender: TObject);
+var
+  Picture: TPicture;
 begin
-  //imgProfile.PasteFromClipboard;
+  if Clipboard.HasPictureFormat then
+  begin
+    try
+      Picture := TPicture.Create;
+      try
+        Picture.Assign(Clipboard);
+        imgProfile.Picture.Assign(Picture);
+        FPictureChanged := True;
+      finally
+        FreeAndNil(Picture);
+      end;
+    except
+      on E: Exception do
+      begin
+        LogError(Format('Pasting profile picture failed (%s): %s', [E.ClassName, E.Message]));
+        MsgDlg(rsTitleProfilePicture, E.Message, mtError);
+      end;
+    end;
+  end;
+end;
+
+procedure TedtPerson.mmSaveImageAsClick(Sender: TObject);
+begin
+  if SavePicDlg.Execute then
+  begin
+    try
+      imgProfile.Picture.SaveToFile(SavePicDlg.FileName);
+    except
+      on E: Exception do
+      begin
+        LogError(Format('Exporting profile picture failed (%s): %s', [E.ClassName, E.Message]));
+        MsgDlg(rsTitleProfilePicture, Format(rsErrorExporting, [E.Message]), mtError);
+      end;
+    end;
+  end;
+end;
+
+procedure TedtPerson.pmImagePopup(Sender: TObject);
+begin
+  mmPasteImage.Enabled := Clipboard.HasPictureFormat;
 end;
 
 procedure TedtPerson.pmnNewInstitutionClick(Sender: TObject);
@@ -611,12 +679,29 @@ begin
 end;
 
 procedure TedtPerson.sbAddImageClick(Sender: TObject);
+var
+  Picture: TPicture;
 begin
   if DMM.OpenImgs.Execute then
   begin
-    //dsLink.DataSet.Edit;
-    imgProfile.Picture.LoadFromFile(DMM.OpenImgs.FileName);
-    FPictureChanged := True;
+    try
+      if not FileExists(DMM.OpenImgs.FileName) then
+        raise EFileNotFoundException.CreateFmt(rsErrorFileNotFound, [DMM.OpenImgs.FileName]);
+      Picture := TPicture.Create;
+      try
+        Picture.LoadFromFile(DMM.OpenImgs.FileName);
+        imgProfile.Picture.Assign(Picture);
+        FPictureChanged := True;
+      finally
+        FreeAndNil(Picture);
+      end;
+    except
+      on E: Exception do
+      begin
+        LogError(Format('Loading profile picture failed (%s): %s', [E.ClassName, E.Message]));
+        MsgDlg(rsTitleProfilePicture, E.Message, mtError);
+      end;
+    end;
   end;
 end;
 
@@ -624,22 +709,44 @@ procedure TedtPerson.sbRemoveImageClick(Sender: TObject);
 begin
   if MessageDlg(rsTitleProfilePicture, rsDeleteProfilePicture, mtConfirmation, mbYesNo, 0) = mrYes then
   begin
-    //dsLink.DataSet.Edit;
     imgProfile.Picture.Clear;
     FPictureChanged := True;
   end;
 end;
 
 procedure TedtPerson.sbSaveClick(Sender: TObject);
+var
+  ImageStream: TMemoryStream;
+  ImageData: RawByteString;
 begin
   // Validate data
   if not ValidateFields then
     Exit;
 
-  SetRecord;
+  if FPictureChanged then
+  begin
+    ImageStream := TMemoryStream.Create;
+    try
+      try
+        imgProfile.Picture.SaveToStream(ImageStream);
+        SetLength(ImageData, ImageStream.Size);
+        if ImageStream.Size > 0 then
+          Move(ImageStream.Memory^, ImageData[1], ImageStream.Size);
+        FPerson.ProfileImage := ImageData;
+      except
+        on E: Exception do
+        begin
+          LogError(Format('Saving profile picture failed (%s): %s', [E.ClassName, E.Message]));
+          MsgDlg(rsTitleProfilePicture, E.Message, mtError);
+          Exit;
+        end;
+      end;
+    finally
+      FreeAndNil(ImageStream);
+    end;
+  end;
 
-  //if FPictureChanged then
-  //  dsLink.DataSet.Post;
+  SetRecord;
 
   ModalResult := mrOk;
 end;
@@ -657,8 +764,8 @@ begin
   FPerson.Abbreviation   := eAbbreviation.Text;
   FPerson.TitleTreatment := cbTreatment.Text;
   FPerson.Gender         := cbGender.Text;
-  FPerson.BirthDate    := StrToDateDef(eBirthDate.Text, NullDate);
-  FPerson.DeathDate    := StrToDateDef(eDeathDate.Text, NullDate);
+  FPerson.BirthDate      := StrToDateDef(eBirthDate.Text, NullDate);
+  FPerson.DeathDate      := StrToDateDef(eDeathDate.Text, NullDate);
   FPerson.IdDocument1    := eRG.Text;
   FPerson.IdDocument2    := eCPF.Text;
   FPerson.Email          := eEmail.Text;

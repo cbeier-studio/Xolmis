@@ -21,48 +21,48 @@ unit uedt_samplingplot;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  ExtCtrls, Buttons, Menus, Character, atshapelinebgra, models_sampling_plots;
+  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus,
+  ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernEditButton, ModernComboBox, ModernMemo,
+  Character, atshapelinebgra, models_sampling_plots;
 
 type
 
   { TedtSamplingPlot }
 
   TedtSamplingPlot = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbCoordinatePrecision: TComboBox;
-    eName: TEdit;
-    eAbbreviation: TEdit;
-    eLocality: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    lblAcronym: TLabel;
-    lblAcronym1: TLabel;
-    lblCoordinatesPrecision: TLabel;
-    lblLongitude: TLabel;
-    lblLatitude: TLabel;
-    lblNotes: TLabel;
-    lblDescription: TLabel;
-    lblName: TLabel;
-    lblLocality: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mDescription: TMemo;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    eAbbreviation: TModernEdit;
+    eLatitude: TModernEditButton;
+    eLocality: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eName: TModernEdit;
+    lblAcronym: TModernLabel;
+    lblAcronym1: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblDescription: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLocality: TModernLabel;
+    lblLongitude: TModernLabel;
+    lblName: TModernLabel;
+    lblNotes: TModernLabel;
+    mDescription: TModernMemo;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pCoordinatesPrecision: TPanel;
-    pmnNewLocality: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
     pClient: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewLocality: TMenuItem;
     pNotes: TPanel;
     pDescription: TPanel;
     pName: TPanel;
     pAcronym: TPanel;
     pLongitudeLatitude: TPanel;
     pLocality: TPanel;
-    pmNew: TPopupMenu;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eLocalityButtonClick(Sender: TObject);
@@ -123,8 +123,8 @@ end;
 
 procedure TedtSamplingPlot.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtSamplingPlot.eLocalityButtonClick(Sender: TObject);

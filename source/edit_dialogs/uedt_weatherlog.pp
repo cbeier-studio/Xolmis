@@ -21,45 +21,47 @@ unit uedt_weatherlog;
 interface
 
 uses
-  Classes, EditBtn, MaskEdit, Spin, SysUtils, DB, LResources, Forms, Controls, DateUtils, Character,
-  Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, atshapelinebgra,
-  models_sampling;
+  Classes, EditBtn, MaskEdit, Spin, SysUtils, DB, LResources, Forms, Controls, DateUtils, Character, Graphics, Dialogs,
+  ExtCtrls, StdCtrls, Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
+  ModernComboBox, ModernEditButton, ModernNumberBox, ModernMemo, atshapelinebgra, models_sampling;
 
 type
 
   { TedtWeatherLog }
 
   TedtWeatherLog = class(TForm)
-    btnHelp: TSpeedButton;
-    cbSampleMoment: TComboBox;
-    cbPrecipitation: TComboBox;
-    cbWindDirection: TComboBox;
-    eObserver: TEditButton;
-    eSampleTime: TEdit;
-    eSampleDate: TEditButton;
-    eTemperature: TFloatSpinEdit;
-    eWindSpeedKmh: TFloatSpinEdit;
-    eRelativeHumidity: TFloatSpinEdit;
-    eAtmosphericPressure: TFloatSpinEdit;
-    lblCloudCover: TLabel;
-    lblAtmosphericPressure: TLabel;
-    lblRelativeHumidity: TLabel;
-    lblSampleMoment: TLabel;
-    lblObserver: TLabel;
-    lblWindDirection: TLabel;
-    lblWindDirection1: TLabel;
-    lblTemperature: TLabel;
-    lblSampleDate: TLabel;
-    lblWindSpeedBft: TLabel;
-    lblPrecipitation: TLabel;
-    lblSampleTime: TLabel;
-    lblWindSpeedKmh: TLabel;
-    lblRainfall: TLabel;
-    lblNotes: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mNotes: TMemo;
+    btnHelp: TModernBitButton;
+    cbPrecipitation: TModernComboBox;
+    cbSampleMoment: TModernComboBox;
+    cbWindDirection: TModernComboBox;
+    eAtmosphericPressure: TModernNumberBox;
+    eCloudCover: TModernNumberBox;
+    eObserver: TModernEditButton;
+    eRainfall: TModernNumberBox;
+    eRelativeHumidity: TModernNumberBox;
+    eSampleDate: TModernDateEdit;
+    eSampleTime: TModernTimeEdit;
+    eTemperature: TModernNumberBox;
+    eWindSpeedBft: TModernNumberBox;
+    eWindSpeedKmh: TModernNumberBox;
+    lblAtmosphericPressure: TModernLabel;
+    lblCloudCover: TModernLabel;
+    lblNotes: TModernLabel;
+    lblObserver: TModernLabel;
+    lblPrecipitation: TModernLabel;
+    lblRainfall: TModernLabel;
+    lblRelativeHumidity: TModernLabel;
+    lblSampleDate: TModernLabel;
+    lblSampleMoment: TModernLabel;
+    lblSampleTime: TModernLabel;
+    lblTemperature: TModernLabel;
+    lblWindDirection: TModernLabel;
+    lblWindDirection1: TModernLabel;
+    lblWindSpeedBft: TModernLabel;
+    lblWindSpeedKmh: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pSampleMoment: TPanel;
-    pBottom: TPanel;
     pContent: TPanel;
     pNotes: TPanel;
     pSampleDateTime: TPanel;
@@ -68,16 +70,12 @@ type
     pPrecipitationRainfall: TPanel;
     pCloudCoverTemperature: TPanel;
     pHumidityPressure: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     scrollContent: TScrollBox;
-    eCloudCover: TSpinEdit;
-    eRainfall: TSpinEdit;
-    eWindSpeedBft: TSpinEdit;
     procedure btnHelpClick(Sender: TObject);
     procedure eObserverButtonClick(Sender: TObject);
     procedure eObserverKeyPress(Sender: TObject; var Key: char);
-    procedure eSampleDateButtonClick(Sender: TObject);
     procedure eSampleDateChange(Sender: TObject);
     procedure eSampleTimeKeyPress(Sender: TObject; var Key: char);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -115,6 +113,7 @@ uses
 procedure TedtWeatherLog.ApplyDarkMode;
 begin
   eSampleDate.Images := DMM.iEditsDark;
+  eSampleTime.Images := DMM.iEditsDark;
   eObserver.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
 end;
@@ -155,13 +154,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtWeatherLog.eSampleDateButtonClick(Sender: TObject);
-var
-  Dt: TDateTime;
-begin
-  CalendarDlg(eSampleDate.Text, eSampleDate, Dt);
 end;
 
 procedure TedtWeatherLog.eSampleDateChange(Sender: TObject);
@@ -306,11 +298,11 @@ begin
   FWeather.SampleTime := StrToTimeDef(eSampleTime.Text, NullTime);
   FWeather.SampleMoment := StrToSampleMoment(cbSampleMoment.Text);
   FWeather.ObserverId := FObserverId;
-  FWeather.CloudCover  := eCloudCover.Value;
+  FWeather.CloudCover  := eCloudCover.ValueAsInteger;
   FWeather.Temperature := eTemperature.Value;
   FWeather.Precipitation := StrToPrecipitation(cbPrecipitation.Text);
-  FWeather.Rainfall            := eRainfall.Value;
-  FWeather.WindSpeedBft        := eWindSpeedBft.Value;
+  FWeather.Rainfall            := eRainfall.ValueAsInteger;
+  FWeather.WindSpeedBft        := eWindSpeedBft.ValueAsInteger;
   FWeather.WindSpeedKmH        := eWindSpeedKmh.Value;
   FWeather.WindDirection       := cbWindDirection.Text;
   FWeather.RelativeHumidity    := eRelativeHumidity.Value;

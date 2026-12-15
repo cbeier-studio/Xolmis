@@ -10,76 +10,96 @@ object dlgAuthorship: TdlgAuthorship
   ClientWidth = 440
   PopupMode = pmAuto
   ShowInTaskBar = stNever
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnKeyDown = FormKeyDown
   OnShow = FormShow
-  object pBottom: TPanel
+  object pBottom: TModernPanel
     Left = 0
-    Height = 33
-    Top = 199
+    Height = 34
+    Top = 198
     Width = 440
     Align = alBottom
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 8
     ChildSizing.TopBottomSpacing = 4
     ChildSizing.HorizontalSpacing = 8
-    ClientHeight = 33
-    ClientWidth = 440
     TabOrder = 0
-    object sbOK: TBitBtn
-      Left = 164
-      Height = 25
-      Top = 4
-      Width = 130
-      Align = alRight
-      Caption = 'Apply'
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      TabOrder = 0
-      OnClick = sbOKClick
-    end
-    object sbCancel: TBitBtn
-      Left = 302
-      Height = 25
-      Top = 4
-      Width = 130
-      Align = alRight
-      Caption = 'Cancel'
-      TabOrder = 1
-      OnClick = sbCancelClick
-    end
-    object lblTotal: TLabel
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object lblTotal: TModernLabel
       Left = 8
-      Height = 25
+      Height = 26
       Top = 4
       Width = 76
       Align = alLeft
       Caption = '0 researcher(s)'
       Layout = tlCenter
       ParentColor = False
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbCancel: TModernBitButton
+      Left = 302
+      Height = 26
+      Top = 4
+      Width = 130
+      Align = alRight
+      Caption = 'Cancel'
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbCancelClick
+    end
+    object sbOK: TModernBitButton
+      Left = 164
+      Height = 26
+      Top = 4
+      Width = 130
+      Align = alRight
+      Caption = 'Apply'
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbOKClick
     end
   end
-  object pRight: TPanel
-    Left = 404
-    Height = 199
+  object pRight: TModernPanel
+    Left = 398
+    Height = 198
     Top = 0
-    Width = 36
+    Width = 42
     Align = alRight
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 8
     ChildSizing.TopBottomSpacing = 8
-    ClientHeight = 199
-    ClientWidth = 36
     TabOrder = 1
-    object sbDel: TSpeedButton
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbAdd: TModernButton
+      Left = 8
+      Height = 30
+      Hint = 'Add'
+      Top = 8
+      Width = 26
+      Align = alTop
+      DisabledImageIndex = 1
+      Flat = True
+      Images = iButtons
+      ImageIndex = 0
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbAddClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbDel: TModernButton
       Left = 8
       Height = 30
       Hint = 'Delete'
       Top = 54
-      Width = 20
+      Width = 26
       Align = alTop
       BorderSpacing.Top = 16
       DisabledImageIndex = 3
@@ -91,13 +111,14 @@ object dlgAuthorship: TdlgAuthorship
       ShowHint = True
       ParentShowHint = False
       OnClick = sbDelClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbUp: TSpeedButton
+    object sbUp: TModernButton
       Left = 8
       Height = 30
       Hint = 'Move up'
-      Top = 131
-      Width = 20
+      Top = 130
+      Width = 26
       Align = alBottom
       DisabledImageIndex = 7
       Enabled = False
@@ -108,13 +129,14 @@ object dlgAuthorship: TdlgAuthorship
       ShowHint = True
       ParentShowHint = False
       OnClick = sbUpClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbDown: TSpeedButton
+    object sbDown: TModernButton
       Left = 8
       Height = 30
       Hint = 'Move down'
-      Top = 161
-      Width = 20
+      Top = 160
+      Width = 26
       Align = alBottom
       DisabledImageIndex = 5
       Enabled = False
@@ -125,36 +147,20 @@ object dlgAuthorship: TdlgAuthorship
       ShowHint = True
       ParentShowHint = False
       OnClick = sbDownClick
-    end
-    object sbAdd: TSpeedButton
-      Left = 8
-      Height = 30
-      Hint = 'Add'
-      Top = 8
-      Width = 20
-      Align = alTop
-      DisabledImageIndex = 1
-      Flat = True
-      Images = iButtons
-      ImageIndex = 0
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbAddClick
+      ThemeManager = DMM.ModernThemes
     end
   end
-  object lbColetor: TListBox
-    Left = 4
-    Height = 195
-    Top = 4
-    Width = 400
+  object lbColetor: TModernListBox
+    Left = 0
+    Height = 198
+    Top = 0
+    Width = 398
+    ThemeManager = DMM.ModernThemes
     Align = alClient
-    BorderSpacing.Left = 4
-    BorderSpacing.Top = 4
-    ItemHeight = 0
     TabOrder = 2
     OnClick = lbColetorClick
     OnKeyPress = lbColetorKeyPress
+    Border.Color = clBtnShadow
   end
   object iButtons: TImageList
     Scaled = True

@@ -21,8 +21,8 @@ unit udlg_colorbands;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons,
-  BCPanel, atshapelinebgra, models_bands, models_record_types;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, ModernButton, ModernPanel, ModernBitButton,
+  ModernColorGrid, BCPanel, atshapelinebgra, models_bands, models_record_types;
 
 type
 
@@ -35,50 +35,30 @@ type
     Band4: TBCPanel;
     bBands: TImageList;
     bBandsDark: TImageList;
-    pColor_M: TBCPanel;
-    pColor_B: TBCPanel;
-    pColor_G: TBCPanel;
-    pColor_L: TBCPanel;
-    pColor_U: TBCPanel;
-    pColor_W: TBCPanel;
-    pColor_S: TBCPanel;
-    pColor_N: TBCPanel;
-    pColor_A: TBCPanel;
-    pColor_Y: TBCPanel;
-    pColor_O: TBCPanel;
-    pColor_R: TBCPanel;
-    pColor_C: TBCPanel;
-    pColor_K: TBCPanel;
-    pColor_V: TBCPanel;
-    pColor_P: TBCPanel;
-    lineBottom: TShapeLineBGRA;
-    pColors: TBCPanel;
-    sbDelBand1: TSpeedButton;
-    sbDelBand2: TSpeedButton;
-    sbDelBand3: TSpeedButton;
-    sbDelBand4: TSpeedButton;
-    sbOK: TBitBtn;
-    sbCancel: TBitBtn;
-    pBottom: TPanel;
-    pCenter: TPanel;
-    pBands: TPanel;
-    sbClear: TSpeedButton;
-    sbUp: TSpeedButton;
-    sbDown: TSpeedButton;
+    ColorGrid: TModernColorGrid;
+    pBands: TModernPanel;
+    pBottom: TModernPanel;
+    pCenter: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbClear: TModernButton;
+    sbDelBand1: TModernButton;
+    sbDelBand2: TModernButton;
+    sbDelBand3: TModernButton;
+    sbDelBand4: TModernButton;
+    sbDown: TModernButton;
+    sbOK: TModernBitButton;
+    sbUp: TModernButton;
     procedure Band1Click(Sender: TObject);
     procedure Band1MouseEnter(Sender: TObject);
     procedure Band1MouseLeave(Sender: TObject);
     procedure Band2Click(Sender: TObject);
     procedure Band3Click(Sender: TObject);
     procedure Band4Click(Sender: TObject);
+    procedure ColorGridSwatchClick(Sender: TObject; Index: Integer);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
-    procedure pColor_MClick(Sender: TObject);
-    procedure pColor_MMouseEnter(Sender: TObject);
-    procedure pColor_MMouseLeave(Sender: TObject);
-    procedure sbCancelClick(Sender: TObject);
     procedure sbClearClick(Sender: TObject);
     procedure sbDelBand1Click(Sender: TObject);
     procedure sbDownClick(Sender: TObject);
@@ -113,12 +93,6 @@ uses utils_global, utils_themes, utils_system, uDarkStyleParams;
 {$R *.lfm}
 
 { TdlgColorBands }
-
-procedure TdlgColorBands.sbCancelClick(Sender: TObject);
-begin
-  GravaStat(Name, 'SBCancel', 'click');
-  ModalResult := mrCancel;
-end;
 
 procedure TdlgColorBands.sbClearClick(Sender: TObject);
 begin
@@ -174,8 +148,6 @@ var
   BL: TStringList;
   i: Integer;
 begin
-  GravaStat(Name, 'SBSave', 'click');
-
   BL := TStringList.Create;
   try
     for i := 0 to FBands.Count -1 do
@@ -202,7 +174,6 @@ begin
   { CANCELAR = Esc }
   if Key = #27 then
   begin
-    GravaStat(Name, '', 'Esc');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Esc');
     {$ENDIF}
@@ -212,7 +183,6 @@ begin
   { APLICAR = Enter }
   if Key = #13 then
   begin
-    GravaStat(Name, '', 'Enter');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Enter/Return');
     {$ENDIF}
@@ -304,27 +274,6 @@ begin
   end;
 end;
 
-procedure TdlgColorBands.pColor_MClick(Sender: TObject);
-var
-  cor: TBandColorCode;
-begin
-  cor := TBandColorCode(TControl(Sender).Tag);
-  AddBand(cor);
-  RepaintBands;
-end;
-
-procedure TdlgColorBands.pColor_MMouseEnter(Sender: TObject);
-begin
-  TBCPanel(Sender).Border.Color := clAccentFillDefaultLight;
-  TBCPanel(Sender).FontEx.Style := [fsBold];
-end;
-
-procedure TdlgColorBands.pColor_MMouseLeave(Sender: TObject);
-begin
-  TBCPanel(Sender).Border.Color := clDefaultBorderLight;
-  TBCPanel(Sender).FontEx.Style := [];
-end;
-
 procedure TdlgColorBands.AddBand(aBand: TBandColorCode);
 var
   n: Integer;
@@ -341,17 +290,10 @@ end;
 
 procedure TdlgColorBands.ApplyDarkMode;
 begin
-  pColors.Background.Color := clCardBGDefaultDark;
-  pBands.Color := clCardBGDefaultDark;
   Band1.Background.Color := clCardBGSecondaryDark;
   Band2.Background.Color := clCardBGSecondaryDark;
   Band3.Background.Color := clCardBGSecondaryDark;
   Band4.Background.Color := clCardBGSecondaryDark;
-  pCenter.Color := clCardBGDefaultDark;
-  pColor_M.Color := pColors.Background.Color;
-  pColor_O.Color := pColors.Background.Color;
-  pColor_U.Color := pColors.Background.Color;
-  pColor_N.Color := pColors.Background.Color;
 
   sbClear.Images := bBandsDark;
   sbDown.Images := bBandsDark;
@@ -509,6 +451,15 @@ begin
 
   FBandIdx := 3;
 
+  RepaintBands;
+end;
+
+procedure TdlgColorBands.ColorGridSwatchClick(Sender: TObject; Index: Integer);
+var
+  cor: TBandColorCode;
+begin
+  cor := TBandColorCode(Index);
+  AddBand(cor);
   RepaintBands;
 end;
 

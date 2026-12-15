@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Profile pictures can be added, changed, and removed in the researcher editor.
 - Scientific-name abbreviation searches using the first two or three letters of the genus and specific epithet.
 - Added new fields to Methods: allows species repetition, has time limit, has species limit, requires spatial data, and allows transport mode.
 - Added new fields to Surveys: transport mode, total paused time, total intervals, species limit, and discarded.
@@ -39,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Centered document type icons in their grid cells.
 - Fixed unreadable selected options in the report settings combo boxes in dark mode.
 - Field not found error in login dialog.
+- Fixed a range check error when clicking child tabs in grid modules.
 
 ## [0.1.0] - 2026-09-19
 

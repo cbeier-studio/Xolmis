@@ -19,7 +19,7 @@ object dlgReportSettings: TdlgReportSettings
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 0
-    Height = 291
+    Height = 322
     Top = 0
     Width = 429
     Anchors = [akTop, akLeft, akRight]
@@ -27,318 +27,12 @@ object dlgReportSettings: TdlgReportSettings
     BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 16
-    ClientHeight = 291
+    ClientHeight = 322
     ClientWidth = 429
     TabOrder = 0
-    object pGroupingField: TBCPanel
+    object pReportProfile: TModernPanel
       Left = 16
-      Height = 47
-      Top = 173
-      Width = 397
-      Align = alTop
-      AutoSize = True
-      BorderSpacing.Bottom = 8
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 12
-      ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvNone
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = True
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      TabOrder = 3
-      Visible = False
-      object lblGroupingField: TLabel
-        AnchorSideLeft.Control = pGroupingField
-        AnchorSideTop.Control = pGroupingField
-        AnchorSideTop.Side = asrCenter
-        Left = 16
-        Height = 15
-        Top = 16
-        Width = 76
-        Caption = 'Grouping field'
-        Layout = tlCenter
-        ParentColor = False
-      end
-      object cbGroupingField: TComboBox
-        AnchorSideTop.Control = pGroupingField
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = pGroupingField
-        AnchorSideRight.Side = asrBottom
-        Left = 213
-        Height = 23
-        Top = 12
-        Width = 168
-        Anchors = [akTop, akRight]
-        ItemHeight = 15
-        Style = csDropDownList
-        TabOrder = 0
-      end
-    end
-    object pPageOrientation: TBCPanel
-      Left = 16
-      Height = 47
-      Top = 118
-      Width = 397
-      Align = alTop
-      BorderSpacing.Bottom = 8
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 12
-      ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvNone
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-      TabOrder = 2
-      object lblPageOrientation: TLabel
-        AnchorSideLeft.Control = pPageOrientation
-        AnchorSideTop.Control = pPageOrientation
-        AnchorSideTop.Side = asrCenter
-        Left = 16
-        Height = 15
-        Top = 16
-        Width = 87
-        Caption = 'Page orientation'
-        Layout = tlCenter
-        ParentColor = False
-      end
-      object cbPageOrientation: TComboBox
-        AnchorSideTop.Control = pPageOrientation
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = pPageOrientation
-        AnchorSideRight.Side = asrBottom
-        Left = 213
-        Height = 23
-        Top = 12
-        Width = 168
-        Anchors = [akTop, akRight]
-        ItemHeight = 15
-        ItemIndex = 0
-        Items.Strings = (
-          'Landscape'
-          'Portrait'
-        )
-        Style = csDropDownList
-        TabOrder = 0
-        Text = 'Landscape'
-      end
-    end
-    object pPageSize: TBCPanel
-      Left = 16
-      Height = 47
-      Top = 71
-      Width = 397
-      Align = alTop
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 12
-      ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvNone
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = True
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-      TabOrder = 1
-      object lblPageSize: TLabel
-        AnchorSideLeft.Control = pPageSize
-        AnchorSideTop.Control = pPageSize
-        AnchorSideTop.Side = asrCenter
-        Left = 16
-        Height = 15
-        Top = 16
-        Width = 48
-        Caption = 'Page size'
-        Layout = tlCenter
-        ParentColor = False
-      end
-      object cbPageSize: TComboBox
-        AnchorSideTop.Control = pPageSize
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = pPageSize
-        AnchorSideRight.Side = asrBottom
-        Left = 213
-        Height = 23
-        Top = 12
-        Width = 168
-        Anchors = [akTop, akRight]
-        ItemHeight = 15
-        ItemIndex = 0
-        Items.Strings = (
-          'A4'
-          'Letter'
-        )
-        Style = csDropDownList
-        TabOrder = 0
-        Text = 'A4'
-      end
-    end
-    object pColorTheme: TBCPanel
-      Left = 16
-      Height = 47
-      Top = 228
-      Width = 397
-      Align = alTop
-      AutoSize = True
-      BorderSpacing.Bottom = 8
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 12
-      ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvNone
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = True
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      TabOrder = 4
-      object lblColorTheme: TLabel
-        AnchorSideLeft.Control = pColorTheme
-        AnchorSideTop.Control = pColorTheme
-        AnchorSideTop.Side = asrCenter
-        Left = 16
-        Height = 15
-        Top = 16
-        Width = 66
-        Caption = 'Color theme'
-        Layout = tlCenter
-        ParentColor = False
-      end
-      object cbTheme: TComboBox
-        AnchorSideTop.Control = pColorTheme
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = pColorTheme
-        AnchorSideRight.Side = asrBottom
-        Left = 213
-        Height = 23
-        Top = 12
-        Width = 168
-        Anchors = [akTop, akRight]
-        ItemHeight = 15
-        ItemIndex = 0
-        Items.Strings = (
-          'Colored'
-          'Grayscale'
-        )
-        Style = csDropDownList
-        TabOrder = 0
-        Text = 'Colored'
-      end
-    end
-    object pReportProfile: TBCPanel
-      Left = 16
-      Height = 47
+      Height = 49
       Top = 16
       Width = 397
       Align = alTop
@@ -347,149 +41,347 @@ object dlgReportSettings: TdlgReportSettings
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 12
       ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvNone
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = True
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
       TabOrder = 0
       Visible = False
-      object lblReportProfile: TLabel
+      ThemeManager = DMM.ModernThemes
+      object cbReportProfile: TModernComboBox
+        AnchorSideTop.Control = pReportProfile
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = pReportProfile
+        AnchorSideRight.Side = asrBottom
+        Left = 205
+        Height = 25
+        Top = 12
+        Width = 176
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        Border.Color = clBtnShadow
+        ReadOnly = True
+        TabOrder = 0
+        Button.Left = 151
+        Button.Height = 21
+        Button.Top = 2
+        Button.Width = 23
+        Button.Caption = ''
+        Button.Flat = True
+        ButtonWidth = 23
+        Style = csDropDownList
+        ItemHeight = 15
+      end
+      object lblReportProfile: TModernLabel
         AnchorSideLeft.Control = pReportProfile
         AnchorSideTop.Control = pReportProfile
         AnchorSideTop.Side = asrCenter
         Left = 16
         Height = 15
-        Top = 16
+        Top = 17
         Width = 72
         Caption = 'Report profile'
         Layout = tlCenter
         ParentColor = False
+        ThemeManager = DMM.ModernThemes
       end
-      object cbReportProfile: TComboBox
-        AnchorSideTop.Control = pReportProfile
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = pReportProfile
+    end
+    object pPageSize: TModernPanel
+      Left = 16
+      Height = 56
+      Top = 73
+      Width = 397
+      Align = alTop
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 12
+      ChildSizing.HorizontalSpacing = 8
+      TabOrder = 1
+      Corners = [mcTopLeft, mcTopRight]
+      ThemeManager = DMM.ModernThemes
+      object bgPageSize: TModernButtonGroup
+        AnchorSideTop.Control = pPageSize
+        AnchorSideRight.Control = pPageSize
         AnchorSideRight.Side = asrBottom
-        Left = 213
-        Height = 23
+        Left = 205
+        Height = 32
         Top = 12
-        Width = 168
+        Width = 176
         Anchors = [akTop, akRight]
-        ItemHeight = 15
-        Style = csDropDownList
+        Items = <        
+          item
+            Caption = 'A4'
+          end        
+          item
+            Caption = 'Letter'
+          end>
+        ItemIndex = 0
+        ParentColor = False
         TabOrder = 0
+        ThemeManager = DMM.ModernThemes
+      end
+      object lblPageSize: TModernLabel
+        AnchorSideLeft.Control = pPageSize
+        AnchorSideTop.Control = pPageSize
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 15
+        Top = 21
+        Width = 48
+        Caption = 'Page size'
+        Layout = tlCenter
+        ParentColor = False
+        ThemeManager = DMM.ModernThemes
+      end
+    end
+    object pPageOrientation: TModernPanel
+      Left = 16
+      Height = 56
+      Top = 129
+      Width = 397
+      Align = alTop
+      BorderSpacing.Bottom = 8
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 12
+      ChildSizing.HorizontalSpacing = 8
+      TabOrder = 2
+      Corners = [mcBottomLeft, mcBottomRight]
+      ThemeManager = DMM.ModernThemes
+      object bgPageOrientation: TModernButtonGroup
+        AnchorSideTop.Control = pPageOrientation
+        AnchorSideRight.Control = pPageOrientation
+        AnchorSideRight.Side = asrBottom
+        Left = 205
+        Height = 32
+        Top = 12
+        Width = 176
+        Anchors = [akTop, akRight]
+        Items = <        
+          item
+            Caption = 'Landscape'
+          end        
+          item
+            Caption = 'Portrait'
+          end>
+        ItemIndex = 0
+        ParentColor = False
+        TabOrder = 0
+        ThemeManager = DMM.ModernThemes
+      end
+      object lblPageOrientation: TModernLabel
+        AnchorSideLeft.Control = pPageOrientation
+        AnchorSideTop.Control = pPageOrientation
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 15
+        Top = 21
+        Width = 87
+        Caption = 'Page orientation'
+        Layout = tlCenter
+        ParentColor = False
+        ThemeManager = DMM.ModernThemes
+      end
+    end
+    object pGroupingField: TModernPanel
+      Left = 16
+      Height = 49
+      Top = 193
+      Width = 397
+      Align = alTop
+      AutoSize = True
+      BorderSpacing.Bottom = 8
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 12
+      ChildSizing.HorizontalSpacing = 8
+      TabOrder = 3
+      Visible = False
+      ThemeManager = DMM.ModernThemes
+      object cbGroupingField: TModernComboBox
+        AnchorSideTop.Control = pGroupingField
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = pGroupingField
+        AnchorSideRight.Side = asrBottom
+        Left = 205
+        Height = 25
+        Top = 12
+        Width = 176
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        Border.Color = clBtnShadow
+        ReadOnly = True
+        TabOrder = 0
+        Button.Left = 151
+        Button.Height = 21
+        Button.Top = 2
+        Button.Width = 23
+        Button.Caption = ''
+        Button.Flat = True
+        ButtonWidth = 23
+        Style = csDropDownList
+        ItemHeight = 15
+      end
+      object lblGroupingField: TModernLabel
+        AnchorSideLeft.Control = pGroupingField
+        AnchorSideTop.Control = pGroupingField
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 15
+        Top = 17
+        Width = 76
+        Caption = 'Grouping field'
+        Layout = tlCenter
+        ParentColor = False
+        ThemeManager = DMM.ModernThemes
+      end
+    end
+    object pColorTheme: TModernPanel
+      Left = 16
+      Height = 56
+      Top = 250
+      Width = 397
+      Align = alTop
+      AutoSize = True
+      BorderSpacing.Bottom = 8
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 12
+      ChildSizing.HorizontalSpacing = 8
+      TabOrder = 4
+      ThemeManager = DMM.ModernThemes
+      object bgTheme: TModernButtonGroup
+        AnchorSideRight.Side = asrBottom
+        Left = 205
+        Height = 32
+        Top = 12
+        Width = 176
+        Anchors = [akTop, akRight]
+        Items = <        
+          item
+            Caption = 'Colored'
+          end        
+          item
+            Caption = 'Grayscale'
+          end>
+        ItemIndex = 0
+        ParentColor = False
+        TabOrder = 0
+        ThemeManager = DMM.ModernThemes
+      end
+      object lblColorTheme: TModernLabel
+        AnchorSideLeft.Control = pColorTheme
+        AnchorSideTop.Control = pColorTheme
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 15
+        Top = 21
+        Width = 66
+        Caption = 'Color theme'
+        Layout = tlCenter
+        ParentColor = False
+        ThemeManager = DMM.ModernThemes
       end
     end
   end
-  object lineBottom: TShapeLineBGRA
+  object pBottom: TModernButtonPanel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = pClient
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 0
-    Height = 2
-    Top = 291
-    Width = 429
-    Anchors = [akTop, akLeft, akRight]
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = lineBottom
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 0
     Height = 43
-    Top = 293
+    Top = 322
     Width = 429
+    Align = alNone
     Anchors = [akTop, akLeft, akRight]
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 43
-    ClientWidth = 429
     TabOrder = 1
-    object sbOK: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 165
-      Height = 27
-      Top = 8
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Apply'
-      Constraints.MinHeight = 27
-      Constraints.MinWidth = 120
-      TabOrder = 0
-      OnClick = sbOKClick
-    end
-    object sbCancel: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 293
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      ModalResult = 2
-      TabOrder = 1
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-    end
+    ThemeManager = DMM.ModernThemes
+    Border.Color = clDefault
+    CancelButton.Left = 321
+    CancelButton.Height = 26
+    CancelButton.Top = 9
+    CancelButton.Width = 100
+    CancelButton.Align = alCustom
+    CancelButton.Caption = 'Cancel'
+    CancelButton.Images = DMM.iEdits
+    CancelButton.ModalResult = 2
+    CancelButton.TabOrder = 4
+    CancelButton.ThemeManager = DMM.ModernThemes
+    CloseButton.Left = 213
+    CloseButton.Height = 26
+    CloseButton.Top = 9
+    CloseButton.Width = 100
+    CloseButton.Align = alCustom
+    CloseButton.Caption = '&Close'
+    CloseButton.Images = DMM.iEdits
+    CloseButton.ModalResult = 11
+    CloseButton.TabOrder = 5
+    CloseButton.ThemeManager = DMM.ModernThemes
+    CloseButton.Visible = False
+    HelpButton.Left = 8
+    HelpButton.Height = 26
+    HelpButton.Top = 9
+    HelpButton.Width = 100
+    HelpButton.Align = alCustom
+    HelpButton.Caption = '&Help'
+    HelpButton.ImageIndex = 9
+    HelpButton.Images = DMM.iEdits
+    HelpButton.TabOrder = 0
+    HelpButton.ThemeManager = DMM.ModernThemes
+    OKButton.Left = 213
+    OKButton.Height = 26
+    OKButton.Top = 9
+    OKButton.Width = 100
+    OKButton.Align = alCustom
+    OKButton.Caption = '&Apply'
+    OKButton.Images = DMM.iEdits
+    OKButton.ModalResult = 1
+    OKButton.TabOrder = 3
+    OKButton.ThemeManager = DMM.ModernThemes
+    OKButton.OnClick = pBottomOKButtonClick
+    NextButton.Left = 0
+    NextButton.Height = 30
+    NextButton.Top = 0
+    NextButton.Width = 100
+    NextButton.Align = alCustom
+    NextButton.Caption = '&Next'
+    NextButton.Images = DMM.iEdits
+    NextButton.TabOrder = 2
+    NextButton.ThemeManager = DMM.ModernThemes
+    NextButton.Visible = False
+    PreviousButton.Left = 0
+    PreviousButton.Height = 30
+    PreviousButton.Top = 0
+    PreviousButton.Width = 100
+    PreviousButton.Align = alCustom
+    PreviousButton.Caption = '&Previous'
+    PreviousButton.Images = DMM.iEdits
+    PreviousButton.TabOrder = 1
+    PreviousButton.ThemeManager = DMM.ModernThemes
+    PreviousButton.Visible = False
+    ShowButtons = [mpbCancel, mpbHelp, mpbOK]
+    ButtonOrder = mbpoOKCancelClose
+    ButtonWidth = 100
+    Images = DMM.iEdits
   end
 end

@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, DB, DBGrids, ExtCtrls, SQLDB, SysUtils, Forms, Controls, Buttons,
-  Graphics, Dialogs, xrs_renderer;
+  Graphics, Dialogs, ModernPanel, ModernButton, xrs_renderer;
 
 type
 
@@ -33,10 +33,10 @@ type
     gridPreview: TDBGrid;
     iButtonsDark: TImageList;
     iButtons: TImageList;
-    pToolbar: TPanel;
-    sbClose: TSpeedButton;
-    sbPrint: TSpeedButton;
-    sbExport: TSpeedButton;
+    pToolbar: TModernPanel;
+    sbClose: TModernButton;
+    sbExport: TModernButton;
+    sbPrint: TModernButton;
     procedure FormShow(Sender: TObject);
     procedure sbCloseClick(Sender: TObject);
     procedure sbExportClick(Sender: TObject);

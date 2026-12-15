@@ -21,7 +21,7 @@ unit utils_dialogs;
 interface
 
 uses
-  Classes, SysUtils, Controls, StdCtrls, Dialogs, DB, RegExpr, Grids, EditBtn;
+  Classes, SysUtils, Controls, StdCtrls, Dialogs, DB, RegExpr, Grids, EditBtn, ModernEditButton;
 
 type
   TBigTipType = (obtDeleteRecord, obtAddMedia, obtSummary, obtGridSettings, obtQuickExport, obtMap, obtNewBatchBands,
@@ -54,14 +54,18 @@ type
   function CalendarDlg(aControl: TControl; aDataset: TDataset; aField: String): Boolean; overload;
   function MoltLimitsDialog(aLimits: String; aDataset: TDataset; aCampo: String): Boolean; overload;
   function MoltLimitsDialog(aEdit: TEditButton): Boolean; overload;
+  function MoltLimitsDialog(aEdit: TModernEditButton): Boolean; overload;
   function HowAgedDialog(aEdit: TEditButton): Boolean; overload;
+  function HowAgedDialog(aEdit: TModernEditButton): Boolean; overload;
   function HowAgedDialog(aHowAged: String; aDataset: TDataset; aCampo: String): Boolean; overload;
   function MoltCycleDialog(aCycle: String; aDataset: TDataset; aCampo: String): Boolean; overload;
   function MoltCycleDialog(aEdit: TEditButton): Boolean; overload;
+  function MoltCycleDialog(aEdit: TModernEditButton): Boolean; overload;
   function MultiChipsDialog(aType: TMultiSelectionDataType; aDataset: TDataset; aCampo: String; aInitialValue: String = ''): Boolean; overload;
   function MultiChipsDialog(aType: TMultiSelectionDataType; aControl: TControl; aInitialValue: String): Boolean; overload;
   function BreedingDialog(aBreeding: String; aDataset: TDataset; aCampo: String): Boolean; overload;
   function BreedingDialog(aEdit: TEditButton): Boolean; overload;
+  function BreedingDialog(aEdit: TModernEditButton): Boolean; overload;
 
   { Onboarding dialogs }
   procedure ShowOnboardingBig(aTip: TBigTipType);
@@ -363,11 +367,18 @@ begin
     PControl := aControl.ClientOrigin;
     SetDialogPosition(PControl.X, PControl.Y, aControl.Width, aControl.Height);
     BandsLimit := aLimit;
+    if (aControl is TModernEditButton) then
+      BandsStr := TModernEditButton(aControl).Text
+    else
     if (aControl is TEditButton) then
       BandsStr := TEditButton(aControl).Text;
     if ShowModal = mrOK then
     begin
-      TEditButton(aControl).Text := BandsStr;
+      if (aControl is TModernEditButton) then
+        TModernEditButton(aControl).Text := BandsStr
+      else
+      if (aControl is TEditButton) then
+        TEditButton(aControl).Text := BandsStr;
     end;
   finally
     FreeAndNil(dlgColorBands);
@@ -469,7 +480,46 @@ begin
   end;
 end;
 
+function MoltLimitsDialog(aEdit: TModernEditButton): Boolean;
+begin
+  Result := False;
+  LogEvent(leaOpen, 'Molt limits list');
+  lstMoltLimits := TlstMoltLimits.Create(nil);
+  with lstMoltLimits do
+  try
+    Limites := aEdit.Text;
+    // GetFormPosition(aEdit, WindowPos);
+    if ShowModal = mrOK then
+    begin
+      aEdit.Text := Limites;
+      Result := True;
+    end;
+  finally
+    FreeAndNil(lstMoltLimits);
+    LogEvent(leaClose, 'Molt limits list');
+  end;
+end;
+
 function HowAgedDialog(aEdit: TEditButton): Boolean;
+begin
+  Result := False;
+  LogEvent(leaOpen, 'How aged/sexed list');
+  lstHowSexedAged := TlstHowSexedAged.Create(nil);
+  with lstHowSexedAged do
+  try
+    HowAged := aEdit.Text;
+    if ShowModal = mrOK then
+    begin
+      aEdit.Text := HowAged;
+      Result := True;
+    end;
+  finally
+    FreeAndNil(lstHowSexedAged);
+    LogEvent(leaClose, 'How aged/sexed list');
+  end;
+end;
+
+function HowAgedDialog(aEdit: TModernEditButton): Boolean;
 begin
   Result := False;
   LogEvent(leaOpen, 'How aged/sexed list');
@@ -538,6 +588,26 @@ begin
   with lstCycleCode do
   try
     //Ciclo := aCycle;
+    // GetFormPosition(aEdit, WindowPos);
+    if ShowModal = mrOK then
+    begin
+      aEdit.Text := Ciclo;
+      Result := True;
+    end;
+  finally
+    FreeAndNil(lstCycleCode);
+    LogEvent(leaClose, 'Molt cycle dialog');
+  end;
+end;
+
+function MoltCycleDialog(aEdit: TModernEditButton): Boolean;
+begin
+  Result := False;
+  LogEvent(leaOpen, 'Molt cycle dialog');
+  lstCycleCode := TlstCycleCode.Create(nil);
+  with lstCycleCode do
+  try
+    Ciclo := aEdit.Text;
     // GetFormPosition(aEdit, WindowPos);
     if ShowModal = mrOK then
     begin
@@ -634,6 +704,26 @@ begin
 end;
 
 function BreedingDialog(aEdit: TEditButton): Boolean;
+begin
+  Result := False;
+  LogEvent(leaOpen, 'Breeding code list');
+  lstBreedingStatus := TlstBreedingStatus.Create(nil);
+  with lstBreedingStatus do
+  try
+    BreedingStatus := aEdit.Text;
+    // GetFormPosition(aEdit, WindowPos);
+    if ShowModal = mrOK then
+    begin
+      aEdit.Text := BreedingStatus;
+      Result := True;
+    end;
+  finally
+    FreeAndNil(lstBreedingStatus);
+    LogEvent(leaClose, 'Breeding code list');
+  end;
+end;
+
+function BreedingDialog(aEdit: TModernEditButton): Boolean;
 begin
   Result := False;
   LogEvent(leaOpen, 'Breeding code list');

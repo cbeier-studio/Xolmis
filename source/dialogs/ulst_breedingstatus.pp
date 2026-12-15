@@ -22,24 +22,23 @@ interface
 
 uses
   Classes, laz.VirtualTrees, SysUtils, Forms, Controls, Graphics, Dialogs,
-  ExtCtrls, Buttons, atshapelinebgra, BCPanel;
+  ExtCtrls, Buttons, ModernPanel, ModernBitButton, ModernLabel;
 
 type
 
   { TlstBreedingStatus }
 
   TlstBreedingStatus = class(TForm)
+    lblCode: TModernLabel;
+    pBottom: TModernPanel;
+    pCode: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbOK: TModernBitButton;
     vtBreeding: TLazVirtualStringTree;
-    lineBottom: TShapeLineBGRA;
-    pCode: TBCPanel;
-    sbOK: TBitBtn;
-    sbCancel: TBitBtn;
-    pBottom: TPanel;
     procedure cklBreedClickCheck(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
-    procedure sbCancelClick(Sender: TObject);
     procedure sbOKClick(Sender: TObject);
     procedure vtBreedingChecked(Sender: TBaseVirtualTree; Node: PVirtualNode);
     procedure vtBreedingGetText
@@ -79,13 +78,12 @@ type
 
 procedure TlstBreedingStatus.ApplyDarkMode;
 begin
-  pCode.Background.Color := ActiveTheme.Interactive.SelectionBackground;
+
 end;
 
 procedure TlstBreedingStatus.cklBreedClickCheck(Sender: TObject);
 begin
-  GravaStat(Name, 'cklBreed', 'clickcheck');
-  pCode.Caption := FBreedingStatus;
+  lblCode.Caption := FBreedingStatus;
 end;
 
 procedure TlstBreedingStatus.FormCreate(Sender: TObject);
@@ -101,7 +99,6 @@ begin
   { CANCELAR = Esc }
   if Key = #27 then
   begin
-    GravaStat(Name, '', 'Esc');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Esc');
     {$ENDIF}
@@ -111,7 +108,6 @@ begin
   { APLICAR = Enter }
   if Key = #13 then
   begin
-    GravaStat(Name, '', 'Enter');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Enter/Return');
     {$ENDIF}
@@ -127,22 +123,15 @@ begin
 
   if Length(FBreedingStatus) > 0 then
   begin
-    pCode.Caption := FBreedingStatus;
+    lblCode.Caption := FBreedingStatus;
     UpdateCheckedByCode;
   end;
 
   vtBreeding.FullExpand();
 end;
 
-procedure TlstBreedingStatus.sbCancelClick(Sender: TObject);
-begin
-  GravaStat(Name, 'SBCancel', 'click');
-  ModalResult := mrCancel;
-end;
-
 procedure TlstBreedingStatus.sbOKClick(Sender: TObject);
 begin
-  GravaStat(Name, 'SBSave', 'click');
   if FBreedingStatus = '' then
   begin
     MsgDlg('', rsListCheckedNone, mtError);
@@ -174,7 +163,7 @@ begin
     Node := vtBreeding.GetNext(Node);
   end;
   FBreedingStatus := CheckedString;
-  pCode.Caption := FBreedingStatus;
+  lblCode.Caption := FBreedingStatus;
 end;
 
 procedure TlstBreedingStatus.UpdateCheckedByCode;

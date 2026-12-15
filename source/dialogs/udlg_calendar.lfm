@@ -1,75 +1,24 @@
 object dlgCalendar: TdlgCalendar
   Left = 352
-  Height = 238
+  Height = 245
   Top = 33
-  Width = 392
+  Width = 453
   AutoSize = True
   BorderIcons = [biSystemMenu]
   BorderStyle = bsNone
   Caption = 'Select date'
-  ClientHeight = 238
-  ClientWidth = 392
+  ClientHeight = 245
+  ClientWidth = 453
   PopupMode = pmAuto
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object pBottom: TPanel
-    Left = 0
-    Height = 41
-    Top = 197
-    Width = 392
-    Align = alBottom
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.Layout = cclLeftToRightThenTopToBottom
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 41
-    ClientWidth = 392
-    TabOrder = 0
-    object sbOK: TBitBtn
-      Left = 16
-      Height = 25
-      Top = 8
-      Width = 176
-      AutoSize = True
-      Caption = 'Apply'
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      TabOrder = 0
-      OnClick = sbOKClick
-    end
-    object sbCancel: TBitBtn
-      Left = 200
-      Height = 25
-      Top = 8
-      Width = 176
-      AutoSize = True
-      Caption = 'Cancel'
-      TabOrder = 1
-      OnClick = sbCancelClick
-    end
-  end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 195
-    Width = 392
-    Align = alBottom
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
   object pRight: TBCPanel
-    Left = 235
-    Height = 195
+    Left = 273
+    Height = 203
     Top = 0
-    Width = 150
+    Width = 173
     Align = alLeft
     AutoSize = True
     ChildSizing.LeftRightSpacing = 8
@@ -106,12 +55,12 @@ object dlgCalendar: TdlgCalendar
     ParentBackground = False
     Rounding.RoundX = 1
     Rounding.RoundY = 1
-    TabOrder = 1
-    object pOperations: TBCPanel
+    TabOrder = 0
+    object pOperations: TModernPanel
       Left = 9
       Height = 46
       Top = 9
-      Width = 132
+      Width = 155
       Align = alTop
       BorderSpacing.Bottom = 8
       ChildSizing.LeftRightSpacing = 8
@@ -123,300 +72,226 @@ object dlgCalendar: TdlgCalendar
       ChildSizing.ShrinkVertical = crsHomogenousChildResize
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 2
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
       TabOrder = 0
-      object rbAdd: TSpeedButton
-        Left = 9
-        Height = 28
+      ThemeManager = DMM.ModernThemes
+      object rbAdd: TModernButton
+        Left = 8
+        Height = 30
         Hint = 'Add to date'
-        Top = 9
-        Width = 55
+        Top = 8
+        Width = 68
         Down = True
         GroupIndex = 1
         Images = iCalendar
         ImageIndex = 0
         ShowHint = True
         ParentShowHint = False
+        ThemeManager = DMM.ModernThemes
       end
-      object rbSubtract: TSpeedButton
-        Left = 68
-        Height = 28
+      object rbSubtract: TModernButton
+        Left = 80
+        Height = 30
         Hint = 'Subtract from date'
-        Top = 9
-        Width = 55
+        Top = 8
+        Width = 67
         GroupIndex = 1
         Images = iCalendar
         ImageIndex = 1
         ShowHint = True
         ParentShowHint = False
+        ThemeManager = DMM.ModernThemes
       end
     end
-    object pYears: TBCPanel
+    object pYears: TModernPanel
       Left = 9
-      Height = 41
+      Height = 42
       Top = 63
-      Width = 132
+      Width = 155
       Align = alTop
       AutoSize = True
       ChildSizing.LeftRightSpacing = 8
       ChildSizing.TopBottomSpacing = 8
       ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
       TabOrder = 1
-      object lblYears: TLabel
+      Corners = [mcTopLeft, mcTopRight]
+      ThemeManager = DMM.ModernThemes
+      object lblYears: TModernLabel
         AnchorSideLeft.Control = pYears
         AnchorSideTop.Control = pYears
         AnchorSideTop.Side = asrCenter
-        Left = 9
+        Left = 8
         Height = 15
-        Top = 13
+        Top = 14
         Width = 56
         Alignment = taRightJustify
         AutoSize = False
         Caption = 'Years:'
         Layout = tlCenter
         ParentColor = False
+        ThemeManager = DMM.ModernThemes
       end
-      object eYears: TSpinEdit
+      object eYears: TModernNumberBox
         AnchorSideLeft.Control = lblYears
         AnchorSideLeft.Side = asrBottom
         AnchorSideTop.Control = pYears
         AnchorSideTop.Side = asrCenter
         AnchorSideRight.Control = pYears
         AnchorSideRight.Side = asrBottom
-        Left = 73
-        Height = 23
+        Left = 72
+        Height = 25
         Top = 9
-        Width = 50
+        Width = 75
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
         Anchors = [akTop, akLeft, akRight]
-        MaxValue = 99999
+        AutoSize = True
+        Border.Color = clBtnShadow
         TabOrder = 0
         OnChange = eYearsChange
+        ButtonLayout = mnblStacked
+        MaxValue = 99999
       end
     end
-    object pMonths: TBCPanel
+    object pMonths: TModernPanel
       Left = 9
-      Height = 41
-      Top = 104
-      Width = 132
+      Height = 42
+      Top = 105
+      Width = 155
       Align = alTop
       AutoSize = True
       ChildSizing.LeftRightSpacing = 8
       ChildSizing.TopBottomSpacing = 8
       ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare, rrBottomRightSquare, rrBottomLeftSquare]
       TabOrder = 2
-      object lblMonths: TLabel
+      Corners = []
+      ThemeManager = DMM.ModernThemes
+      object lblMonths: TModernLabel
         AnchorSideLeft.Control = pMonths
         AnchorSideTop.Control = pMonths
         AnchorSideTop.Side = asrCenter
-        Left = 9
+        Left = 8
         Height = 15
-        Top = 13
+        Top = 14
         Width = 56
         Alignment = taRightJustify
         AutoSize = False
         Caption = 'Months:'
         Layout = tlCenter
         ParentColor = False
+        ThemeManager = DMM.ModernThemes
       end
-      object eMonths: TSpinEdit
+      object eMonths: TModernNumberBox
         AnchorSideLeft.Control = lblMonths
         AnchorSideLeft.Side = asrBottom
         AnchorSideTop.Control = pMonths
         AnchorSideTop.Side = asrCenter
         AnchorSideRight.Control = pMonths
         AnchorSideRight.Side = asrBottom
-        Left = 73
-        Height = 23
+        Left = 72
+        Height = 25
         Top = 9
-        Width = 50
+        Width = 75
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
         Anchors = [akTop, akLeft, akRight]
-        MaxValue = 999999
+        AutoSize = True
+        Border.Color = clBtnShadow
         TabOrder = 0
         OnChange = eYearsChange
+        ButtonLayout = mnblStacked
+        MaxValue = 999999
       end
     end
-    object pDays: TBCPanel
+    object pDays: TModernPanel
       Left = 9
-      Height = 41
-      Top = 145
-      Width = 132
+      Height = 42
+      Top = 147
+      Width = 155
       Align = alTop
       AutoSize = True
       ChildSizing.LeftRightSpacing = 8
       ChildSizing.TopBottomSpacing = 8
       ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
       TabOrder = 3
-      object lblDays: TLabel
+      Corners = [mcBottomLeft, mcBottomRight]
+      ThemeManager = DMM.ModernThemes
+      object lblDays: TModernLabel
         AnchorSideLeft.Control = pDays
         AnchorSideTop.Control = pDays
         AnchorSideTop.Side = asrCenter
-        Left = 9
+        Left = 8
         Height = 15
-        Top = 13
+        Top = 14
         Width = 56
         Alignment = taRightJustify
         AutoSize = False
         Caption = 'Days:'
         Layout = tlCenter
         ParentColor = False
+        ThemeManager = DMM.ModernThemes
       end
-      object eDays: TSpinEdit
+      object eDays: TModernNumberBox
         AnchorSideLeft.Control = lblDays
         AnchorSideLeft.Side = asrBottom
         AnchorSideTop.Control = pDays
         AnchorSideTop.Side = asrCenter
         AnchorSideRight.Control = pDays
         AnchorSideRight.Side = asrBottom
-        Left = 73
-        Height = 23
+        Left = 72
+        Height = 25
         Top = 9
-        Width = 50
+        Width = 75
+        ThemeManager = DMM.ModernThemes
+        AccessibleDescription = '0'
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
         Anchors = [akTop, akLeft, akRight]
-        MaxValue = 999999999
+        AutoSize = True
+        Border.Color = clBtnShadow
         TabOrder = 0
         OnChange = eYearsChange
+        ButtonLayout = mnblStacked
+        MaxValue = 999999999
       end
     end
   end
   object pCalendar: TBCPanel
     Left = 0
-    Height = 195
+    Height = 203
     Top = 0
-    Width = 235
+    Width = 273
     Align = alLeft
     AutoSize = True
     ChildSizing.TopBottomSpacing = 16
@@ -452,17 +327,61 @@ object dlgCalendar: TdlgCalendar
     ParentBackground = False
     Rounding.RoundX = 1
     Rounding.RoundY = 1
-    TabOrder = 2
-    object Cal: TCalendar
+    TabOrder = 1
+    object Cal: TModernCalendar
       Left = 9
-      Height = 160
+      Height = 169
       Top = 17
-      Width = 225
-      AutoSize = True
+      Width = 263
+      ThemeManager = DMM.ModernThemes
       BorderSpacing.Left = 8
-      DateTime = 44826
       TabOrder = 0
+      Border.Color = clBtnShadow
+      DateTime = 44826
       OnDblClick = CalDblClick
+    end
+  end
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 203
+    Width = 453
+    Align = alBottom
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 2
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbOK: TModernBitButton
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 206
+      AutoSize = True
+      Caption = 'Apply'
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbOKClick
+    end
+    object sbCancel: TModernBitButton
+      Left = 230
+      Height = 26
+      Top = 8
+      Width = 207
+      AutoSize = True
+      Caption = 'Cancel'
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbCancelClick
     end
   end
   object iCalendar: TImageList

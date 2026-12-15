@@ -5,25 +5,25 @@ unit uedt_role;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ATShapeLineBGRA;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ModernPanel, ModernBitButton,
+  ModernLabel, ModernEdit, ATShapeLineBGRA;
 
 type
 
   { TedtRole }
 
   TedtRole = class(TForm)
-    btnHelp: TSpeedButton;
-    eName: TEdit;
-    eDescription: TEdit;
-    lblDescription: TLabel;
-    lblName: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    eDescription: TModernEdit;
+    eName: TModernEdit;
+    lblDescription: TModernLabel;
+    lblName: TModernLabel;
+    pBottom: TModernPanel;
     pClient: TPanel;
     pDescription: TPanel;
     pName: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure eNameChange(Sender: TObject);
     procedure eNameKeyPress(Sender: TObject; var Key: char);

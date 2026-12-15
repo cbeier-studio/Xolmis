@@ -568,9 +568,9 @@ begin
     // Nest
     AddLookupFilter(SearchConfig, [COL_NEST_ID], [rscNest], NestIdFilter);
     // Nidoparasite presence
-    AddNonZeroIntegerFilter(SearchConfig, COL_NIDOPARASITE_ID, rscNidoparasite, rbNidoparasiteYes.Checked, rbNidoparasiteNo.Checked);
+    AddNonZeroIntegerFilter(SearchConfig, COL_NIDOPARASITE_ID, rscNidoparasite, bgNidoparasiteFilter.ItemIndex);
     // Philornis presence
-    AddBooleanFilter(SearchConfig, COL_HAVE_PHILORNIS_LARVAE, rscHasPhilornisLarvae, rbPhilornisYes.Checked, rbPhilornisNo.Checked);
+    AddBooleanFilter(SearchConfig, COL_HAVE_PHILORNIS_LARVAE, rscHasPhilornisLarvae, bgPhilornisFilter.ItemIndex);
   end;
 end;
 
@@ -592,8 +592,8 @@ begin
     eNestFilter.Clear;
     NestIdFilter := 0;
 
-    rbNidoparasiteAll.Checked := True;
-    rbPhilornisAll.Checked := True;
+    bgNidoparasiteFilter.ItemIndex := 0;
+    bgPhilornisFilter.ItemIndex := 0;
   end;
 end;
 
@@ -861,7 +861,7 @@ begin
       AddExactTextFilter(SearchConfig, COL_EGGSHELL_TEXTURE, rscEggshellTexture, EggTextures[cbEggTextureFilter.ItemIndex - 1]);
     end;
     // Egg hatched
-    AddBooleanFilter(SearchConfig, COL_EGG_HATCHED, rscHatched, rbHatchedYes.Checked, rbHatchedNo.Checked);
+    AddBooleanFilter(SearchConfig, COL_EGG_HATCHED, rscHatched, bgHatchedFilter.ItemIndex);
   end;
 end;
 
@@ -886,7 +886,7 @@ begin
     eIndividualFilter.Clear;
     IndividualIdFilter := 0;
 
-    rbHatchedAll.Checked := True;
+    bgHatchedFilter.ItemIndex := 0;
   end;
 end;
 

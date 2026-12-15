@@ -23,7 +23,7 @@ interface
 uses
   Classes, SysUtils, Forms, Dialogs, ExtDlgs, Controls, fpsexport, UniqueInstance, DB,
   SdfData, SQLDB, SQLDBLib, SQLite3Conn, fpjson, eventlog, models_users,
-  fpcsvexport, fpSimpleXMLExport, fpDBExport, memds, ImgList, mvPluginCommon, mvPlugins;
+  fpcsvexport, fpSimpleXMLExport, fpDBExport, memds, ImgList, ModernThemeManager, mvPluginCommon, mvPlugins;
 
 type
 
@@ -51,6 +51,7 @@ type
     iCheckbox: TImageList;
     iTreesDark: TImageList;
     iWebDark: TImageList;
+    ModernThemes: TModernThemeManager;
     OpenAudios: TOpenDialog;
     OpenVideos: TOpenDialog;
     OpenDocs: TOpenDialog;
@@ -164,7 +165,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, utils_dialogs,
+  utils_locale, utils_global, utils_dialogs, uDarkStyleParams,
   data_types, data_management, data_columns, data_schema, data_providers, models_access_control;
 
 {$R *.lfm}
@@ -223,6 +224,9 @@ begin
   LoadLocaleTablesDict;
 
   //RegisterDatabaseSchema;
+
+  if IsDarkModeEnabled then
+    ModernThemes.ActiveTheme := 'Dark';
 end;
 
 procedure TDMM.DataModuleDestroy(Sender: TObject);

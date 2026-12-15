@@ -24,7 +24,7 @@ uses
   { System }
   Classes, SysUtils, Variants, DateUtils, RegExpr, fileutil, fpjson, jsonparser, LCLIntf, Translations, LazFileUtils,
   { VCL }
-  Controls, ExtCtrls, Forms, Dialogs, StdCtrls, DBCtrls, ComCtrls,
+  Controls, ExtCtrls, Forms, Dialogs, StdCtrls, DBCtrls, ComCtrls, ModernProgressBar,
   { Data }
   DB, SQLDB,
   { CBS }
@@ -116,12 +116,12 @@ const
 
   procedure SeedAccessControlTables(Connection: TSQLConnector);
   procedure CreateAdminUser(Connection: TSQLConnector);
-  procedure PopulateLanguagesTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
-  procedure PopulateCountriesTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
-  procedure PopulateMethodsTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
-  procedure PopulateTaxonRanksTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
-  procedure PopulateZooTaxaTableFromCSV(Connection: TSQLConnector; var aProgressBar: TProgressBar); deprecated;
-  procedure PopulateZooTaxaTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
+  procedure PopulateLanguagesTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
+  procedure PopulateCountriesTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
+  procedure PopulateMethodsTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
+  procedure PopulateTaxonRanksTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
+  procedure PopulateZooTaxaTableFromCSV(Connection: TSQLConnector; var aProgressBar: TModernProgressBar); deprecated;
+  procedure PopulateZooTaxaTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
 
   procedure MigrateSightingObservers(Connection: TSQLConnector);
   procedure MigrateMediaToManagedFolder;
@@ -2856,7 +2856,7 @@ begin
   end;
 end;
 
-procedure PopulateLanguagesTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
+procedure PopulateLanguagesTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
 var
   FRepo: TLanguageRepository;
   FLang: TLanguage;
@@ -2891,7 +2891,7 @@ begin
         if Assigned(aProgressBar) then
         begin
           aProgressBar.Position := 0;
-          aProgressBar.Style := TProgressBarStyle.pbstNormal;
+          aProgressBar.Indeterminate := False;
           aProgressBar.Max := JLines.Count;
         end;
         Application.ProcessMessages;
@@ -2931,7 +2931,7 @@ begin
   LogEvent(leaFinish, 'Populate languages table');
 end;
 
-procedure PopulateCountriesTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
+procedure PopulateCountriesTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
 var
   FRepo: TCountryRepository;
   FCountry: TCountry;
@@ -2968,7 +2968,7 @@ begin
         if Assigned(aProgressBar) then
         begin
           aProgressBar.Position := 0;
-          aProgressBar.Style := TProgressBarStyle.pbstNormal;
+          aProgressBar.Indeterminate := False;
           aProgressBar.Max := JLines.Count;
         end;
         Application.ProcessMessages;
@@ -3016,7 +3016,7 @@ begin
   LogEvent(leaFinish, 'Populate countries table');
 end;
 
-procedure PopulateMethodsTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
+procedure PopulateMethodsTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
 var
   FRepo: TMethodRepository;
   FMethod: TMethod;
@@ -3055,7 +3055,7 @@ begin
       if JArray.Count > 0 then
       begin
         aProgressBar.Position := 0;
-        aProgressBar.Style := TProgressBarStyle.pbstNormal;
+        aProgressBar.Indeterminate := False;
         aProgressBar.Max := JArray.Count;
         Application.ProcessMessages;
         for i := 0 to JArray.Count - 1 do
@@ -3087,7 +3087,7 @@ begin
   LogEvent(leaFinish, 'Populate methods table');
 end;
 
-procedure PopulateTaxonRanksTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
+procedure PopulateTaxonRanksTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
 var
   FRepo: TRankRepository;
   FRank: TRank;
@@ -3126,7 +3126,7 @@ begin
       if JArray.Count > 0 then
       begin
         aProgressBar.Position := 0;
-        aProgressBar.Style := TProgressBarStyle.pbstNormal;
+        aProgressBar.Indeterminate := False;
         aProgressBar.Max := JArray.Count;
         Application.ProcessMessages;
         for i := 0 to JArray.Count - 1 do
@@ -3155,7 +3155,7 @@ begin
   LogEvent(leaFinish, 'Populate taxon_ranks table');
 end;
 
-procedure PopulateZooTaxaTableFromCSV(Connection: TSQLConnector; var aProgressBar: TProgressBar);
+procedure PopulateZooTaxaTableFromCSV(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
 var
   Qry: TSQLQuery;
   FS: TFormatSettings;
@@ -3182,7 +3182,7 @@ begin
     CodePage := 'Windows-1252';
     Open;
     aProgressBar.Position := 0;
-    aProgressBar.Style := TProgressBarStyle.pbstNormal;
+    aProgressBar.Indeterminate := False;
     aProgressBar.Max := RecordCount;
 
     Qry.SQLConnection := Connection;
@@ -3293,7 +3293,7 @@ begin
   end;
 end;
 
-procedure PopulateZooTaxaTable(Connection: TSQLConnector; var aProgressBar: TProgressBar);
+procedure PopulateZooTaxaTable(Connection: TSQLConnector; var aProgressBar: TModernProgressBar);
 var
   Reader: TFileStream;
   ReadBuffer: array[0..65535] of Byte;
@@ -3428,7 +3428,7 @@ begin
     begin
       aProgressBar.Position := 0;
       aProgressBar.Max := 1000;
-      aProgressBar.Style := pbstNormal;
+      aProgressBar.Indeterminate := False;
     end;
     try
       if not Connection.Transaction.Active then

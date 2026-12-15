@@ -21,7 +21,7 @@ unit data_getvalue;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, StdCtrls, DateUtils, StrUtils, Variants,
+  Classes, SysUtils, DB, SQLDB, StdCtrls, DateUtils, StrUtils, Variants, ModernComboBox,
   models_record_types, utils_gis, models_sampling;
 
 type
@@ -69,7 +69,8 @@ type
   procedure GetSiteHierarchy(aDataset: TDataset; aSite: Integer);
   //procedure GetSiteHierarchyForSpecimen(aSpecimen: TSpecimen);
 
-  procedure FillComboBox(aComboBox: TComboBox; aTable, aField, aSort: String; aFilter: String = '');
+  procedure FillComboBox(aComboBox: TComboBox; aTable, aField, aSort: String; aFilter: String = ''); overload;
+  procedure FillComboBox(aComboBox: TModernComboBox; aTable, aField, aSort: String; aFilter: String = ''); overload;
   procedure FillStrings(aStrings: TStrings; aTable, aField, aSort: String; aFilter: String);
 
 implementation
@@ -1315,6 +1316,44 @@ begin
 end;
 
 procedure FillComboBox(aComboBox: TComboBox; aTable, aField, aSort: String; aFilter: String);
+var
+  Qry: TSQLQuery;
+begin
+  Qry := TSQLQuery.Create(nil);
+  with Qry, SQL do
+  try
+    MacroCheck := True;
+    DataBase := DMM.sqlCon;
+    Clear;
+    Add('SELECT %afield FROM %atable');
+    Add('WHERE (active_status = 1)');
+    MacroByName('AFIELD').Value := aField;
+    MacroByName('ATABLE').Value := aTable;
+    if aFilter <> '' then
+    begin
+      Add('AND (%afilter = 1)');
+      MacroByName('AFILTER').Value := aFilter;
+    end;
+    Add('ORDER BY %aorder ASC');
+    MacroByName('AORDER').Value := aSort;
+    //GravaLogSQL(SQL);
+    Open;
+    aComboBox.Items.Clear;
+    if RecordCount > 0 then
+    begin
+      // aCombo.Items.Add(''); //Add empty line
+      repeat
+        aComboBox.Items.Add(FieldByName(aField).AsString);
+        Next;
+      until EOF;
+    end;
+    Close;
+  finally
+    FreeAndNil(Qry);
+  end;
+end;
+
+procedure FillComboBox(aComboBox: TModernComboBox; aTable, aField, aSort: String; aFilter: String = '');
 var
   Qry: TSQLQuery;
 begin

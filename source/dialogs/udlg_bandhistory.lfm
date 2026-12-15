@@ -10,105 +10,14 @@ object dlgBandHistory: TdlgBandHistory
   Constraints.MinWidth = 672
   PopupMode = pmAuto
   Position = poScreenCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
-  object pHeader: TPanel
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = Owner
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 0
-    Height = 41
-    Top = 0
-    Width = 672
-    Anchors = [akTop, akLeft, akRight]
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ClientHeight = 41
-    ClientWidth = 672
-    Constraints.MinWidth = 672
-    TabOrder = 0
-    object lblBandNameCaption: TLabel
-      Left = 16
-      Height = 25
-      Top = 8
-      Width = 30
-      Align = alLeft
-      Alignment = taRightJustify
-      Caption = 'Band:'
-      Font.Color = 6579300
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-    object lblBandName: TDBText
-      Left = 54
-      Height = 25
-      Top = 8
-      Width = 106
-      Align = alLeft
-      DataField = 'full_name'
-      DataSource = DMG.dsBands
-      Font.Color = 13066075
-      Font.Height = -18
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-  end
-  object pBottom: TPanel
-    AnchorSideLeft.Control = Owner
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    AnchorSideBottom.Control = Owner
-    AnchorSideBottom.Side = asrBottom
-    Left = 0
-    Height = 42
-    Top = 263
-    Width = 672
-    Anchors = [akLeft, akRight, akBottom]
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ClientHeight = 42
-    ClientWidth = 672
-    TabOrder = 1
-    object sbClose: TButton
-      Left = 552
-      Height = 26
-      Top = 8
-      Width = 104
-      Align = alRight
-      Caption = 'Close'
-      ModalResult = 11
-      TabOrder = 0
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-      OnClick = btnHelpClick
-    end
-  end
   object DBG: TDBGrid
     AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = pHeader
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = SBox
-    AnchorSideBottom.Control = pBottom
     Left = 0
     Height = 222
     Top = 41
@@ -133,7 +42,7 @@ object dlgBandHistory: TdlgBandHistory
       item
         Alignment = taCenter
         Title.Caption = 'Date'
-        Width = 105
+        Width = 111
         FieldName = 'event_date'
       end    
       item
@@ -148,13 +57,13 @@ object dlgBandHistory: TdlgBandHistory
           'Baixa'
         )
         Title.Caption = 'Type'
-        Width = 105
+        Width = 111
         FieldName = 'event_type'
       end    
       item
         Alignment = taCenter
         Title.Caption = 'Order number'
-        Width = 105
+        Width = 110
         FieldName = 'order_number'
       end    
       item
@@ -249,23 +158,21 @@ object dlgBandHistory: TdlgBandHistory
     Options = [dgEditing, dgTitles, dgColumnResize, dgRowLines, dgTabs, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgHeaderHotTracking, dgHeaderPushedLook, dgDisableDelete, dgDisableInsert, dgCellEllipsis, dgRowHighlight, dgThumbTracking, dgDisplayMemoText]
     ReadOnly = True
     Scrollbars = ssAutoBoth
-    TabOrder = 2
+    TabOrder = 0
     TitleFont.Color = 6579300
     TitleStyle = tsNative
   end
   object SBox: TScrollBox
-    AnchorSideTop.Control = pHeader
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
-    AnchorSideBottom.Control = pBottom
     Left = 336
     Height = 223
     Top = 41
     Width = 336
     HorzScrollBar.Page = 1
     HorzScrollBar.Visible = False
-    VertScrollBar.Page = 200
+    VertScrollBar.Page = 173
     Anchors = [akTop, akRight, akBottom]
     BorderStyle = bsNone
     ChildSizing.LeftRightSpacing = 16
@@ -278,8 +185,8 @@ object dlgBandHistory: TdlgBandHistory
     Color = 15066599
     ParentBackground = False
     ParentColor = False
-    TabOrder = 3
-    object Label2: TLabel
+    TabOrder = 1
+    object Label2: TModernLabel
       Left = 16
       Height = 15
       Top = 16
@@ -290,8 +197,24 @@ object dlgBandHistory: TdlgBandHistory
       Layout = tlCenter
       ParentColor = False
       ParentFont = False
+      Tone = mltMuted
+      ThemeManager = DMM.ModernThemes
     end
-    object Label3: TLabel
+    object lblSupplier: TModernDBText
+      Left = 16
+      Height = 15
+      Top = 35
+      Width = 304
+      Align = alTop
+      AutoSize = False
+      BorderSpacing.Bottom = 8
+      Layout = tlCenter
+      ParentColor = False
+      ThemeManager = DMM.ModernThemes
+      DataSource = DMG.dsBandHistory
+      DataField = 'supplier_name'
+    end
+    object Label3: TModernLabel
       Left = 16
       Height = 15
       Top = 58
@@ -302,54 +225,10 @@ object dlgBandHistory: TdlgBandHistory
       Layout = tlCenter
       ParentColor = False
       ParentFont = False
+      Tone = mltMuted
+      ThemeManager = DMM.ModernThemes
     end
-    object Label4: TLabel
-      Left = 16
-      Height = 15
-      Top = 142
-      Width = 304
-      Align = alTop
-      Caption = 'Notes:'
-      Font.Color = 6579300
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-    object mNotes: TDBMemo
-      AnchorSideLeft.Control = SBox
-      AnchorSideTop.Control = Label4
-      AnchorSideTop.Side = asrBottom
-      AnchorSideRight.Control = SBox
-      AnchorSideRight.Side = asrBottom
-      AnchorSideBottom.Control = SBox
-      AnchorSideBottom.Side = asrBottom
-      Left = 16
-      Height = 46
-      Top = 161
-      Width = 304
-      Anchors = [akTop, akLeft, akRight, akBottom]
-      BorderSpacing.Bottom = 8
-      Color = 15987699
-      DataField = 'notes'
-      DataSource = DMG.dsBandHistory
-      ReadOnly = True
-      ScrollBars = ssAutoVertical
-      TabOrder = 0
-    end
-    object lblSupplier: TDBText
-      Left = 16
-      Height = 15
-      Top = 35
-      Width = 304
-      Align = alTop
-      AutoSize = False
-      BorderSpacing.Bottom = 8
-      DataField = 'supplier_name'
-      DataSource = DMG.dsBandHistory
-      Layout = tlCenter
-      ParentColor = False
-    end
-    object lblRequester: TDBText
+    object lblRequester: TModernDBText
       Left = 16
       Height = 15
       Top = 77
@@ -357,12 +236,13 @@ object dlgBandHistory: TdlgBandHistory
       Align = alTop
       AutoSize = False
       BorderSpacing.Bottom = 8
-      DataField = 'requester_name'
-      DataSource = DMG.dsBandHistory
       Layout = tlCenter
       ParentColor = False
+      ThemeManager = DMM.ModernThemes
+      DataSource = DMG.dsBandHistory
+      DataField = 'requester_name'
     end
-    object Label6: TLabel
+    object Label6: TModernLabel
       Left = 16
       Height = 15
       Top = 100
@@ -373,8 +253,10 @@ object dlgBandHistory: TdlgBandHistory
       Layout = tlCenter
       ParentColor = False
       ParentFont = False
+      Tone = mltMuted
+      ThemeManager = DMM.ModernThemes
     end
-    object lblSender: TDBText
+    object lblSender: TModernDBText
       Left = 16
       Height = 15
       Top = 119
@@ -382,10 +264,174 @@ object dlgBandHistory: TdlgBandHistory
       Align = alTop
       AutoSize = False
       BorderSpacing.Bottom = 8
-      DataField = 'sender_name'
-      DataSource = DMG.dsBandHistory
       Layout = tlCenter
       ParentColor = False
+      ThemeManager = DMM.ModernThemes
+      DataSource = DMG.dsBandHistory
+      DataField = 'sender_name'
     end
+    object Label4: TModernLabel
+      Left = 16
+      Height = 15
+      Top = 142
+      Width = 304
+      Align = alTop
+      Caption = 'Notes:'
+      Font.Color = 6579300
+      Layout = tlCenter
+      ParentColor = False
+      ParentFont = False
+      Tone = mltMuted
+      ThemeManager = DMM.ModernThemes
+    end
+    object mNotes: TModernDBMemo
+      AnchorSideLeft.Control = SBox
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = SBox
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = SBox
+      AnchorSideBottom.Side = asrBottom
+      Cursor = crIBeam
+      Left = 16
+      Height = 46
+      Top = 161
+      Width = 304
+      UseLocalThemeBackgroundColor = False
+      ThemeManager = DMM.ModernThemes
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      BorderSpacing.Bottom = 8
+      Color = 15987699
+      TabOrder = 0
+      ReadOnly = True
+      DataSource = DMG.dsBandHistory
+      DataField = 'notes'
+    end
+  end
+  object pHeader: TModernPanel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 41
+    Top = 0
+    Width = 672
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    Constraints.MinWidth = 672
+    TabOrder = 2
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object lblBandNameCaption: TModernLabel
+      Left = 16
+      Height = 25
+      Top = 8
+      Width = 30
+      Align = alLeft
+      Alignment = taRightJustify
+      Caption = 'Band:'
+      Font.Color = 6579300
+      Layout = tlCenter
+      ParentColor = False
+      ParentFont = False
+      Tone = mltMuted
+      ThemeManager = DMM.ModernThemes
+    end
+    object lblBandName: TModernDBText
+      Left = 54
+      Height = 25
+      Top = 8
+      Width = 106
+      Align = alLeft
+      Font.Color = 13066075
+      Font.Height = -18
+      Layout = tlCenter
+      ParentColor = False
+      ParentFont = False
+      Tone = mltCustom
+      ThemeManager = DMM.ModernThemes
+      DataSource = DMG.dsBands
+      DataField = 'full_name'
+    end
+  end
+  object pBottom: TModernButtonPanel
+    AnchorSideBottom.Side = asrBottom
+    Left = 0
+    Height = 43
+    Top = 262
+    Width = 672
+    TabOrder = 3
+    ThemeManager = DMM.ModernThemes
+    Border.Color = clDefault
+    CancelButton.Left = 749
+    CancelButton.Height = 26
+    CancelButton.Top = 9
+    CancelButton.Width = 100
+    CancelButton.Align = alCustom
+    CancelButton.Caption = 'Cancel'
+    CancelButton.Images = DMM.iEdits
+    CancelButton.ModalResult = 2
+    CancelButton.TabOrder = 4
+    CancelButton.ThemeManager = DMM.ModernThemes
+    CancelButton.Visible = False
+    CloseButton.Left = 564
+    CloseButton.Height = 26
+    CloseButton.Top = 9
+    CloseButton.Width = 100
+    CloseButton.Align = alCustom
+    CloseButton.Caption = '&Close'
+    CloseButton.Images = DMM.iEdits
+    CloseButton.ModalResult = 11
+    CloseButton.TabOrder = 3
+    CloseButton.ThemeManager = DMM.ModernThemes
+    HelpButton.Left = 8
+    HelpButton.Height = 26
+    HelpButton.Top = 9
+    HelpButton.Width = 100
+    HelpButton.Align = alCustom
+    HelpButton.Caption = '&Help'
+    HelpButton.ImageIndex = 9
+    HelpButton.Images = DMM.iEdits
+    HelpButton.TabOrder = 0
+    HelpButton.ThemeManager = DMM.ModernThemes
+    HelpButton.OnClick = pBottomHelpButtonClick
+    OKButton.Left = 813
+    OKButton.Height = 26
+    OKButton.Top = 9
+    OKButton.Width = 100
+    OKButton.Align = alCustom
+    OKButton.Caption = '&OK'
+    OKButton.Images = DMM.iEdits
+    OKButton.ModalResult = 1
+    OKButton.TabOrder = 5
+    OKButton.ThemeManager = DMM.ModernThemes
+    OKButton.Visible = False
+    NextButton.Left = 0
+    NextButton.Height = 30
+    NextButton.Top = 0
+    NextButton.Width = 100
+    NextButton.Align = alCustom
+    NextButton.Caption = '&Next'
+    NextButton.Images = DMM.iEdits
+    NextButton.TabOrder = 2
+    NextButton.ThemeManager = DMM.ModernThemes
+    NextButton.Visible = False
+    PreviousButton.Left = 0
+    PreviousButton.Height = 30
+    PreviousButton.Top = 0
+    PreviousButton.Width = 100
+    PreviousButton.Align = alCustom
+    PreviousButton.Caption = '&Previous'
+    PreviousButton.Images = DMM.iEdits
+    PreviousButton.TabOrder = 1
+    PreviousButton.ThemeManager = DMM.ModernThemes
+    PreviousButton.Visible = False
+    ShowButtons = [mpbClose, mpbHelp]
+    ButtonWidth = 100
+    Images = DMM.iEdits
   end
 end

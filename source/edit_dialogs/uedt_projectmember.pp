@@ -21,32 +21,32 @@ unit uedt_projectmember;
 interface
 
 uses
-  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, atshapelinebgra, Buttons, StdCtrls,
-  Character, Dialogs, Menus, models_projects;
+  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, atshapelinebgra, Buttons, StdCtrls, Character,
+  Dialogs, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernCheckBox,
+  models_projects;
 
 type
 
   { TedtProjectMember }
 
   TedtProjectMember = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    ckManager: TCheckBox;
-    ePerson: TEditButton;
-    eInstitution: TEditButton;
-    lblPerson: TLabel;
-    lblInstitution: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewPerson: TMenuItem;
-    pmnNewInstitution: TMenuItem;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    ckManager: TModernCheckBox;
+    eInstitution: TModernEditButton;
+    ePerson: TModernEditButton;
+    lblInstitution: TModernLabel;
+    lblPerson: TModernLabel;
+    pBottom: TModernPanel;
     pContent: TPanel;
-    pmNew: TPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewInstitution: TMenuItem;
+    pmnNewPerson: TMenuItem;
     pPerson: TPanel;
     pManager: TPanel;
     pInstitution: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure ckManagerKeyPress(Sender: TObject; var Key: char);
@@ -106,8 +106,8 @@ end;
 
 procedure TedtProjectMember.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtProjectMember.ckManagerKeyPress(Sender: TObject; var Key: char);

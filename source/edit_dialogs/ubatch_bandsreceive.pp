@@ -21,30 +21,25 @@ unit ubatch_bandsreceive;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Buttons, ExtCtrls, Spin, EditBtn,
-  ATShapeLineBGRA, DateUtils;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Buttons, ExtCtrls, Spin, EditBtn, ModernPanel,
+  ModernBitButton, ModernDateEdit, ModernComboBox, ModernNumberBox, ATShapeLineBGRA, DateUtils;
 
 type
 
   { TbatchBandsReceive }
 
   TbatchBandsReceive = class(TForm)
-    btnHelp: TSpeedButton;
-    cbBandSize: TComboBox;
-    eEndNumber: TSpinEdit;
-    eStartNumber: TSpinEdit;
-    eReceiptDate: TEditButton;
-    lblBandSize: TLabel;
-    lblEndNumber: TLabel;
-    lblStartNumber: TLabel;
-    lblReceiptDate: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    cbBandSize: TModernComboBox;
+    eEndNumber: TModernNumberBox;
+    eReceiptDate: TModernDateEdit;
+    eStartNumber: TModernNumberBox;
+    pBottom: TModernPanel;
     pEdit: TPanel;
     pFromToNumber: TPanel;
     pDateSize: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure eReceiptDateButtonClick(Sender: TObject);
     procedure eReceiptDateEditingDone(Sender: TObject);
@@ -89,10 +84,10 @@ begin
 end;
 
 procedure TbatchBandsReceive.eReceiptDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
+//var
+//  Dt: TDate;
 begin
-  CalendarDlg(eReceiptDate.Text, eReceiptDate, Dt);
+  //CalendarDlg(eReceiptDate.Text, eReceiptDate, Dt);
 end;
 
 procedure TbatchBandsReceive.eReceiptDateEditingDone(Sender: TObject);
@@ -169,16 +164,16 @@ begin
 
   dlgLoading.Show;
   dlgLoading.UpdateProgress(rsProgressReceivingBands, 0);
-  dlgLoading.Min := eStartNumber.Value;
-  dlgLoading.Max := eEndNumber.Value;
+  dlgLoading.Min := Round(eStartNumber.Value);
+  dlgLoading.Max := Round(eEndNumber.Value);
 
   BandRepo := TBandRepository.Create(DMM.sqlCon);
   HistoryRepo := TBandHistoryRepository.Create(DMM.sqlCon);
   FRecord := TBand.Create();
   FHistory := TBandHistory.Create();
   FMoveBand := TBandMovementService.Create(BandRepo);
-  Ini := eStartNumber.Value;
-  Fim := eEndNumber.Value;
+  Ini := Round(eStartNumber.Value);
+  Fim := Round(eEndNumber.Value);
   Msgs := TStringList.Create;
   try
     if not DMM.sqlTrans.Active then
@@ -246,7 +241,7 @@ end;
 
 procedure TbatchBandsReceive.sbSaveClick(Sender: TObject);
 begin
-  if not ValidateData(eStartNumber.Value, eEndNumber.Value) then
+  if not ValidateData(Round(eStartNumber.Value), Round(eEndNumber.Value)) then
     Exit;
 
   ReceiveBands;

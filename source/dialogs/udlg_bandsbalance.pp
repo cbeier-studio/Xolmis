@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, DB, SQLDB, fpcsvexport, atshapelinebgra,
-  BCPanel, Grids, DBGrids, Menus, StdCtrls, Buttons, xrs_renderer;
+  BCPanel, Grids, DBGrids, Menus, StdCtrls, Buttons, ModernPanel, ModernButton, ModernPopupMenu, xrs_renderer;
 
 type
 
@@ -34,23 +34,22 @@ type
     dsBandsBalance: TDataSource;
     iPopup: TImageList;
     iPopupDark: TImageList;
-    lineTop: TShapeLineBGRA;
-    pToolbar: TPanel;
     pmgPrint: TMenuItem;
-    pMsg: TBCPanel;
     pmgRefresh: TMenuItem;
+    pmGrid: TModernPopupMenu;
     pmgSavesAs: TMenuItem;
-    pmGrid: TPopupMenu;
+    pMsg: TBCPanel;
+    pToolbar: TModernPanel;
     qBandsBalance: TSQLQuery;
     qBandsBalanceband_size: TStringField;
     qBandsBalancemaximo_dia: TLongintField;
     qBandsBalancemedia_dia: TFloatField;
     qBandsBalancesaldo: TLongintField;
     SaveDlg: TSaveDialog;
-    sbClose: TSpeedButton;
-    sbPrint: TSpeedButton;
-    sbRefresh: TSpeedButton;
-    sbShareRecords: TSpeedButton;
+    sbClose: TModernButton;
+    sbPrint: TModernButton;
+    sbRefresh: TModernButton;
+    sbShareRecords: TModernButton;
     Separator1: TMenuItem;
     Separator2: TMenuItem;
     TimerLoad: TTimer;

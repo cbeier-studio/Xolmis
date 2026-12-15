@@ -1,11 +1,11 @@
 object edtPerson: TedtPerson
   Left = 352
-  Height = 700
+  Height = 710
   Top = 33
   Width = 417
   AutoSize = True
   Caption = 'New researcher'
-  ClientHeight = 700
+  ClientHeight = 710
   ClientWidth = 417
   Constraints.MinWidth = 416
   Font.Height = -12
@@ -15,99 +15,6 @@ object edtPerson: TedtPerson
   OnKeyDown = FormKeyDown
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 657
-    Width = 417
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 659
-    Width = 417
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 417
-    TabOrder = 1
-    object sbSave: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 153
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
-      Enabled = False
-      TabOrder = 1
-      OnClick = sbSaveClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 281
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      ModalResult = 2
-      TabOrder = 2
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-      OnClick = btnHelpClick
-    end
-    object btnNew: TBitBtn
-      AnchorSideLeft.Control = btnHelp
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      Left = 58
-      Height = 26
-      Top = 8
-      Width = 70
-      AutoSize = True
-      BorderSpacing.Left = 16
-      Caption = 'New'
-      Images = DMM.iEdits
-      ImageIndex = 8
-      TabOrder = 0
-      OnClick = btnNewClick
-    end
-  end
   object SBox: TScrollBox
     Left = 0
     Height = 657
@@ -126,7 +33,7 @@ object edtPerson: TedtPerson
     OnEnter = ControlEnter
     object pContent: TPanel
       Left = 0
-      Height = 1273
+      Height = 1315
       Top = 0
       Width = 400
       Align = alTop
@@ -134,13 +41,13 @@ object edtPerson: TedtPerson
       BorderSpacing.InnerBorder = 8
       BevelOuter = bvNone
       ChildSizing.TopBottomSpacing = 16
-      ClientHeight = 1273
+      ClientHeight = 1315
       ClientWidth = 400
       TabOrder = 0
       object pMunicipality: TPanel
         Left = 0
-        Height = 45
-        Top = 685
+        Height = 47
+        Top = 709
         Width = 400
         Align = alTop
         AutoSize = True
@@ -152,11 +59,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 13
-        object lblMunicipality: TLabel
+        object lblMunicipality: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -165,32 +72,52 @@ object edtPerson: TedtPerson
           Caption = 'Municipality:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eMunicipality: TEditButton
+        object eMunicipality: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
-          ButtonHint = 'Find municipality'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eMunicipalityButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eMunicipalityKeyPress
+          Button.Left = 343
+          Button.Height = 21
+          Button.Hint = 'Find municipality'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eMunicipalityButtonClick
+          ButtonWidth = 23
         end
       end
       object pFullname: TPanel
         Left = 0
-        Height = 45
+        Height = 47
         Top = 119
         Width = 400
         Align = alTop
@@ -203,11 +130,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 1
-        object lblFullname: TLabel
+        object lblFullname: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -216,24 +143,40 @@ object edtPerson: TedtPerson
           Caption = 'Name: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eFullname: TEdit
+        object eFullname: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnChange = eFullnameChange
-          OnEditingDone = eFullnameEditingDone
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
+          OnEditingDone = eFullnameEditingDone
         end
       end
       object pAcronym: TPanel
         Left = 0
-        Height = 45
-        Top = 209
+        Height = 47
+        Top = 213
         Width = 400
         Align = alTop
         AutoSize = True
@@ -245,11 +188,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 3
-        object lblAbbreviation: TLabel
+        object lblAbbreviation: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -258,8 +201,9 @@ object edtPerson: TedtPerson
           Caption = 'Abbreviation: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblAbbreviation1: TLabel
+        object lblAbbreviation1: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -267,23 +211,40 @@ object edtPerson: TedtPerson
           BorderSpacing.Top = 3
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eAbbreviation: TEdit
+        object eAbbreviation: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnChange = eFullnameChange
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
+          OnEditingDone = eAbbreviationEditingDone
         end
       end
       object pAddress2: TPanel
         Left = 0
-        Height = 45
-        Top = 595
+        Height = 47
+        Top = 615
         Width = 400
         Align = alTop
         AutoSize = True
@@ -295,11 +256,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 11
-        object lblAddress2: TLabel
+        object lblAddress2: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -308,12 +269,28 @@ object edtPerson: TedtPerson
           Caption = 'Address detail:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eAddress2: TEdit
+        object eAddress2: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -322,8 +299,8 @@ object edtPerson: TedtPerson
       end
       object pAddress1: TPanel
         Left = 0
-        Height = 45
-        Top = 550
+        Height = 47
+        Top = 568
         Width = 400
         Align = alTop
         AutoSize = True
@@ -335,11 +312,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 10
-        object lblAddress1: TLabel
+        object lblAddress1: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -348,12 +325,28 @@ object edtPerson: TedtPerson
           Caption = 'Address:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eAddress1: TEdit
+        object eAddress1: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -362,8 +355,8 @@ object edtPerson: TedtPerson
       end
       object pLattes: TPanel
         Left = 0
-        Height = 45
-        Top = 981
+        Height = 47
+        Top = 1017
         Width = 400
         Align = alTop
         AutoSize = True
@@ -376,11 +369,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 19
-        object lblLattes: TLabel
+        object lblLattes: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -389,8 +382,9 @@ object edtPerson: TedtPerson
           Caption = 'Lattes:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblOrcid: TLabel
+        object lblOrcid: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -399,22 +393,53 @@ object edtPerson: TedtPerson
           Caption = 'Orcid:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eLattes: TEdit
+        object eLattes: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
         end
-        object eOrcid: TEdit
+        object eOrcid: TModernEdit
           Left = 208
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -423,8 +448,8 @@ object edtPerson: TedtPerson
       end
       object pZipCode: TPanel
         Left = 0
-        Height = 45
-        Top = 505
+        Height = 47
+        Top = 521
         Width = 400
         Align = alTop
         AutoSize = True
@@ -437,11 +462,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 9
-        object lblZipCode: TLabel
+        object lblZipCode: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -450,8 +475,9 @@ object edtPerson: TedtPerson
           Caption = 'Postal code:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblZipCode1: TLabel
+        object lblZipCode1: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -459,22 +485,39 @@ object edtPerson: TedtPerson
           BorderSpacing.Top = 3
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eZipCode: TEdit
+        object eZipCode: TModernMaskEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
+          BlankChar = '_'
         end
       end
       object pNotes: TPanel
         Left = 0
         Height = 112
-        Top = 1129
+        Top = 1171
         Width = 400
         Align = alTop
         AutoSize = True
@@ -488,7 +531,7 @@ object edtPerson: TedtPerson
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 22
-        object lblNotes: TLabel
+        object lblNotes: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -498,15 +541,18 @@ object edtPerson: TedtPerson
           Caption = 'Notes:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object mNotes: TMemo
+        object mNotes: TModernMemo
+          Cursor = crIBeam
           Left = 16
           Height = 90
           Top = 22
           Width = 368
+          UseLocalThemeBackgroundColor = False
+          ThemeManager = DMM.ModernThemes
           Align = alTop
           Constraints.MinWidth = 365
-          ScrollBars = ssAutoVertical
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -515,8 +561,8 @@ object edtPerson: TedtPerson
       end
       object pNeighborhood: TPanel
         Left = 0
-        Height = 45
-        Top = 640
+        Height = 47
+        Top = 662
         Width = 400
         Align = alTop
         AutoSize = True
@@ -528,11 +574,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 12
-        object lblNeighborhood: TLabel
+        object lblNeighborhood: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -541,12 +587,28 @@ object edtPerson: TedtPerson
           Caption = 'Neighborhood:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eNeighborhood: TEdit
+        object eNeighborhood: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -555,8 +617,8 @@ object edtPerson: TedtPerson
       end
       object pState: TPanel
         Left = 0
-        Height = 45
-        Top = 730
+        Height = 47
+        Top = 756
         Width = 400
         Align = alTop
         AutoSize = True
@@ -568,11 +630,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 14
-        object lblState: TLabel
+        object lblState: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -581,33 +643,53 @@ object edtPerson: TedtPerson
           Caption = 'State:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eState: TEditButton
+        object eState: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
-          ButtonHint = 'Find state'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eStateButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eStateKeyPress
+          Button.Left = 343
+          Button.Height = 21
+          Button.Hint = 'Find state'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eStateButtonClick
+          ButtonWidth = 23
         end
       end
       object pCountry: TPanel
         Left = 0
-        Height = 45
-        Top = 775
+        Height = 47
+        Top = 803
         Width = 400
         Align = alTop
         AutoSize = True
@@ -619,11 +701,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 15
-        object lblCountry: TLabel
+        object lblCountry: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -632,33 +714,53 @@ object edtPerson: TedtPerson
           Caption = 'Country:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eCountry: TEditButton
+        object eCountry: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
-          ButtonHint = 'Find country'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eCountryButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCountryKeyPress
+          Button.Left = 343
+          Button.Height = 21
+          Button.Hint = 'Find country'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eCountryButtonClick
+          ButtonWidth = 23
         end
       end
       object pDepartment: TPanel
         Left = 0
-        Height = 45
-        Top = 878
+        Height = 47
+        Top = 910
         Width = 400
         Align = alTop
         AutoSize = True
@@ -670,11 +772,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 17
-        object lblDepartment: TLabel
+        object lblDepartment: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -683,12 +785,28 @@ object edtPerson: TedtPerson
           Caption = 'Department:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eDepartment: TEdit
+        object eDepartment: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -697,8 +815,8 @@ object edtPerson: TedtPerson
       end
       object pJobRole: TPanel
         Left = 0
-        Height = 45
-        Top = 923
+        Height = 47
+        Top = 957
         Width = 400
         Align = alTop
         AutoSize = True
@@ -710,11 +828,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 18
-        object lblJobRole: TLabel
+        object lblJobRole: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -723,12 +841,28 @@ object edtPerson: TedtPerson
           Caption = 'Role:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eJobRole: TEdit
+        object eJobRole: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = False
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -737,8 +871,8 @@ object edtPerson: TedtPerson
       end
       object pCitation: TPanel
         Left = 0
-        Height = 45
-        Top = 164
+        Height = 47
+        Top = 166
         Width = 400
         Align = alTop
         AutoSize = True
@@ -750,11 +884,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 2
-        object lblCitation: TLabel
+        object lblCitation: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -763,12 +897,28 @@ object edtPerson: TedtPerson
           Caption = 'Citation: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eCitation: TEdit
+        object eCitation: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnChange = eFullnameChange
           OnEnter = ControlEnter
@@ -778,8 +928,8 @@ object edtPerson: TedtPerson
       end
       object pBirthDate: TPanel
         Left = 0
-        Height = 45
-        Top = 299
+        Height = 47
+        Top = 307
         Width = 400
         Align = alTop
         AutoSize = True
@@ -791,11 +941,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 5
-        object lblBirthDate: TLabel
+        object lblBirthDate: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -804,8 +954,9 @@ object edtPerson: TedtPerson
           Caption = 'Date of birth:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblDeathDate: TLabel
+        object lblDeathDate: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -814,56 +965,95 @@ object edtPerson: TedtPerson
           Caption = 'Date of death:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eBirthDate: TEditButton
+        object eBirthDate: TModernDateEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
-          ButtonHint = 'Open calendar'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 1
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          TextHint = 'DD/MM/YYYY'
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          TextHint = 'DD/MM/YYYY'
-          OnButtonClick = eBirthDateButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
+          Button.Left = 151
+          Button.Height = 21
+          Button.Hint = 'Open calendar'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 1
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          ButtonWidth = 23
+          DisplayFormat = 'dd/mm/yyyy'
         end
-        object eDeathDate: TEditButton
+        object eDeathDate: TModernDateEdit
           Left = 208
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
-          ButtonHint = 'Open calendar'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 1
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 1
           TextHint = 'DD/MM/YYYY'
-          OnButtonClick = eDeathDateButtonClick
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
+          Button.Left = 151
+          Button.Height = 21
+          Button.Hint = 'Open calendar'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 1
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          ButtonWidth = 23
+          DisplayFormat = 'dd/mm/yyyy'
         end
       end
       object pNationalIDCard: TPanel
         Left = 0
-        Height = 45
-        Top = 344
+        Height = 47
+        Top = 354
         Width = 400
         Align = alTop
         AutoSize = True
@@ -875,11 +1065,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 6
-        object lblRG: TLabel
+        object lblRG: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -888,8 +1078,9 @@ object edtPerson: TedtPerson
           Caption = 'RG:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblCPF: TLabel
+        object lblCPF: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -898,32 +1089,64 @@ object edtPerson: TedtPerson
           Caption = 'CPF:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eRG: TEdit
+        object eRG: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
         end
-        object eCPF: TEdit
+        object eCPF: TModernMaskEdit
           Left = 208
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
+          BlankChar = '_'
         end
       end
       object pPhone1: TPanel
         Left = 0
-        Height = 45
-        Top = 447
+        Height = 47
+        Top = 461
         Width = 400
         Align = alTop
         AutoSize = True
@@ -935,11 +1158,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 8
-        object lblPhone1: TLabel
+        object lblPhone1: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -948,8 +1171,9 @@ object edtPerson: TedtPerson
           Caption = 'Telephone:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblPhone2: TLabel
+        object lblPhone2: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -958,32 +1182,65 @@ object edtPerson: TedtPerson
           Caption = 'Mobile phone:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object ePhone1: TEdit
+        object ePhone1: TModernMaskEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
+          BlankChar = '_'
         end
-        object ePhone2: TEdit
+        object ePhone2: TModernMaskEdit
           Left = 208
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
+          BlankChar = '_'
         end
       end
       object pEmail: TPanel
         Left = 0
-        Height = 45
-        Top = 402
+        Height = 47
+        Top = 414
         Width = 400
         Align = alTop
         AutoSize = True
@@ -996,11 +1253,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 7
-        object lblEmail: TLabel
+        object lblEmail: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -1009,12 +1266,28 @@ object edtPerson: TedtPerson
           Caption = 'E-mail:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eEmail: TEdit
+        object eEmail: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -1023,8 +1296,8 @@ object edtPerson: TedtPerson
       end
       object pInstitution: TPanel
         Left = 0
-        Height = 45
-        Top = 833
+        Height = 47
+        Top = 863
         Width = 400
         Align = alTop
         AutoSize = True
@@ -1037,11 +1310,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 16
-        object lblInstitution: TLabel
+        object lblInstitution: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -1050,33 +1323,53 @@ object edtPerson: TedtPerson
           Caption = 'Institution:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eInstitution: TEditButton
+        object eInstitution: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
-          ButtonHint = 'Find institution'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eInstitutionButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eInstitutionKeyPress
+          Button.Left = 343
+          Button.Height = 21
+          Button.Hint = 'Find institution'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eInstitutionButtonClick
+          ButtonWidth = 23
         end
       end
       object pTwitter: TPanel
         Left = 0
-        Height = 45
-        Top = 1026
+        Height = 47
+        Top = 1064
         Width = 400
         Align = alTop
         AutoSize = True
@@ -1088,11 +1381,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 20
-        object lblTwitter: TLabel
+        object lblTwitter: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -1101,8 +1394,9 @@ object edtPerson: TedtPerson
           Caption = 'X (Twitter):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblInstagram: TLabel
+        object lblInstagram: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -1111,22 +1405,53 @@ object edtPerson: TedtPerson
           Caption = 'Instagram:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eTwitter: TEdit
+        object eTwitter: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
         end
-        object eInstagram: TEdit
+        object eInstagram: TModernEdit
           Left = 208
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -1135,8 +1460,8 @@ object edtPerson: TedtPerson
       end
       object pWebsite: TPanel
         Left = 0
-        Height = 45
-        Top = 1071
+        Height = 47
+        Top = 1111
         Width = 400
         Align = alTop
         AutoSize = True
@@ -1148,11 +1473,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 21
-        object lblWebsite: TLabel
+        object lblWebsite: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -1161,12 +1486,28 @@ object edtPerson: TedtPerson
           Caption = 'Website:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eWebsite: TEdit
+        object eWebsite: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 368
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -1188,62 +1529,29 @@ object edtPerson: TedtPerson
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 0
-        Visible = False
-        object pImageToolbar: TBCPanel
+        object pImageToolbar: TModernPanel
           AnchorSideLeft.Control = imgProfile
           AnchorSideLeft.Side = asrBottom
           AnchorSideTop.Control = imgProfile
           AnchorSideBottom.Control = imgProfile
           AnchorSideBottom.Side = asrBottom
-          Left = 107
+          Left = 253
           Height = 90
           Top = 0
           Width = 37
           Anchors = [akTop, akLeft, akBottom]
+          BorderSpacing.Left = 8
           ChildSizing.LeftRightSpacing = 8
           ChildSizing.TopBottomSpacing = 8
           ChildSizing.VerticalSpacing = 4
-          Background.Color = 16250871
-          Background.Gradient1.StartColor = clWhite
-          Background.Gradient1.EndColor = clBlack
-          Background.Gradient1.GradientType = gtLinear
-          Background.Gradient1.Point1XPercent = 0
-          Background.Gradient1.Point1YPercent = 0
-          Background.Gradient1.Point2XPercent = 0
-          Background.Gradient1.Point2YPercent = 100
-          Background.Gradient2.StartColor = clWhite
-          Background.Gradient2.EndColor = clBlack
-          Background.Gradient2.GradientType = gtLinear
-          Background.Gradient2.Point1XPercent = 0
-          Background.Gradient2.Point1YPercent = 0
-          Background.Gradient2.Point2XPercent = 0
-          Background.Gradient2.Point2YPercent = 100
-          Background.Gradient1EndPercent = 35
-          Background.Style = bbsColor
-          BevelInner = bvNone
-          BevelOuter = bvRaised
-          BevelWidth = 1
-          Border.Color = 14079702
-          Border.Style = bboNone
-          BorderBCStyle = bpsBorder
-          FontEx.Color = clDefault
-          FontEx.FontQuality = fqSystemClearType
-          FontEx.Shadow = False
-          FontEx.ShadowRadius = 5
-          FontEx.ShadowOffsetX = 5
-          FontEx.ShadowOffsetY = 5
-          FontEx.Style = []
-          ParentBackground = True
-          Rounding.RoundX = 8
-          Rounding.RoundY = 8
-          Rounding.RoundOptions = [rrTopLeftSquare, rrBottomLeftSquare]
           TabOrder = 0
-          object sbAddImage: TSpeedButton
-            Left = 9
+          ThemeManager = DMM.ModernThemes
+          object sbAddImage: TModernButton
+            Left = 8
             Height = 22
             Hint = 'Add/change profile picture'
-            Top = 9
-            Width = 19
+            Top = 8
+            Width = 21
             Align = alTop
             Flat = True
             Images = iButtons
@@ -1251,13 +1559,14 @@ object edtPerson: TedtPerson
             ShowHint = True
             ParentShowHint = False
             OnClick = sbAddImageClick
+            ThemeManager = DMM.ModernThemes
           end
-          object sbRemoveImage: TSpeedButton
-            Left = 9
+          object sbRemoveImage: TModernButton
+            Left = 8
             Height = 22
             Hint = 'Remove profile picture'
-            Top = 59
-            Width = 19
+            Top = 60
+            Width = 21
             Align = alBottom
             Flat = True
             Images = iButtons
@@ -1265,21 +1574,29 @@ object edtPerson: TedtPerson
             ShowHint = True
             ParentShowHint = False
             OnClick = sbRemoveImageClick
+            ThemeManager = DMM.ModernThemes
           end
         end
-        object imgProfile: TImage
+        object imgProfile: TModernAvatar
           AnchorSideLeft.Control = pProfileImage
+          AnchorSideLeft.Side = asrCenter
           AnchorSideTop.Control = pProfileImage
-          Left = 16
+          Left = 155
           Height = 90
           Top = 0
           Width = 90
+          Font.Color = clHighlightText
+          Font.Style = [fsBold]
+          ParentFont = False
+          PopupMenu = pmImage
+          Shape = masRounded
+          ThemeManager = DMM.ModernThemes
         end
       end
       object pTreatment: TPanel
         Left = 0
-        Height = 45
-        Top = 254
+        Height = 47
+        Top = 260
         Width = 400
         Align = alTop
         AutoSize = True
@@ -1291,11 +1608,11 @@ object edtPerson: TedtPerson
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 400
         ParentBackground = False
         TabOrder = 4
-        object lblTreatment: TLabel
+        object lblTreatment: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -1304,8 +1621,9 @@ object edtPerson: TedtPerson
           Caption = 'Treatment:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblGender: TLabel
+        object lblGender: TModernLabel
           Left = 208
           Height = 15
           Top = 3
@@ -1314,13 +1632,41 @@ object edtPerson: TedtPerson
           Caption = 'Gender:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbTreatment: TComboBox
+        object cbTreatment: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 176
-          ItemHeight = 15
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 0
+          OnEnter = ControlEnter
+          OnKeyDown = FormKeyDown
+          OnKeyPress = eFullnameKeyPress
+          Button.Left = 150
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
           Items.Strings = (
             'Mr.'
             'Sir'
@@ -1332,214 +1678,422 @@ object edtPerson: TedtPerson
             'M./MSc.'
             'Dr./PhD.'
           )
-          Style = csDropDownList
-          TabOrder = 0
+        end
+        object cbGender: TModernComboBox
+          Left = 208
+          Height = 25
+          Top = 22
+          Width = 176
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eFullnameKeyPress
-        end
-        object cbGender: TComboBox
-          Left = 208
-          Height = 23
-          Top = 22
-          Width = 176
-          ItemHeight = 15
+          Button.Left = 150
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
           Items.Strings = (
             'he/him'
             'she/her'
             'they/them'
           )
-          Style = csDropDownList
-          TabOrder = 1
-          OnEnter = ControlEnter
-          OnKeyDown = FormKeyDown
-          OnKeyPress = eFullnameKeyPress
         end
       end
     end
   end
-  object pmImage: TPopupMenu
-    ImagesWidth = 20
-    Left = 243
-    Top = 38
-    object mmAddImageFromFile: TMenuItem
-      Caption = 'Add/change profile picture from file...'
-      ImageIndex = 56
-      OnClick = sbAddImageClick
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 657
+    Width = 417
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 301
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Cancel'
+      Constraints.MinWidth = 100
+      ModalResult = 2
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
     end
-    object mmSaveImageAs: TMenuItem
-      Caption = 'Save profile picture as...'
-      ImageIndex = 98
-      Visible = False
+    object sbSave: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbCancel
+      Left = 193
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Save'
+      Constraints.MinWidth = 100
+      Enabled = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveClick
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
     end
-    object Separator1: TMenuItem
-      Caption = '-'
+    object btnHelp: TModernBitButton
+      AnchorSideLeft.Control = pBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 36
+      AutoSize = True
+      ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnHelpClick
     end
-    object mmCopyImage: TMenuItem
-      Caption = 'Copy profile picture'
-      ImageIndex = 27
-      OnClick = mmCopyImageClick
-    end
-    object mmPasteImage: TMenuItem
-      Caption = 'Paste profile picture'
-      ImageIndex = 24
-      OnClick = mmPasteImageClick
-    end
-    object Separator2: TMenuItem
-      Caption = '-'
-    end
-    object mmRemoveImage: TMenuItem
-      Caption = 'Remove profile picture'
-      ImageIndex = 141
-      OnClick = sbRemoveImageClick
+    object btnNew: TModernBitButton
+      AnchorSideLeft.Control = btnHelp
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pBottom
+      Left = 68
+      Height = 26
+      Top = 8
+      Width = 80
+      AutoSize = True
+      BorderSpacing.Left = 16
+      Caption = 'New'
+      DropDownMenu = pmNew
+      ImageIndex = 8
+      Images = DMM.iEdits
+      TabOrder = 3
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnNewClick
     end
   end
   object iButtons: TImageList
     Scaled = True
-    Left = 176
+    Left = 304
     Top = 24
     Bitmap = {
-      4C7A020000001000000010000000730200000000000078DACD934B6B13511886
-      5389C54D318B2014E92289B405E3261B574209762D9592852ED45DDDB4E4B2F1
-      2FB8ADD112B268170DA4680AD914CD26534C8AB956B0CA90181253686E9D4C26
-      D709C6F13DC904C23099181071E081C37CEF73CE99EFCC51A9FE8F47A7D3DD02
-      1E7009AA63A8807DA097F10F1C0E47B05C2ED72A950A2747A95462AD566B90CC
-      21E3732CCB36BBDDAE20656767274CE6AE56AB4D320FB28C8CDFE438AE2D7523
-      91086D30180A26932961B3D9820CC33490ADFDA99FCBE58AA83530C7C5F6F676
-      685A9F90CD660BE170F81B19D7EBF58FC86E4CF2A3D1286D341ABF82B3783C9E
-      12DFFB02CF358F8E9EA852607F9C4FD6D2EBF545B7DB7DE2743A43D87B31140A
-      B9021BD79FC1EB01416451EA53147506B7E4F57AA3C3BD783C9E57878F679E4A
-      DC049819F1EB7EBF3F415C9FCF171BF9FE439975BF801B92FDBF237D26EBA247
-      3CA1D56AE58F5FDC5E9BE48AFED2700ED01679892C35C9557A902F896E605A57
-      F40DE0E6BFBFD1F45D70040EC0D2942ECE954E020BB083B713F266501CA10404
-      715C01BF24F502581CF1AF00DBF2722694CFB72F95D068529F917D28B387FB5A
-      6D2A2177FF4651ABE93CB27A195F8FDA39C9349BBCB0BE7EDECFD76ABC60B10C
-      C68D06DF45AE03AECAF86A52231986E9087373A9BE53287404AD36DD1F9F9E36
-      B2C87C57E8633A996C64C7F97B7B4C0C990F0AFEFBDD5D2636CEDFDABAA09079
-      A3E0BFDEDCBCA0C6F966738EF80E05DFBEB292A3D003647FF41D96E585D5D5C1
-      786121FD09993505FFC1FC7C3A2A3D339E1F303B4B6790B9A3E05F031997EB32
-      D26EF3BDA1C7713C6FB7178E513B19FCDB8AFFF2BD418FE99FA02742CEDC078C
-      7FFB96FE06D27CDC1A
+      4C7A050000001000000010000000B90400000000000078DAE5986F481B671CC7
+      ED66BBC25666870CCA1066EC5A718E0DDF8CBD9855594199182A55C6867483B1
+      7530DA26BAB1615F0C5F8DBD9239A70D0EDA1715756BEA7C61515F2CB146A7F1
+      4F37DAD82CA9245A30E6CF192F17CD49F5F6FDE99D5CCFBBCBD917EBC0C0873C
+      797EBFCFDD93DFF33C97BB6464FC3F5EB9B9B9C741278881650DA2E03A30A9F8
+      3D0D0D0D8E4824B2128D465935C2E170DC62B138E8182A3E1B8FC793EBEBEB82
+      92F6F6F6513AF6F2F272928E835C46C54FB22CBBA674272626BC797979A1A2A2
+      A269ABD5EA60188643EE8A513F180C2E21C6E1188B2D2D2DAEBDFA442010088D
+      8E8ECE523B91488C20F77C3ADFED767B0B0B0B3DE0DED4D4944FECB70F7D91F5
+      E1AD73193E705DCBA773994CA6A58E8E8EB1D6D65617C6BEE472B96C43E75FFC
+      04DE0610444E287DA7D3790F6EB8BBBBDB2D8DA5B3B3F3A79B1F1DF858E14E83
+      03323FD1D7D7374DAEDD6E9F947DFF9B2AE7BD0B5E568CFF06D599CE8B1AF1C4
+      EAEAEAC2F0B7AF9F49E78AFE49E918604DE407E43AD3B97A2FE487457768AFAE
+      E8E78157FEFB1DED7D1BDC023DE0E41E5DCCAB7706D4827AF05B9AFC32B02423
+      0C04B11D059B8A78089C90F9CF006B7EFE9C6B61612DA6475696EF2FE456AB8C
+      E1BDEC6CDFB4DAFE939399E95D40AE49C53721F6907292495E387BF6E156FECA
+      0A2FD4D66EB7398E5F475E0A1C54F1332946390C93128E1CF16D39A1504AC8CE
+      F66FB5EFDCE102C879A05347FFCC0C17D0F2AF5D63269133A8E30F5CBDCA4C6A
+      F9172F2E3A91D3A6E3FF7CE1C2A253CB2F2B0B92DFA0E3D79794049DA80172E7
+      B79C789C174E9FDE6EE7E4F8C7917346C7371F3BE6772BE78CE7B73974C83B87
+      9C3774FCC360CE668B4DACADF11B92C7B23C5F5F1F1A466C6C7B6DEBAEE577B7
+      6BEC7D04364468CEEDA030639FBC70CD3A05DCB26BA7C414C50CF8EEA0E3975D
+      73497D1433E06BEE618AA95CFF4F0137109EC4C7EFD6646F6FEF03C4F9273CBF
+      147FDA3EF1E65EEBAFF0DB9153AC31FFD4579CC6E7C1151A87D1F526ABFF63E3
+      C5BDC47D8A19B87F2D96E65F01F515EF977D8BEF7A99EEE564DF9FDA970D7856
+      DC27AE92333232B2537F6A539F18B36AF914C7FDFD467373B3505050B0537F6A
+      531FC59093D439BF90EEB75BDADB067D06D483A306EBA6F4BFC33AB7828462FD
+      D367AB019FEEFB12ECA2FFB17EFA8C7ED6807F54EB1A6060FFEF479F0B854201
+      59DE4B7BACBF959E4165FB26479C7F5631FFACDAFC3FE53DFF1CF88C9EC1C1AF
+      1AB481B734FC4FF19C388CE73F6F4949C93CDE7D729A9A9A460706061C555555
+      1EE49A55FC2E72A9BEE5E5E57EE57CD96C3627E66626954A452B2B2BE918F90A
+      BF9BCE43B966B3D98BBC08DA8F241A1B1BFF8CC56277C567E971E47FAFE5FBFD
+      FEB19A9A1A0FCEE393C0F5E736629B148F44227F23DFA6E5A743CFE7386E8EEA
+      D4DFDFBF8BC1C14107E2013D1F63FD07CFFAB73D1E8F4BC6484F4FCF95EAEA6A
+      4B5D5DDDA5D9D9D94BC87F5FCDAFA8A8D8557B8E593463BD7E0D5C605CE40678
+      C7803F8BBC0F14EBFF91B807E6C1B332DFABE27721A74DE14F802EB1FDAAE87F
+      6EB158DCA5A5A541AA91047E336C327F13D8C5FF3E04857F187C097E077D32BE
+      127D72CF8975784DACC58E9FE63EF41B40FF5FFC283A0C380EFE002F18F00F82
+      3AB16ED2B8EF83E729FE2FF39F9C21
     }
     BitmapAdv = {
-      4C69020000004C7A020000001400000014000000030300000000000078DAD595
-      5F4853511CC7A7CE07C57A494811926DB8E9DC30B0DE7CF2A5414F0E868F3D04
-      658D9216D17A484629E15B282208417BC882410F0DFF1018DBAC266D6A890EEF
-      9D5A8B6D36FFB0A6DBBC7792EB7B96D375D976EF580F79E103F79CFBFB7E3887
-      F3BBF78A4427EB924824F5A00BE879B80ECEF1B886C1BE42A1F0363636D2F940
-      CD0AA90503395C52F2DCED76D38944222904A7D3B97CE8ACCFE2BBDDDCDCBC9C
-      2F1F0A85C27D7D7D0E97CB45A5E7B0562FB237B2F80C2A95CA93CF47F628954A
-      B7519B5A1B99532A9514C6B70AF5ADAFAF13CFAFFEFEFE6938374C2693A3181F
-      41ABD53A88532E977F0B0683DBC5FA088140608B65D9F4F8B346A3D1225B2BD4
-      67B55AE7C8BC5AAD5E24F719CF261D0F942D1357446F800768F97CA3A3A39F30
-      CFEA743A7B474707D92B63B158DC2997B1E93C1C3F40F2103F28CBE5339BCD33
-      984B180C065B7A4EAFD7DB6432D95816176131D7FA4646463E923E351A8D36CE
-      FE27AD37EB5AB2B8587089E3EB463F7B8686863E10574F4F8F9DE37A9B635DC4
-      7539CB79C8419CB87A7B7B1D1CD74FCFABFB2AA1AE0CE773B087B35C22E79906
-      3DF110B981425C194E05B803EE65D084ACB75057BE0BF9591003E3E042B1DF59
-      384A40F9FFF917A0D4A0E91F784AC004F8029680A5485F3B7877E825B8C04581
-      D997C0CF6107EC668CA32092A5EE5916DF69D02D91AC3AD7D6E22121D4D6AEB8
-      91B90A4EE5DA5F75B5775EE8FFADAA8AF62093A717A986F272CA9799999D8D1E
-      DDCFCD45FFF29596529BC89CCDE3AB007B0CC31E907A864924C5623A95DDDD65
-      939595F4912B126118520B4A79CE25E4F3C537D3BEB2322A95DFD961931515C7
-      BE8585A80FB52B02CED93D3515F1F0F92C96F0FC9F5EE2F5BD1E1CDC9AE1F399
-      4C1BEF516B16E07BDAD515B4F3F93A3BFD36D43E16E0BBDBDEEEB3F1F95A5BBF
-      3A507B4D804F2793AD3A49866513C9B1B1C891637CFCF8BEA626D5CB1A01BE06
-      B198FA1E8BB1FBB9FA381C66E2E8BD206AEB04BECB2FDADA7C76F24E715D341D
-      0B62AFD3A8192EE0BB829EA79E800038E040FAEE1138233A81D76FFDA84C314C
-      7A020000001800000018000000A50300000000000078DAED966D485351188035
-      410A24FCA8B47E54B2A1207E4BFD2854345A200E653A109589608811E20F3508
-      7FB90503FB115212443342347F872644B68FDCC4525BCECFF9913AD399AEA99B
-      775BEAED3DF36CDACDCD73D77E45171E90D7F33EF7EC3DEF39F70404FC7FD83C
-      D1D1D139402F600096094163DF01BC63DC7C80E67038CB7C3E5F291008884063
-      21C78872815B5EFC7D5C2ED760B55A7F3A1C0E9A0D168BC501EF5801C77B2FFE
-      75A150A820F18D8F8FCF7776767EA4286AD715CBCBCB53A27A79F19B8B8B8BE5
-      C7B91B1A1A1430760FD523262666667B7B7B07C50B0B0B517CF56FFD50C3A5C4
-      C4C411B1588CE64BB7B7B70FF8D39F9696360463375352523E23BF56AB9DF5A7
-      5FA3D14CA4A6A60EA13EABADAD758FF797DF03632D2D2D3C709CF7C5DFDADADA
-      1F1F1F3F86EA2E93C9348CFF2BF5AFA5E7DE940588815940065C20F5E37EA113
-      121246E3E2E22650EF48241225C3DD0BD0876826F1D7D5D5C9913B2B2B4B8DFA
-      10EDBD8C8C8C7E1483FE91797023D4C7F96B6A6A9C6E1E8FD777781FA1F7E4E7
-      E7BFB89D1EEEC98DA8F0E6AFAAAA72BA73727254369B6D8F5133859779D3B8FE
-      278EF09BC0AFA8A8A870BAD1B965B7DB996BADF2C58DFD1AB46F901BCE45C511
-      6E8AB26E5E86FCB76CDDD82FC467ACA5A4A4442E12897E432A95DE87FC525FDC
-      8C770CA0B500B618DC004797AF6E92073C4686FBA9BFDCD8FF10D001CF80F4FF
-      370AD733790AB80E6403A7FDECBE0A7C0568CC3AC0F7933B045800E68072A000
-      18062CC0253FF87978CE4587625770EC0E0B4F2D9E239335EC5A64C4516CC343
-      CEE323FC59800C580D0A9A5C494A9A53B12138787206726DD851E4E577748784
-      4C8DB2FDFEC6C6CEF641EE14419D9EC3FCBFB1F54744E8D19A2B08FC12C061B3
-      D9DDDF94FA7A23DDD3B3E1760D0F5B68916889A6A8033FAECF2B02FF5DB47606
-      03B5EECA8D8A9AA62B2B97DDAEA6A6EFCE7D6032D9DCB1C040E75A3F22F0A3FE
-      A6D5EA2D3DA9DF6CB651B89FEE11F8AFA1B16D6DA64152BF4E675DC07E11813F
-      1A8D6D6C5CFD40EAEFEA328F60FF4DC2738C2E2B5B9293FA9B9BD7FAB13F9E70
-      2F9B3333E715A4FEEAEA6505F69F21F48F73B9336A527F6EEEA21CF5341048E8
-      EF0D0BD36B5DBED2D225BAA3E387DBAF546ED1D9D90B708FDBBFBF2427CFA9F6
-      CF58E2B3EE253A8328CABEE369BFDAED077F8786EABF408E9A85BF9CD9439EE8
-      EEDED0E1DA3F60E13F090C027B9191D39F048245794181E10F389C190DAEBB01
-      38CBF2BB120E3C01E6815D0F18810EE0E2BF7AEBF8052E2B314D
+      4C69020000004C7A0500000014000000140000004C0600000000000078DAED99
+      6F4C13671CC751418661BE702ED399A99440018B900831535FA86F8659340146
+      0C636C59348EF1673A964DC626924DB768C646FC831B4A9464C096268E8C5541
+      A72B650C1DA528816A0B8815A8D282A5F40F6D55BAEF53AFF5ACD7DE1DDD0BDD
+      B8E4935CEF7EBF4FEEE9F3BBE79E7B2E28E8D9DA22222296811C90C7C27B6029
+      8BEB18B827140A7B636262D4FE404C1F8905877CB804E4BC5C2E573B1C0E2717
+      DADADAAE53CE650CBE0F56AC5871DD5FFEC8C88861FFFEFDB2F6F67695FB18AE
+      B517B9EF33F80A452291D29F8FB45120108C21D6756DE4585C5C9C0ABF0BF8FA
+      6EDFBE4D3C0F0E1C38D002A7AEB4B45416888F9096962623CEE8E8E89B5AAD76
+      2C501F61787878D46EB7BB7F5F4949494943EE62AEBE86860605391E1F1FDF4D
+      F669E71A659FC6259C7D27E857A004696CBEDADADABF71DC9E9191D19C9A9A4A
+      DA6A138BC57297AB2836118E3BC0493104E6F8F25557575FC231476161A1D47D
+      2C2F2F4F1A191929617011BA7D5D5F6565E55FA44E8B8A8AA45EED6F6CC85D92
+      C0E0B283D7BC7C3B51CFCAA3478FB61257494949B397EB9C8FEB22AED719FA23
+      1A58896BDFBE7D322FD7B8F2A7DD22AE2E9AF31498445FF690FE74839AD883BC
+      437C5C34A7107C083EA6118BDC5EBE2E7F1BF23B80059C0149818EB370CC0221
+      4FE75340150F62FF05CF2C70165C053D401CA06F23B8487909ED2099636E1D18
+      F262029868BFCDC0C81057C5E09B0F764644F4B7DDB8611DE1C2E2C57D72E46C
+      03CFFB6ADFC285BD9D5C9F6FE1E16A2572FCD4A22A2A2444A5A1E77474983DFB
+      0A85F931DFECD92A3D725EF2E30B0393369B7D8AC4DB6C0E6770B0DA956B32D9
+      9DF3E6A93D2EA3D16623B160364BBF8C683456BDDB37678ECA953F3161778685
+      3DF27575993588EDE3D0CFF20B178C4A369F586CE87C584BACBED3870F8F5E62
+      F39596EAFE446C35075F794E8EB699CDB775EB9014B15F72F07DB471A346CAE6
+      5BB56A4086D81D1C7C199191FD6D24C76E77382512A3C771E6CCA3FD458B5CB5
+      9CC2C117151CACBA65B1D8EFF9AA6383C16645ED6911BB84E3BD5CB36E9DA699
+      DC53DE2EB5DAA2455B5B10738CC7B8829A577D0D86C19417A4EEBE002F04CD6C
+      CFFC8667EE52701C58BDE61B06F02D58C0D377F2DACF45CE49F3F863756831DC
+      715EF9219B78F7F0700537BE1B3C69B34C30DE27E3434AE253F9990BBD4CBD73
+      99C9BC0DB1A14DDBC37C3E3FCCA383C4A7F5E33B8239730BE6EF56C407ECC3DC
+      D880382B151FB02F2A2AEA3E2DFE69F74DF5490E8605D2BF5E3E42A2A7FE4C06
+      DEF5C7E0FBA569FB73CB905349CD75E9F7C75DF08DBFFBC3AB7FDDD4835560EE
+      34D6228ED4D4D4B8EBCFE3C46F735555D51F38FF3D4F1FB93F2A8089BC83D330
+      51EF263363FC7F64435F9652EFAFF43EDEC9C7B169D3A68342A1D041F2050281
+      F3F2E5CB9E1A6C6A6AF2D44F6C6CAC6DF5EAD5F96C3EC4390606065CF9656565
+      24CFE3C0BBBBF3C48913AE739D9D9D4EBC17EB38B4718AB6B6E20DD92C04A3D1
+      68D9B06143D7347D03201B844EA30F987C6F610CF98C617C218C81B779F8266F
+      C94ECD6FDC163A69D6DF7AE23F1855B512E7351E3E32C6CD3BB723DCDF783F3C
+      E3FB7FFA626262ECEEFB97E60B21F567D26B78D7DF9A356BF6464747DBDC6300
+      EE5135350F2CF6737F64CF8CEE8FADFD6570603907D7C9B56BD76A0B0A0AE471
+      717196ACACAC6EB24F273333B307E3B42529294987F81F41A80F5714FA564B8D
+      C14E3C47FA0D06C3136BDBA3A3A3DD5BB66C21DF33ACF9F9F972E4FDC6E4C4B1
+      7472DE9DC7C1E71A1B73727214C82D61F36DDEBCB957A7D35D61F8C6A0484F4F
+      F77C23319BCD37903BC4E6934824D2E4E4647D767676171DFC6F63E7CF9FA7AF
+      715B48DDB3F91EAE674CA8070707E5744C2653AFD73573F67184D547FEB78A8A
+      0A597979798B2FEAEAEAA456AB7588CD87B1EAAE48249AA8AFAF97626BF6E602
+      B6E2E2E223EBD7AFFF6ED7AE5D5F592C1632973DEECBA7D7EBBB525353553EDA
+      567D7740F10AC6930CEA79ECA690BC23F3F4D9C7FADB9720AF8F61CC223C006F
+      F0F089493C8387ACE39FA6F65B69BEB4DCDCDC0E3F3EF26DE17306DF08F8C43D
+      B6D27C2F262424E87A7A7A5A79F814C04C1FABBDBF37823B78477A909898384E
+      67E5CA9565341FF9AF32413C795681AB4C3ECA39977C83656001E28B68AE2C6A
+      FF22E5EC226DE7B9CEF12AE57913DCA7B5F377100EF64E632D6639B8C9D0C7BB
+      DD31FF0003C13DF24C7A050000001800000018000000040800000000000078DA
+      ED9A0B4C53571880459D718933BEA64E335F108C8C87A8D344270A2A6E3C8216
+      CD88B222A8F85616159789C4073E16366370108D5AE6A6026E329DF2D06D70DB
+      0A280A05442B22A24845549057698BCADDFFD7D35AAFBDB7B7D76ED996DEE44B
+      E8E59EEF9E9E7BCE7FFE736EBB74B11FD61C23478EF40372805AA08E2778ED9F
+      80AF057720403B3A3AD6050606CA4422112FF05A28538F6581D91CFE3C2727A7
+      5AB55AFDACA3A383B686B6B6B60EB8C74370E472F81BE6CF9F2FE5E3532A95F7
+      D2D2D2AE68349A178673414141326C2F0E7FD382050B284BEE989818295CDB89
+      EDE1ECEC5CD5DEDEFE1CCFCF9B370FCF3F7A5B3FB4A1CADDDDFDDA8E1D3BB0BE
+      F48913270A6DE91F3F7E7C315CDBE2E9E95982FED2D2D23BB6F4171414DC1C37
+      6E5C31F6B30D1B3618AFB7959F851B494949BEE0F840883F3939F992ABABEB0D
+      6C77894452C0F8BFACF2EC9E8159615D76007700093084AF9FF417DACDCDEDBA
+      8B8BCB4DEC3B71717132863B07A04D48E0E3DFB87123856E6F6FEF7CEC8738F6
+      BCBCBC2EE139E83F121637926FC91F1515A577FBFAFAE6998E23BCCF9C39737E
+      583AB51F9B1B59C2E55FB16285DEEDE7E727D76AB59D8C369372D49B26EDDFD5
+      8CBF11FCD2254B96E8DD18B7743A1DF359CB85B889BF00C70DBA212E4ACDB835
+      1A75CB0828FFBBB56EE29F4F626CDBC2850B29B158FC1A7BF6ECF91ACA870A71
+      33EE5188CF02686530031C1942DD7C0EF0D433DC076CE526FE6F8172E01030D5
+      9E51188E8A778129800FD0DBC6EE89C05D80263400813672F7026A806A201C08
+      0614401B30DC067E5F52E71093731F93732BADF06C207564F284B8EE33CEE3B9
+      669632DF9BF17B0312E051B76E150F3D3CAAE5D6D0A347451594D5124708C7F7
+      C8ECD5EBD6756BE7DFD1A3EFE441D95B3CDAE908D4FF81B5FEFEFD2BF1994B79
+      F8E3800EAD56679C53A2A3EBE9ECEC66A34BA168A3C56215ADD1BCF293F649E5
+      E15F8DCFAEB656D360283B78F06D7AD9B23AA32B3EFEB17E1C34366A8DE71C1C
+      F4CF7A1F0F3FF66F3A3FBFB592AFBFA949AB21FD69130FFF64BCF6D8B1C622BE
+      FEF272750DF18B79F847E2B5DBB73FBAC8D79F91D1748DF867F18C637458988A
+      E2EB4F48787289F85D798EE5A669D3EE49F9FAD7AEAD9312FF009E7EA5935355
+      3E5F7F40C07D0AFB34E0C0D39FD3B76F65A9C1171AAAA253529E1AFD32592BED
+      E3530379DCCBFC65ECD86AF9CB18CB3BD6FD883148A3D13D671BAF3ADDABBFFB
+      F4A92C8332F956F8C3997D888DCCCCE672D2F63BADF0F7048A80CE41836E5F15
+      89EE53C1C1B56FE0E8585540DABD1678DFCA79A51F9008DC035EB0500FA400C3
+      ECF989FDB090D73A91DCBCCD4C7EDE09DC00160A74F7066A2E44F6A2CB0E2FA6
+      2B4E6D790D65DA57B46CD368C3BD4402FC5F60D9BAE2B3ACE358A7D5D0395143
+      D19F23C0BF2D3BBC3BDDF1E67AEC354A0F47A0BF96636DE400440215641D866C
+      8532DBCF2FEE613147299344A25FC5E18F4027AC9D6FA5A7A75367CE9CA18E1E
+      3DBADE867E4540404015A3DC6E1BFADB8E1F3F2EFD1BFDEAB4B434EA7FE6FFC6
+      86FDD39CFF94ADC6178BFF71C5AFDB861AE203D6D15C7C906E7236C487B956FA
+      91E40BCBDE7326F1AD9525BE5DB714DF58FAA7714F09F80C18F8167BF30A7F7F
+      FF3B5CCFB0B2B2329FC48DF102FCFAF8101414648C0FA6ECDDBB57EEEAEAAA86
+      6BB205D61FE3DB52467C33A506880506DB675CFBC1A33F7D847DD1F02E84F002
+      380B38D9C07F01D02E5AB488C2FD6224343414F7769F01A704F84603E74CFBBC
+      9B9B5B797373B3160E1A696C6C6C1F33668CE9F8D0DF0B18C1C37F12D0848585
+      E9EBEAE5E555C032CEE8993367E6E13562B118DFF57500C93CFC2DF0FD735FAD
+      B174746A6A6AE1AA55AB7257AE5CA967CD9A35B9103BAE9AEE4D2724245C1E35
+      6A542A0FBF3A3C3CDC5C7C6E01B60203DEF279B2F937436C77E7D837479E01BF
+      00C304F88740B9F359610EAD57BEF3A78A1282DFA0307E3645EE71C84A3FCE4D
+      DD718E2A4EFC9CF3DD953CC6E3A2A5FC81C34F2B0E8472FAF3B64E94D9FD76FF
+      7FD98FEFEFD8FC384EB9FC1763C7C9314FE5F0A7637C5EBE7C795E6C6CECDDF8
+      F8F80E8AA23AC91AF20F8C0F57F705998D0F9776FB48497C3868617EF98DCC81
+      FA38EFE1E141113FC6B72C92CBD22C39EECFC0701E71D4C1147B26F28FE43ABD
+      496EAC629BD3CDA0018E609EC4C3BF79FAF4E9F7CBCACA2ED6D5D515FBF8F8D4
+      242626CAF06F734C9A34E9515252926CFDFAF585E4DDED140BFE7BA5A5A5C6FD
+      5491487413FA3EEB6F69BCBDBD6B140A851CC7DFFEFDFB65E41E9339FC2FB05E
+      02FCFA318E6B1B70DC60EBCF4C7F7070F0CD9C9C1CD67800B997AAA4A4446E92
+      2BB5B8B8B8E0DAC98B8F1FD691D48409131A70BD7AF2E4C9D7888B8BCB837CAA
+      B3BDBDBDD6F49EB366CDBA8BFB477CFC509FA7A74F9FA6222323154CA2A3A32F
+      5757575F667E276BFC42F8B7F8954A651EF66BC8678B2C219148A490B7D7F3F5
+      437E7F1DC726F6B7949414CA1CF0EC7377EDDA950E735DB2BBBBFB999D3B771E
+      047F36E4EC29F8FB3C2E7F767636151212C2F5FE5409789AECE9BA31E8C1E5CF
+      CACAC235D03516B71A40A71F7085659E7908E09EA683003FCE4FEF000F38F274
+      039F08F063BD02587C1ADCFF01AAC8E76486FFB94AA52AB2E08F8172111CF3EF
+      16E009F99CC1F09FC3BE96999929C4FFC4CC39A67F06D00EF94233B27AF5EAAB
+      4C222222A2187ECC47C44037D2776EB3F9C93DFA01EB807816669AF8D13D17F0
+      042A802F810F4DDA3F43E0BB864F81E7F81E01180B3498D4799DC93D0E09F4F7
+      04E6907CCB5CBBAFC1352430E52DDEC574057E027466FC25C028C3B57F016B6C
+      7BF6
     }
   end
   object iButtonsDark: TImageList
     Scaled = True
-    Left = 176
+    Left = 304
     Top = 80
     Bitmap = {
-      4C7A020000001000000010000000970100000000000078DACDD33F48424100C7
-      712D9A22682A97D608CDC01A22D7301A8A680CA1C29634A1311A722E70692893
-      08B17F3444110EB51424060D49D22A05D51059D01249CF7CD74F39EB38AE7BF7
-      24A2071F389FF77DEF79E7B358FEC7A1699A0376E145E21962D022E88F80288A
-      706DADC1FC0568831DFAF9D6445F840698832E7AEEDEE4FD67A10956ABEC5937
-      30A3D09F4307B8214BCF6DE9E9091F498F5F4354D2A7A01912B056DA2F98D7D3
-      BE203A1D086513F4A7B43D61CE4D626E806B9382FB1FD336C9B4DB82FB5E4023
-      B70661DA9E31ED9D9E098C18B5CC351621CF0861EEA54A2B3A30D70A6FB44D98
-      69996BB456D6F92F8FCD2871C01E24A0B38AFE10A660145206739DF0C821F004
-      393ACE71DFBB99DE0A5E3A4F85BFD470CFD06EA2770B7E433D3B6778709AAC47
-      0AE5F1D040906CAC14D9DEF6C33A3C54E6389D2E125BCA97C776BB03FD47A57D
-      E59F9DE9530AFD95641FE20AFDBEA40F29F46149FFB587FD9E31125FD6CAE3BE
-      5E2FBB7E7E49DFFDBDC63A118F8947D2D74046B2EF59A833F82FBBE000DEA148
-      15E8FBD0F3DBEFE927B310CC22
+      4C7A050000001000000010000000590300000000000078DAE5985F4814411CC7
+      B5F22125C8E88F04F622D4E19F44CDF3D2102C941E8AA8B75052EC45CD08EC21
+      02937A290331824CAD4CEC1F055184F407B220BBFE7B65BD144959468557A8DC
+      A9CBADDD4DDF3966AF61D89D9DBB87105CF8C0DCCCEF333B37FF7676E3E266C7
+      A5EB7A06B80EC625FC06DD20D5C4BF078822ED823BDF26FE387080ABECF7D728
+      FC2058040E813C96F72DCAFB1F04CBC1D9187D9ECFE08082FF1CAC05856088E5
+      5D0E797657134FD527D029F1DD6005E8055D74BC4073C8535D0F2F040823C5C4
+      7FC4DC875C5E0D62EB04B7DFE4FE0F98DBCFB9574CEE3B00160B7DD0C2DC279C
+      3B121AACDB69E772759C041A471362DFA8B8661762E3C134737BA371B93A561B
+      FDFC3FAF4B9D2403DC00BD203706FF2ED8037601B74D6C16181520E017F0B2B4
+      57282FE4FC7850CEE254A8A58ED086CC28FC4293FF90C4C76CDFBA8F5C689F09
+      A7B76DA927173B82BC9F62D10F3F8D98ACAC1CD2DDA685D3E9E919F0FF18EEA4
+      D876CE772BF8EF24E3D0A3E0DF94F84D0A7E8BC48F8CE1E6D24AD2735A0FA7CB
+      3695F3FD572BF10BFEF5718898A749A9C49F070625E33E04126CE6720EB80502
+      20C89861EB617DDC1CB9B067E581DB6054E00E2D53F0DDDCBE2BF258C127324C
+      F67E27E8031331FA4F8DE74E8C3E992D3EC8159E7B22AF6DFC2EC46CB4A883E6
+      95D8F833E0BC1ED0F211BB4020DEE2D93D203933BD5438BF168317ECBCC743F3
+      8AE7CABAC57F6D04535CDFD174A382D7A069DA34752A2A2A88C3E10843D3348F
+      953558F9B4DCE974065B5B5B89CFE78B8C1D4DD33C5A869829C9FD23F7B4C258
+      1B8AFE18D80F9215FB4DF40F63AEEE0793C2FCF7D37C053F8DC59AAD3FBF829F
+      1CEDFA9FCB7E20109874B95C5F387F4994FDDF007CDCBA4965E3EF5719FF59B2
+      F6D7801D200D547114817CB054E26E60FFFB232817F6DF73A003D03DA0CCC23F
+      AAE013F65EE630F19B59B917B88087A3967D9B30EA3B26F129D79853C3A0DF0F
+      74AEFC948D6F87CC3F030A587F53B2F5C074B6EEFFBE2E8236BE4AE2E7726DFD
+      8077E712CCB7B7C21C1C0195167E3ED7CEBD887B25B83F80174C80241BBF0831
+      BAE0DFA7EFFE2CEDE0FC6A1B7F0CB48161AE2EDE5F088EB039DCC7C8643E3D77
+      3AC10940CF3683A22F39473E63AED1E6615687D2B700C424B2777FBE0FDE8365
+      519CA513C04A8E44A3EC2F9F991583
     }
     BitmapAdv = {
-      4C69020000004C7A020000001400000014000000F00100000000000078DAD5D5
-      4F28836100C7F1CDBF0B7190831C1759C9FC8FA614E2223948C8418A03072952
-      8BF267725022D4C8D2425158E624178729259A03CD810B45B2A4F9B326EFEBF7
-      EAC1EBE9F5EE796C077BEB53CF9E9EE7BBBD3DDB3B8D26BC2EBFDF9F06EDD011
-      401B240768AD82C8E115CCBFB4F2385B9F7C90A8D01B64D87B0A9550062ED97C
-      8342CFCCD0AB832228852AD97CD31F7BD219E8402F3542D0BB864E72FE9721E8
-      D10EA01692387A76C80423ECCBE6D7055747BE78D8BC0DC750C1D05B86683041
-      0BC48393B40AD1B80791380DD0B391964536D705710A2D8953A56725AD79EA3D
-      D684A3D60285D62318A9DE30D963212D1BD5DAF8E57349AD1285F3A88169D25A
-      A65AB76FEE51036B8BF4A289158573E9C3BE25D696AC1903E5D00D3D5F7C4F3A
-      ECBDE369A95DD8AB8573F0821D32827DCEA2110151FFF13F606956CC81D41074
-      2261170EE10C1682EC5583838C23E004F40CFBB4B00557142F3CC85E3FC3BDC2
-      BA498566029840E4540FB12AF7C7DB4B57B9EF6C7AFDF8889B8C05D9F8875895
-      5EA27CAD75CA2B1A0CF91FE3B9098F989B63A45B1E867379E6E8B918CEDACDD1
-      7330F476387A330C3D2B47AF97A137C0D16B64E8B57CAF17C42193F363BC6879
-      C3788FEE1533F4B218BFC72FD2F78BF139B0C9D01BE378AEA448EBE10604CA05
-      F44BBF774D185EEFE0F3AFB24C7A020000001800000018000000640200000000
-      000078DAEDD64F4814611CC671C3D44384A82886D4C58328922BA4974023F3B0
-      28EC494916410C34522A950A33CBD548493B298261D121BAE84541AB5BA27548
-      1351FAEB41055141B145C1604B5F9F177F2CAFE33BBBEF3B33A770E0033BEFEC
-      FB9DD9D99D998D88385E549740207002CA601C566055D132BC838B61FAD780D9
-      F00F7243F4E76DF6B90193F649CD4E2764C12DD810C6E74CFA511AEDF734279B
-      BEB3FBC2B6AF0EF4DBE8F34E402A1438DC5F84183A76EE8DC37D6E0DBAF9F936
-      8C3BD5379A814248B4D87F0EE7218FAE2571DBC8EEAFAE64F6A5A20B16A017E2
-      35FA0FE93D97C045EF1D30B4A780099A15FB8DB4FD06ADEFC065FAFD3498B4B9
-      2185FE1DDA76D330FE0772D0883369739E30FD3A1AAF97EC7724C471739D61EE
-      0FB534764FD21ED56D0BFB98826A7AFD40D2F6FFF57F4F416352B74DCD73743D
-      B6987CD7CD68D459690BFB48830FB005DB062E743E5B6D875BD0898480D0DD83
-      274E3E43D17B01B3748D5E38FE5771B0BCEE63A7200FF2F96B87DBBCB9028CAC
-      418143ED0458879FE08532F8069B90E440BF848ED92D8C5DA131AF46C7070B12
-      9BD45A12C69668ECB7C99C7649BF085E825F38CFBAB6A9E109F1393EDAE84F2A
-      9CA7411BFD61857E8F715EF9D5C7ACE3D17470FD69EB2CF396B6C8FA7D0AFD26
-      E3BCCC4C17AB2C7F165CAFAAE866E9E919B2BE4FA15F69A37F5DA1EFB6D1F728
-      F4B36DF47315FAC936FA6715FA91B06BB11FAD78AF58B5D0DFD0B8174D8B733D
-      4535CCD738165C6F6BFAC48ADDD5C6FE9C467FF8F0DC3DC9B93832F656A37FDB
-      C2BDE1AE46FF34FCD068CF43ACE6732509FA61997E4F32FC99F90ACEFCAFFF3B
-      F6017C2D169E
+      4C69020000004C7A050000001400000014000000360400000000000078DAED99
+      7D688D511CC7B7D90B261BA3BC4449B45BDA664C345123FE91B43034AC85E5A5
+      E42D19B63152446E2C239B168ABCC5A224254D099B994DE3365AEEB0CDB5DD7B
+      B7BB7B2F9EC7F7DCCE9DE3F4DCE73967AE3276EA53E739F7FC3EF7B99DF3FC9E
+      73CE0D09E95DC5EBF54E041BC04603D6819106AECB4095E02B3810C03555D2E5
+      C70DE2347CFB04625F81F9600EA866DA976BF80E08F8968219200D2C60DA337B
+      E82363301E98882308BE8F60331DFFF741F0F13C058BC17009DF0D900052C163
+      A6FD9A52BD3145ADCCBA0B5E807902BE8B2002E4826C30185450D77438DA804A
+      7965E02BA3AE62A66D0B18A4E12254E8F84AA8EB2CF71D5795AAB5D3345C1D20
+      95F315D29862EA2AE35CD703DC1771CDD6188F45E024755DE45C2DDFEB0F258A
+      BAA82F827249635CF620EE82A88B714682B9603BD8D18DBB733C623FCBB8F40A
+      6243410370821B60D2EFE65938C240F8DFF80EB8705A4D061382E0E9071E804A
+      F01A9CFB4DDF42708BD6C3401D3009C485827260E570023B73ED026D1AFDCC1A
+      CE18900B54499681689DDF27EB8BD7F9DD93F9FEC70ED6D3BAC2D47F215AC717
+      C7F62D39E1541313537CF533C76DEA94E454DE651318179784AF5A60ACEB257C
+      B7047CF7247C4502BE1209DF4E015F81846F85802FFB677F45DD9F5BE1AB9F2F
+      FE8EFA23DE3753C09724388FBBC8FC12CC0337057C4724F2CA68D21F7C020AC7
+      5BB0973CEF217DA5D717BC7387810260014D0CB5603B8896F49DE4D62D3C5B25
+      5CE1C061E0ABD5590FC581FDE01D59CBA36F94818BF041C77794DD9B05C1F739
+      C8BE6FBDC8A77C7B7FAD3FFABB0D7C16411F2101FDCB0C7CF912BE2B4AD59A71
+      883907BA388F1D98419C8EAF5D636D7F154CFEDAFCA03F9DDF7EC204CE228A0C
+      F693A724CF3646D13D8D9D8C0703B92E0543FB32E4BF51309605C0C5CC152739
+      DB9071D4D4D41C763A499857F5783C6A4646861A1F1FEF232727A77B1EDAED76
+      B7D56ADD64E4433F6F5A5A9A2FDE6C36AB70773BDADBDBD5C2C242DF67E9E9E9
+      AACD666B31F2E19E1493C9D47D4F1C5ED049484A4AEAB4582C353DF4BD032B41
+      94EC1804F065E2D927FB7D9746AEFA02564BF8BAF236CC8A31C8A9F5123EF2FD
+      030DF269539FEFFFF4391C0E8FFFF9657C913D9D7F8D8D8DF91D1D1D6E7F0E78
+      8342D781BB759E8F557DD9FD8FBD3312C17DFA9F412C68A57596707A369E4FEA
+      06BE72E6FD437C0E8D354C3853BFA4E7C467CD923E429EA06F0C78C9C592DF19
+      C3B53509FACED2FD481803711DE37C1E419F28A23EB2EE13292E01DF29B27604
+      031842E9B31C0106F8516A77450AF8C6823AE65EEF28556BC720BE54635D4EF2
+      440918ADE31BCAADCD67A27F91411E3C2EE18BA5B989773C044B68BD55C23730
+      404E257BB23A5AEFD4F05D17F43D01DBC033A64DCB67A2CE21A081E68356CE57
+      0E46D2338511E076209FC1DEBF95713DA78E4AC6F949D297C5B954CEB9BA0767
+      27EBC11B606520D7EBFE544EFE010B1F066D4C7A050000001800000018000000
+      720500000000000078DAED9A7D4C55651CC725348BD65C5068B6ACADB6EE25A7
+      D7DD726B4D7259730C176E1A66CC205CE9A25568C98C4CAEBADEA4CDC072944A
+      7FB8E6C01ADC40312E8114B484A84146A8F842203614D905915DE29CBECFF507
+      3B9DCECBF39C73F40F779FEDB3DDF39CF37C9EF3F29CE779CEEF3E932645126F
+      0A8542516025F8019C03BD9C74832AF0B8897F35906DF00F986FE03F61D3CF28
+      D5714F16F46C0773C1EBE08222BF4DC73F45C07D98CACCA367F6B662DF3107FC
+      5BE97A7F040F80450EFBCF80A974EE8CAF1CF633CE834276BF55F94EF9D5FC06
+      9E067759F47F0EE680447A9794FB2AC78EE7CF907FC9C807A7C1672056C0FF2E
+      1DB31078E8D85295BB19C80A3671FA37D2FE57687B183C49ED67BD8E9B51CEE1
+      7F8BF6BDA6CABF021E85E30E1D3723C5C49F4DF9EB34EAAD34386FC67693FEE1
+      55CACBD1701F14752BEA68066BE8F73B1AEE81D181F67BE0681275937316BD8F
+      793ACF7A131CD956DC8A3A1E02752008065578E0396AD56D96E0890621855702
+      EF393986C2B707B4D23BFA4864567135ED2B926F0389E009F6DB6137739E0332
+      711E2C72C81D07FA400748032BC11FA01FC43BE07F96CE394991F714E5A50978
+      7CE0B406FDE43AABC83B4B799774CABCAFE14F067BC180E23E8B32488E1483EB
+      68B0E16FE2B84F076CF8FD1CFE9DEA72AB9EDB267FB0B96562FBA32DAD725A6A
+      9E96BF88C39FAB2E377BB647CE5CF5F1C4F6CB1985B2DB9DA0E5F771F8336DF8
+      D772F8936CF85338FCF36CF8E773F867D8F0DFCBE18F066316FD3773F615BD16
+      FC1704FAA21665D994E42CD9B7F1C8C4F6D6DC467949D21AB5BF4DC0EFFF6F59
+      49E35EFC2FEF9080FF0D0B7DC30601FFEDE04F01F709304D705C8907BB4137B5
+      272DD898F925B83B3243892493796D2CD84973DB532A4E820AB0C0A27B2A68D3
+      F9AE9055F3F5440BFE540EF7385516FC9B05FC5D26DF47CFD0F7D178FCED4D94
+      D922E0EF31702FD3F8A6CB73D0DF748DFD83D7D87FF906F4FB50C627E0EF16F4
+      EF439974017F9DA0FFAFB193852C5ED2C3E94F15F4330AA496D52E943D0C8675
+      BC1D20C3E4DD1D3288C11D0CC7F6867AA6C13359453467ECE457CE58A404BC16
+      E2FF2F72FAABACF4F3145BCA643158304AF17C25A728AE353D32E24612477B7A
+      9862E592A26D8E816FC1830EF8BF03238140A0AEA2A2220C4BD476BFB6E063B1
+      CF0AE5BBD4DFDFFFBBC7E31949484890195EAF7738180C76288E09D705EEE7F0
+      97B0D8784D4D4DF85C3B3B3B7FD27B87DBDBDB1BD831DF2385AEA6620E7F1097
+      5FEB72B96486DBED967372728E969797D7FAFDFE30656565B5D9D9D9CD6CDFF8
+      71F9F9F93F8F8C8CECE7F05FAEAEAEAE1B2FA72008F2C09D369FA79E3F177DF0
+      1C506D30AE8C825230CB827F268D2D3CE3D717827E89C610C989F983815F8EF8
+      23FE1BDD5F5F5F7FC4A6BFCBC0FF0DEB9FD1EF361417179F29282808A5A7A74B
+      F40D19E0F417998C2F7E1A03C3FD7C5F5F5F1DF959FF76C8A09F90A87FBB8F73
+      1E37416426725DE73CEC7FECE560077051BC6087060BC06334A78F11F00714F3
+      84C5E0439D39441678897EFFCDD6BA70B8DD2A07AF9F71D1AC0EEC4FB6E16774
+      18B5670DFF52B041C7BF4263DD0263A180BF84D6157855CCA5FC460DFF0B027E
+      463BD803762BD80BBA74AE4BD42F8A889FADF1691080DDAF259CFE5DB4462946
+      4514F5A7512046C5AD02ED93F5D505EA755D52EBFA5BE0C902C774FAE91AB094
+      C31FCF7C2A7F028B61708E332E41FF25766F74D66F307AC13A7091B63F11F477
+      D07DBFA2E36773F729A091B66B35FC8B6DF865D53E2D3F6B1F03027E36E6EE02
+      CB287E2E1BF9A98EE7699DA3995FA267CDBE3DD602D6AE3E35F3531D37117160
+      26319DFC430A375B6B749C7C95AA3A0216FF0BA8D270CB1A75F82CFAE374DCEA
+      3A626DFC57C26289DBC001152580C5F3E3AFD77CE15FB011DF97
     }
   end
-  object pmNew: TPopupMenu
+  object pmNew: TModernPopupMenu
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
     Left = 128
     Top = 641
     object pmnNewToponym: TMenuItem
@@ -1550,5 +2104,53 @@ object edtPerson: TedtPerson
       Caption = 'New institution'
       OnClick = pmnNewInstitutionClick
     end
+  end
+  object pmImage: TModernPopupMenu
+    Images = iButtons
+    ImagesWidth = 20
+    OnPopup = pmImagePopup
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
+    Left = 360
+    Top = 38
+    object mmAddImageFromFile: TMenuItem
+      Caption = 'Add/change profile picture from file...'
+      ImageIndex = 0
+      OnClick = sbAddImageClick
+    end
+    object mmSaveImageAs: TMenuItem
+      Caption = 'Save profile picture as...'
+      ImageIndex = 4
+      Visible = False
+      OnClick = mmSaveImageAsClick
+    end
+    object Separator1: TMenuItem
+      Caption = '-'
+    end
+    object mmCopyImage: TMenuItem
+      Caption = 'Copy profile picture'
+      ImageIndex = 2
+      OnClick = mmCopyImageClick
+    end
+    object mmPasteImage: TMenuItem
+      Caption = 'Paste profile picture'
+      ImageIndex = 3
+      OnClick = mmPasteImageClick
+    end
+    object Separator2: TMenuItem
+      Caption = '-'
+    end
+    object mmRemoveImage: TMenuItem
+      Caption = 'Remove profile picture'
+      ImageIndex = 1
+      OnClick = sbRemoveImageClick
+    end
+  end
+  object SavePicDlg: TSavePictureDialog
+    Title = 'Save profile image as'
+    DefaultExt = '.png'
+    Options = [ofOverwritePrompt, ofEnableSizing, ofViewDetail, ofAutoPreview]
+    Left = 33
+    Top = 22
   end
 end

@@ -21,35 +21,34 @@ unit ucfg_delimiters;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ToggleSwitch,
-  atshapelinebgra, BCPanel;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ToggleSwitch, ModernPanel,
+  ModernBitButton, ModernLabel, ModernSwitch, ModernEdit, ModernComboBox, atshapelinebgra, BCPanel;
 
 type
 
   { TcfgDelimiters }
 
   TcfgDelimiters = class(TForm)
-    btnHelp: TSpeedButton;
-    pDecimalSeparator: TBCPanel;
-    cbDecimalSeparator: TComboBox;
-    lblDecimalSeparator: TLabel;
-    pDelimiter: TBCPanel;
-    cbDelimiter: TComboBox;
-    eOther: TEdit;
-    lblDelimiter: TLabel;
-    pQuotedAsText: TBCPanel;
-    lblQuotedAsText: TLabel;
-    pHaveHeader: TBCPanel;
-    lblHaveHeader: TLabel;
-    lblTitleFields: TLabel;
-    lblTitleNumbers: TLabel;
-    lineBottom: TShapeLineBGRA;
+    btnHelp: TModernBitButton;
+    cbDecimalSeparator: TModernComboBox;
+    cbDelimiter: TModernComboBox;
+    eOther: TModernEdit;
+    lblDecimalSeparator: TModernLabel;
+    lblDelimiter: TModernLabel;
+    lblHaveHeader: TModernLabel;
+    lblQuotedAsText: TModernLabel;
+    lblTitleFields: TModernLabel;
+    lblTitleNumbers: TModernLabel;
+    pBottom: TModernPanel;
+    pDecimalSeparator: TModernPanel;
+    pDelimiter: TModernPanel;
+    pHaveHeader: TModernPanel;
     pClient: TPanel;
-    pBottom: TPanel;
-    sbCancel: TButton;
-    sbOK: TButton;
-    tsQuotedAsText: TToggleSwitch;
-    tsHaveHeader: TToggleSwitch;
+    pQuotedAsText: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbOK: TModernBitButton;
+    tsHaveHeader: TModernSwitch;
+    tsQuotedAsText: TModernSwitch;
     procedure btnHelpClick(Sender: TObject);
     procedure cbDelimiterSelect(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
@@ -83,20 +82,8 @@ uses utils_global, utils_locale, utils_themes, uDarkStyleParams;
 
 procedure TcfgDelimiters.ApplyDarkMode;
 begin
-  pHaveHeader.Background.Color := clCardBGDefaultDark;
-  pHaveHeader.Border.Color := clSystemSolidNeutralFGDark;
-  pQuotedAsText.Background.Color := clCardBGDefaultDark;
-  pQuotedAsText.Border.Color := clSystemSolidNeutralFGDark;
-  pDelimiter.Background.Color := clCardBGDefaultDark;
-  pDelimiter.Border.Color := clSystemSolidNeutralFGDark;
-  pDecimalSeparator.Background.Color := clCardBGDefaultDark;
-  pDecimalSeparator.Border.Color := clSystemSolidNeutralFGDark;
-
   lblTitleFields.Font.Color := clVioletFG1Dark;
   lblTitleNumbers.Font.Color := clVioletFG1Dark;
-
-  tsHaveHeader.Color := pHaveHeader.Background.Color;
-  tsQuotedAsText.Color := pQuotedAsText.Background.Color;
 end;
 
 procedure TcfgDelimiters.btnHelpClick(Sender: TObject);

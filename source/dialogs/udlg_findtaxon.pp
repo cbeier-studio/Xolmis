@@ -23,35 +23,32 @@ interface
 uses
   Classes, SysUtils, Math, DB, SQLDB, LCLType, Forms, Controls, Graphics, Dialogs, ExtCtrls,
   StdCtrls, Buttons, BCPanel, ColorSpeedButton, RegExpr, StrUtils,
-  utils_system, models_taxonomy, data_types, Grids, models_record_types, Types;
+  utils_system, models_taxonomy, data_types, Grids, ModernSearchBox, ModernPanel, models_record_types, Types;
 
 type
 
   { TdlgFindTaxon }
 
   TdlgFindTaxon = class(TForm)
+    EP: TModernSearchBox;
+    pSearchBar: TModernPanel;
     uList: TDrawGrid;
     iButtons: TImageList;
     iButtonsDark: TImageList;
     lblEmptyQuery: TLabel;
     dsFind: TDataSource;
-    EP: TEdit;
     pEmptyQuery: TBCPanel;
-    pSearchBar: TPanel;
-    pEP: TBCPanel;
     qFind: TSQLQuery;
-    sbOptions: TColorSpeedButton;
-    sbClose: TColorSpeedButton;
     TimerFind: TTimer;
     procedure dsFindStateChange(Sender: TObject);
+    procedure EPButtonClick(Sender: TObject);
     procedure EPChange(Sender: TObject);
+    procedure EPClearClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
-    procedure sbOptionsClick(Sender: TObject);
-    procedure sbCloseClick(Sender: TObject);
     procedure TimerFindTimer(Sender: TObject);
     procedure uListClick(Sender: TObject);
     procedure uListDrawCell(Sender: TObject; aCol, aRow: Integer; aRect: TRect; aState: TGridDrawState);
@@ -97,20 +94,7 @@ uses
 
 procedure TdlgFindTaxon.ApplyDarkMode;
 begin
-  pEP.Background.Color := clSystemSolidNeutralBGDark;
-  pEP.Border.Color := clSystemNeutralBGDark;
-  pEP.ParentBackground := True;
-  EP.Color := pEP.Background.Color;
-  sbClose.Images := iButtonsDark;
-  sbClose.StateHover.Color := clSolidBGBaseDark;
-  sbClose.StateActive.Color := clSolidBGSecondaryDark;
-  sbClose.StateNormal.Color := pEP.Background.Color;
-  sbOptions.Images := iButtonsDark;
-  sbOptions.StateHover.Color := clSolidBGBaseDark;
-  sbOptions.StateActive.Color := clSolidBGSecondaryDark;
-  sbOptions.StateNormal.Color := pEP.Background.Color;
-
-  //uList.AlternateColor := clSolidBGSecondaryDark;
+  EP.Images := iButtonsDark;
 
   pEmptyQuery.Background.Color := clCardBGDefaultDark;
   pEmptyQuery.Border.Color := clCardBGSecondaryDark;
@@ -120,6 +104,17 @@ end;
 procedure TdlgFindTaxon.dsFindStateChange(Sender: TObject);
 begin
   pEmptyQuery.Visible := (dsFind.DataSet.RecordCount = 0);
+end;
+
+procedure TdlgFindTaxon.EPButtonClick(Sender: TObject);
+begin
+  LogDebug('Search cleared');
+  if qFind.Active then
+    qFind.Close;
+  uList.Enabled := False;
+  EP.Clear;
+  EP.SetFocus;
+  TimerFind.Enabled := False;
 end;
 
 procedure TdlgFindTaxon.EPChange(Sender: TObject);
@@ -135,6 +130,11 @@ begin
     Exit;
   end;
   TimerFind.Enabled := True;
+end;
+
+procedure TdlgFindTaxon.EPClearClick(Sender: TObject);
+begin
+  ModalResult := mrCancel;
 end;
 
 procedure TdlgFindTaxon.FormCreate(Sender: TObject);
@@ -241,22 +241,6 @@ begin
     EP.Text := Init;
     EP.SelStart := Length(EP.Text);
   end;
-end;
-
-procedure TdlgFindTaxon.sbOptionsClick(Sender: TObject);
-begin
-  LogDebug('Search cleared');
-  if qFind.Active then
-    qFind.Close;
-  uList.Enabled := False;
-  EP.Clear;
-  EP.SetFocus;
-  TimerFind.Enabled := False;
-end;
-
-procedure TdlgFindTaxon.sbCloseClick(Sender: TObject);
-begin
-  ModalResult := mrCancel;
 end;
 
 procedure TdlgFindTaxon.TimerFindTimer(Sender: TObject);

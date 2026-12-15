@@ -17,97 +17,6 @@ object edtCapture: TedtCapture
   OnKeyDown = FormKeyDown
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 600
-    Width = 792
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 602
-    Width = 792
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 792
-    TabOrder = 1
-    object sbSave: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideRight.Control = sbCancel
-      Left = 528
-      Height = 25
-      Top = 8
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
-      Enabled = False
-      TabOrder = 1
-      OnClick = sbSaveClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 656
-      Height = 25
-      Top = 8
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      ModalResult = 2
-      TabOrder = 2
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object btnNew: TBitBtn
-      AnchorSideLeft.Control = btnHelp
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      Left = 58
-      Height = 26
-      Top = 8
-      Width = 70
-      AutoSize = True
-      BorderSpacing.Left = 16
-      Caption = 'New'
-      Images = DMM.iEdits
-      ImageIndex = 8
-      TabOrder = 0
-      OnClick = btnNewClick
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-      OnClick = btnHelpClick
-    end
-  end
   object sBox: TScrollBox
     Left = 0
     Height = 600
@@ -123,7 +32,7 @@ object edtCapture: TedtCapture
     TabOrder = 0
     object pClient: TPanel
       Left = 0
-      Height = 1103
+      Height = 1134
       Top = 0
       Width = 775
       Align = alTop
@@ -131,13 +40,13 @@ object edtCapture: TedtCapture
       BorderSpacing.InnerBorder = 8
       BevelOuter = bvNone
       ChildSizing.TopBottomSpacing = 16
-      ClientHeight = 1103
+      ClientHeight = 1134
       ClientWidth = 775
       TabOrder = 0
       object pAgeEscapedStatus: TPanel
         Left = 0
-        Height = 46
-        Top = 331
+        Height = 48
+        Top = 342
         Width = 775
         Align = alTop
         AutoSize = True
@@ -149,11 +58,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 7
-        object lblAge: TLabel
+        object lblAge: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -162,8 +71,9 @@ object edtCapture: TedtCapture
           Caption = 'Age:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object Label8: TLabel
+        object Label8: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -171,8 +81,9 @@ object edtCapture: TedtCapture
           BorderSpacing.Top = 4
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblStatus: TLabel
+        object lblStatus: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -181,8 +92,9 @@ object edtCapture: TedtCapture
           Caption = 'Status:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object Label10: TLabel
+        object Label10: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -191,58 +103,127 @@ object edtCapture: TedtCapture
           Caption = 'Coordinates precision:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbAge: TComboBox
+        object cbAge: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = cbAgeKeyPress
+          Button.Left = 148
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
-        object ckEscaped: TCheckBox
+        object ckEscaped: TModernCheckBox
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
+          ThemeManager = DMM.ModernThemes
           Caption = 'Escaped'
+          AutoSize = True
           TabOrder = 1
           OnEnter = ControlEnter
-          OnKeyPress = eCaptureTimeKeyPress
           OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
         end
-        object cbStatus: TComboBox
+        object cbStatus: TModernComboBox
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 2
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = cbStatusKeyPress
+          Button.Left = 147
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
-        object cbCoordinatePrecision: TComboBox
+        object cbCoordinatePrecision: TModernComboBox
           Left = 585
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 3
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
+          Button.Left = 148
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
       end
       object pSamples: TPanel
         Left = 0
-        Height = 42
-        Top = 886
+        Height = 40
+        Top = 913
         Width = 775
         Align = alTop
         AutoSize = True
@@ -255,103 +236,111 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 42
+        ClientHeight = 40
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 18
-        object ckBloodSample: TCheckBox
+        object ckBloodSample: TModernCheckBox
           Left = 16
-          Height = 19
+          Height = 18
           Top = 0
           Width = 174
+          ThemeManager = DMM.ModernThemes
           Caption = 'Blood'
           TabOrder = 0
           OnEnter = ControlEnter
-          OnKeyPress = eCaptureTimeKeyPress
           OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
         end
-        object ckFeathers: TCheckBox
+        object ckFeathers: TModernCheckBox
           Left = 206
-          Height = 19
+          Height = 18
           Top = 0
           Width = 174
+          ThemeManager = DMM.ModernThemes
           Caption = 'Feather(s)'
           TabOrder = 1
           OnEnter = ControlEnter
-          OnKeyPress = eCaptureTimeKeyPress
           OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
         end
-        object ckFeces: TCheckBox
+        object ckFeces: TModernCheckBox
           Left = 396
-          Height = 19
+          Height = 18
           Top = 0
           Width = 173
+          ThemeManager = DMM.ModernThemes
           Caption = 'Feces'
           TabOrder = 2
           OnEnter = ControlEnter
-          OnKeyPress = eCaptureTimeKeyPress
           OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
         end
-        object ckParasites: TCheckBox
+        object ckParasites: TModernCheckBox
           Left = 585
-          Height = 19
+          Height = 18
           Top = 0
           Width = 174
+          ThemeManager = DMM.ModernThemes
           Caption = 'Parasite(s)'
           TabOrder = 3
           OnEnter = ControlEnter
-          OnKeyPress = eCaptureTimeKeyPress
           OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
         end
-        object ckAudioRecordings: TCheckBox
+        object ckAudioRecordings: TModernCheckBox
           Left = 16
-          Height = 19
-          Top = 23
+          Height = 18
+          Top = 22
           Width = 174
+          ThemeManager = DMM.ModernThemes
           Caption = 'Audio(s)'
           TabOrder = 4
           OnEnter = ControlEnter
-          OnKeyPress = eCaptureTimeKeyPress
           OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
         end
-        object ckPhotos: TCheckBox
+        object ckPhotos: TModernCheckBox
           Left = 206
-          Height = 19
-          Top = 23
+          Height = 18
+          Top = 22
           Width = 174
+          ThemeManager = DMM.ModernThemes
           Caption = 'Photo(s)'
           TabOrder = 5
           OnEnter = ControlEnter
-          OnKeyPress = eCaptureTimeKeyPress
           OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
         end
-        object ckClaw: TCheckBox
+        object ckClaw: TModernCheckBox
           Left = 396
-          Height = 19
-          Top = 23
+          Height = 18
+          Top = 22
           Width = 173
+          ThemeManager = DMM.ModernThemes
           Caption = 'Claw'
           TabOrder = 6
           OnEnter = ControlEnter
-          OnKeyPress = eCaptureTimeKeyPress
           OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
         end
-        object ckWholeSpecimen: TCheckBox
+        object ckWholeSpecimen: TModernCheckBox
           Left = 585
-          Height = 19
-          Top = 23
+          Height = 18
+          Top = 22
           Width = 174
+          ThemeManager = DMM.ModernThemes
           Caption = 'Specimen (whole)'
           TabOrder = 7
           OnEnter = ControlEnter
-          OnKeyPress = eCaptureTimeKeyPress
           OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
         end
       end
       object pDateTimeBander: TPanel
         Left = 0
-        Height = 46
-        Top = 146
+        Height = 48
+        Top = 150
         Width = 775
         Align = alTop
         AutoSize = True
@@ -363,11 +352,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 3
-        object lblCaptureDate: TLabel
+        object lblCaptureDate: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -376,8 +365,9 @@ object edtCapture: TedtCapture
           Caption = 'Capture date: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblCaptureTime: TLabel
+        object lblCaptureTime: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -386,8 +376,9 @@ object edtCapture: TedtCapture
           Caption = 'Capture time:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblBander: TLabel
+        object lblBander: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -396,8 +387,9 @@ object edtCapture: TedtCapture
           Caption = 'Bander: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblAnnotator: TLabel
+        object lblAnnotator: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -406,90 +398,174 @@ object edtCapture: TedtCapture
           Caption = 'Annotator: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eCaptureDate: TEditButton
+        object eCaptureDate: TModernDateEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Open calendar'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 1
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 0
           TextHint = 'DD/MM/YYYY'
-          OnButtonClick = eCaptureDateButtonClick
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 0
           OnChange = eIndividualChange
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Open calendar'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 1
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          ButtonWidth = 23
+          DisplayFormat = 'dd/mm/yyyy'
         end
-        object eCaptureTime: TEdit
+        object eCaptureTime: TModernTimeEdit
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          TabOrder = 1
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          Images = DMM.iEdits
           TextHint = 'HH:MM'
+          AutoSize = True
+          Border.Color = clBtnShadow
+          TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 2
+          ButtonWidth = 23
+          TimeFormat = 'hh:nn'
+          TimeSeparator = ':'
         end
-        object eBander: TEditButton
+        object eBander: TModernEditButton
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          ButtonHint = 'Find bander'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 2
-          OnButtonClick = eBanderButtonClick
           OnChange = eIndividualChange
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eBanderKeyPress
+          Button.Left = 148
+          Button.Height = 21
+          Button.Hint = 'Find bander'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eBanderButtonClick
+          ButtonWidth = 23
         end
-        object eAnnotator: TEditButton
+        object eAnnotator: TModernEditButton
           Left = 585
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Find annotator'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 3
-          OnButtonClick = eAnnotatorButtonClick
           OnChange = eIndividualChange
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eAnnotatorKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Find annotator'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eAnnotatorButtonClick
+          ButtonWidth = 23
         end
       end
       object pSurveyLocality: TPanel
         Left = 0
-        Height = 46
-        Top = 100
+        Height = 48
+        Top = 102
         Width = 775
         Align = alTop
         AutoSize = True
@@ -501,11 +577,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 2
-        object lblSurvey: TLabel
+        object lblSurvey: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -514,8 +590,9 @@ object edtCapture: TedtCapture
           Caption = 'Survey:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblLocality: TLabel
+        object lblLocality: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -524,56 +601,95 @@ object edtCapture: TedtCapture
           Caption = 'Locality: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eSurvey: TEditButton
+        object eSurvey: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 364
-          ButtonHint = 'Find survey'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eSurveyButtonClick
           OnEnter = ControlEnter
           OnExit = eSurveyExit
           OnKeyDown = FormKeyDown
           OnKeyPress = eSurveyKeyPress
+          Button.Left = 339
+          Button.Height = 21
+          Button.Hint = 'Find survey'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eSurveyButtonClick
+          ButtonWidth = 23
         end
-        object eLocality: TEditButton
+        object eLocality: TModernEditButton
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 363
-          ButtonHint = 'Find locality'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 1
-          OnButtonClick = eLocalityButtonClick
           OnChange = eIndividualChange
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eLocalityKeyPress
+          Button.Left = 338
+          Button.Height = 21
+          Button.Hint = 'Find locality'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eLocalityButtonClick
+          ButtonWidth = 23
         end
       end
       object pColorBands: TPanel
         Left = 0
-        Height = 47
-        Top = 284
+        Height = 48
+        Top = 294
         Width = 775
         Align = alTop
         AutoSize = True
@@ -585,11 +701,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 47
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 6
-        object lblRightLegBelow: TLabel
+        object lblRightLegBelow: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -599,7 +715,7 @@ object edtCapture: TedtCapture
           ParentColor = False
           ParentFont = False
         end
-        object Label12: TLabel
+        object Label12: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -608,7 +724,7 @@ object edtCapture: TedtCapture
           ParentColor = False
           ParentFont = False
         end
-        object lblLeftLegBelow: TLabel
+        object lblLeftLegBelow: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -618,7 +734,7 @@ object edtCapture: TedtCapture
           ParentColor = False
           ParentFont = False
         end
-        object Label14: TLabel
+        object Label14: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -627,27 +743,46 @@ object edtCapture: TedtCapture
           ParentColor = False
           ParentFont = False
         end
-        object eRightTarsus: TEditButton
+        object eRightTarsus: TModernEditButton
           Left = 16
-          Height = 24
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Select colors of bands'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 4
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
-          TabOrder = 0
-          OnButtonClick = eRightTarsusButtonClick
+          ParentShowHint = False
+          TabOrder = 2
           OnEnter = ControlEnter
           OnExit = eRightTarsusExit
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Select colors of bands'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 4
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eRightTarsusButtonClick
+          ButtonWidth = 23
         end
         object pRightBands: TPanel
           Left = 206
@@ -661,7 +796,7 @@ object edtCapture: TedtCapture
           Constraints.MaxHeight = 24
           Constraints.MinWidth = 174
           ParentBackground = False
-          TabOrder = 1
+          TabOrder = 0
           object shpRightBelowBand1: TShape
             Left = 0
             Height = 24
@@ -707,27 +842,46 @@ object edtCapture: TedtCapture
             Shape = stRoundSquare
           end
         end
-        object eLeftTarsus: TEditButton
+        object eLeftTarsus: TModernEditButton
           Left = 396
-          Height = 24
+          Height = 25
           Top = 23
           Width = 173
-          ButtonHint = 'Select colors of bands'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 4
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
-          TabOrder = 2
-          OnButtonClick = eLeftTarsusButtonClick
+          ParentShowHint = False
+          TabOrder = 3
           OnEnter = ControlEnter
           OnExit = eRightTarsusExit
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 148
+          Button.Height = 21
+          Button.Hint = 'Select colors of bands'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 4
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eLeftTarsusButtonClick
+          ButtonWidth = 23
         end
         object pLeftBands: TPanel
           Left = 585
@@ -741,7 +895,7 @@ object edtCapture: TedtCapture
           Constraints.MaxHeight = 24
           Constraints.MinWidth = 174
           ParentBackground = False
-          TabOrder = 3
+          TabOrder = 1
           object shpLeftBelowBand1: TShape
             Left = 0
             Height = 24
@@ -790,8 +944,8 @@ object edtCapture: TedtCapture
       end
       object pTaxonBand: TPanel
         Left = 0
-        Height = 46
-        Top = 238
+        Height = 48
+        Top = 246
         Width = 775
         Align = alTop
         AutoSize = True
@@ -803,12 +957,12 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 3
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 5
         OnResize = pTaxonBandResize
-        object lblTaxon: TLabel
+        object lblTaxon: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -817,8 +971,9 @@ object edtCapture: TedtCapture
           Caption = 'Taxon:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblBand: TLabel
+        object lblBand: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -827,8 +982,9 @@ object edtCapture: TedtCapture
           Caption = 'Band:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblRemovedBand: TLabel
+        object lblRemovedBand: TModernLabel
           Left = 586
           Height = 15
           Top = 4
@@ -837,79 +993,137 @@ object edtCapture: TedtCapture
           Caption = 'Removed band:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eTaxon: TEditButton
+        object eTaxon: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 364
-          ButtonHint = 'Find taxon'
-          ButtonWidth = 23
-          Constraints.MinWidth = 364
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
+          Constraints.MinWidth = 364
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eTaxonButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eTaxonKeyPress
+          Button.Left = 339
+          Button.Height = 21
+          Button.Hint = 'Find taxon'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eTaxonButtonClick
+          ButtonWidth = 23
         end
-        object eBand: TEditButton
+        object eBand: TModernEditButton
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Find band'
-          ButtonWidth = 23
-          Constraints.MinWidth = 174
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
+          Constraints.MinWidth = 174
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 1
-          OnButtonClick = eBandButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eBandKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Find band'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eBandButtonClick
+          ButtonWidth = 23
         end
-        object eRemovedBand: TEditButton
+        object eRemovedBand: TModernEditButton
           Left = 586
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Find removed band'
-          ButtonWidth = 23
-          Constraints.MinWidth = 174
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
+          Constraints.MinWidth = 174
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 2
-          OnButtonClick = eRemovedBandButtonClick
-          OnEditingDone = eRemovedBandEditingDone
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eRemovedBandKeyPress
+          OnEditingDone = eRemovedBandEditingDone
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Find removed band'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eRemovedBandButtonClick
+          ButtonWidth = 23
         end
       end
       object pNotes: TPanel
         Left = 0
         Height = 79
-        Top = 753
+        Top = 780
         Width = 775
         Align = alTop
         AutoSize = True
@@ -922,7 +1136,7 @@ object edtCapture: TedtCapture
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 16
-        object lblNotes: TLabel
+        object lblNotes: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -931,15 +1145,18 @@ object edtCapture: TedtCapture
           Caption = 'Notes:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object mNotes: TMemo
+        object mNotes: TModernMemo
+          Cursor = crIBeam
           Left = 16
           Height = 56
           Top = 23
           Width = 744
+          UseLocalThemeBackgroundColor = False
+          ThemeManager = DMM.ModernThemes
           Constraints.MinHeight = 56
           Constraints.MinWidth = 744
-          ScrollBars = ssAutoVertical
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -948,8 +1165,8 @@ object edtCapture: TedtCapture
       end
       object pPhotographersCamera: TPanel
         Left = 0
-        Height = 46
-        Top = 933
+        Height = 48
+        Top = 958
         Width = 775
         Align = alTop
         AutoSize = True
@@ -961,11 +1178,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 19
-        object lblPhotographer1: TLabel
+        object lblPhotographer1: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -974,8 +1191,9 @@ object edtCapture: TedtCapture
           Caption = 'Photographer 1:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblPhotographer2: TLabel
+        object lblPhotographer2: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -984,8 +1202,9 @@ object edtCapture: TedtCapture
           Caption = 'Photographer 2:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblCamera: TLabel
+        object lblCamera: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -994,8 +1213,9 @@ object edtCapture: TedtCapture
           Caption = 'Camera:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object Label58: TLabel
+        object Label58: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -1003,65 +1223,125 @@ object edtCapture: TedtCapture
           BorderSpacing.Top = 4
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object ePhotographer1: TEditButton
+        object ePhotographer1: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Find photographer'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = ePhotographer1ButtonClick
-          OnEditingDone = ePhotographer1EditingDone
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = ePhotographer1KeyPress
+          OnEditingDone = ePhotographer1EditingDone
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Find photographer'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = ePhotographer1ButtonClick
+          ButtonWidth = 23
         end
-        object ePhotographer2: TEditButton
+        object ePhotographer2: TModernEditButton
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Find photographer'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 1
-          OnButtonClick = ePhotographer2ButtonClick
-          OnEditingDone = ePhotographer1EditingDone
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = ePhotographer2KeyPress
+          OnEditingDone = ePhotographer1EditingDone
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Find photographer'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = ePhotographer2ButtonClick
+          ButtonWidth = 23
         end
-        object cbCamera: TComboBox
+        object cbCamera: TModernComboBox
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          AutoComplete = True
-          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-          AutoDropDown = True
-          ItemHeight = 15
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 2
-          OnEditingDone = ePhotographer1EditingDone
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          OnEditingDone = ePhotographer1EditingDone
+          Button.Left = 147
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          AutoDropDown = True
+          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
         end
       end
       object pTitleCapture: TPanel
@@ -1082,7 +1362,7 @@ object edtCapture: TedtCapture
         ParentBackground = False
         ParentFont = False
         TabOrder = 0
-        object lblTitleCapture: TLabel
+        object lblTitleCapture: TModernLabel
           Left = 16
           Height = 28
           Top = 0
@@ -1094,12 +1374,14 @@ object edtCapture: TedtCapture
           Font.Height = -20
           ParentColor = False
           ParentFont = False
+          Tone = mltCustom
+          ThemeManager = DMM.ModernThemes
         end
       end
       object pTitleMetrics: TPanel
         Left = 0
         Height = 38
-        Top = 393
+        Top = 406
         Width = 775
         Align = alTop
         Alignment = taLeftJustify
@@ -1114,7 +1396,7 @@ object edtCapture: TedtCapture
         ParentBackground = False
         ParentFont = False
         TabOrder = 8
-        object lblTitleMetrics: TLabel
+        object lblTitleMetrics: TModernLabel
           Left = 16
           Height = 28
           Top = 0
@@ -1123,12 +1405,14 @@ object edtCapture: TedtCapture
           BorderSpacing.Bottom = 10
           Caption = 'Measurements'
           ParentColor = False
+          Tone = mltCustom
+          ThemeManager = DMM.ModernThemes
         end
       end
       object pTitleCollection: TPanel
         Left = 0
         Height = 38
-        Top = 848
+        Top = 875
         Width = 775
         Align = alTop
         Alignment = taLeftJustify
@@ -1143,7 +1427,7 @@ object edtCapture: TedtCapture
         ParentBackground = False
         ParentFont = False
         TabOrder = 17
-        object lblTitleCollection: TLabel
+        object lblTitleCollection: TModernLabel
           Left = 16
           Height = 28
           Top = 0
@@ -1152,12 +1436,14 @@ object edtCapture: TedtCapture
           BorderSpacing.Bottom = 10
           Caption = 'Samples'
           ParentColor = False
+          Tone = mltCustom
+          ThemeManager = DMM.ModernThemes
         end
       end
       object pTypeNetLongLat: TPanel
         Left = 0
-        Height = 46
-        Top = 192
+        Height = 48
+        Top = 198
         Width = 775
         Align = alTop
         AutoSize = True
@@ -1169,11 +1455,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 4
-        object lblCaptureType: TLabel
+        object lblCaptureType: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -1182,8 +1468,9 @@ object edtCapture: TedtCapture
           Caption = 'Type: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblNet: TLabel
+        object lblNet: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -1192,8 +1479,9 @@ object edtCapture: TedtCapture
           Caption = 'Mistnet:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblLongitude: TLabel
+        object lblLongitude: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -1202,8 +1490,9 @@ object edtCapture: TedtCapture
           Caption = 'Longitude:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblLatitude: TLabel
+        object lblLatitude: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -1212,92 +1501,172 @@ object edtCapture: TedtCapture
           Caption = 'Latitude:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbCaptureType: TComboBox
+        object cbCaptureType: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 0
           OnChange = eIndividualChange
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = cbCaptureTypeKeyPress
+          Button.Left = 148
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
           OnSelect = cbCaptureTypeSelect
+          Style = csDropDownList
         end
-        object eNet: TEditButton
+        object eNet: TModernEditButton
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Find mistnet'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 1
-          OnButtonClick = eNetButtonClick
           OnEnter = ControlEnter
           OnExit = eNetExit
           OnKeyDown = FormKeyDown
           OnKeyPress = eNetKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Find mistnet'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eNetButtonClick
+          ButtonWidth = 23
         end
-        object eLongitude: TEditButton
+        object eLongitude: TModernEditButton
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          ButtonHint = 'Edit/import coordinate'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 3
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 2
-          OnButtonClick = eLongitudeButtonClick
           OnEnter = ControlEnter
           OnExit = eLongitudeExit
           OnKeyDown = FormKeyDown
           OnKeyPress = eLongitudeKeyPress
+          Button.Left = 148
+          Button.Height = 21
+          Button.Hint = 'Edit/import coordinate'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 3
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eLongitudeButtonClick
+          ButtonWidth = 23
         end
-        object eLatitude: TEditButton
+        object eLatitude: TModernEditButton
           Left = 585
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Edit/import coordinate'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 3
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 3
-          OnButtonClick = eLongitudeButtonClick
           OnEnter = ControlEnter
           OnExit = eLongitudeExit
           OnKeyDown = FormKeyDown
           OnKeyPress = eLongitudeKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Edit/import coordinate'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 3
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eLongitudeButtonClick
+          ButtonWidth = 23
         end
       end
       object pMetrics1: TPanel
         Left = 0
-        Height = 46
-        Top = 431
+        Height = 48
+        Top = 444
         Width = 775
         Align = alTop
         AutoSize = True
@@ -1309,11 +1678,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 9
-        object lblCloacalProtuberance: TLabel
+        object lblCloacalProtuberance: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -1322,8 +1691,9 @@ object edtCapture: TedtCapture
           Caption = 'Cloacal protuberance:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblBroodPatch: TLabel
+        object lblBroodPatch: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -1332,8 +1702,9 @@ object edtCapture: TedtCapture
           Caption = 'Brood patch:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblFat: TLabel
+        object lblFat: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -1342,8 +1713,9 @@ object edtCapture: TedtCapture
           Caption = 'Subcutaneous fat:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblBodyMolt: TLabel
+        object lblBodyMolt: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -1352,16 +1724,40 @@ object edtCapture: TedtCapture
           Caption = 'Body molt:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbCloacalProtuberance: TComboBox
+        object cbCloacalProtuberance: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          AutoComplete = True
-          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-          AutoDropDown = True
-          ItemHeight = 15
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 0
+          OnEnter = ControlEnter
+          OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 148
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
           Items.Strings = (
             'U'
             'N'
@@ -1369,20 +1765,41 @@ object edtCapture: TedtCapture
             'M'
             'L'
           )
-          TabOrder = 0
+          AutoDropDown = True
+          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+        end
+        object cbBroodPatch: TModernComboBox
+          Left = 206
+          Height = 25
+          Top = 23
+          Width = 174
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
-        end
-        object cbBroodPatch: TComboBox
-          Left = 206
-          Height = 23
-          Top = 23
-          Width = 174
-          AutoComplete = True
-          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-          AutoDropDown = True
-          ItemHeight = 15
+          Button.Left = 148
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
           Items.Strings = (
             'F'
             'N'
@@ -1390,20 +1807,41 @@ object edtCapture: TedtCapture
             'W'
             'O'
           )
-          TabOrder = 1
+          AutoDropDown = True
+          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+        end
+        object cbFat: TModernComboBox
+          Left = 396
+          Height = 25
+          Top = 23
+          Width = 173
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 2
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
-        end
-        object cbFat: TComboBox
-          Left = 396
-          Height = 23
-          Top = 23
-          Width = 173
-          AutoComplete = True
-          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-          AutoDropDown = True
-          ItemHeight = 15
+          Button.Left = 147
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
           Items.Strings = (
             'N'
             'T'
@@ -1414,20 +1852,41 @@ object edtCapture: TedtCapture
             'G'
             'V'
           )
-          TabOrder = 2
+          AutoDropDown = True
+          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+        end
+        object cbBodyMolt: TModernComboBox
+          Left = 585
+          Height = 25
+          Top = 23
+          Width = 174
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 3
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
-        end
-        object cbBodyMolt: TComboBox
-          Left = 585
-          Height = 23
-          Top = 23
-          Width = 174
-          AutoComplete = True
-          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-          AutoDropDown = True
-          ItemHeight = 15
+          Button.Left = 148
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
           Items.Strings = (
             'N'
             'T'
@@ -1437,16 +1896,14 @@ object edtCapture: TedtCapture
             'A'
             'F'
           )
-          TabOrder = 3
-          OnEnter = ControlEnter
-          OnKeyDown = FormKeyDown
-          OnKeyPress = eCaptureTimeKeyPress
+          AutoDropDown = True
+          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
         end
       end
       object pMetrics2: TPanel
         Left = 0
-        Height = 46
-        Top = 477
+        Height = 48
+        Top = 492
         Width = 775
         Align = alTop
         AutoSize = True
@@ -1458,11 +1915,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 10
-        object lblFlightFeatherMolt: TLabel
+        object lblFlightFeatherMolt: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -1471,8 +1928,9 @@ object edtCapture: TedtCapture
           Caption = 'Flight feathers molt:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblFlightFeatherWear: TLabel
+        object lblFlightFeatherWear: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -1481,8 +1939,9 @@ object edtCapture: TedtCapture
           Caption = 'Flight feathers wear:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblRightWingChord: TLabel
+        object lblRightWingChord: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -1491,8 +1950,9 @@ object edtCapture: TedtCapture
           Caption = 'Right wing chord (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblFirstSecondaryChord: TLabel
+        object lblFirstSecondaryChord: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -1501,35 +1961,80 @@ object edtCapture: TedtCapture
           Caption = 'First secondary chord (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbFlightFeatherMolt: TComboBox
+        object cbFlightFeatherMolt: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          AutoComplete = True
-          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-          AutoDropDown = True
-          ItemHeight = 15
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 0
+          OnEnter = ControlEnter
+          OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 148
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
           Items.Strings = (
             'N'
             'S'
             'A'
           )
-          TabOrder = 0
+          AutoDropDown = True
+          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
+        end
+        object cbFlightFeatherWear: TModernComboBox
+          Left = 206
+          Height = 25
+          Top = 23
+          Width = 174
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
-        end
-        object cbFlightFeatherWear: TComboBox
-          Left = 206
-          Height = 23
-          Top = 23
-          Width = 174
-          AutoComplete = True
-          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-          AutoDropDown = True
-          ItemHeight = 15
+          Button.Left = 148
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
           Items.Strings = (
             'N'
             'S'
@@ -1538,42 +2043,80 @@ object edtCapture: TedtCapture
             'H'
             'X'
           )
-          TabOrder = 1
-          OnEnter = ControlEnter
-          OnKeyDown = FormKeyDown
-          OnKeyPress = eCaptureTimeKeyPress
+          AutoDropDown = True
+          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
         end
-        object eRightWingChord: TFloatSpinEdit
+        object eRightWingChord: TModernNumberBox
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 2
-          OnEditingDone = eRightWingChordEditingDone
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          OnEditingDone = eRightWingChordEditingDone
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eFirstSecondaryChord: TFloatSpinEdit
+        object eFirstSecondaryChord: TModernNumberBox
           Left = 585
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 3
-          OnEditingDone = eRightWingChordEditingDone
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          OnEditingDone = eRightWingChordEditingDone
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
       end
       object pMetrics3: TPanel
         Left = 0
-        Height = 46
-        Top = 523
+        Height = 48
+        Top = 540
         Width = 775
         Align = alTop
         AutoSize = True
@@ -1585,11 +2128,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 11
-        object lblTailLength: TLabel
+        object lblTailLength: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -1598,8 +2141,9 @@ object edtCapture: TedtCapture
           Caption = 'Tail length (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblTarsusLength: TLabel
+        object lblTarsusLength: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -1608,8 +2152,9 @@ object edtCapture: TedtCapture
           Caption = 'Tarsus length (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblTarsusDiameter: TLabel
+        object lblTarsusDiameter: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -1618,8 +2163,9 @@ object edtCapture: TedtCapture
           Caption = 'Tarsus diameter (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblWeight: TLabel
+        object lblWeight: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -1628,59 +2174,141 @@ object edtCapture: TedtCapture
           Caption = 'Weight (g):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eTailLength: TFloatSpinEdit
+        object eTailLength: TModernNumberBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eTarsusLength: TFloatSpinEdit
+        object eTarsusLength: TModernNumberBox
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eTarsusDiameter: TFloatSpinEdit
+        object eTarsusDiameter: TModernNumberBox
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 2
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eWeight: TFloatSpinEdit
+        object eWeight: TModernNumberBox
           Left = 585
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'g'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 3
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
       end
       object pMetrics5: TPanel
         Left = 0
-        Height = 46
-        Top = 615
+        Height = 48
+        Top = 636
         Width = 775
         Align = alTop
         AutoSize = True
@@ -1692,11 +2320,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 13
-        object lblBillHeight: TLabel
+        object lblBillHeight: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -1705,8 +2333,9 @@ object edtCapture: TedtCapture
           Caption = 'Bill height (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblTotalLength: TLabel
+        object lblTotalLength: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -1715,8 +2344,9 @@ object edtCapture: TedtCapture
           Caption = 'Total length (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblTotalCulmen: TLabel
+        object lblTotalCulmen: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -1725,8 +2355,9 @@ object edtCapture: TedtCapture
           Caption = 'Total culmen (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblPhilornisLarvae: TLabel
+        object lblPhilornisLarvae: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -1735,59 +2366,138 @@ object edtCapture: TedtCapture
           Caption = 'Philornis larvae quantity:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eBillHeight: TFloatSpinEdit
+        object eBillHeight: TModernNumberBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eTotalLength: TFloatSpinEdit
+        object eTotalLength: TModernNumberBox
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eTotalCulmen: TFloatSpinEdit
+        object eTotalCulmen: TModernNumberBox
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 2
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object ePhilornisLarvae: TSpinEdit
+        object ePhilornisLarvae: TModernNumberBox
           Left = 585
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 3
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
         end
       end
       object pMetrics4: TPanel
         Left = 0
-        Height = 46
-        Top = 569
+        Height = 48
+        Top = 588
         Width = 775
         Align = alTop
         AutoSize = True
@@ -1799,11 +2509,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 12
-        object Label44: TLabel
+        object Label44: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -1812,8 +2522,9 @@ object edtCapture: TedtCapture
           Caption = 'Skull length (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblExposedCulmen: TLabel
+        object lblExposedCulmen: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -1822,8 +2533,9 @@ object edtCapture: TedtCapture
           Caption = 'Exposed culmen (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblNostrilBillTip: TLabel
+        object lblNostrilBillTip: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -1832,8 +2544,9 @@ object edtCapture: TedtCapture
           Caption = 'Nostril to bill tip (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblBillWidth: TLabel
+        object lblBillWidth: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -1842,60 +2555,141 @@ object edtCapture: TedtCapture
           Caption = 'Bill width (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eSkullLength: TFloatSpinEdit
+        object eSkullLength: TModernNumberBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eExposedCulmen: TFloatSpinEdit
+        object eExposedCulmen: TModernNumberBox
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eNostrilBillTip: TFloatSpinEdit
+        object eNostrilBillTip: TModernNumberBox
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 2
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eBillWidth: TFloatSpinEdit
+        object eBillWidth: TModernNumberBox
           Left = 585
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          DecimalPlaces = 1
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 3
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
       end
       object pKippMoltLimitsSkull: TPanel
         Left = 0
-        Height = 46
-        Top = 661
+        Height = 48
+        Top = 684
         Width = 775
         Align = alTop
         AutoSize = True
@@ -1907,11 +2701,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 14
-        object lblKippsIndex: TLabel
+        object lblKippsIndex: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -1920,8 +2714,9 @@ object edtCapture: TedtCapture
           Caption = 'Kipp''s Distance (mm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblMoltLimits: TLabel
+        object lblMoltLimits: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -1930,8 +2725,9 @@ object edtCapture: TedtCapture
           Caption = 'Molt limits:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblSkullOssification: TLabel
+        object lblSkullOssification: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -1940,8 +2736,9 @@ object edtCapture: TedtCapture
           Caption = 'Skull ossification:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object Label51: TLabel
+        object Label51: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -1949,50 +2746,112 @@ object edtCapture: TedtCapture
           BorderSpacing.Top = 4
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eKippsIndex: TFloatSpinEdit
+        object eKippsIndex: TModernNumberBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          EditorEnabled = False
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           ReadOnly = True
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          DirectInput = False
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 2
         end
-        object eMoltLimits: TEditButton
+        object eMoltLimits: TModernEditButton
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Select molt limits'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 7
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 1
-          OnButtonClick = eMoltLimitsButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Select molt limits'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 7
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eMoltLimitsButtonClick
+          ButtonWidth = 23
         end
-        object cbSkullOssification: TComboBox
+        object cbSkullOssification: TModernComboBox
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          AutoComplete = True
-          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
-          AutoDropDown = True
-          ItemHeight = 15
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
+          TabOrder = 2
+          OnEnter = ControlEnter
+          OnKeyDown = FormKeyDown
+          OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 147
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
           Items.Strings = (
             'N'
             'T'
@@ -2002,16 +2861,14 @@ object edtCapture: TedtCapture
             'A'
             'F'
           )
-          TabOrder = 2
-          OnEnter = ControlEnter
-          OnKeyDown = FormKeyDown
-          OnKeyPress = eCaptureTimeKeyPress
+          AutoDropDown = True
+          AutoCompleteText = [cbactEnabled, cbactEndOfLineComplete, cbactSearchAscending]
         end
       end
       object pCycleSex: TPanel
         Left = 0
-        Height = 46
-        Top = 707
+        Height = 48
+        Top = 732
         Width = 775
         Align = alTop
         AutoSize = True
@@ -2023,11 +2880,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 15
-        object lblCycleCode: TLabel
+        object lblCycleCode: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -2036,8 +2893,9 @@ object edtCapture: TedtCapture
           Caption = 'Molt cycle:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblHowAged: TLabel
+        object lblHowAged: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -2046,8 +2904,9 @@ object edtCapture: TedtCapture
           Caption = 'How was aged:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblSex: TLabel
+        object lblSex: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -2056,8 +2915,9 @@ object edtCapture: TedtCapture
           Caption = 'Sex:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblHowSexed: TLabel
+        object lblHowSexed: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -2066,87 +2926,167 @@ object edtCapture: TedtCapture
           Caption = 'How was sexed:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eCycleCode: TEditButton
+        object eCycleCode: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Select molt cycle code'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 7
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eCycleCodeButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Select molt cycle code'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 7
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eCycleCodeButtonClick
+          ButtonWidth = 23
         end
-        object eHowAged: TEditButton
+        object eHowAged: TModernEditButton
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Select how individual was aged'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 7
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 1
-          OnButtonClick = eHowAgedButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Select how individual was aged'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 7
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eHowAgedButtonClick
+          ButtonWidth = 23
         end
-        object cbSex: TComboBox
+        object cbSex: TModernComboBox
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 2
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = cbSexKeyPress
+          Button.Left = 147
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
-        object eHowSexed: TEditButton
+        object eHowSexed: TModernEditButton
           Left = 585
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          ButtonHint = 'Select how individual was sexed'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 7
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 3
-          OnButtonClick = eHowSexedButtonClick
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          Button.Left = 149
+          Button.Height = 21
+          Button.Hint = 'Select how individual was sexed'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 7
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eHowSexedButtonClick
+          ButtonWidth = 23
         end
       end
       object pPhotosFieldNumber: TPanel
         Left = 0
-        Height = 46
-        Top = 979
+        Height = 48
+        Top = 1006
         Width = 775
         Align = alTop
         AutoSize = True
@@ -2158,11 +3098,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 20
-        object lblStartPhoto: TLabel
+        object lblStartPhoto: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -2171,8 +3111,9 @@ object edtCapture: TedtCapture
           Caption = 'First photo number:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblEndPhoto: TLabel
+        object lblEndPhoto: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -2181,8 +3122,9 @@ object edtCapture: TedtCapture
           Caption = 'Last photo number:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object Label60: TLabel
+        object Label60: TModernLabel
           Left = 395
           Height = 15
           Top = 4
@@ -2191,8 +3133,9 @@ object edtCapture: TedtCapture
           Constraints.MinWidth = 172
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblFieldNumber: TLabel
+        object lblFieldNumber: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -2201,32 +3144,63 @@ object edtCapture: TedtCapture
           Caption = 'Field number:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eStartPhoto: TEdit
+        object eStartPhoto: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
-          OnEditingDone = ePhotographer1EditingDone
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          OnEditingDone = ePhotographer1EditingDone
         end
-        object eEndPhoto: TEdit
+        object eEndPhoto: TModernEdit
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
-          OnEditingDone = ePhotographer1EditingDone
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          OnEditingDone = ePhotographer1EditingDone
         end
-        object Label62: TLabel
+        object Label62: TModernLabel
           Left = 395
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
           BorderSpacing.Top = 4
@@ -2234,12 +3208,28 @@ object edtCapture: TedtCapture
           Font.Color = 6579300
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eFieldNumber: TEdit
+        object eFieldNumber: TModernEdit
           Left = 585
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 2
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
@@ -2248,8 +3238,8 @@ object edtCapture: TedtCapture
       end
       object pHemoglobinGlucose: TPanel
         Left = 0
-        Height = 46
-        Top = 1025
+        Height = 48
+        Top = 1054
         Width = 775
         Align = alTop
         AutoSize = True
@@ -2261,11 +3251,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 4
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 21
-        object lblHemoglobin: TLabel
+        object lblHemoglobin: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -2274,8 +3264,9 @@ object edtCapture: TedtCapture
           Caption = 'Hemoglobin (g/dL):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblHematocrit: TLabel
+        object lblHematocrit: TModernLabel
           Left = 206
           Height = 15
           Top = 4
@@ -2284,8 +3275,9 @@ object edtCapture: TedtCapture
           Caption = 'Hematocrit (mm³):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblGlucose: TLabel
+        object lblGlucose: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -2294,8 +3286,9 @@ object edtCapture: TedtCapture
           Caption = 'Glucose (mg/dL):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object Label65: TLabel
+        object Label65: TModernLabel
           Left = 585
           Height = 15
           Top = 4
@@ -2304,44 +3297,108 @@ object edtCapture: TedtCapture
           Font.Color = 6579300
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eHemoglobin: TFloatSpinEdit
+        object eHemoglobin: TModernNumberBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'g/dL'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 0
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eHematocrit: TFloatSpinEdit
+        object eHematocrit: TModernNumberBox
           Left = 206
-          Height = 23
+          Height = 25
           Top = 23
           Width = 174
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mm³'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 1
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
-        object eGlucose: TFloatSpinEdit
+        object eGlucose: TModernNumberBox
           Left = 396
-          Height = 23
+          Height = 25
           Top = 23
           Width = 173
-          MaxValue = 999999
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'mg/dL'
+          AutoSize = True
+          Border.Color = clBtnShadow
           TabOrder = 2
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MinValue = -1.79769313486232E308
+          MaxValue = 999999
+          ValueType = mntFloat
+          DecimalPlaces = 1
         end
       end
       object pIndividual: TPanel
         Left = 0
-        Height = 46
+        Height = 48
         Top = 54
         Width = 775
         Align = alTop
@@ -2354,11 +3411,11 @@ object edtCapture: TedtCapture
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 775
         ParentBackground = False
         TabOrder = 1
-        object lblIndividual: TLabel
+        object lblIndividual: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -2367,8 +3424,9 @@ object edtCapture: TedtCapture
           Caption = 'Individual: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblIndividual1: TLabel
+        object lblIndividual1: TModernLabel
           Left = 396
           Height = 15
           Top = 4
@@ -2377,32 +3435,140 @@ object edtCapture: TedtCapture
           ParentColor = False
           ParentFont = False
         end
-        object eIndividual: TEditButton
+        object eIndividual: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 364
-          ButtonHint = 'Find individual'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eIndividualButtonClick
           OnChange = eIndividualChange
           OnEnter = ControlEnter
           OnKeyDown = FormKeyDown
           OnKeyPress = eIndividualKeyPress
+          Button.Left = 339
+          Button.Height = 21
+          Button.Hint = 'Find individual'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eIndividualButtonClick
+          ButtonWidth = 23
         end
       end
     end
   end
-  object pmNew: TPopupMenu
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 600
+    Width = 792
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideRight.Control = pBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 656
+      Height = 26
+      Top = 8
+      Width = 120
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Cancel'
+      Constraints.MinWidth = 120
+      ModalResult = 2
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object sbSave: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideRight.Control = sbCancel
+      Left = 528
+      Height = 26
+      Top = 8
+      Width = 120
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Save'
+      Constraints.MinWidth = 120
+      Enabled = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveClick
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object btnHelp: TModernBitButton
+      AnchorSideLeft.Control = pBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 36
+      AutoSize = True
+      ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnHelpClick
+    end
+    object btnNew: TModernBitButton
+      AnchorSideLeft.Control = btnHelp
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pBottom
+      Left = 68
+      Height = 26
+      Top = 8
+      Width = 80
+      AutoSize = True
+      BorderSpacing.Left = 16
+      Caption = 'New'
+      DropDownMenu = pmNew
+      ImageIndex = 8
+      Images = DMM.iEdits
+      TabOrder = 3
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnNewClick
+    end
+  end
+  object pmNew: TModernPopupMenu
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
     Left = 202
     Top = 600
     object pmnNewIndividual: TMenuItem

@@ -15,7 +15,7 @@ object dlgSplash: TdlgSplash
   Constraints.MinWidth = 420
   FormStyle = fsStayOnTop
   Position = poScreenCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnShow = FormShow
   object icoAppIcon: TImage
     AnchorSideLeft.Control = Owner
@@ -125,7 +125,31 @@ object dlgSplash: TdlgSplash
       0049454E44AE426082
     }
   end
-  object lblAppName: TLabel
+  object PBar: TModernProgressBar
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = lblProgress
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 16
+    Height = 10
+    Top = 127
+    Width = 388
+    Anchors = [akTop, akLeft, akRight]
+    ThemeManager = DMM.ModernThemes
+  end
+  object lblProgress: TModernLabel
+    AnchorSideLeft.Control = lblAppName
+    AnchorSideTop.Control = lblAppName
+    AnchorSideTop.Side = asrBottom
+    Left = 96
+    Height = 15
+    Top = 96
+    Width = 50
+    Caption = 'Starting...'
+    ThemeManager = DMM.ModernThemes
+  end
+  object lblAppName: TModernLabel
     AnchorSideLeft.Control = icoAppIcon
     AnchorSideLeft.Side = asrBottom
     AnchorSideBottom.Control = icoAppIcon
@@ -139,28 +163,7 @@ object dlgSplash: TdlgSplash
     Font.Color = 13066075
     Font.Height = -48
     ParentFont = False
-  end
-  object lblProgress: TLabel
-    AnchorSideLeft.Control = lblAppName
-    AnchorSideTop.Control = lblAppName
-    AnchorSideTop.Side = asrBottom
-    Left = 96
-    Height = 15
-    Top = 96
-    Width = 50
-    Caption = 'Starting...'
-  end
-  object PBar: TProgressBar
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = lblProgress
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 16
-    Height = 10
-    Top = 127
-    Width = 388
-    Anchors = [akTop, akLeft, akRight]
-    TabOrder = 0
+    Tone = mltCustom
+    ThemeManager = DMM.ModernThemes
   end
 end

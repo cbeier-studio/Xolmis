@@ -21,49 +21,50 @@ unit uedt_institution;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs,
-  StdCtrls, ExtCtrls, Buttons, Menus, atshapelinebgra, models_institutions;
+  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus,
+  ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernEditButton, ModernMemo, atshapelinebgra,
+  models_institutions;
 
 type
 
   { TedtInstitution }
 
   TedtInstitution = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    eMunicipality: TEditButton;
-    eState: TEditButton;
-    eCountry: TEditButton;
-    eEmail: TEdit;
-    eManagerName: TEdit;
-    ePhone: TEdit;
-    eFullname: TEdit;
-    eAbbreviation: TEdit;
-    ePostalCode: TEdit;
-    eAddress: TEdit;
-    eComplement: TEdit;
-    eNeighborhood: TEdit;
-    lblAbbreviation1: TLabel;
-    lblPhone: TLabel;
-    lblAbbreviation: TLabel;
-    lblPhone1: TLabel;
-    lblPostalCode: TLabel;
-    lblNotes: TLabel;
-    lblComplement: TLabel;
-    lblAddress: TLabel;
-    lblNeighborhood: TLabel;
-    lblManagerName: TLabel;
-    lblEmail: TLabel;
-    lblFullname: TLabel;
-    lblMunicipality: TLabel;
-    lblPostalCode1: TLabel;
-    lblState: TLabel;
-    lblCountry: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewToponym: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    eAbbreviation: TModernEdit;
+    eAddress: TModernEdit;
+    eComplement: TModernEdit;
+    eCountry: TModernEditButton;
+    eEmail: TModernEdit;
+    eFullname: TModernEdit;
+    eManagerName: TModernEdit;
+    eMunicipality: TModernEditButton;
+    eNeighborhood: TModernEdit;
+    ePhone: TModernEdit;
+    ePostalCode: TModernEdit;
+    eState: TModernEditButton;
+    lblAbbreviation: TModernLabel;
+    lblAbbreviation1: TModernLabel;
+    lblAddress: TModernLabel;
+    lblComplement: TModernLabel;
+    lblCountry: TModernLabel;
+    lblEmail: TModernLabel;
+    lblFullname: TModernLabel;
+    lblManagerName: TModernLabel;
+    lblMunicipality: TModernLabel;
+    lblNeighborhood: TModernLabel;
+    lblNotes: TModernLabel;
+    lblPhone: TModernLabel;
+    lblPhone1: TModernLabel;
+    lblPostalCode: TModernLabel;
+    lblPostalCode1: TModernLabel;
+    lblState: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pClient: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewToponym: TMenuItem;
     pNotes: TPanel;
     pComplement: TPanel;
     pAddress: TPanel;
@@ -71,16 +72,15 @@ type
     pManagerName: TPanel;
     pEmail: TPanel;
     pFullname: TPanel;
-    pmNew: TPopupMenu;
     pPhone: TPanel;
     pAbbreviation: TPanel;
     pPostalCode: TPanel;
     pMunicipality: TPanel;
     pState: TPanel;
     pCountry: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eCountryButtonClick(Sender: TObject);
@@ -143,8 +143,8 @@ end;
 
 procedure TedtInstitution.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtInstitution.ControlEnter(Sender: TObject);

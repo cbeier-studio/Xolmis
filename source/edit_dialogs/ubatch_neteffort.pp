@@ -22,41 +22,47 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, StdCtrls, Graphics, Dialogs, DB, SQLDB, ExtCtrls, EditBtn, Spin, Buttons,
-  atshapelinebgra, BCPanel, Character, models_sampling;
+  ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernNumberBox, ModernTimeEdit, atshapelinebgra,
+  BCPanel, Character, models_sampling;
 
 type
 
   { TbatchNetEffort }
 
   TbatchNetEffort = class(TForm)
-    btnHelp: TSpeedButton;
-    eCloseTime4: TTimeEdit;
-    eOpenTime4: TTimeEdit;
-    lblCloseTime4: TLabel;
-    lblNetMesh1: TLabel;
-    lblOpenTime4: TLabel;
-    lblSurveyInfo: TLabel;
+    btnHelp: TModernBitButton;
+    eCloseTime1: TModernTimeEdit;
+    eCloseTime2: TModernTimeEdit;
+    eCloseTime3: TModernTimeEdit;
+    eCloseTime4: TModernTimeEdit;
+    eEndNumber: TModernNumberBox;
+    eNetHeight: TModernNumberBox;
+    eNetLength: TModernNumberBox;
+    eNetMesh: TModernNumberBox;
+    eOpenTime1: TModernTimeEdit;
+    eOpenTime2: TModernTimeEdit;
+    eOpenTime3: TModernTimeEdit;
+    eOpenTime4: TModernTimeEdit;
+    eStartNumber: TModernNumberBox;
+    eSurvey: TModernEditButton;
+    lblCloseTime1: TModernLabel;
+    lblCloseTime2: TModernLabel;
+    lblCloseTime3: TModernLabel;
+    lblCloseTime4: TModernLabel;
+    lblEndNumber: TModernLabel;
+    lblNetHeight: TModernLabel;
+    lblNetLength: TModernLabel;
+    lblNetMesh: TModernLabel;
+    lblNetMesh1: TModernLabel;
+    lblOpenTime1: TModernLabel;
+    lblOpenTime2: TModernLabel;
+    lblOpenTime3: TModernLabel;
+    lblOpenTime4: TModernLabel;
+    lblStartNumber: TModernLabel;
+    lblSurvey: TModernLabel;
+    lblSurveyInfo: TModernLabel;
+    pBottom: TModernPanel;
     pOpenCloseTime4: TPanel;
-    pSurvey: TBCPanel;
-    eEndNumber: TSpinEdit;
-    eStartNumber: TSpinEdit;
-    eNetLength: TFloatSpinEdit;
-    eNetHeight: TFloatSpinEdit;
-    eSurvey: TEditButton;
-    lblNetLength: TLabel;
-    lblNetMesh: TLabel;
-    lblNetHeight: TLabel;
-    lblEndNumber: TLabel;
-    lblOpenTime1: TLabel;
-    lblOpenTime2: TLabel;
-    lblOpenTime3: TLabel;
-    lblCloseTime1: TLabel;
-    lblCloseTime2: TLabel;
-    lblCloseTime3: TLabel;
-    lblStartNumber: TLabel;
-    lblSurvey: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
     pOpenCloseTime1: TPanel;
     pOpenCloseTime2: TPanel;
     pOpenCloseTime3: TPanel;
@@ -64,15 +70,9 @@ type
     pFromToNumber: TPanel;
     pNetSize: TPanel;
     pNetMesh: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
-    eOpenTime1: TTimeEdit;
-    eCloseTime1: TTimeEdit;
-    eOpenTime2: TTimeEdit;
-    eCloseTime2: TTimeEdit;
-    eOpenTime3: TTimeEdit;
-    eCloseTime3: TTimeEdit;
-    eNetMesh: TSpinEdit;
+    pSurvey: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure eStartNumberEditingDone(Sender: TObject);
     procedure eStartNumberKeyPress(Sender: TObject; var Key: char);
@@ -120,8 +120,8 @@ begin
   LogEvent(leaStart, 'Add batch of nets');
   Repo := TNetEffortRepository.Create(DMM.sqlCon);
   FRecord := TNetEffort.Create();
-  Ini := eStartNumber.Value;
-  Fim := eEndNumber.Value;
+  Ini := eStartNumber.ValueAsInteger;
+  Fim := eEndNumber.ValueAsInteger;
   SurveyRepo := TSurveyRepository.Create(DMM.sqlCon);
   aSurvey := TSurvey.Create(SurveyId);
   SurveyRepo.GetById(SurveyId, aSurvey);
@@ -171,7 +171,7 @@ begin
         if eNetHeight.Value > 0.0 then
           FRecord.NetHeight := eNetHeight.Value;
         if eNetMesh.Value > 0 then
-          FRecord.NetMesh := eNetMesh.Value;
+          FRecord.NetMesh := eNetMesh.ValueAsInteger;
 
         Repo.Insert(FRecord);
       end;
@@ -194,12 +194,6 @@ end;
 
 procedure TbatchNetEffort.ApplyDarkMode;
 begin
-  //pEdit.Color := clVioletBG1Dark;
-  pSurvey.Background.Color := clSolidBGSecondaryDark;
-  pSurvey.Border.Color := clSystemSolidNeutralFGDark;
-  pSurvey.Color := pEdit.Color;
-  lblSurveyInfo.Font.Color := $009F9F9F;
-
   eSurvey.Images := DMM.iEditsDark;
   eOpenTime1.Images := DMM.iEditsDark;
   eCloseTime1.Images := DMM.iEditsDark;

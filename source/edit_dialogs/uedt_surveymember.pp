@@ -21,28 +21,28 @@ unit uedt_surveymember;
 interface
 
 uses
-  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, atshapelinebgra, Buttons, StdCtrls,
-  Character, Dialogs, Menus, models_sampling;
+  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, atshapelinebgra, Buttons, StdCtrls, Character,
+  Dialogs, Menus, ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernEditButton, ModernCheckBox,
+  models_sampling;
 
 type
 
   { TedtSurveyMember }
 
   TedtSurveyMember = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    ckVisitor: TCheckBox;
-    ePerson: TEditButton;
-    lblPerson: TLabel;
-    lineBottom: TShapeLineBGRA;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    ckVisitor: TModernCheckBox;
+    ePerson: TModernEditButton;
+    lblPerson: TModernLabel;
+    pBottom: TModernPanel;
+    pmNew: TModernPopupMenu;
     pmnNewPerson: TMenuItem;
-    pBottom: TPanel;
-    pmNew: TPopupMenu;
     pPerson: TPanel;
     pContent: TPanel;
     pVisitor: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure ckVisitorKeyPress(Sender: TObject; var Key: char);
@@ -98,8 +98,8 @@ end;
 
 procedure TedtSurveyMember.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtSurveyMember.ckVisitorKeyPress(Sender: TObject; var Key: char);

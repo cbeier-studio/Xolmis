@@ -22,26 +22,25 @@ interface
 
 uses
   atshapelinebgra, Classes, DB, ExtCtrls, StdCtrls, SysUtils, Forms, Controls, EditBtn,
-  Graphics, Dialogs, Buttons, models_projects;
+  Graphics, Dialogs, Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernComboBox, models_projects;
 
 type
 
   { TedtProjectGoal }
 
   TedtProjectGoal = class(TForm)
-    btnHelp: TSpeedButton;
-    cbStatus: TComboBox;
-    lblDescription: TLabel;
-    lblStatus: TLabel;
-    lblStatus1: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mDescription: TMemo;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    cbStatus: TModernComboBox;
+    lblDescription: TModernLabel;
+    lblStatus: TModernLabel;
+    lblStatus1: TModernLabel;
+    mDescription: TModernMemo;
+    pBottom: TModernPanel;
     pContent: TPanel;
     pDescription: TPanel;
     pStatus: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure cbStatusKeyPress(Sender: TObject; var Key: char);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);

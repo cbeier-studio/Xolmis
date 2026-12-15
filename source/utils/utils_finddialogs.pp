@@ -21,7 +21,7 @@ unit utils_finddialogs;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, DB, StdCtrls, EditBtn, Grids,
+  Classes, SysUtils, Forms, Controls, DB, StdCtrls, EditBtn, Grids, ModernEditButton,
   data_types, models_taxonomy, models_record_types;
 
   { Find and select records }
@@ -91,6 +91,12 @@ begin
       aResultKey := dlgFind.KeySelected;
       if Assigned(aControl) then
       begin
+        if aControl is TModernEditButton then
+        begin
+          TModernEditButton(aControl).Text := dlgFind.NameSelected;
+          TModernEditButton(aControl).Modified := True;
+        end
+        else
         if aControl is TCustomEdit then
         begin
           TCustomEdit(aControl).Text := dlgFind.NameSelected;
@@ -142,6 +148,9 @@ begin
       aDataSet.FieldByName(aResultNameField).AsString := dlgFind.NameSelected;
       if SaveOnClose then
         aDataSet.Post;
+      if aControl is TModernEditButton then
+        TModernEditButton(aControl).Modified := True
+      else
       if aControl is TCustomEdit then
         TCustomEdit(aControl).Modified := True;
     end else
@@ -182,6 +191,12 @@ begin
     if ShowModal = mrOK then
     begin
       aCod := dlgFindTaxon.Codigo;
+      if aControl is TModernEditButton then
+      begin
+        TModernEditButton(aControl).Text := dlgFindTaxon.Nome;
+        TModernEditButton(aControl).Modified := True;
+      end
+      else
       if aControl is TCustomEdit then
       begin
         TCustomEdit(aControl).Text := dlgFindTaxon.Nome;
@@ -228,6 +243,9 @@ begin
       aDataSet.FieldByName(aKeyField).AsInteger := dlgFindTaxon.Codigo;
       aDataSet.FieldByName(aNameField).AsString := dlgFindTaxon.Nome;
       Result := True;
+      if aControl is TModernEditButton then
+        TModernEditButton(aControl).Modified := True
+      else
       if aControl is TCustomEdit then
         TCustomEdit(aControl).Modified := True;
     end;
@@ -317,6 +335,12 @@ begin
     if ShowModal = mrOK then
     begin
       aCod := dlgFind.KeySelected;
+      if aControl is TModernEditButton then
+      begin
+        TModernEditButton(aControl).Text := dlgFind.NameSelected;
+        TModernEditButton(aControl).Modified := True;
+      end
+      else
       if aControl is TCustomEdit then
       begin
         TCustomEdit(aControl).Text := dlgFind.NameSelected;
@@ -363,6 +387,9 @@ begin
       aDataSet.FieldByName(aKeyField).AsInteger := dlgFind.KeySelected;
       aDataSet.FieldByName(aNameField).AsString := dlgFind.NameSelected;
       Result := True;
+      if aControl is TModernEditButton then
+        TModernEditButton(aControl).Modified := True
+      else
       if aControl is TCustomEditButton then
         TCustomEditButton(aControl).Modified := True
       else
@@ -403,6 +430,12 @@ begin
     if ShowModal = mrOK then
     begin
       aCod := dlgFind.KeySelected;
+      if aControl is TModernEditButton then
+      begin
+        TModernEditButton(aControl).Text := dlgFind.NameSelected;
+        TModernEditButton(aControl).Modified := True;
+      end
+      else
       if aControl is TCustomEdit then
       begin
         TCustomEdit(aControl).Text := dlgFind.NameSelected;
@@ -450,6 +483,9 @@ begin
       aDataSet.FieldByName(aKeyField).AsInteger := dlgFind.KeySelected;
       aDataSet.FieldByName(aNameField).AsString := dlgFind.NameSelected;
       Result := True;
+      if aControl is TModernEditButton then
+        TModernEditButton(aControl).Modified := True
+      else
       if aControl is TCustomEdit then
         TCustomEdit(aControl).Modified := True;
     end;

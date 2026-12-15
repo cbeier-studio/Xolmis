@@ -13,367 +13,24 @@ object frmImageViewer: TfrmImageViewer
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
-  object pToolbar: TPanel
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = Owner
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 0
-    Height = 38
-    Top = 0
-    Width = 805
-    Anchors = [akTop, akLeft, akRight]
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 8
-    ChildSizing.TopBottomSpacing = 4
-    ClientHeight = 38
-    ClientWidth = 805
-    TabOrder = 0
-    object sbOpen: TSpeedButton
-      AnchorSideLeft.Control = pToolbar
-      AnchorSideTop.Control = pToolbar
-      AnchorSideTop.Side = asrCenter
-      Left = 8
-      Height = 30
-      Hint = 'Open with default editor'
-      Top = 4
-      Width = 30
-      AutoSize = True
-      BorderSpacing.Right = 16
-      DisabledImageIndex = 15
-      Flat = True
-      Images = iButtons
-      ImageIndex = 14
-      ImageWidth = 20
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbOpenClick
-    end
-    object sbRotateLeft: TSpeedButton
-      AnchorSideLeft.Control = sbOpen
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pToolbar
-      AnchorSideTop.Side = asrCenter
-      Left = 54
-      Height = 30
-      Hint = 'Rotate left'
-      Top = 4
-      Width = 30
-      AutoSize = True
-      DisabledImageIndex = 1
-      Flat = True
-      Images = iButtons
-      ImageIndex = 0
-      ImageWidth = 20
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbRotateLeftClick
-    end
-    object sbRotateRight: TSpeedButton
-      AnchorSideLeft.Control = sbRotateLeft
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pToolbar
-      AnchorSideTop.Side = asrCenter
-      Left = 84
-      Height = 30
-      Hint = 'Rotate right'
-      Top = 4
-      Width = 30
-      AutoSize = True
-      BorderSpacing.Right = 8
-      DisabledImageIndex = 3
-      Flat = True
-      Images = iButtons
-      ImageIndex = 2
-      ImageWidth = 20
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbRotateRightClick
-    end
-    object sbFlipHorizontal: TSpeedButton
-      AnchorSideLeft.Control = sbRotateRight
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pToolbar
-      AnchorSideTop.Side = asrCenter
-      Left = 122
-      Height = 30
-      Hint = 'Flip horizontally'
-      Top = 4
-      Width = 30
-      AutoSize = True
-      DisabledImageIndex = 5
-      Flat = True
-      Images = iButtons
-      ImageIndex = 4
-      ImageWidth = 20
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbFlipHorizontalClick
-    end
-    object sbFlipVertical: TSpeedButton
-      AnchorSideLeft.Control = sbFlipHorizontal
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pToolbar
-      AnchorSideTop.Side = asrCenter
-      Left = 152
-      Height = 30
-      Hint = 'Flip vertically'
-      Top = 4
-      Width = 30
-      AutoSize = True
-      DisabledImageIndex = 7
-      Flat = True
-      Images = iButtons
-      ImageIndex = 6
-      ImageWidth = 20
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbFlipVerticalClick
-    end
-    object sbSaveAs: TSpeedButton
-      AnchorSideTop.Control = pToolbar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbClose
-      Left = 637
-      Height = 30
-      Hint = 'Save an image copy'
-      Top = 4
-      Width = 81
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save as...'
-      DisabledImageIndex = 19
-      Flat = True
-      Images = iButtons
-      ImageIndex = 18
-      ImageWidth = 20
-      OnClick = sbSaveAsClick
-    end
-    object sbCopyImage: TSpeedButton
-      AnchorSideTop.Control = pToolbar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbSaveAs
-      Left = 567
-      Height = 30
-      Hint = 'Copy image to clipboard'
-      Top = 4
-      Width = 62
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      BorderSpacing.Right = 8
-      Caption = 'Copy'
-      DisabledImageIndex = 25
-      Flat = True
-      Images = iButtons
-      ImageIndex = 24
-      ImageWidth = 20
-      OnClick = sbCopyImageClick
-    end
-    object sbClose: TSpeedButton
-      AnchorSideTop.Control = pToolbar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pToolbar
-      AnchorSideRight.Side = asrBottom
-      Left = 734
-      Height = 30
-      Top = 4
-      Width = 63
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      BorderSpacing.Left = 16
-      Caption = 'Close'
-      DisabledImageIndex = 29
-      Flat = True
-      Images = iButtons
-      ImageIndex = 28
-      ImageWidth = 20
-      OnClick = sbCloseClick
-    end
-  end
-  object pStatusBar: TPanel
-    AnchorSideLeft.Control = Owner
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    AnchorSideBottom.Control = Owner
-    AnchorSideBottom.Side = asrBottom
-    Left = 0
-    Height = 40
-    Top = 497
-    Width = 805
-    Anchors = [akLeft, akRight, akBottom]
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 8
-    ChildSizing.TopBottomSpacing = 4
-    ClientHeight = 40
-    ClientWidth = 805
-    TabOrder = 1
-    object sbImageInfo: TSpeedButton
-      AnchorSideLeft.Control = pStatusBar
-      AnchorSideTop.Control = pStatusBar
-      AnchorSideTop.Side = asrCenter
-      Left = 8
-      Height = 30
-      Hint = 'Image info'
-      Top = 5
-      Width = 30
-      AutoSize = True
-      DisabledImageIndex = 17
-      Flat = True
-      Images = iButtons
-      ImageIndex = 16
-      ImageWidth = 20
-      Visible = False
-      ShowHint = True
-      ParentShowHint = False
-    end
-    object sbZoomIn: TSpeedButton
-      AnchorSideTop.Control = pStatusBar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = lblZoom
-      Left = 731
-      Height = 30
-      Hint = 'Zoom in'
-      Top = 5
-      Width = 30
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      DisabledImageIndex = 13
-      Flat = True
-      Images = iButtons
-      ImageIndex = 12
-      ImageWidth = 20
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbZoomInClick
-    end
-    object sbZoomOut: TSpeedButton
-      AnchorSideTop.Control = pStatusBar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = tbZoom
-      Left = 561
-      Height = 30
-      Hint = 'Zoom out'
-      Top = 5
-      Width = 30
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      DisabledImageIndex = 11
-      Flat = True
-      Images = iButtons
-      ImageIndex = 10
-      ImageWidth = 20
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbZoomOutClick
-    end
-    object sbZoomAdjust: TSpeedButton
-      AnchorSideTop.Control = pStatusBar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbZoom100
-      Left = 485
-      Height = 30
-      Hint = 'Zoom image to fit'
-      Top = 5
-      Width = 30
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      BorderSpacing.Right = 8
-      DisabledImageIndex = 9
-      Flat = True
-      Images = iButtons
-      ImageIndex = 8
-      ImageWidth = 20
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbZoomAdjustClick
-    end
-    object sbZoom100: TSpeedButton
-      AnchorSideTop.Control = pStatusBar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbZoomOut
-      Left = 523
-      Height = 30
-      Hint = 'Zoom to actual size'
-      Top = 5
-      Width = 30
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      BorderSpacing.Right = 8
-      DisabledImageIndex = 27
-      Flat = True
-      Images = iButtons
-      ImageIndex = 26
-      ImageWidth = 20
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbZoom100Click
-    end
-    object lblZoom: TLabel
-      AnchorSideTop.Control = pStatusBar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pStatusBar
-      AnchorSideRight.Side = asrBottom
-      Left = 769
-      Height = 15
-      Top = 13
-      Width = 28
-      Alignment = taRightJustify
-      Anchors = [akTop, akRight]
-      BorderSpacing.Left = 8
-      Caption = '100%'
-      Layout = tlCenter
-    end
-    object lblSize: TLabel
-      AnchorSideLeft.Control = sbImageInfo
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pStatusBar
-      AnchorSideTop.Side = asrCenter
-      Left = 46
-      Height = 15
-      Top = 13
-      Width = 41
-      BorderSpacing.Left = 8
-      Caption = '0 × 0 px'
-      Layout = tlCenter
-    end
-    object tbZoom: TBCFluentSlider
-      AnchorSideTop.Control = pStatusBar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbZoomIn
-      Left = 593
-      Height = 32
-      Top = 4
-      Width = 136
-      MinValue = 10
-      MaxValue = 400
-      Value = 100
-      OnChangeValue = tbZoomChangeValue
-      Anchors = [akTop, akRight]
-      BorderSpacing.Left = 2
-      BorderSpacing.Right = 2
-    end
-  end
   object scrollView: TScrollBox
     AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = pSnackbar
+    AnchorSideTop.Control = pSnackBar
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = pStatusBar
     Left = 0
-    Height = 419
-    Top = 78
+    Height = 415
+    Top = 82
     Width = 805
     HorzScrollBar.Page = 90
-    VertScrollBar.Page = 245
+    VertScrollBar.Page = 243
     Anchors = [akTop, akLeft, akRight, akBottom]
     BorderStyle = bsNone
-    ClientHeight = 419
+    ClientHeight = 415
     ClientWidth = 805
-    PopupMenu = pmImage
-    TabOrder = 2
+    TabOrder = 0
     OnMouseWheel = scrollViewMouseWheel
     object imgView: TImage
       Left = 0
@@ -391,7 +48,7 @@ object frmImageViewer: TfrmImageViewer
       AnchorSideTop.Side = asrCenter
       Left = 16
       Height = 72
-      Top = 173
+      Top = 171
       Width = 24
       StateClicked.Background.Color = clHighlight
       StateClicked.Background.ColorOpacity = 100
@@ -494,7 +151,7 @@ object frmImageViewer: TfrmImageViewer
       AnchorSideRight.Side = asrBottom
       Left = 765
       Height = 72
-      Top = 173
+      Top = 171
       Width = 24
       Anchors = [akTop, akRight]
       StateClicked.Background.Color = clHighlight
@@ -592,82 +249,382 @@ object frmImageViewer: TfrmImageViewer
       MemoryUsage = bmuHigh
     end
   end
-  object pSnackbar: TBCPanel
+  object pStatusBar: TModernPanel
+    AnchorSideLeft.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
+    Left = 0
+    Height = 40
+    Top = 497
+    Width = 805
+    Anchors = [akLeft, akRight, akBottom]
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 8
+    ChildSizing.TopBottomSpacing = 4
+    TabOrder = 1
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object tbZoom: TModernSlider
+      AnchorSideTop.Control = pStatusBar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbZoomIn
+      Left = 593
+      Height = 32
+      Top = 4
+      Width = 136
+      Anchors = [akTop, akRight]
+      BorderSpacing.Left = 2
+      BorderSpacing.Right = 2
+      TabOrder = 0
+      Min = 10
+      Max = 400
+      Value = 100
+      ThemeManager = DMM.ModernThemes
+    end
+    object lblZoom: TModernLabel
+      AnchorSideTop.Control = pStatusBar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pStatusBar
+      AnchorSideRight.Side = asrBottom
+      Left = 769
+      Height = 15
+      Top = 13
+      Width = 28
+      Alignment = taRightJustify
+      Anchors = [akTop, akRight]
+      BorderSpacing.Left = 8
+      Caption = '100%'
+      Layout = tlCenter
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbZoomIn: TModernButton
+      AnchorSideTop.Control = pStatusBar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = lblZoom
+      Left = 731
+      Height = 30
+      Hint = 'Zoom in'
+      Top = 5
+      Width = 30
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      DisabledImageIndex = 13
+      Flat = True
+      Images = iButtons
+      ImageIndex = 12
+      ImageWidth = 20
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbZoomInClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbZoomOut: TModernButton
+      AnchorSideTop.Control = pStatusBar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = tbZoom
+      Left = 561
+      Height = 30
+      Hint = 'Zoom out'
+      Top = 5
+      Width = 30
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      DisabledImageIndex = 11
+      Flat = True
+      Images = iButtons
+      ImageIndex = 10
+      ImageWidth = 20
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbZoomOutClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbZoom100: TModernButton
+      AnchorSideTop.Control = pStatusBar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbZoomOut
+      Left = 523
+      Height = 30
+      Hint = 'Zoom to actual size'
+      Top = 5
+      Width = 30
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      BorderSpacing.Right = 8
+      DisabledImageIndex = 27
+      Flat = True
+      Images = iButtons
+      ImageIndex = 26
+      ImageWidth = 20
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbZoom100Click
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbZoomAdjust: TModernButton
+      AnchorSideTop.Control = pStatusBar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbZoom100
+      Left = 485
+      Height = 30
+      Hint = 'Zoom image to fit'
+      Top = 5
+      Width = 30
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      BorderSpacing.Right = 8
+      DisabledImageIndex = 9
+      Flat = True
+      Images = iButtons
+      ImageIndex = 8
+      ImageWidth = 20
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbZoomAdjustClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbImageInfo: TModernButton
+      AnchorSideLeft.Control = pStatusBar
+      AnchorSideTop.Control = pStatusBar
+      AnchorSideTop.Side = asrCenter
+      Left = 8
+      Height = 30
+      Hint = 'Image info'
+      Top = 5
+      Width = 30
+      AutoSize = True
+      DisabledImageIndex = 17
+      Flat = True
+      Images = iButtons
+      ImageIndex = 16
+      ImageWidth = 20
+      Visible = False
+      ShowHint = True
+      ParentShowHint = False
+      ThemeManager = DMM.ModernThemes
+    end
+    object lblSize: TModernLabel
+      AnchorSideLeft.Control = sbImageInfo
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pStatusBar
+      AnchorSideTop.Side = asrCenter
+      Left = 46
+      Height = 15
+      Top = 13
+      Width = 41
+      BorderSpacing.Left = 8
+      Caption = '0 × 0 px'
+      Layout = tlCenter
+      ThemeManager = DMM.ModernThemes
+    end
+  end
+  object pToolbar: TModernPanel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 38
+    Top = 0
+    Width = 805
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 8
+    ChildSizing.TopBottomSpacing = 4
+    TabOrder = 2
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbClose: TModernButton
+      AnchorSideTop.Control = pToolbar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pToolbar
+      AnchorSideRight.Side = asrBottom
+      Left = 734
+      Height = 30
+      Top = 4
+      Width = 63
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      BorderSpacing.Left = 16
+      Caption = 'Close'
+      DisabledImageIndex = 29
+      Flat = True
+      Images = iButtons
+      ImageIndex = 28
+      ImageWidth = 20
+      OnClick = sbCloseClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbSaveAs: TModernButton
+      AnchorSideTop.Control = pToolbar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbClose
+      Left = 637
+      Height = 30
+      Hint = 'Save an image copy'
+      Top = 4
+      Width = 81
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Save as...'
+      DisabledImageIndex = 19
+      Flat = True
+      Images = iButtons
+      ImageIndex = 18
+      ImageWidth = 20
+      OnClick = sbSaveAsClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbCopyImage: TModernButton
+      AnchorSideTop.Control = pToolbar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbSaveAs
+      Left = 567
+      Height = 30
+      Hint = 'Copy image to clipboard'
+      Top = 4
+      Width = 62
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      BorderSpacing.Right = 8
+      Caption = 'Copy'
+      DisabledImageIndex = 25
+      Flat = True
+      Images = iButtons
+      ImageIndex = 24
+      ImageWidth = 20
+      OnClick = sbCopyImageClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbOpen: TModernButton
+      AnchorSideLeft.Control = pToolbar
+      AnchorSideTop.Control = pToolbar
+      AnchorSideTop.Side = asrCenter
+      Left = 8
+      Height = 30
+      Hint = 'Open with default editor'
+      Top = 4
+      Width = 30
+      AutoSize = True
+      BorderSpacing.Right = 16
+      DisabledImageIndex = 15
+      Flat = True
+      Images = iButtons
+      ImageIndex = 14
+      ImageWidth = 20
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbOpenClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbRotateLeft: TModernButton
+      AnchorSideLeft.Control = sbOpen
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pToolbar
+      AnchorSideTop.Side = asrCenter
+      Left = 54
+      Height = 30
+      Hint = 'Rotate left'
+      Top = 4
+      Width = 30
+      AutoSize = True
+      DisabledImageIndex = 1
+      Flat = True
+      Images = iButtons
+      ImageIndex = 0
+      ImageWidth = 20
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbRotateLeftClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbRotateRight: TModernButton
+      AnchorSideLeft.Control = sbRotateLeft
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pToolbar
+      AnchorSideTop.Side = asrCenter
+      Left = 84
+      Height = 30
+      Hint = 'Rotate right'
+      Top = 4
+      Width = 30
+      AutoSize = True
+      BorderSpacing.Right = 8
+      DisabledImageIndex = 3
+      Flat = True
+      Images = iButtons
+      ImageIndex = 2
+      ImageWidth = 20
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbRotateRightClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbFlipHorizontal: TModernButton
+      AnchorSideLeft.Control = sbRotateRight
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pToolbar
+      AnchorSideTop.Side = asrCenter
+      Left = 122
+      Height = 30
+      Hint = 'Flip horizontally'
+      Top = 4
+      Width = 30
+      AutoSize = True
+      DisabledImageIndex = 5
+      Flat = True
+      Images = iButtons
+      ImageIndex = 4
+      ImageWidth = 20
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbFlipHorizontalClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbFlipVertical: TModernButton
+      AnchorSideLeft.Control = sbFlipHorizontal
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pToolbar
+      AnchorSideTop.Side = asrCenter
+      Left = 152
+      Height = 30
+      Hint = 'Flip vertically'
+      Top = 4
+      Width = 30
+      AutoSize = True
+      DisabledImageIndex = 7
+      Flat = True
+      Images = iButtons
+      ImageIndex = 6
+      ImageWidth = 20
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbFlipVerticalClick
+      ThemeManager = DMM.ModernThemes
+    end
+  end
+  object pSnackBar: TModernAlert
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = pToolbar
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 0
-    Height = 40
+    Height = 44
     Top = 38
     Width = 805
     Anchors = [akTop, akLeft, akRight]
     AutoSize = True
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 16
-    Background.Color = clInfoBk
-    Background.Gradient1.StartColor = clWhite
-    Background.Gradient1.EndColor = clBlack
-    Background.Gradient1.GradientType = gtLinear
-    Background.Gradient1.Point1XPercent = 0
-    Background.Gradient1.Point1YPercent = 0
-    Background.Gradient1.Point2XPercent = 0
-    Background.Gradient1.Point2YPercent = 100
-    Background.Gradient2.StartColor = clWhite
-    Background.Gradient2.EndColor = clBlack
-    Background.Gradient2.GradientType = gtLinear
-    Background.Gradient2.Point1XPercent = 0
-    Background.Gradient2.Point1YPercent = 0
-    Background.Gradient2.Point2XPercent = 0
-    Background.Gradient2.Point2YPercent = 100
-    Background.Gradient1EndPercent = 35
-    Background.Style = bbsColor
-    BevelInner = bvNone
-    BevelOuter = bvNone
-    BevelWidth = 1
-    Border.Style = bboNone
-    BorderBCStyle = bpsBorder
-    FontEx.Color = clDefault
-    FontEx.FontQuality = fqSystemClearType
-    FontEx.Shadow = False
-    FontEx.ShadowRadius = 5
-    FontEx.ShadowOffsetX = 5
-    FontEx.ShadowOffsetY = 5
-    FontEx.Style = []
-    ParentBackground = False
-    Rounding.RoundX = 1
-    Rounding.RoundY = 1
     TabOrder = 3
     Visible = False
-    object icoSnackbar: TImage
-      AnchorSideLeft.Control = pSnackbar
-      AnchorSideTop.Control = pSnackbar
-      Left = 16
-      Height = 24
-      Top = 8
-      Width = 24
-      AutoSize = True
-      ImageIndex = 30
-      ImageWidth = 24
-      Images = iButtons
-    end
-    object lblSnackbar: TLabel
-      AnchorSideLeft.Control = icoSnackbar
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pSnackbar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pSnackbar
-      AnchorSideRight.Side = asrBottom
-      Left = 56
-      Height = 15
-      Top = 13
-      Width = 733
-      Anchors = [akTop, akLeft, akRight]
-      Caption = 'lblSnackbar'
-      WordWrap = True
-    end
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    Caption = 'pSnackBar'
+    Kind = makError
   end
   object iButtons: TImageList
     Scaled = True
@@ -2503,8 +2460,9 @@ object frmImageViewer: TfrmImageViewer
     Left = 577
     Top = 155
   end
-  object pmImage: TPopupMenu
+  object pmImage: TModernPopupMenu
     Images = iButtons
+    Font.Color = clMenuText
     Left = 408
     Top = 114
     object pmCopy: TMenuItem

@@ -13,7 +13,57 @@ object dlgGazetteerAutofill: TdlgGazetteerAutofill
   LCLVersion = '4.8.0.0'
   OnDestroy = FormDestroy
   OnShow = FormShow
-  object lblHint: TLabel
+  object pBottom: TModernPanel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = CKL
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 42
+    Top = 483
+    Width = 650
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 0
+    EdgeBorders = [mpeTop]
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
+      Left = 514
+      Height = 26
+      Top = 8
+      Width = 120
+      Align = alRight
+      AutoSize = True
+      Caption = 'Cancel'
+      Constraints.MinWidth = 120
+      ModalResult = 2
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbSave: TModernBitButton
+      Left = 386
+      Height = 26
+      Top = 8
+      Width = 120
+      Align = alRight
+      AutoSize = True
+      Caption = 'Apply'
+      Constraints.MinWidth = 120
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveClick
+    end
+  end
+  object lblHint: TModernLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     AnchorSideRight.Control = Owner
@@ -28,8 +78,9 @@ object dlgGazetteerAutofill: TdlgGazetteerAutofill
     BorderSpacing.Right = 16
     Caption = 'Select the countries that you want to add to your Gazetteer.'
     WordWrap = True
+    ThemeManager = DMM.ModernThemes
   end
-  object lblState: TLabel
+  object lblState: TModernLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = lblHint
     AnchorSideTop.Side = asrBottom
@@ -44,55 +95,10 @@ object dlgGazetteerAutofill: TdlgGazetteerAutofill
     Font.Color = 13066075
     Font.Height = -20
     ParentFont = False
+    Tone = mltCustom
+    ThemeManager = DMM.ModernThemes
   end
-  object pBottom: TPanel
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = CKL
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 0
-    Height = 41
-    Top = 483
-    Width = 650
-    Anchors = [akTop, akLeft, akRight]
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 41
-    ClientWidth = 650
-    TabOrder = 0
-    object sbSave: TBitBtn
-      Left = 386
-      Height = 25
-      Top = 8
-      Width = 120
-      Align = alRight
-      AutoSize = True
-      Caption = 'Apply'
-      Constraints.MinWidth = 120
-      TabOrder = 0
-      OnClick = sbSaveClick
-    end
-    object sbCancel: TBitBtn
-      Left = 514
-      Height = 25
-      Top = 8
-      Width = 120
-      Align = alRight
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      ModalResult = 2
-      TabOrder = 1
-    end
-  end
-  object CKL: TCheckListBox
+  object CKL: TModernCheckList
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = lblState
     AnchorSideTop.Side = asrBottom
@@ -102,11 +108,14 @@ object dlgGazetteerAutofill: TdlgGazetteerAutofill
     Height = 400
     Top = 83
     Width = 650
+    ThemeManager = DMM.ModernThemes
     Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Top = 16
-    Columns = 3
     Constraints.MinWidth = 650
-    ItemHeight = 0
     TabOrder = 1
+    Border.Color = clBtnShadow
+    RoundedCorners = False
+    Columns = 3
+    Padding.Top = 4
   end
 end

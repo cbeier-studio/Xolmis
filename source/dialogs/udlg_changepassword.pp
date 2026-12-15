@@ -22,26 +22,23 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, EditBtn,
-  DBCtrls, atshapelinebgra, StdCtrls;
+  DBCtrls, atshapelinebgra, StdCtrls, ModernEditButton, ModernDBText, ModernPanel, ModernBitButton;
 
 type
 
   { TdlgChangePassword }
 
   TdlgChangePassword = class(TForm)
+    eConfirmPassword: TModernEditButton;
+    eNewPassword: TModernEditButton;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    lblUsername: TDBText;
-    eNewPassword: TEditButton;
-    eConfirmPassword: TEditButton;
     imgLogin: TImage;
-    lblNewPassword: TLabel;
-    lblConfirmPassword: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
-    pClient: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    lblUsername: TModernDBText;
+    pBottom: TModernPanel;
+    pClient: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure eNewPasswordButtonClick(Sender: TObject);
     procedure eNewPasswordChange(Sender: TObject);
     procedure eNewPasswordKeyPress(Sender: TObject; var Key: char);

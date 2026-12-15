@@ -21,73 +21,55 @@ unit udlg_attachmedia;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Menus, StdCtrls, Character,
-  ATShapeLineBGRA, Buttons, EditBtn, models_media;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Menus, StdCtrls, Character, ATShapeLineBGRA, Buttons,
+  EditBtn, ModernPanel, ModernBitButton, ModernPopupMenu, ModernEditButton, ModernLabel, models_media;
 
 type
 
   { TdlgAttachMedia }
 
   TdlgAttachMedia = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    eAuthor: TEditButton;
-    eLocality: TEditButton;
-    eTaxon: TEditButton;
-    eIndividual: TEditButton;
-    eSpecimen: TEditButton;
-    eProject: TEditButton;
-    ePermit: TEditButton;
-    eSamplingPlot: TEditButton;
-    eMethod: TEditButton;
-    eCapture: TEditButton;
-    eFeather: TEditButton;
-    eExpedition: TEditButton;
-    eSurvey: TEditButton;
-    eSighting: TEditButton;
-    eNest: TEditButton;
-    eNestRevision: TEditButton;
-    eEgg: TEditButton;
-    lblHint: TLabel;
-    lblAuthor: TLabel;
-    lblLocality: TLabel;
-    lblTaxon: TLabel;
-    lblIndividual: TLabel;
-    lblSpecimen: TLabel;
-    lblProject: TLabel;
-    lblPermit: TLabel;
-    lblSamplingPlot: TLabel;
-    lblMethod: TLabel;
-    lblCapture: TLabel;
-    lblFeather: TLabel;
-    lblExpedition: TLabel;
-    lbSurvey: TLabel;
-    lblSighting: TLabel;
-    lblNest: TLabel;
-    lblNestRevision: TLabel;
-    lblEgg: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewIndividual: TMenuItem;
-    pmnNewSpecimen: TMenuItem;
-    pmnNewProject: TMenuItem;
-    pmnNewPermit: TMenuItem;
-    pmnNewSamplingPlot: TMenuItem;
-    pmnNewMethod: TMenuItem;
-    pmnNewCapture: TMenuItem;
-    pmnNewFeather: TMenuItem;
-    pmnNewExpedition: TMenuItem;
-    pmnNewSurvey: TMenuItem;
-    pmnNewSighting: TMenuItem;
-    pmnNewNest: TMenuItem;
-    pmnNewNestRevision: TMenuItem;
-    pmnNewEgg: TMenuItem;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    eAuthor: TModernEditButton;
+    eCapture: TModernEditButton;
+    eEgg: TModernEditButton;
+    eExpedition: TModernEditButton;
+    eFeather: TModernEditButton;
+    eIndividual: TModernEditButton;
+    eLocality: TModernEditButton;
+    eMethod: TModernEditButton;
+    eNest: TModernEditButton;
+    eNestRevision: TModernEditButton;
+    ePermit: TModernEditButton;
+    eProject: TModernEditButton;
+    eSamplingPlot: TModernEditButton;
+    eSighting: TModernEditButton;
+    eSpecimen: TModernEditButton;
+    eSurvey: TModernEditButton;
+    eTaxon: TModernEditButton;
+    lblHint: TModernLabel;
+    pBottom: TModernPanel;
     pAuthor: TPanel;
-    pBottom: TPanel;
     pContent: TPanel;
     pLocality: TPanel;
-    pmNew: TPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewCapture: TMenuItem;
+    pmnNewEgg: TMenuItem;
+    pmnNewExpedition: TMenuItem;
+    pmnNewFeather: TMenuItem;
+    pmnNewIndividual: TMenuItem;
     pmnNewLocality: TMenuItem;
+    pmnNewMethod: TMenuItem;
+    pmnNewNest: TMenuItem;
+    pmnNewNestRevision: TMenuItem;
+    pmnNewPermit: TMenuItem;
     pmnNewPerson: TMenuItem;
+    pmnNewProject: TMenuItem;
+    pmnNewSamplingPlot: TMenuItem;
+    pmnNewSighting: TMenuItem;
+    pmnNewSpecimen: TMenuItem;
+    pmnNewSurvey: TMenuItem;
     pTaxon: TPanel;
     pIndividual: TPanel;
     pSpecimen: TPanel;
@@ -103,9 +85,9 @@ type
     pNest: TPanel;
     pNestRevision: TPanel;
     pEgg: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     procedure btnNewClick(Sender: TObject);
     procedure eAuthorButtonClick(Sender: TObject);
     procedure eAuthorKeyPress(Sender: TObject; var Key: char);
@@ -211,8 +193,8 @@ end;
 
 procedure TdlgAttachMedia.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TdlgAttachMedia.eAuthorButtonClick(Sender: TObject);

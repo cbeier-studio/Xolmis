@@ -21,46 +21,45 @@ unit uedt_sampleprep;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, LResources, Forms, Controls, Graphics, Dialogs,
-  StdCtrls, ExtCtrls, Buttons, Menus, DB, Character, DateUtils,
-  atshapelinebgra, models_specimens;
+  Classes, EditBtn, SysUtils, LResources, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus,
+  ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernComboBox, ModernDateEdit,
+  ModernEditButton, ModernMemo, DB, Character, DateUtils, atshapelinebgra, models_specimens;
 
 type
 
   { TedtSamplePrep }
 
   TedtSamplePrep = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbSampleType: TComboBox;
-    eAccessionNumber: TEdit;
-    eDuplicateSeq: TEdit;
-    eInstitution: TEditButton;
-    ePreparationDate: TEditButton;
-    ePreparer: TEditButton;
-    lblAccessionSeq: TLabel;
-    lblInstitution: TLabel;
-    lblNotes: TLabel;
-    lblAccessionNumber: TLabel;
-    lblPreparationDate: TLabel;
-    lblPreparer: TLabel;
-    lblSampleType: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewInstitution: TMenuItem;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbSampleType: TModernComboBox;
+    eAccessionNumber: TModernEdit;
+    eDuplicateSeq: TModernEdit;
+    eInstitution: TModernEditButton;
+    ePreparationDate: TModernDateEdit;
+    ePreparer: TModernEditButton;
+    lblAccessionNumber: TModernLabel;
+    lblAccessionSeq: TModernLabel;
+    lblInstitution: TModernLabel;
+    lblNotes: TModernLabel;
+    lblPreparationDate: TModernLabel;
+    lblPreparer: TModernLabel;
+    lblSampleType: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pInstitution: TPanel;
-    pmnNewPerson: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
     pContent: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewInstitution: TMenuItem;
+    pmnNewPerson: TMenuItem;
     pNotes: TPanel;
     pAccessionNumber: TPanel;
     pAccessionSeq: TPanel;
-    pmNew: TPopupMenu;
     pPreparationDate: TPanel;
     pPreparer: TPanel;
     pSampleType: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     scrollContent: TScrollBox;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
@@ -68,7 +67,6 @@ type
     procedure eAccessionNumberKeyPress(Sender: TObject; var Key: char);
     procedure eInstitutionButtonClick(Sender: TObject);
     procedure eInstitutionKeyPress(Sender: TObject; var Key: char);
-    procedure ePreparationDateButtonClick(Sender: TObject);
     procedure ePreparerButtonClick(Sender: TObject);
     procedure ePreparerKeyPress(Sender: TObject; var Key: char);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -123,8 +121,8 @@ end;
 
 procedure TedtSamplePrep.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtSamplePrep.eAccessionNumberChange(Sender: TObject);
@@ -178,13 +176,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtSamplePrep.ePreparationDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(ePreparationDate.Text, ePreparationDate, Dt);
 end;
 
 procedure TedtSamplePrep.ePreparerButtonClick(Sender: TObject);

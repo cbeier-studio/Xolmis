@@ -23,13 +23,14 @@ unit ufrm_customgrid;
 interface
 
 uses
-  Classes, SysUtils, Contnrs, Forms, Controls, Graphics, Dialogs, StrUtils, RegExpr, DB, SQLDB, DateUtils, Grids,
-  fgl, fpjson, jsonparser,
-  DBGrids, ExtCtrls, EditBtn, StdCtrls, ComCtrls, Menus, LCLIntf, LCLType, Character, Buttons, CheckLst,
-  DBCtrls, laz.VirtualTrees, TAGraph, TASeries, TADbSource, atshapelinebgra, BCPanel, bctypes,
-  Types, ImgList, ToggleSwitch, XolmisDBGrid, chipspanel, mvMapViewer, mvDE_BGRA, ColorSpeedButton, LazFileUtils,
-  mvTypes, mvGpsObj, mvDrawingEngine, mvPluginCommon, mvMapScalePlugin, mvPlugins, mvMarkerPlugins, BGRABitmap, Math,
-  data_types, data_filters, models_media, modules_core, utils_media, xrs_core;
+  Classes, SysUtils, Contnrs, Forms, Controls, Graphics, Dialogs, StrUtils, RegExpr, DB, SQLDB, DateUtils, Grids, fgl,
+  fpjson, jsonparser, DBGrids, ExtCtrls, StdCtrls, ComCtrls, Menus, LCLIntf, LCLType, Character, Buttons, CheckLst,
+  DBCtrls, laz.VirtualTrees, TAGraph, TASeries, TADbSource, atshapelinebgra, BCPanel, bctypes, Types, ImgList,
+  XolmisDBGrid, chipspanel, ModernSearchBox, ModernPanel, ModernLabel, ModernButton, ModernDivider, ModernBitButton,
+  ModernAlert, ModernComboBox, ModernTabs, ModernEdit, ModernChips, ModernEditButton, ModernSwitch, ModernButtonGroup,
+  ModernTimeEdit, ModernBadge, ModernPopupMenu, ModernScrollBox, mvMapViewer, mvDE_BGRA, LazFileUtils, mvTypes,
+  mvGpsObj, mvDrawingEngine, mvPluginCommon, mvMapScalePlugin, mvPlugins, mvMarkerPlugins, BGRABitmap, Math, data_types,
+  data_filters, models_media, modules_core, utils_media, xrs_core;
 
 type
   { TStringMemoEditor }
@@ -46,25 +47,404 @@ type
     procedure msgSelectAll(var Msg: TGridMessage);  message GM_SELECTALL;
   end;
 
-  TCustomPanelTab = class;
-
   { TfrmCustomGrid }
 
   TfrmCustomGrid = class(TForm)
-    cbCategoryFilter: TComboBox;
-    cbMapProvider: TComboBox;
-    icoHabitatFilter: TImage;
-    icoActivityFilter: TImage;
-    icoEvidenceFilter: TImage;
-    lblCountHabitatFilter: TLabel;
-    lblCountActivityFilter: TLabel;
-    lblCountEvidenceFilter: TLabel;
-    lblHabitatFilter: TLabel;
-    lblActivityFilter: TLabel;
-    lblEvidenceFilter: TLabel;
-    mvMarkerHintPlugin: TMarkerHintPlugin;
-    pDetectionChips: TChipsPanel;
+    bgEscapedFilter: TModernButtonGroup;
+    bgExtinctFilter: TModernButtonGroup;
+    bgHasSynonymsFilter: TModernButtonGroup;
+    bgHatchedFilter: TModernButtonGroup;
+    bgIsDoubtfulFilter: TModernButtonGroup;
+    bgIsSynonymFilter: TModernButtonGroup;
+    bgMarkedFilter: TModernButtonGroup;
+    bgNeedsReviewFilter: TModernButtonGroup;
+    bgNidoparasiteFilter: TModernButtonGroup;
+    bgOutOfSampleFilter: TModernButtonGroup;
+    bgPhilornisFilter: TModernButtonGroup;
+    bgRecordInEbirdFilter: TModernButtonGroup;
+    bgReplacedBandFilter: TModernButtonGroup;
+    bgReportedFilter: TModernButtonGroup;
+    bgWithColorBandsFilter: TModernButtonGroup;
+    bgWithRecapturesFilter: TModernButtonGroup;
+    cbAgeFilter: TModernComboBox;
+    cbBandSizeFilter: TModernComboBox;
+    cbBandSourceFilter: TModernComboBox;
+    cbBandStatusFilter: TModernComboBox;
+    cbBandTypeFilter: TModernComboBox;
+    cbBodyMoltFilter: TModernComboBox;
+    cbBroodPatchFilter: TModernComboBox;
+    cbCaptureStatusFilter: TModernComboBox;
+    cbCaptureTypeFilter: TModernComboBox;
+    cbCategoryFilter: TModernComboBox;
+    cbCloacalProtuberanceFilter: TModernComboBox;
+    cbEggPatternFilter: TModernComboBox;
+    cbEggShapeFilter: TModernComboBox;
+    cbEggTextureFilter: TModernComboBox;
+    cbFatFilter: TModernComboBox;
+    cbFFMoltFilter: TModernComboBox;
+    cbFFWearFilter: TModernComboBox;
+    cbMapProvider: TModernComboBox;
+    cbMaterialFilter: TModernComboBox;
+    cbNestFateFilter: TModernComboBox;
+    cbNestStageFilter: TModernComboBox;
+    cbNestStatusFilter: TModernComboBox;
+    cbNestSupportFilter: TModernComboBox;
+    cbPermitTypeFilter: TModernComboBox;
+    cbSexFilter: TModernComboBox;
+    cbSiteRankFilter: TModernComboBox;
+    cbSkullOssificationFilter: TModernComboBox;
+    clbTaxonRanksFilter: TCheckListBox;
     DBG: TXolmisDBGrid;
+    eAddChild: TModernEdit;
+    eCycleCodeFilter: TModernEditButton;
+    eEggFilter: TModernEditButton;
+    eEndTimeFilter: TModernTimeEdit;
+    eExpeditionFilter: TModernEditButton;
+    eHowAgedFilter: TModernEditButton;
+    eHowSexedFilter: TModernEditButton;
+    eIndividualFilter: TModernEditButton;
+    eInstitutionFilter: TModernEditButton;
+    eMethodFilter: TModernEditButton;
+    eMoltLimitsFilter: TModernEditButton;
+    eNestFilter: TModernEditButton;
+    ePersonFilter: TModernEditButton;
+    ePlantFilter: TModernEditButton;
+    eProjectFilter: TModernEditButton;
+    eSamplingPlotFilter: TModernEditButton;
+    eSearch: TModernSearchBox;
+    eStartTimeFilter: TModernTimeEdit;
+    eSurveyFilter: TModernEditButton;
+    icoActivityFilter: TImage;
+    icoAgingFilter: TImage;
+    icoBandSizeFilter: TImage;
+    icoBandSizeFilter12: TImage;
+    icoBandSizeFilter2: TImage;
+    icoBandSizeFilter3: TImage;
+    icoBandSizeFilter4: TImage;
+    icoBandSizeFilter5: TImage;
+    icoBandSizeFilter6: TImage;
+    icoBandSizeFilter7: TImage;
+    icoBandSizeFilter8: TImage;
+    icoBandSourceFilter: TImage;
+    icoBandStatusFilter: TImage;
+    icoBandTypeFilter: TImage;
+    icoCaptureStatusFilter: TImage;
+    icoCaptureTypeFilter: TImage;
+    icoCategoryFilter: TImage;
+    icoDateFilter: TImage;
+    icoDetectionFilter: TImage;
+    icoEggFilter: TImage;
+    icoEggPatternFilter: TImage;
+    icoEggShapeFilter: TImage;
+    icoEggTextureFilter: TImage;
+    icoEndTimeFilter: TImage;
+    icoEscapedFilter: TImage;
+    icoEvidenceFilter: TImage;
+    icoExpeditionFilter: TImage;
+    icoExtinctFilter: TImage;
+    icoFatFilter: TImage;
+    icoHabitatFilter: TImage;
+    icoHatchedFilter: TImage;
+    icoHowAgedFilter: TImage;
+    icoIndividualFilter: TImage;
+    icoInstitutionFilter: TImage;
+    icoIsDoubtfulFilter: TImage;
+    icoMarkedFilter: TImage;
+    icoMaterialFilter: TImage;
+    icoMethodFilter: TImage;
+    icoMoltFilter: TImage;
+    icoNeedsReviewFilter: TImage;
+    icoNestFateFilter: TImage;
+    icoNestFilter: TImage;
+    icoNestStageFilter: TImage;
+    icoNestStatusFilter: TImage;
+    icoNestSupportFilter: TImage;
+    icoNidoparasiteFilter: TImage;
+    icoOutOfSampleFilter: TImage;
+    icoPermitTypeFilter: TImage;
+    icoPersonFilter: TImage;
+    icoPhilornisFilter: TImage;
+    icoPlantFilter: TImage;
+    icoProjectFilter: TImage;
+    icoRecordInEbirdFilter: TImage;
+    icoReplacedBandFilter: TImage;
+    icoReportedFilter: TImage;
+    icoSamplingPlotFilter: TImage;
+    icoSexFilter: TImage;
+    icoSiteFilter: TImage;
+    icoSiteRankFilter: TImage;
+    icoSkullOssificationFilter: TImage;
+    icoStartTimeFilter: TImage;
+    icoSurveyFilter: TImage;
+    icoSynonymsFilter: TImage;
+    icoTaxaFilter: TImage;
+    icoTaxonomiesFilter: TImage;
+    icoTaxonomyCbroFilter: TImage;
+    icoTaxonomyIocFilter: TImage;
+    icoTaxonRanksFilter: TImage;
+    icoWithColorBandsFilter: TImage;
+    icoWithRecapturesFilter: TImage;
+    lblActivityFilter: TModernLabel;
+    lblAgeFilter: TModernLabel;
+    lblBandSizeFilter: TModernLabel;
+    lblBandSourceFilter: TModernLabel;
+    lblBandStatusFilter: TModernLabel;
+    lblBandTypeFilter: TModernLabel;
+    lblBodyMoltFilter: TModernLabel;
+    lblBroodPatchFilter: TModernLabel;
+    lblCaptureStatusFilter: TModernLabel;
+    lblCaptureTypeFilter: TModernLabel;
+    lblCategoryFilter: TModernLabel;
+    lblChildStatus: TModernLabel;
+    lblClementsFilter: TModernLabel;
+    lblCloacalProtuberanceFilter: TModernLabel;
+    lblCountActivityFilter: TModernLabel;
+    lblCountDateFilter: TModernLabel;
+    lblCountDetectionFilter: TModernLabel;
+    lblCountEvidenceFilter: TModernLabel;
+    lblCountHabitatFilter: TModernLabel;
+    lblCountSiteFilter: TModernLabel;
+    lblCountTaxonFilter: TModernLabel;
+    lblCountTaxonRanksFilter: TModernLabel;
+    lblCycleCodeFilter: TModernLabel;
+    lblDateFilter: TModernLabel;
+    lblDetectionFilter: TModernLabel;
+    lblEggFilter: TModernLabel;
+    lblEggPatternFilter: TModernLabel;
+    lblEggShapeFilter: TModernLabel;
+    lblEggTextureFilter: TModernLabel;
+    lblEmptyQuery: TLabel;
+    lblEndTimeFilter: TModernLabel;
+    lblEscapedFilter: TModernLabel;
+    lblEvidenceFilter: TModernLabel;
+    lblExpeditionFilter: TModernLabel;
+    lblExtinctFilter: TModernLabel;
+    lblFatFilter: TModernLabel;
+    lblFFMoltFilter: TModernLabel;
+    lblFFWearFilter: TModernLabel;
+    lblHabitatFilter: TModernLabel;
+    lblHasSynonymsFilter: TModernLabel;
+    lblHatchedFilter: TModernLabel;
+    lblHowAgedFilter: TModernLabel;
+    lblHowSexedFilter: TModernLabel;
+    lblIndividualFilter: TModernLabel;
+    lblInstitutionFilter: TModernLabel;
+    lblIsDoubtfulFilter: TModernLabel;
+    lblMapStatus: TModernLabel;
+    lblMarkedFilter: TModernLabel;
+    lblMaterialFilter: TModernLabel;
+    lblMethodFilter: TModernLabel;
+    lblMoltLimitsFilter: TModernLabel;
+    lblNeedsReviewFilter: TModernLabel;
+    lblNestFateFilter: TModernLabel;
+    lblNestFilter: TModernLabel;
+    lblNestStageFilter: TModernLabel;
+    lblNestStatusFilter: TModernLabel;
+    lblNestSupportFilter: TModernLabel;
+    lblNidoparasiteFilter: TModernLabel;
+    lblOutOfSampleFilter: TModernLabel;
+    lblPermitTypeFilter: TModernLabel;
+    lblPersonFilter: TModernLabel;
+    lblPhilornisFilter: TModernLabel;
+    lblPlantFilter: TModernLabel;
+    lblProjectBalance: TModernLabel;
+    lblProjectFilter: TModernLabel;
+    lblRecordInEbirdFilter: TModernLabel;
+    lblRecordStatus: TModernLabel;
+    lblRecycleStatus: TModernLabel;
+    lblReplacedBandFilter: TModernLabel;
+    lblReportedFilter: TModernLabel;
+    lblRubricBalance: TModernLabel;
+    lblSamplingPlotFilter: TModernLabel;
+    lblSexFilter: TModernLabel;
+    lblSiteFilter: TModernLabel;
+    lblSiteRankFilter: TModernLabel;
+    lblSkullOssificationFilter: TModernLabel;
+    lblStartTimeFilter: TModernLabel;
+    lblSurveyFilter: TModernLabel;
+    lblSynonymFilter: TModernLabel;
+    lblTaxonFilter: TModernLabel;
+    lblTaxonomyCbroFilter: TModernLabel;
+    lblTaxonomyIocFilter: TModernLabel;
+    lblTaxonRanksFilter: TModernLabel;
+    lblWithColorBandsFilter: TModernLabel;
+    lblWithRecapturesFilter: TModernLabel;
+    pActivityChips: TChipsPanel;
+    pActivityFilters: TModernPanel;
+    pAgeFilter: TModernPanel;
+    pAgingFilters: TModernPanel;
+    pBandSizeFilter: TModernPanel;
+    pBandSourceFilter: TModernPanel;
+    pBandStatusFilter: TModernPanel;
+    pBandTypeFilter: TModernPanel;
+    pBodyMoltFilter: TModernPanel;
+    pBroodPatchFilter: TModernPanel;
+    pCaptureStatusFilter: TModernPanel;
+    pCaptureTypeFilter: TModernPanel;
+    pCategoryFilter: TModernPanel;
+    pCloacalProtuberanceFilter: TModernPanel;
+    pDateFilter: TModernPanel;
+    pDatesFilters: TModernPanel;
+    pDetectionChips: TChipsPanel;
+    pDetectionFilters: TModernPanel;
+    pEggFilter: TModernPanel;
+    pEggPatternFilter: TModernPanel;
+    pEggShapeFilter: TModernPanel;
+    pEggTextureFilter: TModernPanel;
+    pEggTraitsFilters: TModernPanel;
+    pEndTimeFilter: TModernPanel;
+    pEscapedFilter: TModernPanel;
+    pEvidenceChips: TChipsPanel;
+    pEvidenceFilters: TModernPanel;
+    pExpeditionFilter: TModernPanel;
+    pExtinctFilter: TModernPanel;
+    pFatFilter: TModernPanel;
+    pFFMoltFilter: TModernPanel;
+    pFFWearFilter: TModernPanel;
+    pHabitatChips: TChipsPanel;
+    pHabitatFilters: TModernPanel;
+    pHasSynonymsFilter: TModernPanel;
+    pHatchedFilter: TModernPanel;
+    pHowAgedFilter: TModernPanel;
+    pHowSexedFilter: TModernPanel;
+    pIndividualFilter: TModernPanel;
+    pInstitutionFilter: TModernPanel;
+    pIsDoubtfulFilter: TModernPanel;
+    pIsSynonymFilter: TModernPanel;
+    pmaAddAudio: TMenuItem;
+    pmaAudioInfo: TMenuItem;
+    pmAddChild: TModernPopupMenu;
+    pmAddDocs: TModernPopupMenu;
+    pmAddDocument: TMenuItem;
+    pmAddLink: TMenuItem;
+    pmaDelAudio: TMenuItem;
+    pmaPlayAudio: TMenuItem;
+    pmaRefreshAudios: TMenuItem;
+    pMarkedFilter: TModernPanel;
+    pMaterialFilter: TModernPanel;
+    pmAudios: TModernPopupMenu;
+    pmcAllColumnsAutoAdjustWidth: TMenuItem;
+    pmcAutoSizeColumns: TMenuItem;
+    pmcColumnAutoAdjustWidth: TMenuItem;
+    pmcColumnSortAsc: TMenuItem;
+    pmcColumnSortDesc: TMenuItem;
+    pmcDel: TMenuItem;
+    pmcEdit: TMenuItem;
+    pmcHideColumn: TMenuItem;
+    pmcNewBudgetItem: TMenuItem;
+    pmcNewCapture: TMenuItem;
+    pmcNewChronogramActivity: TMenuItem;
+    pmcNewCollector: TMenuItem;
+    pmcNewEgg: TMenuItem;
+    pmcNewExpense: TMenuItem;
+    pmcNewExpenseFromRubric: TMenuItem;
+    pmcNewFeather: TMenuItem;
+    pmcNewMistnet: TMenuItem;
+    pmcNewMolt: TMenuItem;
+    pmcNewNest: TMenuItem;
+    pmcNewNestOwner: TMenuItem;
+    pmcNewNestRevision: TMenuItem;
+    pmcNewOccurrencePoint: TMenuItem;
+    pmcNewPermanentNet: TMenuItem;
+    pmcNewProjectActivityFromGoal: TMenuItem;
+    pmcNewProjectGoal: TMenuItem;
+    pmcNewProjectMember: TMenuItem;
+    pmcNewSamplePrep: TMenuItem;
+    pmcNewSighting: TMenuItem;
+    pmcNewSpecimen: TMenuItem;
+    pmcNewSurvey: TMenuItem;
+    pmcNewSurveyMember: TMenuItem;
+    pmcNewVegetation: TMenuItem;
+    pmcNewWeatherLog: TMenuItem;
+    pmColumn: TModernPopupMenu;
+    pmcRecordHistory: TMenuItem;
+    pmcRecordVerifications: TMenuItem;
+    pmcRefresh: TMenuItem;
+    pmdAddDoc: TMenuItem;
+    pmdAddDocument: TMenuItem;
+    pmdAddLink: TMenuItem;
+    pmdDelDoc: TMenuItem;
+    pmdDocInfo: TMenuItem;
+    pmDocs: TModernPopupMenu;
+    pmdOpenDoc: TMenuItem;
+    pmdRefreshDocs: TMenuItem;
+    pMethodFilter: TModernPanel;
+    pmgAutoSizeColumns: TMenuItem;
+    pmgBandHistory: TMenuItem;
+    pmgDecreaseRowHeight: TMenuItem;
+    pmgDefaultRowHeight: TMenuItem;
+    pmgDel: TMenuItem;
+    pmgEdit: TMenuItem;
+    pmgIncreaseRowHeight: TMenuItem;
+    pmgInsert: TMenuItem;
+    pmgRecordHistory: TMenuItem;
+    pmgRecordVerifications: TMenuItem;
+    pmgRefresh: TMenuItem;
+    pmGrid: TModernPopupMenu;
+    pmGridChild: TModernPopupMenu;
+    pmgRowHeight: TMenuItem;
+    pmiAddImage: TMenuItem;
+    pmiDelImage: TMenuItem;
+    pmiImageInfo: TMenuItem;
+    pmImages: TModernPopupMenu;
+    pmiRefreshImages: TMenuItem;
+    pmiViewImage: TMenuItem;
+    pmMark: TModernPopupMenu;
+    pmMarkColumns: TModernPopupMenu;
+    pmmInvertMarked: TMenuItem;
+    pmmMarkAll: TMenuItem;
+    pmmMarkAllColumns: TMenuItem;
+    pmMore: TModernPopupMenu;
+    pmmUnmarkAll: TMenuItem;
+    pmmUnmarkAllColumns: TMenuItem;
+    pMoltCycleFilter: TModernPanel;
+    pMoltingFilters: TModernPanel;
+    pMoltLimitsFilter: TModernPanel;
+    pmpAddCountriesAndStates: TMenuItem;
+    pmpAddMunicipalities: TMenuItem;
+    pmpBandHistory: TMenuItem;
+    pmpBandsBalance: TMenuItem;
+    pmpReceiveBands: TMenuItem;
+    pmPrint: TModernPopupMenu;
+    pmPrintChild: TModernPopupMenu;
+    pmpTransferBandsTo: TMenuItem;
+    pmrDelPermanently: TMenuItem;
+    pmRecycle: TModernPopupMenu;
+    pmrRefresh: TMenuItem;
+    pmrRestoreRecord: TMenuItem;
+    pmtClearSelection: TMenuItem;
+    pmtColapseAll: TMenuItem;
+    pmtExpandAll: TMenuItem;
+    pmTree: TModernPopupMenu;
+    pmtRefresh: TMenuItem;
+    pmvAddVideo: TMenuItem;
+    pmvDelVideo: TMenuItem;
+    pmVideos: TModernPopupMenu;
+    pmvPlayVideo: TMenuItem;
+    pmvRefreshVideos: TMenuItem;
+    pmvVideoInfo: TMenuItem;
+    pNeedsReviewFilter: TModernPanel;
+    pNestFateFilter: TModernPanel;
+    pNestFilter: TModernPanel;
+    pNestStageFilter: TModernPanel;
+    pNestStatusFilter: TModernPanel;
+    pNestSupportFilter: TModernPanel;
+    pNidoparasiteFilter: TModernPanel;
+    pOutOfSampleFilter: TModernPanel;
+    pPermitTypeFilter: TModernPanel;
+    pPersonFilter: TModernPanel;
+    pPhilornisFilter: TModernPanel;
+    pPlantFilter: TModernPanel;
+    pProjectFilter: TModernPanel;
+    pRecordInEbirdFilter: TModernPanel;
+    pRecycleWarning: TModernAlert;
+    childTabs: TModernTabs;
+    mvMarkerHintPlugin: TMarkerHintPlugin;
+    pAudiosToolbar: TModernPanel;
+    pChildRightPanel: TModernPanel;
+    pChildStatus: TModernPanel;
+    pChildToolbar: TModernPanel;
+    pColumnsToolbar: TModernPanel;
     dbgRecycle: TDrawGrid;
     gridChild1: TXolmisDBGrid;
     gridChild2: TXolmisDBGrid;
@@ -76,62 +456,53 @@ type
     gridImages: TDrawGrid;
     dsLink7: TDataSource;
     dsVideos: TDataSource;
-    eSearch: TEdit;
     gridVideos: TDBGrid;
-    icoCategoryFilter: TImage;
-    iconSearch: TImage;
-    icoIsDoubtfulFilter: TImage;
-    icoDetectionFilter: TImage;
     iSearch: TImageList;
     iSearchDark: TImageList;
-    lblCategoryFilter: TLabel;
-    lblCountDetectionFilter: TLabel;
-    lblIsDoubtfulFilter: TLabel;
-    lblRecycleStatus: TLabel;
-    lblProjectBalance: TLabel;
-    lblMapStatus: TLabel;
-    lblRubricBalance: TLabel;
-    lblDetectionFilter: TLabel;
-    pHabitatChips: TChipsPanel;
-    pActivityChips: TChipsPanel;
-    pHabitatFilters: TBCPanel;
-    pActivityFilters: TBCPanel;
-    pEvidenceChips: TChipsPanel;
-    pmcNewOccurrencePoint: TMenuItem;
+    pDocsToolbar: TModernPanel;
+    pEmptyQuery: TBCPanel;
+    pFiltersToolbar: TModernPanel;
+    pGrid: TModernPanel;
+    pImagesToolbar: TModernPanel;
+    pMapStatus: TModernPanel;
+    pMapToolbar: TModernPanel;
     pgChild7: TPage;
-    pmcAutoSizeColumns: TMenuItem;
-    pmpReceiveBands: TMenuItem;
-    pCategoryFilter: TBCPanel;
-    pmpAddCountriesAndStates: TMenuItem;
-    pmpAddMunicipalities: TMenuItem;
-    pmcColumnAutoAdjustWidth: TMenuItem;
     MvPluginManager: TMvPluginManager;
     mvLegalNoticePlugin: TLegalNoticePlugin;
     mvMapScalePlugin: TMapScalePlugin;
     cardVideos: TPage;
-    pmPrintChild: TPopupMenu;
-    pmvAddVideo: TMenuItem;
-    pmvVideoInfo: TMenuItem;
-    pmvDelVideo: TMenuItem;
-    pmvPlayVideo: TMenuItem;
-    pmvRefreshVideos: TMenuItem;
-    pmVideos: TPopupMenu;
-    pIsDoubtfulFilter: TBCPanel;
-    pRecycleStatus: TBCPanel;
-    pMapStatus: TBCPanel;
-    pSearch: TBCPanel;
-    pDetectionFilters: TBCPanel;
-    pEvidenceFilters: TBCPanel;
-    pTitleDetectionFilter: TPanel;
-    pTitleHabitatFilter: TPanel;
-    pTitleActivityFilter: TPanel;
-    pTitleEvidenceFilter: TPanel;
-    pVideosToolbar: TBCPanel;
-    pmpBandsBalance: TMenuItem;
-    pmgBandHistory: TMenuItem;
-    pmpBandHistory: TMenuItem;
-    pmpTransferBandsTo: TMenuItem;
-    pmMore: TPopupMenu;
+    pRecordStatus: TModernPanel;
+    pRecordToolbar: TModernPanel;
+    pRecycleStatus: TModernPanel;
+    pRecycleToolbar: TModernPanel;
+    pReplacedBandFilter: TModernPanel;
+    pReportedFilter: TModernPanel;
+    pSamplingPlotFilter: TModernPanel;
+    pSexFilter: TModernPanel;
+    pSexingFilters: TModernPanel;
+    pSiteFilters: TModernPanel;
+    pSiteRankFilter: TModernPanel;
+    pSkullOssificationFilter: TModernPanel;
+    pStartTimeFilter: TModernPanel;
+    pSurveyFilter: TModernPanel;
+    pSynonymFilters: TModernPanel;
+    pTaxonFilters: TModernPanel;
+    pTaxonomiesFilters: TModernPanel;
+    pTaxonomyCbroFilter: TModernPanel;
+    pTaxonomyClementsFilter: TModernPanel;
+    pTaxonomyIocFilter: TModernPanel;
+    pTaxonRanksFilters: TModernPanel;
+    pTimeFilters: TModernPanel;
+    pTitleActivityFilter: TModernPanel;
+    pTitleDetectionFilter: TModernPanel;
+    pTitleEvidenceFilter: TModernPanel;
+    pTitleHabitatFilter: TModernPanel;
+    pTitleSiteFilter: TModernPanel;
+    pTitleTaxonFilter: TModernPanel;
+    pTitleTaxonRanksFilter: TModernPanel;
+    pVideosToolbar: TModernPanel;
+    pWithColorBandsFilter: TModernPanel;
+    pWithRecapturesFilter: TModernPanel;
     qAudiosauthor_id: TLongintField;
     qAudiosauthor_name: TStringField;
     qAudioscoordinate_precision: TStringField;
@@ -188,64 +559,132 @@ type
     qVideosuser_updated: TLongintField;
     qVideosvideo_id: TLongintField;
     qVideosvideo_type: TStringField;
-    rbIsDoubtfulAll: TRadioButton;
-    rbIsDoubtfulNo: TRadioButton;
-    rbIsDoubtfulYes: TRadioButton;
-    sbAddChild: TSpeedButton;
-    sbAddVideo: TSpeedButton;
-    sbAddFeathersBatch: TSpeedButton;
-    sbClearSearch: TColorSpeedButton;
-    sbEmptyAddCountries: TSpeedButton;
-    sbPrintChild: TSpeedButton;
-    sbVideoInfo: TSpeedButton;
-    sbDelVideo: TSpeedButton;
-    sbEmptyQuickEntry: TSpeedButton;
-    sbPlayVideo: TSpeedButton;
-    sbQuickEntry: TSpeedButton;
-    sbInsertBatch: TSpeedButton;
-    sbQuickEntryChild: TSpeedButton;
-    sbMoreOptions: TSpeedButton;
-    sbEmptyNewRecord: TSpeedButton;
-    sbEmptyImport: TSpeedButton;
-    sbEmptyClearAll: TSpeedButton;
-    sbShowVideos: TSpeedButton;
+    sbAddAudio: TModernButton;
+    sbAddChild: TModernButton;
+    sbAddDoc: TModernButton;
+    sbAddFeathersBatch: TModernButton;
+    sbAddImage: TModernButton;
+    sbAddNetsBatch: TModernButton;
+    sbAddVideo: TModernButton;
+    sbAudioInfo: TModernButton;
+    sbCancelRecord: TModernBitButton;
+    sbChildHistory: TModernButton;
+    sbChildVerifications: TModernButton;
+    sbClearAllFilters: TModernButton;
+    sbClearFilters: TModernButton;
+    sbColumnHide: TModernButton;
+    sbColumnWidthAutoAdjust: TModernButton;
+    sbDelAudio: TModernButton;
+    sbDelChild: TModernButton;
+    sbDelDoc: TModernButton;
+    sbDelImage: TModernButton;
+    sbDelPermanently: TModernButton;
+    sbDelRecord: TModernButton;
+    sbDelVideo: TModernButton;
+    sbDocInfo: TModernButton;
+    sbEditChild: TModernButton;
+    sbEditRecord: TModernButton;
+    sbEmptyAddCountries: TModernChip;
+    sbEmptyClearAll: TModernChip;
+    sbEmptyImport: TModernChip;
+    sbEmptyNewRecord: TModernChip;
+    sbEmptyQuickEntry: TModernChip;
+    sbFirstChild: TModernButton;
+    sbFirstRecord: TModernButton;
+    sbImageInfo: TModernButton;
+    sbInsertBatch: TModernButton;
+    sbInsertRecord: TModernButton;
+    sbLastChild: TModernButton;
+    sbLastRecord: TModernButton;
+    sbMarkColumns: TModernButton;
+    sbMarkRecords: TModernButton;
+    sbMoreOptions: TModernButton;
+    sbMoveColumnDown: TModernButton;
+    sbMoveColumnUp: TModernButton;
+    sbNextChild: TModernButton;
+    sbNextRecord: TModernButton;
+    sbOpenDoc: TModernButton;
+    sbPlayAudio: TModernButton;
+    sbPlayVideo: TModernButton;
+    sbPrint: TModernButton;
+    sbPrintChild: TModernButton;
+    sbPriorChild: TModernButton;
+    sbPriorRecord: TModernButton;
+    sbQuickEntry: TModernButton;
+    sbQuickEntryChild: TModernButton;
+    sbRecordHistory: TModernButton;
+    sbRecordVerifications: TModernButton;
+    sbRefreshChild: TModernButton;
+    sbRefreshRecords: TModernButton;
+    sbRestoreRecord: TModernButton;
+    sbRowHeightDecrease: TModernButton;
+    sbRowHeightDefault: TModernButton;
+    sbRowHeightIncrease: TModernButton;
+    sbSaveRecord: TModernBitButton;
+    sbShareChild: TModernButton;
+    sbShareMapPoints: TModernButton;
+    sbShareRecords: TModernButton;
+    sbShowAudio: TModernButton;
+    sbShowChildSidePanel: TModernButton;
+    sbShowColumns: TModernButton;
+    sbShowDocs: TModernButton;
+    sbShowImages: TModernButton;
+    sbShowMap: TModernButton;
+    sbShowQuickFilters: TModernButton;
+    sbShowRecord: TModernButton;
+    sbShowRecycle: TModernButton;
+    sbShowSummary: TModernButton;
+    sbShowVideos: TModernButton;
+    sbVideoInfo: TModernButton;
+    sbViewImage: TModernButton;
+    scrollFilter: TScrollBox;
+    Separator1: TMenuItem;
+    Separator10: TModernDivider;
+    Separator11: TModernDivider;
+    Separator12: TMenuItem;
+    Separator13: TMenuItem;
+    Separator14: TMenuItem;
+    Separator15: TMenuItem;
+    Separator16: TModernDivider;
+    Separator17: TMenuItem;
+    Separator18: TMenuItem;
+    Separator19: TMenuItem;
+    Separator2: TMenuItem;
+    Separator20: TModernDivider;
     Separator21: TMenuItem;
-    Separator35: TShapeLineBGRA;
+    Separator22: TMenuItem;
+    Separator23: TMenuItem;
+    Separator24: TMenuItem;
+    Separator25: TMenuItem;
+    Separator26: TModernDivider;
+    Separator27: TMenuItem;
+    Separator28: TMenuItem;
+    Separator29: TMenuItem;
+    Separator3: TMenuItem;
+    Separator30: TModernDivider;
+    Separator31: TMenuItem;
+    Separator32: TMenuItem;
+    Separator33: TMenuItem;
+    Separator34: TMenuItem;
+    Separator35: TModernDivider;
     Separator36: TMenuItem;
     Separator37: TMenuItem;
     Separator38: TMenuItem;
+    Separator4: TMenuItem;
+    Separator5: TModernDivider;
+    Separator6: TMenuItem;
+    Separator7: TModernDivider;
+    Separator8: TModernDivider;
+    Separator9: TModernDivider;
     TimerFind: TTimer;
     TimerUpdate: TTimer;
     TimerOpen: TTimer;
     TimerChildUpdate: TTimer;
     titleVideos: TLabel;
-    txtProjectBalance: TLabel;
-    pChildRightPanel: TBCPanel;
     dsDocs: TDataSource;
     dsLink6: TDataSource;
     gridDocs: TDBGrid;
-    pmdAddDocument: TMenuItem;
-    pmdAddLink: TMenuItem;
-    pmcNewFeather: TMenuItem;
-    pmcNewExpenseFromRubric: TMenuItem;
-    pmcNewProjectActivityFromGoal: TMenuItem;
-    pmcNewProjectGoal: TMenuItem;
-    pmcNewChronogramActivity: TMenuItem;
-    pmcNewBudgetItem: TMenuItem;
-    pmcNewExpense: TMenuItem;
-    pmrRefresh: TMenuItem;
-    pmcNewVegetation: TMenuItem;
     pgChild6: TPage;
-    pmAddLink: TMenuItem;
-    pmAddDocument: TMenuItem;
-    pDocsToolbar: TBCPanel;
-    pmdAddDoc: TMenuItem;
-    pmdDocInfo: TMenuItem;
-    pmdDelDoc: TMenuItem;
-    pmdOpenDoc: TMenuItem;
-    pmdRefreshDocs: TMenuItem;
-    pmDocs: TPopupMenu;
-    pmAddDocs: TPopupMenu;
     qDocsactive_status: TBooleanField;
     qDocscapture_id: TLongintField;
     qDocsdocument_date: TDateField;
@@ -276,379 +715,38 @@ type
     qDocsuser_inserted: TLongintField;
     qDocsuser_updated: TLongintField;
     qImagesfeather_id: TLongintField;
-    sbAddDoc: TSpeedButton;
-    sbClearAllFilters: TSpeedButton;
-    sbShowChildSidePanel: TSpeedButton;
-    sbDocInfo: TSpeedButton;
-    sbDelDoc: TSpeedButton;
-    sbOpenDoc: TSpeedButton;
-    sbSaveRecord: TBitBtn;
-    cbEggShapeFilter: TComboBox;
-    cbEggPatternFilter: TComboBox;
-    cbEggTextureFilter: TComboBox;
-    cbPermitTypeFilter: TComboBox;
-    cbNestStatusFilter: TComboBox;
-    cbBandTypeFilter: TComboBox;
-    cbBandSourceFilter: TComboBox;
-    cbCaptureTypeFilter: TComboBox;
-    cbCaptureStatusFilter: TComboBox;
-    cbNestStageFilter: TComboBox;
     dsAudios: TDataSource;
     gridAudios: TDBGrid;
     dsChart: TDataSource;
     dsImages: TDataSource;
-    pAudiosToolbar: TBCPanel;
-    pmaAddAudio: TMenuItem;
-    pmaDelAudio: TMenuItem;
-    pmaAudioInfo: TMenuItem;
-    pmAudios: TPopupMenu;
-    pmaRefreshAudios: TMenuItem;
-    pmaPlayAudio: TMenuItem;
     gridSummary: TDBGrid;
     dsRecycle: TDataSource;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    icoReportedFilter: TImage;
-    icoEscapedFilter: TImage;
-    icoNeedsReviewFilter: TImage;
-    icoRecycleWarning: TImage;
-    icoMarkedFilter: TImage;
     iHeadersDark: TImageList;
     iIcons: TImageList;
     iIconsDark: TImageList;
-    lblReportedFilter: TLabel;
-    lblEscapedFilter: TLabel;
-    lblNeedsReviewFilter: TLabel;
-    lblRecycleWarning: TLabel;
     dsLink: TDataSource;
     dsLink1: TDataSource;
     dsLink2: TDataSource;
     dsLink3: TDataSource;
     dsLink4: TDataSource;
     dsLink5: TDataSource;
-    eNestFilter: TEditButton;
-    eIndividualFilter: TEditButton;
-    eExpeditionFilter: TEditButton;
-    eEggFilter: TEditButton;
-    ePlantFilter: TEditButton;
-    eSamplingPlotFilter: TEditButton;
-    eSurveyFilter: TEditButton;
-    ePersonFilter: TEditButton;
-    eInstitutionFilter: TEditButton;
-    eMethodFilter: TEditButton;
-    eProjectFilter: TEditButton;
-    icoEggTextureFilter: TImage;
-    icoEggShapeFilter: TImage;
-    icoReplacedBandFilter: TImage;
-    icoPermitTypeFilter: TImage;
-    icoNestStatusFilter: TImage;
-    icoBandTypeFilter: TImage;
-    icoBandSourceFilter: TImage;
-    icoCaptureTypeFilter: TImage;
-    icoCaptureStatusFilter: TImage;
-    icoEggFilter: TImage;
-    icoNestStageFilter: TImage;
-    icoNidoparasiteFilter: TImage;
-    icoHatchedFilter: TImage;
-    icoPhilornisFilter: TImage;
-    icoRecordInEbirdFilter: TImage;
-    icoNestFilter: TImage;
-    icoIndividualFilter: TImage;
-    icoExpeditionFilter: TImage;
-    icoPlantFilter: TImage;
-    icoOutOfSampleFilter: TImage;
-    icoEggPatternFilter: TImage;
-    icoSamplingPlotFilter: TImage;
-    icoSurveyFilter: TImage;
-    icoPersonFilter: TImage;
-    icoInstitutionFilter: TImage;
-    icoProjectFilter: TImage;
     iHeaders: TImageList;
-    lblEggShapeFilter: TLabel;
-    lblReplacedBandFilter: TLabel;
-    lblPermitTypeFilter: TLabel;
-    lblNestStatusFilter: TLabel;
-    lblBandTypeFilter: TLabel;
-    lblBandSourceFilter: TLabel;
-    lblCaptureTypeFilter: TLabel;
-    lblCaptureStatusFilter: TLabel;
-    lblEggFilter: TLabel;
-    lblNestStageFilter: TLabel;
-    lblNidoparasiteFilter: TLabel;
-    lblHatchedFilter: TLabel;
-    lblEggTextureFilter: TLabel;
-    lblPhilornisFilter: TLabel;
-    lblRecordInEbirdFilter: TLabel;
-    lblEmptyQuery: TLabel;
-    lblNestFilter: TLabel;
-    lblIndividualFilter: TLabel;
-    lblExpeditionFilter: TLabel;
-    lblPlantFilter: TLabel;
-    lblOutOfSampleFilter: TLabel;
-    lblEggPatternFilter: TLabel;
-    lblMarkedFilter: TLabel;
-    lblSamplingPlotFilter: TLabel;
-    lblSurveyFilter: TLabel;
-    lblPersonFilter: TLabel;
-    lblInstitutionFilter: TLabel;
-    lblRecordStatus: TLabel;
-    lblChildStatus: TLabel;
-    lblProjectFilter: TLabel;
     cardMap: TPage;
     mapGeo: TMapView;
-    pMapToolbar: TBCPanel;
-    pmiAddImage: TMenuItem;
-    pmiImageInfo: TMenuItem;
-    pmiViewImage: TMenuItem;
-    pmiDelImage: TMenuItem;
-    pmiRefreshImages: TMenuItem;
-    pmcAllColumnsAutoAdjustWidth: TMenuItem;
-    pmcColumnSortAsc: TMenuItem;
-    pmcColumnSortDesc: TMenuItem;
-    pmcHideColumn: TMenuItem;
     MvBGRADraw: TMvBGRADrawingEngine;
-    pmMarkColumns: TPopupMenu;
-    pmmMarkAllColumns: TMenuItem;
-    pmmUnmarkAllColumns: TMenuItem;
     pMsgSummary: TBCPanel;
-    pmmMarkAll: TMenuItem;
-    pmmUnmarkAll: TMenuItem;
-    pmmInvertMarked: TMenuItem;
-    pmcRecordVerifications: TMenuItem;
-    pmgRecordVerifications: TMenuItem;
-    pmgDefaultRowHeight: TMenuItem;
-    pmgIncreaseRowHeight: TMenuItem;
-    pmgRowHeight: TMenuItem;
-    pmgDecreaseRowHeight: TMenuItem;
-    pmgAutoSizeColumns: TMenuItem;
-    pmcRecordHistory: TMenuItem;
-    pmrRestoreRecord: TMenuItem;
-    pmrDelPermanently: TMenuItem;
-    pEggShapeFilter: TBCPanel;
-    pEggTraitsFilters: TBCPanel;
-    pmRecycle: TPopupMenu;
-    pmMark: TPopupMenu;
-    pmColumn: TPopupMenu;
-    pmImages: TPopupMenu;
-    pmPrint: TPopupMenu;
-    pReportedFilter: TBCPanel;
-    pEscapedFilter: TBCPanel;
-    pNeedsReviewFilter: TBCPanel;
-    pRecycleToolbar: TBCPanel;
-    pRecycleWarning: TBCPanel;
-    pReplacedBandFilter: TBCPanel;
-    pPermitTypeFilter: TBCPanel;
-    pNestStatusFilter: TBCPanel;
-    pBandTypeFilter: TBCPanel;
-    pBandSourceFilter: TBCPanel;
-    pCaptureTypeFilter: TBCPanel;
-    pCaptureStatusFilter: TBCPanel;
-    pFiltersToolbar: TBCPanel;
-    pEggFilter: TBCPanel;
-    pNestStageFilter: TBCPanel;
-    pNidoparasiteFilter: TBCPanel;
-    pHatchedFilter: TBCPanel;
-    pEggTextureFilter: TBCPanel;
-    pPhilornisFilter: TBCPanel;
-    pRecordInEbirdFilter: TBCPanel;
-    pmcNewNestOwner: TMenuItem;
-    pEmptyQuery: TBCPanel;
-    pmcDel: TMenuItem;
-    pmcEdit: TMenuItem;
-    pmcRefresh: TMenuItem;
-    pmGridChild: TPopupMenu;
-    pNestFilter: TBCPanel;
-    pIndividualFilter: TBCPanel;
-    pExpeditionFilter: TBCPanel;
-    pPlantFilter: TBCPanel;
-    pOutOfSampleFilter: TBCPanel;
-    pEggPatternFilter: TBCPanel;
-    pMarkedFilter: TBCPanel;
-    pSamplingPlotFilter: TBCPanel;
-    pSurveyFilter: TBCPanel;
-    pPersonFilter: TBCPanel;
-    pmcNewSurvey: TMenuItem;
-    pmcNewCollector: TMenuItem;
-    pmgInsert: TMenuItem;
-    pmcNewSurveyMember: TMenuItem;
-    pmcNewMistnet: TMenuItem;
-    pmcNewWeatherLog: TMenuItem;
-    pmcNewNestRevision: TMenuItem;
-    pmcNewEgg: TMenuItem;
-    pmcNewPermanentNet: TMenuItem;
-    pmcNewSamplePrep: TMenuItem;
-    pmcNewProjectMember: TMenuItem;
-    pGrid: TBCPanel;
-    cbAgeFilter: TComboBox;
-    cbBodyMoltFilter: TComboBox;
-    cbFFMoltFilter: TComboBox;
-    cbFFWearFilter: TComboBox;
-    cbSkullOssificationFilter: TComboBox;
-    eCycleCodeFilter: TEditButton;
-    eAddChild: TEdit;
-    eEndTimeFilter: TTimeEdit;
-    eHowAgedFilter: TEditButton;
-    eMoltLimitsFilter: TEditButton;
-    eStartTimeFilter: TTimeEdit;
-    icoAgingFilter: TImage;
-    icoSkullOssificationFilter: TImage;
-    icoTaxonomyCbroFilter: TImage;
-    icoBandSizeFilter12: TImage;
-    icoHowAgedFilter: TImage;
-    icoEndTimeFilter: TImage;
-    icoBandSizeFilter5: TImage;
-    icoBandSizeFilter6: TImage;
-    icoBandSizeFilter7: TImage;
-    icoBandSizeFilter8: TImage;
-    icoTaxonomyIocFilter: TImage;
-    icoStartTimeFilter: TImage;
-    icoMoltFilter: TImage;
-    icoSynonymsFilter: TImage;
-    icoTaxonomiesFilter: TImage;
-    lblAgeFilter: TLabel;
-    lblBodyMoltFilter: TLabel;
-    lblChildCount1: TLabel;
-    lblChildTag1: TLabel;
-    lblClementsFilter: TLabel;
-    lblCycleCodeFilter: TLabel;
-    lblEndTimeFilter: TLabel;
-    lblFFMoltFilter: TLabel;
-    lblFFWearFilter: TLabel;
-    lblHasSynonymsFilter: TLabel;
-    lblHowAgedFilter: TLabel;
-    lblMoltLimitsFilter: TLabel;
-    lblSkullOssificationFilter: TLabel;
-    lblStartTimeFilter: TLabel;
-    lblSynonymFilter: TLabel;
-    lblTaxonomyCbroFilter: TLabel;
-    lblTaxonomyIocFilter: TLabel;
     nbChilds: TNotebook;
-    pAgeFilter: TBCPanel;
-    pBodyMoltFilter: TBCPanel;
-    pChildCount1: TBCPanel;
-    pChildTag1: TBCPanel;
-    pChildsBar: TBCPanel;
-    pEndTimeFilter: TBCPanel;
-    pFFMoltFilter: TBCPanel;
-    pFFWearFilter: TBCPanel;
     pgChild1: TPage;
     pgChild2: TPage;
     pgChild4: TPage;
     pgChild3: TPage;
     pgChild5: TPage;
-    pHasSynonymsFilter: TBCPanel;
-    pHowAgedFilter: TBCPanel;
-    pIsSynonymFilter: TBCPanel;
-    pmAddChild: TPopupMenu;
-    pmcNewCapture: TMenuItem;
-    pmcNewMolt: TMenuItem;
-    pmcNewNest: TMenuItem;
-    pmcNewSighting: TMenuItem;
-    pmcNewSpecimen: TMenuItem;
-    pMoltCycleFilter: TBCPanel;
-    pMoltLimitsFilter: TBCPanel;
-    pInstitutionFilter: TBCPanel;
-    pRecordStatus: TBCPanel;
-    pChildStatus: TBCPanel;
-    pRecordToolbar: TBCPanel;
-    pColumnsToolbar: TBCPanel;
-    pImagesToolbar: TBCPanel;
-    pSkullOssificationFilter: TBCPanel;
-    pStartTimeFilter: TBCPanel;
-    cbBroodPatchFilter: TComboBox;
-    cbCloacalProtuberanceFilter: TComboBox;
-    cbSexFilter: TComboBox;
-    eHowSexedFilter: TEditButton;
-    icoBandSizeFilter2: TImage;
-    icoBandSizeFilter3: TImage;
-    icoBandSizeFilter4: TImage;
-    icoSexFilter: TImage;
-    lblBroodPatchFilter: TLabel;
-    lblCloacalProtuberanceFilter: TLabel;
-    lblHowSexedFilter: TLabel;
-    lblSexFilter: TLabel;
-    pBroodPatchFilter: TBCPanel;
-    pCloacalProtuberanceFilter: TBCPanel;
-    pHowSexedFilter: TBCPanel;
-    pSexFilter: TBCPanel;
-    pSexingFilters: TBCPanel;
-    cbBandSizeFilter: TComboBox;
-    cbBandStatusFilter: TComboBox;
-    cbFatFilter: TComboBox;
-    cbMaterialFilter: TComboBox;
-    cbNestFateFilter: TComboBox;
-    cbNestSupportFilter: TComboBox;
-    cbSiteRankFilter: TComboBox;
-    clbTaxonRanksFilter: TCheckListBox;
-    icoBandSizeFilter: TImage;
-    icoBandStatusFilter: TImage;
-    icoDateFilter: TImage;
-    icoExtinctFilter: TImage;
-    icoFatFilter: TImage;
-    icoMaterialFilter: TImage;
-    icoMethodFilter: TImage;
-    icoNestFateFilter: TImage;
-    icoNestSupportFilter: TImage;
-    icoSiteFilter: TImage;
-    icoSiteRankFilter: TImage;
-    icoTaxaFilter: TImage;
-    icoTaxonRanksFilter: TImage;
-    icoWithColorBandsFilter: TImage;
-    icoWithRecapturesFilter: TImage;
-    lblBandSizeFilter: TLabel;
-    lblBandStatusFilter: TLabel;
-    lblCountDateFilter: TLabel;
-    lblCountSiteFilter: TLabel;
-    lblCountTaxonFilter: TLabel;
-    lblCountTaxonRanksFilter: TLabel;
-    lblDateFilter: TLabel;
-    lblExtinctFilter: TLabel;
-    lblFatFilter: TLabel;
-    lblMaterialFilter: TLabel;
-    lblMethodFilter: TLabel;
-    lblNestFateFilter: TLabel;
-    lblNestSupportFilter: TLabel;
-    lblSiteFilter: TLabel;
-    lblSiteRankFilter: TLabel;
-    lblTaxonFilter: TLabel;
-    lblTaxonRanksFilter: TLabel;
-    lblWithColorBandsFilter: TLabel;
-    lblWithRecapturesFilter: TLabel;
-    pBandSizeFilter: TBCPanel;
-    pBandStatusFilter: TBCPanel;
-    pDateFilter: TPanel;
-    pDatesFilters: TBCPanel;
-    pExtinctFilter: TBCPanel;
-    pFatFilter: TBCPanel;
-    pMaterialFilter: TBCPanel;
-    pMethodFilter: TBCPanel;
-    pNestFateFilter: TBCPanel;
-    pNestSupportFilter: TBCPanel;
-    pQuickFiltersContent: TBCPanel;
-    pChildToolbar: TBCPanel;
-    pSiteFilters: TBCPanel;
-    pSiteRankFilter: TBCPanel;
-    pProjectFilter: TBCPanel;
-    pSynonymFilters: TBCPanel;
-    pMoltingFilters: TBCPanel;
-    pTaxonomiesFilters: TBCPanel;
-    pTimeFilters: TBCPanel;
-    pAgingFilters: TBCPanel;
-    pTaxonFilters: TBCPanel;
-    pTaxonomyCbroFilter: TBCPanel;
-    pTaxonomyClementsFilter: TBCPanel;
-    pTaxonomyIocFilter: TBCPanel;
-    pTaxonRanksFilters: TBCPanel;
-    pTitleSiteFilter: TPanel;
-    bvSpacerFilters: TBevel;
     lineRight: TShapeLineBGRA;
     pSideToolbar: TPanel;
     pChild: TPanel;
     pClient: TPanel;
-    pTitleTaxonFilter: TPanel;
-    pTitleTaxonRanksFilter: TPanel;
-    pWithColorBandsFilter: TBCPanel;
-    pWithRecapturesFilter: TBCPanel;
     qAudiosactive_status: TBooleanField;
     qAudiosaudio_id: TLongintField;
     qAudiosaudio_type: TStringField;
@@ -735,134 +833,6 @@ type
     qImagesupdate_date: TDateTimeField;
     qImagesuser_inserted: TLongintField;
     qImagesuser_updated: TLongintField;
-    rbReportedAll: TRadioButton;
-    rbEscapedAll: TRadioButton;
-    rbNeedsReviewAll: TRadioButton;
-    rbMarkedAll: TRadioButton;
-    rbReportedNo: TRadioButton;
-    rbEscapedNo: TRadioButton;
-    rbNeedsReviewNo: TRadioButton;
-    rbMarkedNo: TRadioButton;
-    rbReportedYes: TRadioButton;
-    rbEscapedYes: TRadioButton;
-    rbNeedsReviewYes: TRadioButton;
-    rbReplacedBandAll: TRadioButton;
-    rbIsSynonymAll: TRadioButton;
-    rbIsSynonymNo: TRadioButton;
-    rbIsSynonymYes: TRadioButton;
-    rbHasSynonymsAll: TRadioButton;
-    rbHasSynonymsNo: TRadioButton;
-    rbHasSynonymsYes: TRadioButton;
-    rbExtinctAll: TRadioButton;
-    rbExtinctNo: TRadioButton;
-    rbExtinctYes: TRadioButton;
-    rbMarkedYes: TRadioButton;
-    rbWithRecapturesAll: TRadioButton;
-    rbWithRecapturesNo: TRadioButton;
-    rbWithRecapturesYes: TRadioButton;
-    rbWithColorBandsAll: TRadioButton;
-    rbReplacedBandNo: TRadioButton;
-    rbWithColorBandsNo: TRadioButton;
-    rbReplacedBandYes: TRadioButton;
-    rbNidoparasiteAll: TRadioButton;
-    rbHatchedAll: TRadioButton;
-    rbPhilornisAll: TRadioButton;
-    rbNidoparasiteNo: TRadioButton;
-    rbHatchedNo: TRadioButton;
-    rbPhilornisNo: TRadioButton;
-    rbNidoparasiteYes: TRadioButton;
-    rbHatchedYes: TRadioButton;
-    rbPhilornisYes: TRadioButton;
-    rbRecordInEbirdAll: TRadioButton;
-    rbOutOfSampleAll: TRadioButton;
-    rbOutOfSampleNo: TRadioButton;
-    rbRecordInEbirdYes: TRadioButton;
-    rbRecordInEbirdNo: TRadioButton;
-    rbOutOfSampleYes: TRadioButton;
-    rbWithColorBandsYes: TRadioButton;
-    sbAddAudio: TSpeedButton;
-    sbChildHistory: TSpeedButton;
-    sbClearFilters: TSpeedButton;
-    sbDelAudio: TSpeedButton;
-    sbAudioInfo: TSpeedButton;
-    sbCancelRecord: TBitBtn;
-    sbShareMapPoints: TSpeedButton;
-    sbDelChild: TSpeedButton;
-    sbDelRecord: TSpeedButton;
-    sbEditChild: TSpeedButton;
-    sbAddNetsBatch: TSpeedButton;
-    sbEditRecord: TSpeedButton;
-    sbDelPermanently: TSpeedButton;
-    sbMarkColumns: TSpeedButton;
-    sbRecordHistory: TSpeedButton;
-    sbRecordVerifications: TSpeedButton;
-    sbChildVerifications: TSpeedButton;
-    sbMarkRecords: TSpeedButton;
-    sbRefreshChild: TSpeedButton;
-    sbRefreshRecords: TSpeedButton;
-    sbRestoreRecord: TSpeedButton;
-    sbShareRecords: TSpeedButton;
-    sbRowHeightDecrease: TSpeedButton;
-    sbDelImage: TSpeedButton;
-    sbRowHeightDefault: TSpeedButton;
-    sbColumnWidthAutoAdjust: TSpeedButton;
-    sbColumnHide: TSpeedButton;
-    sbMoveColumnDown: TSpeedButton;
-    sbMoveColumnUp: TSpeedButton;
-    sbImageInfo: TSpeedButton;
-    sbShareChild: TSpeedButton;
-    sbPrint: TSpeedButton;
-    sbShowMap: TSpeedButton;
-    sbViewImage: TSpeedButton;
-    sbFirstRecord: TSpeedButton;
-    sbFirstChild: TSpeedButton;
-    sbInsertRecord: TSpeedButton;
-    sbRowHeightIncrease: TSpeedButton;
-    sbAddImage: TSpeedButton;
-    sbLastRecord: TSpeedButton;
-    sbLastChild: TSpeedButton;
-    sbNextRecord: TSpeedButton;
-    sbNextChild: TSpeedButton;
-    sbPriorRecord: TSpeedButton;
-    sbPriorChild: TSpeedButton;
-    sbShowRecord: TSpeedButton;
-    sbShowQuickFilters: TSpeedButton;
-    sbShowImages: TSpeedButton;
-    sbShowAudio: TSpeedButton;
-    sbShowDocs: TSpeedButton;
-    sbShowColumns: TSpeedButton;
-    sbShowRecycle: TSpeedButton;
-    sbShowSummary: TSpeedButton;
-    sbPlayAudio: TSpeedButton;
-    Separator10: TShapeLineBGRA;
-    Separator11: TShapeLineBGRA;
-    Separator12: TMenuItem;
-    Separator13: TMenuItem;
-    Separator14: TMenuItem;
-    Separator15: TMenuItem;
-    Separator16: TShapeLineBGRA;
-    Separator17: TMenuItem;
-    Separator18: TMenuItem;
-    Separator19: TMenuItem;
-    Separator20: TShapeLineBGRA;
-    Separator22: TMenuItem;
-    Separator23: TMenuItem;
-    Separator24: TMenuItem;
-    Separator25: TMenuItem;
-    Separator26: TShapeLineBGRA;
-    Separator27: TMenuItem;
-    Separator28: TMenuItem;
-    Separator29: TMenuItem;
-    Separator30: TShapeLineBGRA;
-    Separator31: TMenuItem;
-    Separator32: TMenuItem;
-    Separator33: TMenuItem;
-    Separator34: TMenuItem;
-    Separator5: TShapeLineBGRA;
-    Separator6: TMenuItem;
-    Separator7: TShapeLineBGRA;
-    Separator8: TShapeLineBGRA;
-    Separator9: TShapeLineBGRA;
     SplitChild: TSplitter;
     cardImages: TPage;
     cardAudio: TPage;
@@ -870,25 +840,10 @@ type
     cardSummary: TPage;
     cardColumns: TPage;
     cardRecycle: TPage;
-    pmtExpandAll: TMenuItem;
-    pmtColapseAll: TMenuItem;
-    pmtRefresh: TMenuItem;
-    pmtClearSelection: TMenuItem;
-    pmgRefresh: TMenuItem;
-    pmgEdit: TMenuItem;
-    pmgDel: TMenuItem;
-    pmgRecordHistory: TMenuItem;
-    pmGrid: TPopupMenu;
-    pmTree: TPopupMenu;
-    Separator1: TMenuItem;
-    Separator2: TMenuItem;
-    Separator3: TMenuItem;
-    Separator4: TMenuItem;
     cpSide: TNotebook;
     pSide: TPanel;
     cardQuickFilters: TPage;
     cardViewRecord: TPage;
-    scrollFilter: TScrollBox;
     gridColumns: TStringGrid;
     gridRecord: TStringGrid;
     qRecycle: TSQLQuery;
@@ -906,14 +861,16 @@ type
     titleImages: TLabel;
     titleQuickFilters: TLabel;
     titleMap: TLabel;
-    tsTaxonomyClements: TToggleSwitch;
-    tsTaxonomyIoc: TToggleSwitch;
-    tsTaxonomyCbro: TToggleSwitch;
+    tsTaxonomyCbro: TModernSwitch;
+    tsTaxonomyClements: TModernSwitch;
+    tsTaxonomyIoc: TModernSwitch;
     tvDateFilter: TLazVirtualStringTree;
     tvSiteFilter: TLazVirtualStringTree;
     tvTaxaFilter: TLazVirtualStringTree;
-    txtRubricBalance: TLabel;
+    txtProjectBalance: TModernLabel;
+    txtRubricBalance: TModernLabel;
     procedure cbMapProviderChange(Sender: TObject);
+    procedure childTabsTabClick(Sender: TObject; Index: Integer);
     procedure DBGColEnter(Sender: TObject);
     procedure DBGContextPopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
     procedure DBGDblClick(Sender: TObject);
@@ -1249,7 +1206,6 @@ type
     FThumbManager: TThumbnailManager;
     cellMemo: TMemo;
 
-    panelTabs: specialize TFPGList<TCustomPanelTab>;
     procedure CreatePanelTabs;
     procedure CreateModules;
 
@@ -1378,27 +1334,6 @@ type
     property EggIdFilter: Integer read FEggKeyFilter write FEggKeyFilter;
   end;
 
-  { TCustomPanelTab }
-
-  TCustomPanelTab = class(TBCPanel)
-  private
-    FTitleLabel: TLabel;
-    FCounterBadge: TBCPanel;
-    FCounterLabel: TLabel;
-    FPageIndex: Integer;
-    FIsActive: Boolean;
-    FParentForm: TfrmCustomGrid;
-    procedure TabClick(Sender: TObject);
-    procedure TabMouseEnter(Sender: TObject);
-    procedure TabMouseLeave(Sender: TObject);
-    procedure SetActive(Value: Boolean);
-  public
-    constructor Create(AOwner: TComponent; AParentForm: TfrmCustomGrid; ATitle: string; ACount: Integer; APageIndex: Integer); reintroduce;
-    procedure UpdateCounter(ACount: Integer);
-    property PageIndex: Integer read FPageIndex write FPageIndex;
-    property IsActive: Boolean read FIsActive write SetActive;
-  end;
-
 var
   frmCustomGrid: TfrmCustomGrid;
 
@@ -1416,7 +1351,7 @@ uses
   xrs_renderer, xrs_simplelist,
   {$IFDEF DEBUG}utils_debug,{$ENDIF} uDarkStyleParams,
   udm_main, udm_grid, udm_individuals, udm_breeding, udm_sampling, udm_reports,
-  ufrm_main, ufrm_quickentry, udlg_selectrecord, udlg_bandhistory, udlg_gazetteerautofill, udlg_attachmedia,
+  ufrm_quickentry, udlg_selectrecord, udlg_bandhistory, udlg_gazetteerautofill, udlg_attachmedia,
   ubatch_neteffort, ubatch_feathers, ubatch_bands, ubatch_bandstransfer, ubatch_bandsreceive;
 
 {$R *.lfm}
@@ -1490,343 +1425,6 @@ end;
 procedure TStringMemoEditor.msgSetValue(var Msg: TGridMessage);
 begin
   Self.Text := Msg.Value;
-end;
-
-{ TCustomPanelTab }
-
-constructor TCustomPanelTab.Create
-  (AOwner: TComponent; AParentForm: TfrmCustomGrid; ATitle: string; ACount: Integer; APageIndex: Integer);
-var
-  Panel: TBCPanel;
-  LeftBorder: Integer;
-begin
-  inherited Create(AOwner);
-
-  FPageIndex := APageIndex;
-  FIsActive := False;
-  FParentForm := AParentForm;
-  Panel := Owner as TBCPanel;
-  LeftBorder := Panel.Width + (Panel.ComponentCount + 10);
-
-  // BCPanel setting
-  Self.Parent := TWinControl(AOwner);
-  Self.Height := 50;
-  Self.Width := 150;
-  Self.Left := LeftBorder;
-  Self.Align := alLeft;
-  Self.BevelOuter := bvNone;
-  Self.BevelInner := bvNone;
-  Self.BorderBCStyle := bpsBorder;
-  Self.Caption := '';
-  Self.Rounding.RoundX := 4;
-  Self.Rounding.RoundY := 4;
-  Self.ChildSizing.HorizontalSpacing := 8;
-  Self.ChildSizing.LeftRightSpacing := 16;
-  Self.ChildSizing.TopBottomSpacing := 8;
-  Self.OnClick := @TabClick;
-  Self.OnMouseEnter := @TabMouseEnter;
-  Self.OnMouseLeave := @TabMouseLeave;
-  Self.Border.Style := bboSolid;
-  if IsDarkModeEnabled then
-  begin
-    Self.Background.Color := ActiveTheme.Background.CardSecondary; // clCardBGSecondaryDark;
-    Self.Border.Color := ActiveTheme.Border.Default; // clSolidBGTertiaryDark;
-    Self.Color := ActiveTheme.Background.CardDefault; // clCardBGDefaultDark;
-  end
-  else
-  begin
-    Self.Border.Color := ActiveTheme.Border.Default; // $00D1D1D1;
-    Self.Background.Color := ActiveTheme.Background.CardSecondary; // $00FAFAFA;
-    Self.Color := ActiveTheme.Background.SolidBase; // $00F3F3F3;
-  end;
-
-  // Title label
-  FTitleLabel := TLabel.Create(Self);
-  FTitleLabel.Parent := Self;
-  FTitleLabel.Caption := ATitle;
-  FTitleLabel.Top := 5;
-  FTitleLabel.Left := 5;
-  //if IsDarkModeEnabled then
-  //begin
-  //  FTitleLabel.Font.Color := $00C75F5B;
-  //end
-  //else
-  //begin
-  //  FTitleLabel.Font.Color := clDefault;
-  //end;
-  FTitleLabel.AnchorVerticalCenterTo(Self);
-  FTitleLabel.AnchorSide[akLeft].Side := asrLeft;
-  FTitleLabel.AnchorSide[akLeft].Control := Self;
-  FTitleLabel.OnClick := @TabClick;
-  FTitleLabel.OnMouseEnter := @TabMouseEnter;
-  FTitleLabel.OnMouseLeave := @TabMouseLeave;
-
-  // Counter badge
-  FCounterBadge := TBCPanel.Create(Self);
-  FCounterBadge.Parent := Self;
-  FCounterBadge.Height := 18;
-  FCounterBadge.Width := 25;
-  FCounterBadge.BevelOuter := bvNone;
-  FCounterBadge.BevelInner := bvNone;
-  FCounterBadge.BorderBCStyle := bpsBorder;
-  FCounterBadge.Caption := '';
-  FCounterBadge.Rounding.RoundX := 12;
-  FCounterBadge.Rounding.RoundY := 12;
-  FCounterBadge.OnClick := @TabClick;
-  FCounterBadge.OnMouseEnter := @TabMouseEnter;
-  FCounterBadge.OnMouseLeave := @TabMouseLeave;
-  FCounterBadge.Border.Style := bboNone;
-  if IsDarkModeEnabled then
-  begin
-    FCounterBadge.Border.Color := ActiveTheme.Brand.JacarandaContainer;
-    FCounterBadge.Background.Color := ActiveTheme.Brand.JacarandaContainer;
-  end
-  else
-  begin
-    FCounterBadge.Border.Color := ActiveTheme.Brand.JacarandaCore;
-    FCounterBadge.Background.Color := ActiveTheme.Brand.JacarandaCore;
-  end;
-  FCounterBadge.Color := Self.Background.Color;
-  FCounterBadge.AnchorVerticalCenterTo(Self);
-  FCounterBadge.AnchorSide[akLeft].Side := asrRight;
-  FCounterBadge.AnchorSide[akLeft].Control := FTitleLabel;
-  FCounterBadge.OnClick := @TabClick;
-  FCounterBadge.OnMouseEnter := @TabMouseEnter;
-  FCounterBadge.OnMouseLeave := @TabMouseLeave;
-
-  // Counter label
-  FCounterLabel := TLabel.Create(FCounterBadge);
-  FCounterLabel.Parent := FCounterBadge;
-  FCounterLabel.Caption := IntToStr(ACount);
-  FCounterLabel.Top := 5;
-  FCounterLabel.Left := 5;
-  FCounterLabel.BorderSpacing.Left := 8;
-  FCounterLabel.BorderSpacing.Right := 8;
-  FCounterLabel.BorderSpacing.Top := 2;
-  FCounterLabel.BorderSpacing.Bottom := 2;
-  FCounterLabel.Font.Style := [fsBold];
-  FCounterLabel.Font.Color := ActiveTheme.Foreground.TextOnAccentPrimary; // $00FAEBE8;
-  FCounterLabel.AutoSize := True;
-  FCounterLabel.Layout := tlCenter;
-  FCounterLabel.Align := alClient;
-  FCounterLabel.OnClick := @TabClick;
-  FCounterLabel.OnMouseEnter := @TabMouseEnter;
-  FCounterLabel.OnMouseLeave := @TabMouseLeave;
-
-  FCounterBadge.AutoSize := True;
-  Self.AutoSize := True;
-end;
-
-procedure TCustomPanelTab.SetActive(Value: Boolean);
-begin
-  if FIsActive <> Value then
-  begin
-    FIsActive := Value;
-    if FIsActive then
-    begin
-      Self.Border.Color := ActiveTheme.Interactive.WindowTitle; // clVioletFGLight;
-      Self.Border.Width := 2;
-    end
-    else
-    begin
-      //if IsDarkModeEnabled then
-        Self.Border.Color := ActiveTheme.Border.Default; // clSolidBGTertiaryDark
-      //else
-      //  Self.Border.Color := $00D1D1D1;
-      Self.Border.Width := 1;
-    end;
-  end;
-end;
-
-procedure TCustomPanelTab.TabClick(Sender: TObject);
-var
-  i: Integer;
-  Panel: TBCPanel;
-  PanelTab: TCustomPanelTab;
-begin
-  if isWorking then
-    Exit;
-
-  isWorking := True;
-  Panel := Owner as TBCPanel;
-  // Iterate all tabs and deactivate them
-  for i := 0 to Panel.ComponentCount - 1 do
-  begin
-    if Panel.Components[i] is TCustomPanelTab then
-    begin
-      PanelTab := TCustomPanelTab(Panel.Components[i]);
-      PanelTab.IsActive := False;
-    end;
-  end;
-
-  //if IsDarkModeEnabled then
-    Self.Background.Color := ActiveTheme.Interactive.SelectionBackground; // clVioletBG1Dark
-  //else
-  //  Self.Background.Color := clVioletBG1Light;
-  FCounterBadge.Color := Self.Background.Color;
-  if (FParentForm.pChild.Visible) and (Self.PageIndex = FParentForm.nbChilds.PageIndex) then
-  begin
-    // Hide child grid, if clicked then activate tab
-    FParentForm.pChild.Visible := False;
-    //if IsDarkModeEnabled then
-      Self.Border.Color := ActiveTheme.Border.Default; // clSolidBGTertiaryDark
-    //else
-    //  Self.Border.Color := $00D1D1D1;
-    Self.Border.Width := 1;
-  end
-  else
-  begin
-    // Show child grid when there is no active tab
-    FParentForm.nbChilds.PageIndex := Self.PageIndex;
-    FParentForm.OpenChild(Self.PageIndex);
-    if not FParentForm.pChild.Visible then
-      FParentForm.pChild.Visible := True;
-    FParentForm.pChild.Top := FParentForm.pChildsBar.Top + FParentForm.pChildsBar.Height + 1;
-
-    // Activate clicked tab
-    Self.IsActive := True;
-  end;
-  //splitChild.Visible := pChild.Visible;
-  if IsDarkModeEnabled then
-    Self.Background.Color := ActiveTheme.Interactive.SelectionBackground // clVioletBG1Dark
-  else
-    Self.Background.Color := $00E0C0C0;  { #todo : add color $00E0C0C0 to the themes }
-  FCounterBadge.Color := Self.Background.Color;
-
-  FParentForm.eAddChild.Visible := False;
-  FParentForm.sbAddNetsBatch.Visible := False;
-  FParentForm.sbAddFeathersBatch.Visible := False;
-  FParentForm.sbShowChildSidePanel.Visible := False;
-  FParentForm.pChildRightPanel.Visible := False;
-
-  // Set the child table
-  case FParentForm.TableType of
-    tbIndividuals:
-      case FParentForm.nbChilds.PageIndex of
-        0: FParentForm.ChildTable := tbCaptures;
-        1:
-        begin
-          FParentForm.ChildTable := tbFeathers;
-          FParentForm.sbAddFeathersBatch.Visible := True;
-        end;
-        2: FParentForm.ChildTable := tbSightings;
-        3: FParentForm.ChildTable := tbNests;
-        4: FParentForm.ChildTable := tbSpecimens;
-        5: FParentForm.ChildTable := tbPoiLibrary;
-      end;
-    tbNests:
-      case FParentForm.nbChilds.PageIndex of
-        0: FParentForm.ChildTable := tbNestOwners;
-        1: FParentForm.ChildTable := tbNestRevisions;
-        2: FParentForm.ChildTable := tbEggs;
-      end;
-    tbExpeditions:
-      case FParentForm.nbChilds.PageIndex of
-        0:
-        begin
-          FParentForm.ChildTable := tbSurveys;
-          FParentForm.eAddChild.Visible := True;
-          //FParentForm.eAddChild.TextHint := rsHintAddExistingSurvey;
-        end;
-      end;
-    tbSurveys:
-      case FParentForm.nbChilds.PageIndex of
-        0:
-        begin
-          FParentForm.ChildTable := tbSurveyTeams;
-          FParentForm.eAddChild.Visible := True;
-        end;
-        1:
-        begin
-          FParentForm.ChildTable := tbNetsEffort;
-          FParentForm.sbAddNetsBatch.Visible := True;
-        end;
-        2: FParentForm.ChildTable := tbWeatherLogs;
-        3: FParentForm.ChildTable := tbCaptures;
-        4: FParentForm.ChildTable := tbSightings;
-        5: FParentForm.ChildTable := tbVegetation;
-        6: FParentForm.ChildTable := tbPoiLibrary;
-      end;
-    tbSightings:
-      case FParentForm.nbChilds.PageIndex of
-        0: FParentForm.ChildTable := tbPoiLibrary;
-      end;
-    tbSpecimens:
-      case FParentForm.nbChilds.PageIndex of
-        0:
-        begin
-          FParentForm.ChildTable := tbSpecimenCollectors;
-          FParentForm.eAddChild.Visible := True;
-        end;
-        1: FParentForm.ChildTable := tbSamplePreps;
-      end;
-    tbSamplingPlots:
-      case FParentForm.nbChilds.PageIndex of
-        0: FParentForm.ChildTable := tbPermanentNets;
-      end;
-    tbProjects:
-      case FParentForm.nbChilds.PageIndex of
-        0:
-        begin
-          FParentForm.ChildTable := tbProjectTeams;
-          FParentForm.eAddChild.Visible := True;
-        end;
-        1: FParentForm.ChildTable := tbProjectGoals;
-        2: FParentForm.ChildTable := tbProjectChronograms;
-        3:
-        begin
-          FParentForm.ChildTable := tbProjectBudgets;
-          FParentForm.sbShowChildSidePanel.Visible := True;
-          FParentForm.pChildRightPanel.Visible := FParentForm.sbShowChildSidePanel.Down;
-          FParentForm.UpdateChildRightPanel;
-        end;
-        4: FParentForm.ChildTable := tbProjectExpenses;
-      end;
-  end;
-
-  case FParentForm.nbChilds.PageIndex of
-    0: FParentForm.UpdateChildButtons(FParentForm.dsLink1.DataSet);
-    1: FParentForm.UpdateChildButtons(FParentForm.dsLink2.DataSet);
-    2: FParentForm.UpdateChildButtons(FParentForm.dsLink3.DataSet);
-    3: FParentForm.UpdateChildButtons(FParentForm.dsLink4.DataSet);
-    4: FParentForm.UpdateChildButtons(FParentForm.dsLink5.DataSet);
-    5: FParentForm.UpdateChildButtons(FParentForm.dsLink6.DataSet);
-    6: FParentForm.UpdateChildButtons(FParentForm.dsLink7.DataSet);
-  end;
-
-  FParentForm.UpdateChildCount(Self.PageIndex);
-  isWorking := False;
-end;
-
-procedure TCustomPanelTab.TabMouseEnter(Sender: TObject);
-begin
-  if IsDarkModeEnabled then
-    Self.Background.Color := ActiveTheme.Interactive.SelectionBackground // clVioletBG1Dark
-  else
-    Self.Background.Color := $00E0C0C0;
-  FCounterBadge.Color := Self.Background.Color;
-end;
-
-procedure TCustomPanelTab.TabMouseLeave(Sender: TObject);
-begin
-  //if IsDarkModeEnabled then
-    Self.Background.Color := ActiveTheme.Background.CardSecondary; // clCardBGSecondaryDark
-  //else
-  //  Self.Background.Color := clCardBGSecondaryLight;
-  FCounterBadge.Color := Self.Background.Color;
-end;
-
-procedure TCustomPanelTab.UpdateCounter(ACount: Integer);
-begin
-  if ACount > 0 then
-  begin
-    FCounterLabel.Caption := IntToStr(ACount);
-    FCounterBadge.Visible := True;
-  end
-  else
-  begin
-    FCounterBadge.Visible := False;
-  end;
 end;
 
 { TfrmCustomGrid }
@@ -2474,29 +2072,6 @@ begin
   pClient.Color := ActiveTheme.Background.SolidBase;
   pSide.Color := ActiveTheme.Background.SolidTertiary;
   scrollFilter.Color := ActiveTheme.Background.SolidTertiary;
-  pQuickFiltersContent.Background.Color := ActiveTheme.Background.SolidTertiary;
-  pFiltersToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pFiltersToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pImagesToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pImagesToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pAudiosToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pAudiosToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pVideosToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pVideosToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pDocsToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pDocsToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pMapToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pMapToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pMapStatus.Background.Color := ActiveTheme.Background.CardDefault;
-  pMapStatus.Border.Color := ActiveTheme.Background.CardSecondary;
-  pColumnsToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pColumnsToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pRecycleToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pRecycleToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pRecycleStatus.Background.Color := ActiveTheme.Background.CardDefault;
-  pRecycleStatus.Border.Color := ActiveTheme.Background.CardSecondary;
-  pRecycleWarning.Background.Color := ActiveTheme.System.AttentionBG;
-  pRecycleWarning.Border.Color := ActiveTheme.System.AttentionFG;
   pMsgSummary.Background.Color := ActiveTheme.Background.CardDefault;
   pMsgSummary.Border.Color := ActiveTheme.Background.CardSecondary;
   pMsgSummary.FontEx.Color := ActiveTheme.Foreground.TextPrimary;
@@ -2505,19 +2080,6 @@ begin
   pEmptyQuery.Background.Color := ActiveTheme.Background.CardDefault;
   pEmptyQuery.Border.Color := ActiveTheme.Background.CardSecondary;
   pEmptyQuery.Color := DBG.Color;
-
-  pRecordToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pRecordToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pRecordStatus.Background.Color := ActiveTheme.Background.CardDefault;
-  pRecordStatus.Border.Color := ActiveTheme.Background.CardSecondary;
-  pChildToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pChildToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pChildStatus.Background.Color := ActiveTheme.Background.CardDefault;
-  pChildStatus.Border.Color := ActiveTheme.Background.CardSecondary;
-  pChildsBar.Background.Color := ActiveTheme.Background.CardDefault;
-  pChildsBar.Border.Color := ActiveTheme.Background.CardSecondary;
-  pChildRightPanel.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pChildRightPanel.Border.Color := ActiveTheme.Background.CardSecondary;
 
   pSideToolbar.Color := ActiveTheme.Background.SolidQuaternary;
 
@@ -2549,7 +2111,6 @@ begin
   pmDocs.Images := iButtonsDark;
   pmAddChild.Images := DMM.iAddMenuDark;
   pmMore.Images := iButtonsDark;
-  icoRecycleWarning.Images := iIconsDark;
   // Set buttons images
   sbInsertRecord.Images := iButtonsDark;
   sbQuickEntry.Images := iButtonsDark;
@@ -2630,166 +2191,9 @@ begin
   sbMoreOptions.Images := iButtonsDark;
 
   // Search box
-  pSearch.Background.Color := ActiveTheme.Background.ControlDefault;
-  pSearch.Border.Color := ActiveTheme.Background.SolidSecondary;
-  pSearch.ParentBackground := True;
-  eSearch.Color := pSearch.Background.Color;
-  iconSearch.Images := iSearchDark;
-  sbClearSearch.Images := iSearchDark;
-  sbClearSearch.StateHover.Color := ActiveTheme.Background.SolidSecondary;
-  sbClearSearch.StateActive.Color := ActiveTheme.Background.SolidTertiary;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
+  eSearch.Images := iSearchDark;
 
   // Set filter cards colors
-  pSiteFilters.Background.Color := ActiveTheme.Background.CardDefault;
-  pSiteFilters.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTitleSiteFilter.Color := ActiveTheme.Background.CardDefault;
-  pSiteRankFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pSiteRankFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTaxonRanksFilters.Background.Color := ActiveTheme.Background.CardDefault;
-  pTaxonRanksFilters.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTitleTaxonRanksFilter.Color := ActiveTheme.Background.CardDefault;
-  pMaterialFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pMaterialFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pMethodFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pMethodFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pCategoryFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pCategoryFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pBandSizeFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pBandSizeFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pWithRecapturesFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pWithRecapturesFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pFatFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pFatFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pBandStatusFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pBandStatusFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pDatesFilters.Background.Color := ActiveTheme.Background.CardDefault;
-  pDatesFilters.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pDateFilter.Color := ActiveTheme.Background.CardDefault;
-  pNestFateFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pNestFateFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pNestSupportFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pNestSupportFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTaxonFilters.Background.Color := ActiveTheme.Background.CardDefault;
-  pTaxonFilters.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTitleTaxonFilter.Color := ActiveTheme.Background.CardDefault;
-  pExtinctFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pExtinctFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pWithColorBandsFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pWithColorBandsFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pSexFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pSexFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pCloacalProtuberanceFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pCloacalProtuberanceFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pBroodPatchFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pBroodPatchFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pHowSexedFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pHowSexedFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pReportedFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pReportedFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pIsSynonymFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pIsSynonymFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pHasSynonymsFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pHasSynonymsFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pBodyMoltFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pBodyMoltFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pFFMoltFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pFFMoltFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pFFWearFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pFFWearFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pMoltLimitsFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pMoltLimitsFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pMoltCycleFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pMoltCycleFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTaxonomyClementsFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pTaxonomyClementsFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTaxonomyIocFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pTaxonomyIocFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTaxonomyCbroFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pTaxonomyCbroFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pStartTimeFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pStartTimeFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pEndTimeFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pEndTimeFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pAgeFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pAgeFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pSkullOssificationFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pSkullOssificationFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pHowAgedFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pHowAgedFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pMarkedFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pMarkedFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pPersonFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pPersonFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pInstitutionFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pInstitutionFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pSurveyFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pSurveyFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pProjectFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pProjectFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pNestFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pNestFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pIndividualFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pIndividualFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pSamplingPlotFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pSamplingPlotFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pExpeditionFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pExpeditionFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pPlantFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pPlantFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pNeedsReviewFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pNeedsReviewFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pEscapedFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pEscapedFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pRecordInEbirdFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pRecordInEbirdFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pEggFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pEggFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pOutOfSampleFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pOutOfSampleFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pIsDoubtfulFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pIsDoubtfulFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pDetectionFilters.Background.Color := ActiveTheme.Background.CardDefault;
-  pDetectionFilters.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTitleDetectionFilter.Color := ActiveTheme.Background.CardDefault;
-  pEvidenceFilters.Background.Color := ActiveTheme.Background.CardDefault;
-  pEvidenceFilters.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTitleEvidenceFilter.Color := ActiveTheme.Background.CardDefault;
-  pHabitatFilters.Background.Color := ActiveTheme.Background.CardDefault;
-  pHabitatFilters.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTitleHabitatFilter.Color := ActiveTheme.Background.CardDefault;
-  pActivityFilters.Background.Color := ActiveTheme.Background.CardDefault;
-  pActivityFilters.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTitleActivityFilter.Color := ActiveTheme.Background.CardDefault;
-  pNidoparasiteFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pNidoparasiteFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pHatchedFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pHatchedFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pPhilornisFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pPhilornisFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pCaptureTypeFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pCaptureTypeFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pCaptureStatusFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pCaptureStatusFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pBandTypeFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pBandTypeFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pBandSourceFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pBandSourceFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pNestStatusFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pNestStatusFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pNestStageFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pNestStageFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pEggPatternFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pEggPatternFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pEggTextureFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pEggTextureFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pEggShapeFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pEggShapeFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pPermitTypeFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pPermitTypeFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pReplacedBandFilter.Background.Color := ActiveTheme.Background.CardDefault;
-  pReplacedBandFilter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-
   pDetectionChips.DarkMode := True;
   pEvidenceChips.DarkMode := True;
   pHabitatChips.DarkMode := True;
@@ -2818,9 +2222,6 @@ begin
   tvSiteFilter.Colors.TreeLineColor := ActiveTheme.Foreground.TextSecondary;
   tvDateFilter.Colors.TreeLineColor := ActiveTheme.Foreground.TextSecondary;
   tvTaxaFilter.Colors.TreeLineColor := ActiveTheme.Foreground.TextSecondary;
-  tsTaxonomyClements.Color := pTaxonomyClementsFilter.Background.Color;
-  tsTaxonomyIoc.Color := pTaxonomyIocFilter.Background.Color;
-  tsTaxonomyCbro.Color := pTaxonomyCbroFilter.Background.Color;
 
   // Set filter icons
   icoSiteFilter.Images := iIconsDark;
@@ -3313,13 +2714,147 @@ begin
   end;
 end;
 
+procedure TfrmCustomGrid.childTabsTabClick(Sender: TObject; Index: Integer);
+begin
+  if isWorking then
+    Exit;
+  if (Index < 0) or (Index >= FModule.Submodules.Count) or
+     (Index > High(FChildOpened)) or (Index >= childTabs.Tabs.Count) or
+     (Index >= nbChilds.PageCount) then
+    Exit;
+
+  isWorking := True;
+  try
+    if (pChild.Visible) and (Index = nbChilds.PageIndex) then
+    begin
+      // Hide child grid and deactivate the selected tab
+      pChild.Visible := False;
+      childTabs.TabIndex := -1;
+    end
+    else
+    begin
+      // Show child grid when there is no active tab
+      nbChilds.PageIndex := Index;
+      childTabs.TabIndex := Index;
+      OpenChild(Index);
+      if not pChild.Visible then
+        pChild.Visible := True;
+      pChild.Top := childTabs.Top + childTabs.Height + 1;
+    end;
+
+    eAddChild.Visible := False;
+    sbAddNetsBatch.Visible := False;
+    sbAddFeathersBatch.Visible := False;
+    sbShowChildSidePanel.Visible := False;
+    pChildRightPanel.Visible := False;
+
+    // Set the child table
+    case FTableType of
+      tbIndividuals:
+        case nbChilds.PageIndex of
+          0: FChildTable := tbCaptures;
+          1:
+          begin
+            FChildTable := tbFeathers;
+            sbAddFeathersBatch.Visible := True;
+          end;
+          2: FChildTable := tbSightings;
+          3: FChildTable := tbNests;
+          4: FChildTable := tbSpecimens;
+          5: FChildTable := tbPoiLibrary;
+        end;
+      tbNests:
+        case nbChilds.PageIndex of
+          0: FChildTable := tbNestOwners;
+          1: FChildTable := tbNestRevisions;
+          2: FChildTable := tbEggs;
+        end;
+      tbExpeditions:
+        case nbChilds.PageIndex of
+          0:
+          begin
+            FChildTable := tbSurveys;
+            eAddChild.Visible := True;
+          end;
+        end;
+      tbSurveys:
+        case nbChilds.PageIndex of
+          0:
+          begin
+            FChildTable := tbSurveyTeams;
+            eAddChild.Visible := True;
+          end;
+          1:
+          begin
+            FChildTable := tbNetsEffort;
+            sbAddNetsBatch.Visible := True;
+          end;
+          2: FChildTable := tbWeatherLogs;
+          3: FChildTable := tbCaptures;
+          4: FChildTable := tbSightings;
+          5: FChildTable := tbVegetation;
+          6: FChildTable := tbPoiLibrary;
+        end;
+      tbSightings:
+        case nbChilds.PageIndex of
+          0: FChildTable := tbPoiLibrary;
+        end;
+      tbSpecimens:
+        case nbChilds.PageIndex of
+          0:
+          begin
+            FChildTable := tbSpecimenCollectors;
+            eAddChild.Visible := True;
+          end;
+          1: FChildTable := tbSamplePreps;
+        end;
+      tbSamplingPlots:
+        case nbChilds.PageIndex of
+          0: FChildTable := tbPermanentNets;
+        end;
+      tbProjects:
+        case nbChilds.PageIndex of
+          0:
+          begin
+            FChildTable := tbProjectTeams;
+            eAddChild.Visible := True;
+          end;
+          1: FChildTable := tbProjectGoals;
+          2: FChildTable := tbProjectChronograms;
+          3:
+          begin
+            FChildTable := tbProjectBudgets;
+            sbShowChildSidePanel.Visible := True;
+            pChildRightPanel.Visible := sbShowChildSidePanel.Down;
+            UpdateChildRightPanel;
+          end;
+          4: FChildTable := tbProjectExpenses;
+        end;
+    end;
+
+    case nbChilds.PageIndex of
+      0: UpdateChildButtons(dsLink1.DataSet);
+      1: UpdateChildButtons(dsLink2.DataSet);
+      2: UpdateChildButtons(dsLink3.DataSet);
+      3: UpdateChildButtons(dsLink4.DataSet);
+      4: UpdateChildButtons(dsLink5.DataSet);
+      5: UpdateChildButtons(dsLink6.DataSet);
+      6: UpdateChildButtons(dsLink7.DataSet);
+    end;
+
+    UpdateChildCount(Index);
+  finally
+    isWorking := False;
+  end;
+end;
+
 procedure TfrmCustomGrid.ClearSearch;
 begin
   if not FCanToggle then
     Exit;
 
   FCanToggle := False;
-  rbMarkedAll.Checked := True;
+  bgMarkedFilter.ItemIndex := 0;
 
   EnsureFiltersLoaded;
   FModule.ClearFilters;
@@ -3364,24 +2899,22 @@ end;
 
 procedure TfrmCustomGrid.CreatePanelTabs;
 var
-  PanelTab: TCustomPanelTab;
+  PanelTab: TModernTab;
   i: Integer;
   XPos: Integer;
 begin
   XPos := 70;
+  childTabs.Tabs.Clear;
 
   if FModule.Submodules.Count = 0 then
     Exit;
 
   for i := 0 to FModule.Submodules.Count - 1 do
   begin
-    PanelTab := TCustomPanelTab.Create(pChildsBar, Self, FModule.Submodules[i].CaptionText, 0, i);
-    PanelTab.Left := XPos;
-    PanelTab.Top := 0; //i * (PanelTab.Height + 5) + 10;
-
-    XPos := XPos + PanelTab.Width + 10;
-
-    panelTabs.Add(PanelTab);
+    PanelTab := childTabs.Tabs.Add;
+    PanelTab.Caption := FModule.Submodules[i].CaptionText;
+    PanelTab.Badge.Tone := mbtAccent;
+    //PanelTab.Badge.Variant := mbvSolid;
   end;
 end;
 
@@ -4843,8 +4376,6 @@ procedure TfrmCustomGrid.eSearchChange(Sender: TObject);
 begin
   TimerFind.Enabled := False;
   TimerFind.Enabled := True;
-
-  sbClearSearch.Visible := Length(eSearch.Text) > 0;
 end;
 
 procedure TfrmCustomGrid.eSearchEnter(Sender: TObject);
@@ -4857,38 +4388,38 @@ begin
   end;
 
   if eSearch.Text = EmptyStr then
-    pSearch.Width := ClientWidth div 4;
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Background.Color := ActiveTheme.Background.SolidBase;
-    pSearch.Border.Color := ActiveTheme.AccentPalette.Dark1; //clSolidBGTertiaryDark;
-  end
-  else
-  begin
-    pSearch.Background.Color := clWhite;
-    pSearch.Border.Color := ActiveTheme.AccentFill.Tertiary;
-  end;
-  eSearch.Color := pSearch.Background.Color;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
+    eSearch.Width := ClientWidth div 4;
+  //if IsDarkModeEnabled then
+  //begin
+  //  pSearch.Background.Color := ActiveTheme.Background.SolidBase;
+  //  pSearch.Border.Color := ActiveTheme.AccentPalette.Dark1; //clSolidBGTertiaryDark;
+  //end
+  //else
+  //begin
+  //  pSearch.Background.Color := clWhite;
+  //  pSearch.Border.Color := ActiveTheme.AccentFill.Tertiary;
+  //end;
+  //eSearch.Color := pSearch.Background.Color;
+  //sbClearSearch.StateNormal.Color := pSearch.Background.Color;
 end;
 
 procedure TfrmCustomGrid.eSearchExit(Sender: TObject);
 begin
   if eSearch.Text = EmptyStr then
-    pSearch.Width := 148;
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Background.Color := ActiveTheme.Background.ControlDefault;
-    pSearch.Border.Color := ActiveTheme.Background.SolidSecondary;
-  end
-  else
-  begin
-    pSearch.Background.Color := ActiveTheme.Background.CardSecondary;
-    pSearch.Border.Color := ActiveTheme.Border.Default;
-  end;
-  pSearch.Border.Width := 1;
-  eSearch.Color := pSearch.Background.Color;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
+    eSearch.Width := 148;
+  //if IsDarkModeEnabled then
+  //begin
+  //  pSearch.Background.Color := ActiveTheme.Background.ControlDefault;
+  //  pSearch.Border.Color := ActiveTheme.Background.SolidSecondary;
+  //end
+  //else
+  //begin
+  //  pSearch.Background.Color := ActiveTheme.Background.CardSecondary;
+  //  pSearch.Border.Color := ActiveTheme.Border.Default;
+  //end;
+  //pSearch.Border.Width := 1;
+  //eSearch.Color := pSearch.Background.Color;
+  //sbClearSearch.StateNormal.Color := pSearch.Background.Color;
 end;
 
 procedure TfrmCustomGrid.eSurveyFilterButtonClick(Sender: TObject);
@@ -5014,7 +4545,7 @@ begin
   FRecycleList := TRecycleList.Create(True);
 
   // Initialize the child tabs
-  panelTabs := specialize TFPGList<TCustomPanelTab>.Create;
+  //panelTabs := specialize TFPGList<TCustomPanelTab>.Create;
 
   FThumbManager := TThumbnailManager.Create;
   FThumbManager.OnThumbnailReady := @OnThumbnailReadyEvent;
@@ -5038,8 +4569,8 @@ begin
 end;
 
 procedure TfrmCustomGrid.FormDestroy(Sender: TObject);
-var
-  PanelTab: TCustomPanelTab;
+//var
+//  PanelTab: TCustomPanelTab;
 begin
   // Unsubscribe events
   EventBus.Unsubscribe(evGazetteerChanged, @OnGazetteerFilterChanged);
@@ -5053,9 +4584,9 @@ begin
   //  FreeAndNil(DMB);
 
   // Destroy the child tabs
-  for PanelTab in panelTabs do
-    PanelTab.Free;
-  panelTabs.Free;
+  //for PanelTab in panelTabs do
+  //  PanelTab.Free;
+  //panelTabs.Free;
 
   FImageList.Free;
   FRecycleList.Free;
@@ -5446,10 +4977,9 @@ function TfrmCustomGrid.GetChildDataSet: TDataSet;
 begin
   Result := nil;
 
-  if FModule.Submodules.Count > 0 then
-  begin
+  if (nbChilds.PageIndex >= 0) and
+     (nbChilds.PageIndex < FModule.Submodules.Count) then
     Result := FModule.Submodules[nbChilds.PageIndex].DataSet;
-  end;
 end;
 
 procedure TfrmCustomGrid.GetColumns;
@@ -5480,7 +5010,7 @@ begin
 
   FCanToggle := False;
 
-  AddBooleanFilter(FSearch, COL_MARKED_STATUS, rscMarkedStatus, rbMarkedYes.Checked, rbMarkedNo.Checked);
+  AddBooleanFilter(FSearch, COL_MARKED_STATUS, rscMarkedStatus, bgMarkedFilter.ItemIndex);
 
   //FModule.ApplyFilters;
 
@@ -6343,13 +5873,41 @@ begin
     Exit;
 
   case aIndex of
-    0: begin Grid := gridChild1; Source := dsLink1; end;
-    1: begin Grid := gridChild2; Source := dsLink2; end;
-    2: begin Grid := gridChild3; Source := dsLink3; end;
-    3: begin Grid := gridChild4; Source := dsLink4; end;
-    4: begin Grid := gridChild5; Source := dsLink5; end;
-    5: begin Grid := gridChild6; Source := dsLink6; end;
-    6: begin Grid := gridChild7; Source := dsLink7; end;
+    0:
+    begin
+      Grid := gridChild1;
+      Source := dsLink1;
+    end;
+    1:
+    begin
+      Grid := gridChild2;
+      Source := dsLink2;
+    end;
+    2:
+    begin
+      Grid := gridChild3;
+      Source := dsLink3;
+    end;
+    3:
+    begin
+      Grid := gridChild4;
+      Source := dsLink4;
+    end;
+    4:
+    begin
+      Grid := gridChild5;
+      Source := dsLink5;
+    end;
+    5:
+    begin
+      Grid := gridChild6;
+      Source := dsLink6;
+    end;
+    6:
+    begin
+      Grid := gridChild7;
+      Source := dsLink7;
+    end;
   end;
   if not Assigned(Source.DataSet) then
     Exit;
@@ -8022,8 +7580,8 @@ end;
 
 procedure TfrmCustomGrid.sbAddDocClick(Sender: TObject);
 begin
-  with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
-    pmAddDocs.Popup(X, Y);
+  //with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
+  //  pmAddDocs.Popup(X, Y);
 end;
 
 procedure TfrmCustomGrid.sbAddFeathersBatchClick(Sender: TObject);
@@ -8816,20 +8374,20 @@ end;
 
 procedure TfrmCustomGrid.sbMarkColumnsClick(Sender: TObject);
 begin
-  with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
-    pmMarkColumns.Popup(X, Y);
+  //with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
+  //  pmMarkColumns.Popup(X, Y);
 end;
 
 procedure TfrmCustomGrid.sbMarkRecordsClick(Sender: TObject);
 begin
-  with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
-    pmMark.Popup(X, Y);
+  //with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
+  //  pmMark.Popup(X, Y);
 end;
 
 procedure TfrmCustomGrid.sbMoreOptionsClick(Sender: TObject);
 begin
-  with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
-    pmMore.Popup(X, Y);
+  //with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
+  //  pmMore.Popup(X, Y);
 end;
 
 procedure TfrmCustomGrid.sbMoveColumnDownClick(Sender: TObject);
@@ -8995,15 +8553,15 @@ end;
 procedure TfrmCustomGrid.sbPrintChildClick(Sender: TObject);
 begin
   SetXRSPrintMenu(pmPrintChild);
-  with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
-    pmPrintChild.Popup(X, Y);
+  //with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
+  //  pmPrintChild.Popup(X, Y);
 end;
 
 procedure TfrmCustomGrid.sbPrintClick(Sender: TObject);
 begin
   SetXRSPrintMenu(pmPrint);
-  with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
-    pmPrint.Popup(X, Y);
+  //with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
+  //  pmPrint.Popup(X, Y);
 end;
 
 procedure TfrmCustomGrid.SetXRSPrintMenu(aPopupMenu: TPopupMenu);
@@ -9582,7 +9140,7 @@ begin
     FMasterTotal := -1;
     lblRecordStatus.Caption := rsLoadingRecords;
 
-    AddBooleanFilter(FSearch, COL_MARKED_STATUS, rscMarkedStatus, rbMarkedYes.Checked, rbMarkedNo.Checked);
+    AddBooleanFilter(FSearch, COL_MARKED_STATUS, rscMarkedStatus, bgMarkedFilter.ItemIndex);
 
     Result := FModule.Search(aValue);
 
@@ -9771,6 +9329,10 @@ procedure TfrmCustomGrid.SetModule;
 var
   i: Integer;
 begin
+  for i := Low(FChildOpened) to High(FChildOpened) do
+    FChildOpened[i] := False;
+  FClosedCountMasterId := -1;
+
   // "Disconnected" queries (sqoKeepOpenOnCommit) require PacketRecords = -1
   if (FModule.DataSet is TSQLQuery) and
     not (sqoKeepOpenOnCommit in TSQLQuery(FModule.DataSet).Options) then
@@ -9857,7 +9419,7 @@ begin
       end;
     end;
   end;
-  pChildsBar.Visible := FModule.Submodules.Count > 0;
+  childTabs.Visible := FModule.Submodules.Count > 0;
   // Set the new child menu
   pmcNewSurvey.Visible := (FModule.TableType = tbExpeditions);
 
@@ -9908,7 +9470,7 @@ begin
 
   qRecycle.Open;
 
-  lblRecycleWarning.Caption := Format(rsRecycleAutoDeleteInfo, [xSettings.ClearDeletedPeriod * 30]);
+  pRecycleWarning.Caption := Format(rsRecycleAutoDeleteInfo, [xSettings.ClearDeletedPeriod * 30]);
   pRecycleWarning.Visible := xSettings.ClearDeletedPeriod > 0;
 
   LoadRecycleMetadataFromDB;
@@ -10628,8 +10190,8 @@ begin
       sbCancelRecord.Visible := False;
 
       //navGrid.Enabled := True;
-      if (Self.Parent is TPage) and (frmMain.navTabs.TabCount = frmMain.PGW.PageCount) then
-        frmMain.navTabs.GetTabData((Self.Parent as TPage).PageIndex).TabModified := False;
+      //if (Self.Parent is TPage) and (frmMain.navTabs.Tabs.Count = frmMain.PGW.PageCount) then
+      //  frmMain.navTabs.GetTabData((Self.Parent as TPage).PageIndex).TabModified := False;
       pSide.Enabled := True;
     end;
     dsEdit, dsInsert:
@@ -10662,8 +10224,8 @@ begin
       sbRefreshRecords.Enabled := False;
 
       //navGrid.Enabled := False;
-      if (Self.Parent is TPage) and (frmMain.navTabs.TabCount = frmMain.PGW.PageCount) then
-        frmMain.navTabs.GetTabData((Self.Parent as TPage).PageIndex).TabModified := True;
+      //if (Self.Parent is TPage) and (frmMain.navTabs.TabCount = frmMain.PGW.PageCount) then
+      //  frmMain.navTabs.GetTabData((Self.Parent as TPage).PageIndex).TabModified := True;
       pSide.Enabled := False;
       // The total may change when the record is saved
       FMasterTotal := -1;
@@ -10746,7 +10308,7 @@ end;
 
 procedure TfrmCustomGrid.UpdateChildBar;
 begin
-  if pChildsBar.Visible then
+  if childTabs.Visible then
     case nbChilds.PageIndex of
       0: UpdateChildButtons(dsLink1.DataSet);
       1: UpdateChildButtons(dsLink2.DataSet);
@@ -10831,7 +10393,6 @@ end;
 
 procedure TfrmCustomGrid.UpdateChildCount(aPageIndex: Integer);
 var
-  PanelTab: TCustomPanelTab;
   i, Cnt, SelectedCount: Integer;
   DS: TDataSet;
 begin
@@ -10840,8 +10401,11 @@ begin
 
   if not dsLink.DataSet.Active then
   begin
-    for PanelTab in panelTabs do
-      PanelTab.UpdateCounter(0);
+    for i := 0 to childTabs.Tabs.Count - 1 do
+    begin
+      childTabs.Tabs[i].Badge.Visible := False;
+      childTabs.Tabs[i].Badge.Caption := '0';
+    end;
 
     Exit;
   end;
@@ -10849,7 +10413,8 @@ begin
   if aPageIndex >= 0 then
   begin
     if (aPageIndex >= FModule.Submodules.Count) or
-       (aPageIndex > High(FChildOpened)) or not FChildOpened[aPageIndex] then
+       (aPageIndex > High(FChildOpened)) or
+       (aPageIndex >= childTabs.Tabs.Count) or not FChildOpened[aPageIndex] then
       Exit;
 
     DS := FModule.Submodules[aPageIndex].DataSet;
@@ -10857,7 +10422,8 @@ begin
       Cnt := QueryRecordCount(TSQLQuery(DS))
     else
       Cnt := 0;
-    panelTabs[aPageIndex].UpdateCounter(Cnt);
+    childTabs.Tabs[aPageIndex].Badge.Caption := IntToStr(Cnt);
+    childTabs.Tabs[aPageIndex].Badge.Visible := Cnt > 0;
     if aPageIndex = nbChilds.PageIndex then
       UpdateChildStatus(Cnt);
     Exit;
@@ -10870,27 +10436,32 @@ begin
   begin
     for i := 0 to FModule.Submodules.Count - 1 do
     begin
-      if (i <= High(FChildOpened)) and FChildOpened[i] then
+      if (i <= High(FChildOpened)) and (i < childTabs.Tabs.Count) and FChildOpened[i] then
       begin
         DS := FModule.Submodules[i].DataSet;
         if DS.Active then
           Cnt := QueryRecordCount(TSQLQuery(DS))
         else
           Cnt := 0;
-        panelTabs[i].UpdateCounter(Cnt);
+        childTabs.Tabs[i].Badge.Caption := IntToStr(Cnt);
+        childTabs.Tabs[i].Badge.Visible := Cnt > 0;
         if i = nbChilds.PageIndex then
           SelectedCount := Cnt;
       end;
     end;
   end;
 
-  if (nbChilds.PageIndex <= High(FChildOpened)) and FChildOpened[nbChilds.PageIndex] then
+  if (nbChilds.PageIndex >= 0) and
+     (nbChilds.PageIndex < FModule.Submodules.Count) and
+     (nbChilds.PageIndex <= High(FChildOpened)) and
+     (nbChilds.PageIndex < childTabs.Tabs.Count) and
+     FChildOpened[nbChilds.PageIndex] then
     UpdateChildStatus(SelectedCount);
 end;
 
 procedure TfrmCustomGrid.UpdateClosedChildCounts(aForce: Boolean);
 var
-  i, aMasterId: Integer;
+  i, aMasterId, Cnt: Integer;
   DS: TDataSet;
   AllCountsSucceeded: Boolean;
 begin
@@ -10905,7 +10476,7 @@ begin
   AllCountsSucceeded := True;
   for i := 0 to FModule.Submodules.Count - 1 do
   begin
-    if (i > High(FChildOpened)) or FChildOpened[i] or (i >= panelTabs.Count) then
+    if (i > High(FChildOpened)) or FChildOpened[i] or (i >= childTabs.Tabs.Count) then
       Continue;
 
     DS := FModule.Submodules[i].DataSet;
@@ -10913,7 +10484,9 @@ begin
       Continue;
 
     try
-      panelTabs[i].UpdateCounter(QueryRecordCount(TSQLQuery(DS)));
+      Cnt := QueryRecordCount(TSQLQuery(DS));
+      childTabs.Tabs[i].Badge.Caption := IntToStr(Cnt);
+      childTabs.Tabs[i].Badge.Visible := Cnt > 0;
     except
       on E: Exception do
       begin
@@ -11223,7 +10796,7 @@ begin
     Exit;
   end;
 
-  pQuickFiltersContent.DisableAlign;
+  scrollFilter.DisableAlign;
   try
     // Band size
     pBandSizeFilter.Visible := (fufBandSize in FModule.FilterUiFlags);
@@ -11384,7 +10957,7 @@ begin
     begin
       pSkullOssificationFilter.Visible := False;
       pHowAgedFilter.Visible := False;
-      pAgeFilter.Rounding.RoundOptions := [];
+      pAgeFilter.Corners := [mcBottomLeft, mcBottomRight, mcTopLeft, mcTopRight];
       cbAgeFilter.Items.Clear;
       cbAgeFilter.Items.CommaText := rsCaptionAll + ',' + rsAgeUnknown + ',' + rsAgeAdult + ',' + rsAgeJuvenile + ',' +
         rsAgeFledgling + ',' + rsAgeNestling + ',"' + rsAgeFirstYear + '","' + rsAgeSecondYear + '","' +
@@ -11397,7 +10970,7 @@ begin
       pCloacalProtuberanceFilter.Visible := False;
       pBroodPatchFilter.Visible := False;
       pHowSexedFilter.Visible := False;
-      pSexFilter.Rounding.RoundOptions := [];
+      pSexFilter.Corners := [mcBottomLeft, mcBottomRight, mcTopLeft, mcTopRight];
       cbSexFilter.Items.Clear;
       cbSexFilter.Items.CommaText := rsCaptionAll + ',' + rsSexMale + ',' + rsSexFemale + ',' + rsSexUnknown;
       pSexingFilters.Visible := True;
@@ -11463,7 +11036,7 @@ begin
     // Detection mode
     if (fufDetectionModes in FModule.FilterUiFlags) then
     begin
-      pDetectionChips.Color := pDetectionFilters.Background.Color;
+      pDetectionChips.Color := pDetectionFilters.Color;
       pDetectionChips.BeginUpdate;
       try
         pDetectionChips.SingleChipColorDark := ActiveTheme.Brand.JacarandaDeep;
@@ -11493,7 +11066,7 @@ begin
     // Evidences
     if (fufEvidences in FModule.FilterUiFlags) then
     begin
-      pEvidenceChips.Color := pEvidenceFilters.Background.Color;
+      pEvidenceChips.Color := pEvidenceFilters.Color;
       pEvidenceChips.BeginUpdate;
       try
         pEvidenceChips.SingleChipColorDark := ActiveTheme.Brand.JacarandaDeep;
@@ -11520,7 +11093,7 @@ begin
     // Habitats
     if (fufHabitats in FModule.FilterUiFlags) then
     begin
-      pHabitatChips.Color := pHabitatFilters.Background.Color;
+      pHabitatChips.Color := pHabitatFilters.Color;
       pHabitatChips.BeginUpdate;
       try
         pHabitatChips.SingleChipColorDark := ActiveTheme.Brand.JacarandaDeep;
@@ -11556,7 +11129,7 @@ begin
     // Activities
     if (fufActivities in FModule.FilterUiFlags) then
     begin
-      pActivityChips.Color := pActivityFilters.Background.Color;
+      pActivityChips.Color := pActivityFilters.Color;
       pActivityChips.BeginUpdate;
       try
         pActivityChips.SingleChipColorDark := ActiveTheme.Brand.JacarandaDeep;
@@ -11626,7 +11199,7 @@ begin
     pTaxonomiesFilters.Visible := (fufTaxonomies in FModule.FilterUiFlags);
     pExtinctFilter.Visible := (fufIsExtinct in FModule.FilterUiFlags);
   finally
-    pQuickFiltersContent.EnableAlign;
+    scrollFilter.EnableAlign;
   end;
 end;
 

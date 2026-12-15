@@ -16,14 +16,14 @@ object batchBandsTransfer: TbatchBandsTransfer
   OnShow = FormShow
   object pEdit: TPanel
     Left = 0
-    Height = 159
+    Height = 164
     Top = 0
     Width = 416
     Align = alTop
     AutoSize = True
     BevelOuter = bvNone
     ChildSizing.TopBottomSpacing = 8
-    ClientHeight = 159
+    ClientHeight = 164
     ClientWidth = 416
     ParentBackground = False
     ParentColor = False
@@ -31,11 +31,12 @@ object batchBandsTransfer: TbatchBandsTransfer
     TabOrder = 0
     object pSizeType: TPanel
       Left = 0
-      Height = 45
+      Height = 44
       Top = 8
       Width = 416
       Align = alTop
       AutoSize = True
+      BorderSpacing.Bottom = 4
       BevelOuter = bvNone
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.HorizontalSpacing = 16
@@ -44,58 +45,89 @@ object batchBandsTransfer: TbatchBandsTransfer
       ChildSizing.ShrinkHorizontal = crsSameSize
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 2
-      ClientHeight = 45
+      ClientHeight = 44
       ClientWidth = 416
       ParentBackground = False
       TabOrder = 0
-      object lblTransferDate: TLabel
+      object eTransferDate: TModernDateEdit
         Left = 16
-        Height = 15
-        Top = 3
+        Height = 44
+        Top = 0
         Width = 184
-        BorderSpacing.Top = 3
-        Caption = 'Transfer date: *'
-        ParentFont = False
-      end
-      object lblBandSize: TLabel
-        Left = 216
-        Height = 15
-        Top = 3
-        Width = 184
-        BorderSpacing.Top = 3
-        Caption = 'Size: *'
-        ParentFont = False
-      end
-      object eTransferDate: TEditButton
-        Left = 16
-        Height = 23
-        Top = 22
-        Width = 184
-        ButtonHint = 'Open calendar'
-        ButtonWidth = 23
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 15
+        EditLabel.Top = 0
+        EditLabel.Width = 79
+        EditLabel.Caption = 'Transfer date: *'
+        ShowLabel = True
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
         Images = DMM.iEdits
-        ImageIndex = 1
-        MaxLength = 0
-        NumGlyphs = 1
-        ParentShowHint = False
-        PasswordChar = #0
-        ShowHint = True
-        Spacing = 0
-        TabOrder = 0
         TextHint = 'DD/MM/YYYY'
-        OnButtonClick = eTransferDateButtonClick
-        OnEditingDone = eTransferDateEditingDone
+        AutoSize = True
+        Border.Color = clBtnShadow
+        ShowHint = True
+        ParentShowHint = False
+        TabOrder = 0
         OnKeyDown = FormKeyDown
         OnKeyPress = eTransferDateKeyPress
+        OnEditingDone = eTransferDateEditingDone
+        Button.Left = 159
+        Button.Height = 21
+        Button.Hint = 'Open calendar'
+        Button.Top = 21
+        Button.Width = 23
+        Button.Caption = ''
+        Button.Images = DMM.iEdits
+        Button.ImageIndex = 1
+        Button.ShowHint = True
+        Button.ParentShowHint = False
+        OnButtonClick = eTransferDateButtonClick
+        ButtonWidth = 23
+        DisplayFormat = 'dd/mm/yyyy'
       end
-      object cbBandSize: TComboBox
+      object cbBandSize: TModernComboBox
         Left = 216
-        Height = 23
-        Top = 22
+        Height = 44
+        Top = 0
         Width = 184
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 15
+        EditLabel.Top = 0
+        EditLabel.Width = 31
+        EditLabel.Caption = 'Size: *'
+        ShowLabel = True
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        AutoSize = True
+        Border.Color = clBtnShadow
+        ReadOnly = True
         Constraints.MinWidth = 176
+        TabOrder = 1
+        OnKeyDown = FormKeyDown
+        OnKeyPress = eTransferDateKeyPress
+        OnEditingDone = eTransferDateEditingDone
+        Button.Left = 158
+        Button.Height = 21
+        Button.Top = 21
+        Button.Width = 24
+        Button.Caption = ''
+        Button.Flat = True
+        ButtonWidth = 24
         DropDownCount = 12
-        ItemHeight = 15
+        Style = csDropDownList
         Items.Strings = (
           'A'
           'C'
@@ -117,20 +149,16 @@ object batchBandsTransfer: TbatchBandsTransfer
           'X'
           'Z'
         )
-        Style = csDropDownList
-        TabOrder = 1
-        OnEditingDone = eTransferDateEditingDone
-        OnKeyDown = FormKeyDown
-        OnKeyPress = eTransferDateKeyPress
       end
     end
     object pFromToNumber: TPanel
       Left = 0
-      Height = 45
-      Top = 53
+      Height = 44
+      Top = 56
       Width = 416
       Align = alTop
       AutoSize = True
+      BorderSpacing.Bottom = 4
       BevelOuter = bvNone
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.HorizontalSpacing = 16
@@ -139,61 +167,79 @@ object batchBandsTransfer: TbatchBandsTransfer
       ChildSizing.ShrinkHorizontal = crsSameSize
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 2
-      ClientHeight = 45
+      ClientHeight = 44
       ClientWidth = 416
       ParentBackground = False
       TabOrder = 1
-      object lblStartNumber: TLabel
+      object eStartNumber: TModernNumberBox
         Left = 16
-        Height = 15
-        Top = 3
+        Height = 44
+        Top = 0
         Width = 184
-        BorderSpacing.Top = 3
-        Caption = 'Start number: *'
-        ParentFont = False
-      end
-      object lblEndNumber: TLabel
-        Left = 216
-        Height = 15
-        Top = 3
-        Width = 184
-        BorderSpacing.Top = 3
-        Caption = 'Final number: *'
-        ParentFont = False
-      end
-      object eStartNumber: TSpinEdit
-        Left = 16
-        Height = 23
-        Top = 22
-        Width = 184
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 15
+        EditLabel.Top = 0
+        EditLabel.Width = 80
+        EditLabel.Caption = 'Start number: *'
+        ShowLabel = True
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        AutoSize = True
+        Border.Color = clBtnShadow
         Constraints.MinWidth = 176
-        MaxValue = 999999
-        MinValue = 1
         TabOrder = 0
-        Value = 1
-        OnEditingDone = eTransferDateEditingDone
         OnKeyDown = FormKeyDown
         OnKeyPress = eTransferDateKeyPress
-      end
-      object eEndNumber: TSpinEdit
-        Left = 216
-        Height = 23
-        Top = 22
-        Width = 184
-        Constraints.MinWidth = 176
-        MaxValue = 999999
+        OnEditingDone = eTransferDateEditingDone
+        ButtonLayout = mnblRight
         MinValue = 1
-        TabOrder = 1
+        MaxValue = 999999
         Value = 1
-        OnEditingDone = eTransferDateEditingDone
+        DecimalPlaces = 0
+      end
+      object eEndNumber: TModernNumberBox
+        Left = 216
+        Height = 44
+        Top = 0
+        Width = 184
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 15
+        EditLabel.Top = 0
+        EditLabel.Width = 81
+        EditLabel.Caption = 'Final number: *'
+        ShowLabel = True
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        AutoSize = True
+        Border.Color = clBtnShadow
+        Constraints.MinWidth = 176
+        TabOrder = 1
         OnKeyDown = FormKeyDown
         OnKeyPress = eTransferDateKeyPress
+        OnEditingDone = eTransferDateEditingDone
+        ButtonLayout = mnblRight
+        MinValue = 1
+        MaxValue = 999999
+        Value = 1
+        DecimalPlaces = 0
       end
     end
     object pRequester: TPanel
       Left = 0
-      Height = 45
-      Top = 98
+      Height = 44
+      Top = 104
       Width = 416
       Align = alTop
       AutoSize = True
@@ -206,136 +252,151 @@ object batchBandsTransfer: TbatchBandsTransfer
       ChildSizing.ShrinkHorizontal = crsSameSize
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 1
-      ClientHeight = 45
+      ClientHeight = 44
       ClientWidth = 416
       ParentBackground = False
       TabOrder = 2
-      object lblRequester: TLabel
+      object lblRequester: TModernLabel
         Left = 16
         Height = 15
-        Top = 3
+        Top = 0
         Width = 384
-        BorderSpacing.Top = 3
         Caption = 'Requester: *'
-        ParentFont = False
       end
-      object eRequester: TEditButton
+      object eRequester: TModernEditButton
         Left = 16
-        Height = 23
-        Top = 22
+        Height = 25
+        Top = 19
         Width = 384
-        ButtonHint = 'Find requester'
-        ButtonWidth = 23
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
         Images = DMM.iEdits
-        ImageIndex = 0
-        MaxLength = 0
-        NumGlyphs = 1
-        ParentShowHint = False
-        PasswordChar = #0
+        AutoSize = True
+        Border.Color = clBtnShadow
         ShowHint = True
-        Spacing = 0
+        ParentShowHint = False
         TabOrder = 0
-        OnButtonClick = eRequesterButtonClick
-        OnEditingDone = eTransferDateEditingDone
         OnKeyDown = FormKeyDown
         OnKeyPress = eRequesterKeyPress
+        OnEditingDone = eTransferDateEditingDone
+        Button.Left = 359
+        Button.Height = 21
+        Button.Hint = 'Find requester'
+        Button.Top = 2
+        Button.Width = 23
+        Button.Caption = ''
+        Button.Images = DMM.iEdits
+        Button.ImageIndex = 0
+        Button.ShowHint = True
+        Button.ParentShowHint = False
+        OnButtonClick = eRequesterButtonClick
+        ButtonWidth = 23
       end
     end
   end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 159
-    Width = 416
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
+  object pBottom: TModernPanel
     Left = 0
     Height = 42
-    Top = 161
+    Top = 164
     Width = 416
     Align = alTop
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 8
     ChildSizing.HorizontalSpacing = 8
     ChildSizing.EnlargeHorizontal = crsSameSize
     ChildSizing.ShrinkHorizontal = crsSameSize
     ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 416
     TabOrder = 1
-    object sbSave: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 152
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
-      Enabled = False
-      TabOrder = 1
-      OnClick = sbSaveClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TButton
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
       AnchorSideRight.Control = pBottom
       AnchorSideRight.Side = asrBottom
-      Left = 280
-      Height = 25
-      Top = 9
-      Width = 120
+      Left = 300
+      Height = 26
+      Top = 8
+      Width = 100
       Anchors = [akTop, akRight]
       AutoSize = True
       Caption = 'Cancel'
-      Constraints.MinWidth = 120
+      Constraints.MinWidth = 100
       ModalResult = 2
-      TabOrder = 2
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
       OnKeyDown = FormKeyDown
       OnKeyPress = FormKeyPress
     end
-    object btnHelp: TSpeedButton
+    object sbSave: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbCancel
+      Left = 192
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Save'
+      Constraints.MinWidth = 100
+      Enabled = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveClick
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object btnHelp: TModernBitButton
       AnchorSideLeft.Control = pBottom
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
       Left = 16
       Height = 26
       Top = 8
-      Width = 26
+      Width = 36
       AutoSize = True
-      Images = DMM.iEdits
       ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
       OnClick = btnHelpClick
     end
-    object btnNew: TBitBtn
+    object btnNew: TModernBitButton
       AnchorSideLeft.Control = btnHelp
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
-      Left = 58
+      Left = 68
       Height = 26
       Top = 8
-      Width = 70
+      Width = 80
       AutoSize = True
       BorderSpacing.Left = 16
       Caption = 'New'
-      Images = DMM.iEdits
+      DropDownMenu = pmNew
       ImageIndex = 8
-      TabOrder = 0
+      Images = DMM.iEdits
+      TabOrder = 3
+      ThemeManager = DMM.ModernThemes
       OnClick = btnNewClick
     end
   end
-  object pmNew: TPopupMenu
+  object pmNew: TModernPopupMenu
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
     Left = 126
     Top = 138
     object pmnNewPerson: TMenuItem

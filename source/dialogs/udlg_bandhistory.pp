@@ -21,33 +21,32 @@ unit udlg_bandhistory;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, StdCtrls, DBCtrls, Buttons;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, StdCtrls, DBCtrls, Buttons, ModernLabel,
+  ModernDBText, ModernDBMemo, ModernPanel, ModernButtonPanel;
 
 type
 
   { TdlgBandHistory }
 
   TdlgBandHistory = class(TForm)
-    btnHelp: TSpeedButton;
     DBG: TDBGrid;
-    Label2: TLabel;
-    Label3: TLabel;
-    Label4: TLabel;
-    Label6: TLabel;
-    lblBandNameCaption: TLabel;
-    lblBandName: TDBText;
-    lblRequester: TDBText;
-    lblSender: TDBText;
-    lblSupplier: TDBText;
-    mNotes: TDBMemo;
-    pHeader: TPanel;
-    pBottom: TPanel;
-    sbClose: TButton;
+    Label2: TModernLabel;
+    Label3: TModernLabel;
+    Label4: TModernLabel;
+    Label6: TModernLabel;
+    lblBandName: TModernDBText;
+    lblBandNameCaption: TModernLabel;
+    lblRequester: TModernDBText;
+    lblSender: TModernDBText;
+    lblSupplier: TModernDBText;
+    mNotes: TModernDBMemo;
+    pBottom: TModernButtonPanel;
+    pHeader: TModernPanel;
     SBox: TScrollBox;
-    procedure btnHelpClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure pBottomHelpButtonClick(Sender: TObject);
   private
     procedure ApplyDarkMode;
   public
@@ -72,12 +71,7 @@ begin
 
   lblBandName.Font.Color := ActiveTheme.Interactive.WindowTitle;
 
-  btnHelp.Images := DMM.iEditsDark;
-end;
-
-procedure TdlgBandHistory.btnHelpClick(Sender: TObject);
-begin
-  OpenHelp(HELP_BANDS);
+  pBottom.Images := DMM.iEditsDark;
 end;
 
 procedure TdlgBandHistory.FormCreate(Sender: TObject);
@@ -96,6 +90,11 @@ begin
     ApplyDarkMode;
 
   DBG.Columns.ColumnByFieldname('event_type').PickList.CommaText := rsBandEventTypeList;
+end;
+
+procedure TdlgBandHistory.pBottomHelpButtonClick(Sender: TObject);
+begin
+  OpenHelp(HELP_BANDS);
 end;
 
 end.

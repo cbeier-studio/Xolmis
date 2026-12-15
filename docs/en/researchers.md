@@ -40,6 +40,8 @@ When creating or editing a researcher record, the following fields are available
 | **Website** |  | Personal or professional website address |
 | **Notes** |  | Any other information about the person |
 
+Use the buttons beside the profile picture to add, change, or remove it. The picture is saved in the database when you save the researcher; cancelling discards the change.
+
 ## Best practices
 
 - **Use consistent citation forms**: Ensure that names are standardized for reports and publications.  

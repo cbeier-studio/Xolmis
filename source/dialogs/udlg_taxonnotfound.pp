@@ -22,29 +22,27 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Character, StdCtrls, ExtCtrls, Buttons,
-  EditBtn, ATShapeLineBGRA;
+  EditBtn, ModernButtonPanel, ModernLabel, ModernRadioButton, ModernEditButton, ATShapeLineBGRA;
 
 type
 
   { TdlgTaxonNotFound }
 
   TdlgTaxonNotFound = class(TForm)
-    eTaxon: TEditButton;
-    lblMessage: TLabel;
-    lblChoose: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
-    rbTemporaryTaxon: TRadioButton;
-    rbValidTaxon: TRadioButton;
-    rbAbort: TRadioButton;
-    sbOK: TBitBtn;
-    txtTaxonName: TLabel;
+    eTaxon: TModernEditButton;
+    lblChoose: TModernLabel;
+    lblMessage: TModernLabel;
+    pBottom1: TModernButtonPanel;
+    rbAbort: TModernRadioButton;
+    rbTemporaryTaxon: TModernRadioButton;
+    rbValidTaxon: TModernRadioButton;
+    txtTaxonName: TModernLabel;
     procedure eTaxonButtonClick(Sender: TObject);
     procedure eTaxonKeyPress(Sender: TObject; var Key: char);
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure pBottom1OKButtonClick(Sender: TObject);
     procedure rbValidTaxonChange(Sender: TObject);
-    procedure sbOKClick(Sender: TObject);
   private
     FTaxonName: String;
     FSelectedOption, FTaxonId: Integer;
@@ -125,12 +123,7 @@ begin
     rbValidTaxon.Checked := True;
 end;
 
-procedure TdlgTaxonNotFound.rbValidTaxonChange(Sender: TObject);
-begin
-  eTaxon.Visible := rbValidTaxon.Checked;
-end;
-
-procedure TdlgTaxonNotFound.sbOKClick(Sender: TObject);
+procedure TdlgTaxonNotFound.pBottom1OKButtonClick(Sender: TObject);
 begin
   if rbTemporaryTaxon.Checked then
     FSelectedOption := 0
@@ -146,8 +139,11 @@ begin
   end
   else
     FSelectedOption := 2;
+end;
 
-  ModalResult := mrOK;
+procedure TdlgTaxonNotFound.rbValidTaxonChange(Sender: TObject);
+begin
+  eTaxon.Visible := rbValidTaxon.Checked;
 end;
 
 end.

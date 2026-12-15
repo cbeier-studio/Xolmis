@@ -21,84 +21,89 @@ unit uedt_audioinfo;
 interface
 
 uses
-  Classes, EditBtn, Spin, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, LazFileUtils,
-  StdCtrls, ExtCtrls, Buttons, Menus, Character, atshapelinebgra, models_media;
+  Classes, EditBtn, Spin, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, LazFileUtils, StdCtrls, ExtCtrls,
+  Buttons, Menus, ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernMemo, ModernEditButton,
+  ModernDateEdit, ModernTimeEdit, ModernComboBox, ModernEdit, ModernNumberBox, ModernCheckBox, Character,
+  atshapelinebgra, models_media;
 
 type
 
   { TedtAudioInfo }
 
   TedtAudioInfo = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbCoordinatePrecision: TComboBox;
-    ckPlaybackUsed: TCheckBox;
-    cbLicenseType: TComboBox;
-    cbPrecipitation: TComboBox;
-    cbAudioType: TComboBox;
-    eAuthor: TEditButton;
-    eRecordingTime: TEdit;
-    eRecordingDate: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    eLocality: TEditButton;
-    eTaxon: TEditButton;
-    eRecordingContext: TEdit;
-    eFilterModel: TEdit;
-    eMicModel: TEdit;
-    eRecorderModel: TEdit;
-    eHabitat: TEdit;
-    eLicenseNotes: TEdit;
-    eLicenseUri: TEdit;
-    eLicenseYear: TEdit;
-    eLicenseOwner: TEdit;
-    eRelativeHumidity: TFloatSpinEdit;
-    eTemperature: TFloatSpinEdit;
-    eDistance: TFloatSpinEdit;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbAudioType: TModernComboBox;
+    cbCoordinatePrecision: TModernComboBox;
+    cbLicenseType: TModernComboBox;
+    cbPrecipitation: TModernComboBox;
+    ckPlaybackUsed: TModernCheckBox;
+    eAuthor: TModernEditButton;
+    eCloudCover: TModernNumberBox;
+    eDistance: TModernNumberBox;
+    eFilterModel: TModernEdit;
+    eHabitat: TModernEdit;
+    eLatitude: TModernEditButton;
+    eLicenseNotes: TModernEdit;
+    eLicenseOwner: TModernEdit;
+    eLicenseUri: TModernEdit;
+    eLicenseYear: TModernEdit;
+    eLocality: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eMicModel: TModernEdit;
+    eRecorderModel: TModernEdit;
+    eRecordingContext: TModernEdit;
+    eRecordingDate: TModernDateEdit;
+    eRecordingTime: TModernTimeEdit;
+    eRelativeHumidity: TModernNumberBox;
+    eSubjectsTally: TModernNumberBox;
+    eTaxon: TModernEditButton;
+    eTemperature: TModernNumberBox;
+    eWindSpeed: TModernNumberBox;
     icoFileError: TImage;
-    txtOriginalFilename: TLabel;
-    lblCoordinatesPrecision: TLabel;
-    lblHabitat: TLabel;
-    lblLatitude: TLabel;
-    lblDistance: TLabel;
-    lblLicenseNotes: TLabel;
-    lblLicenseOwner: TLabel;
-    lblLicenseType: TLabel;
-    lblLicenseUri: TLabel;
-    lblLicenseYear: TLabel;
-    lblPlaybackUsed: TLabel;
-    lblWindSpeed: TLabel;
-    lblCloudCover: TLabel;
-    lblSubjectsTally: TLabel;
-    lblRelativeHumidity: TLabel;
-    lblPrecipitation: TLabel;
-    lblTemperature: TLabel;
-    lblRecordingContext: TLabel;
-    lblRecordingDate: TLabel;
-    lblLongitude: TLabel;
-    lblAudioType: TLabel;
-    lblRecordingTime: TLabel;
-    lblNotes1: TLabel;
-    lblAuthor: TLabel;
-    lblTaxon: TLabel;
-    lblRecorderModel: TLabel;
-    lblMicModel: TLabel;
-    lblFilterModel: TLabel;
-    lblLocality: TLabel;
-    lineBottom: TShapeLineBGRA;
+    lblAudioType: TModernLabel;
+    lblAuthor: TModernLabel;
+    lblCloudCover: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblDistance: TModernLabel;
+    lblFilterModel: TModernLabel;
+    lblHabitat: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLicenseNotes: TModernLabel;
+    lblLicenseOwner: TModernLabel;
+    lblLicenseType: TModernLabel;
+    lblLicenseUri: TModernLabel;
+    lblLicenseYear: TModernLabel;
+    lblLocality: TModernLabel;
+    lblLongitude: TModernLabel;
+    lblMicModel: TModernLabel;
+    lblNotes1: TModernLabel;
+    lblPlaybackUsed: TModernLabel;
+    lblPrecipitation: TModernLabel;
+    lblRecorderModel: TModernLabel;
+    lblRecordingContext: TModernLabel;
+    lblRecordingDate: TModernLabel;
+    lblRecordingTime: TModernLabel;
+    lblRelativeHumidity: TModernLabel;
+    lblSubjectsTally: TModernLabel;
+    lblTaxon: TModernLabel;
+    lblTemperature: TModernLabel;
+    lblWindSpeed: TModernLabel;
+    mSubtitle: TModernMemo;
+    pBottom: TModernPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewLocality: TMenuItem;
+    pmnNewPerson: TMenuItem;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     pHeader: TPanel;
     pCoordinatesPrecision: TPanel;
-    pmnNewPerson: TMenuItem;
-    pmnNewLocality: TMenuItem;
-    mSubtitle: TMemo;
-    pBottom: TPanel;
     pClient: TPanel;
     pHabitat: TPanel;
     pLicenseNotes: TPanel;
     pLicenseOwner: TPanel;
     pLicenseTypeYear: TPanel;
     pLicenseUri: TPanel;
-    pmNew: TPopupMenu;
     pSubjectsTallyDistance: TPanel;
     pHumidityPlayback: TPanel;
     pPrecipitationWindSpeed: TPanel;
@@ -114,12 +119,8 @@ type
     pLongitudeLatitude: TPanel;
     pAudioType: TPanel;
     pLocality: TPanel;
-    sbCancel: TButton;
     SBox: TScrollBox;
-    sbSave: TButton;
-    eWindSpeed: TSpinEdit;
-    eCloudCover: TSpinEdit;
-    eSubjectsTally: TSpinEdit;
+    txtOriginalFilename: TModernLabel;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eFilePathButtonClick(Sender: TObject);
@@ -129,7 +130,6 @@ type
     procedure eLocalityKeyPress(Sender: TObject; var Key: char);
     procedure eLongitudeButtonClick(Sender: TObject);
     procedure eLongitudeKeyPress(Sender: TObject; var Key: char);
-    procedure eRecordingDateButtonClick(Sender: TObject);
     procedure eRecordingDateChange(Sender: TObject);
     procedure eRecordingTimeKeyPress(Sender: TObject; var Key: char);
     procedure eTaxonButtonClick(Sender: TObject);
@@ -186,7 +186,7 @@ begin
   icoFileError.Images := DMM.iEditsDark;
   eAuthor.Images := DMM.iEditsDark;
   eRecordingDate.Images := DMM.iEditsDark;
-  //eFilePath.Images := DMM.iEditsDark;
+  eRecordingTime.Images := DMM.iEditsDark;
   eLocality.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
@@ -202,8 +202,8 @@ end;
 
 procedure TedtAudioInfo.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtAudioInfo.ControlEnter(Sender: TObject);
@@ -386,13 +386,6 @@ begin
 
     Exit;
   end;
-end;
-
-procedure TedtAudioInfo.eRecordingDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eRecordingDate.Text, eRecordingDate, Dt);
 end;
 
 procedure TedtAudioInfo.eRecordingDateChange(Sender: TObject);
@@ -701,12 +694,12 @@ begin
   FAudio.MicModel      := eMicModel.Text;
   FAudio.FilterModel   := eFilterModel.Text;
   FAudio.Context       := eRecordingContext.Text;
-  FAudio.SubjectsTally := eSubjectsTally.Value;
+  FAudio.SubjectsTally := eSubjectsTally.ValueAsInteger;
   FAudio.Distance      := eDistance.Value;
   FAudio.Temperature   := eTemperature.Value;
-  FAudio.CloudCover    := eCloudCover.Value;
+  FAudio.CloudCover    := eCloudCover.ValueAsInteger;
   FAudio.Precipitation := StrToPrecipitation(cbPrecipitation.Text);
-  FAudio.WindSpeedBft     := eWindSpeed.Value;
+  FAudio.WindSpeedBft     := eWindSpeed.ValueAsInteger;
   FAudio.RelativeHumidity := eRelativeHumidity.Value;
   FAudio.PlaybackUsed     := ckPlaybackUsed.Checked;
   FAudio.Habitat          := eHabitat.Text;

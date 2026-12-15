@@ -21,17 +21,16 @@ unit udlg_validate;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Pixie.HtmlView, atshapelinebgra;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ModernButtonPanel, Pixie.HtmlView,
+  atshapelinebgra;
 
 type
 
   { TdlgValidate }
 
   TdlgValidate = class(TForm)
-    lineBottom: TShapeLineBGRA;
     LV: TPixieHtmlView;
-    sbOK: TButton;
-    pBottom: TPanel;
+    pBottom: TModernButtonPanel;
     procedure sbOKClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);

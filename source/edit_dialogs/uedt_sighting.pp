@@ -22,25 +22,79 @@ interface
 
 uses
   Classes, EditBtn, Spin, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, DateUtils, fpjson, jsonparser,
-  ExtCtrls, Character, StdCtrls, Buttons, Menus, atshapelinebgra,
-  BCPanel, models_sightings, chipspanel;
+  ExtCtrls, Character, StdCtrls, Buttons, Menus, atshapelinebgra, BCPanel, models_sightings, chipspanel,
+  ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernComboBox, ModernDateEdit,
+  ModernTimeEdit, ModernButton, ModernNumberBox, ModernEdit, ModernCheckBox, ModernMemo;
 
 type
 
   { TedtSighting }
 
   TedtSighting = class(TForm)
-    btnAddObserver: TBitBtn;
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbCoordinatePrecision: TComboBox;
-    ckIsDoubtful: TCheckBox;
-    eMackinnonListNumber: TEdit;
-    lblDetectionModes: TLabel;
-    lblEvidences: TLabel;
-    lblActivities: TLabel;
-    lblHabitats: TLabel;
-    lblMackinnonListNumber: TLabel;
+    btnAddObserver: TModernBitButton;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    cbFlightDirection: TModernComboBox;
+    ckIsDoubtful: TModernCheckBox;
+    ckIsInEbird: TModernCheckBox;
+    ckNotSurveying: TModernCheckBox;
+    eAdultsTally: TModernEdit;
+    eBreedingStatus: TModernEditButton;
+    eDate: TModernDateEdit;
+    eDistance: TModernNumberBox;
+    eFemalesTally: TModernEdit;
+    eFlightHeight: TModernNumberBox;
+    eImmaturesTally: TModernEdit;
+    eIndividual: TModernEditButton;
+    eLatitude: TModernEditButton;
+    eLocality: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eMackinnonListNumber: TModernEdit;
+    eMalesTally: TModernEdit;
+    eMethod: TModernEditButton;
+    eNewCapturesTally: TModernNumberBox;
+    eNotAgedTally: TModernEdit;
+    eNotSexedTally: TModernEdit;
+    eQuantity: TModernNumberBox;
+    eRecapturesTally: TModernNumberBox;
+    eSurvey: TModernEditButton;
+    eTaxon: TModernEditButton;
+    eTime: TModernTimeEdit;
+    eUnbandedTally: TModernNumberBox;
+    lblActivities: TModernLabel;
+    lblAdultsTally: TModernLabel;
+    lblBreedingStatus: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblDate: TModernLabel;
+    lblDetectionModes: TModernLabel;
+    lblDistance: TModernLabel;
+    lblDistance1: TModernLabel;
+    lblEvidences: TModernLabel;
+    lblFemalesTally: TModernLabel;
+    lblFlightHeight: TModernLabel;
+    lblHabitats: TModernLabel;
+    lblImmaturesTally: TModernLabel;
+    lblIndividual: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLocality: TModernLabel;
+    lblLongitude: TModernLabel;
+    lblMackinnonListNumber: TModernLabel;
+    lblMalesTally: TModernLabel;
+    lblMethod: TModernLabel;
+    lblNewCapturesTally: TModernLabel;
+    lblNotAgedTally: TModernLabel;
+    lblNotes: TModernLabel;
+    lblNotSexedTally: TModernLabel;
+    lblObserver: TModernLabel;
+    lblQuantity: TModernLabel;
+    lblRecapturesTally: TModernLabel;
+    lblSurvey: TModernLabel;
+    lblTaxon: TModernLabel;
+    lblTime: TModernLabel;
+    lblUnbandedTally: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pEvidencesChips: TChipsPanel;
     pActivitiesChips: TChipsPanel;
     pHabitatsChips: TChipsPanel;
@@ -49,64 +103,15 @@ type
     pEvidences: TPanel;
     pActivities: TPanel;
     pHabitats: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewIndividual: TMenuItem;
+    pmnNewLocality: TMenuItem;
+    pmnNewMethod: TMenuItem;
+    pmnNewPerson: TMenuItem;
+    pmnNewSurvey: TMenuItem;
     pObserversToolbar: TPanel;
     pObserverChips: TChipsPanel;
-    ckIsInEbird: TCheckBox;
-    ckNotSurveying: TCheckBox;
-    cbFlightDirection: TComboBox;
-    eAdultsTally: TEdit;
-    eFlightHeight: TFloatSpinEdit;
-    eImmaturesTally: TEdit;
-    eNotAgedTally: TEdit;
-    eMalesTally: TEdit;
-    eFemalesTally: TEdit;
-    eNotSexedTally: TEdit;
-    eBreedingStatus: TEditButton;
-    eTaxon: TEditButton;
-    eIndividual: TEditButton;
-    eTime: TEdit;
-    eMethod: TEditButton;
-    eLocality: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    eDate: TEditButton;
-    eSurvey: TEditButton;
-    eDistance: TFloatSpinEdit;
-    lblCoordinatesPrecision: TLabel;
-    lblDistance: TLabel;
-    lblDistance1: TLabel;
-    lblLatitude: TLabel;
-    lblDate: TLabel;
-    lblLongitude: TLabel;
-    lblFlightHeight: TLabel;
-    lblTime: TLabel;
-    lblQuantity: TLabel;
-    lblMethod: TLabel;
-    lblNotes: TLabel;
-    lblNewCapturesTally: TLabel;
-    lblRecapturesTally: TLabel;
-    lblUnbandedTally: TLabel;
-    lblBreedingStatus: TLabel;
-    lblIndividual: TLabel;
-    lblMalesTally: TLabel;
-    lblFemalesTally: TLabel;
-    lblNotSexedTally: TLabel;
-    lblAdultsTally: TLabel;
-    lblImmaturesTally: TLabel;
-    lblNotAgedTally: TLabel;
-    lblObserver: TLabel;
-    lblTaxon: TLabel;
-    lblLocality: TLabel;
-    lblSurvey: TLabel;
-    lineBottom: TShapeLineBGRA;
     pCoordinatesPrecision: TPanel;
-    pmnNewSurvey: TMenuItem;
-    pmnNewPerson: TMenuItem;
-    pmnNewMethod: TMenuItem;
-    pmnNewLocality: TMenuItem;
-    pmnNewIndividual: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
     pMethod: TPanel;
     pClient: TPanel;
     pCapturesRecapturesUnbanded: TPanel;
@@ -117,28 +122,22 @@ type
     pDateTime: TPanel;
     pIndividual: TPanel;
     pObserver: TPanel;
-    pmNew: TPopupMenu;
     pFlightHeightDirection: TPanel;
+    pSurvey: TModernPanel;
     pTaxon: TPanel;
     pLongitudeLatitude: TPanel;
     pBreedingMackinnon: TPanel;
     pLocality: TPanel;
-    pSurvey: TBCPanel;
     pQuantityDistance: TPanel;
-    sbCancel: TButton;
+    sbAddCustomTaxon: TModernButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
-    eNewCapturesTally: TSpinEdit;
-    eRecapturesTally: TSpinEdit;
-    eUnbandedTally: TSpinEdit;
-    eQuantity: TSpinEdit;
-    sbAddCustomTaxon: TSpeedButton;
+    sbSave: TModernBitButton;
     procedure btnAddObserverClick(Sender: TObject);
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eDateKeyPress(Sender: TObject; var Key: char);
     procedure eBreedingStatusButtonClick(Sender: TObject);
-    procedure eDateButtonClick(Sender: TObject);
     procedure eIndividualButtonClick(Sender: TObject);
     procedure eIndividualEditingDone(Sender: TObject);
     procedure eIndividualKeyPress(Sender: TObject; var Key: char);
@@ -211,11 +210,8 @@ uses
 
 procedure TedtSighting.ApplyDarkMode;
 begin
-  pSurvey.Background.Color := clSolidBGSecondaryDark;
-  pSurvey.Border.Color := clSystemSolidNeutralFGDark;
-
   eSurvey.Images := DMM.iEditsDark;
-  //eObserver.Images := DMM.iEditsDark;
+  eTime.Images := DMM.iEditsDark;
   eMethod.Images := DMM.iEditsDark;
   eLocality.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
@@ -253,8 +249,8 @@ end;
 
 procedure TedtSighting.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtSighting.ControlEnter(Sender: TObject);
@@ -281,13 +277,6 @@ end;
 procedure TedtSighting.eBreedingStatusButtonClick(Sender: TObject);
 begin
   BreedingDialog(eBreedingStatus);
-end;
-
-procedure TedtSighting.eDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDate.Text, eDate, Dt);
 end;
 
 procedure TedtSighting.eDateKeyPress(Sender: TObject; var Key: char);
@@ -1296,7 +1285,7 @@ begin
   FSighting.TaxonId             := FTaxonId;
   FSighting.CustomTaxonName     := FCustomTaxonName;
   FSighting.IndividualId        := FIndividualId;
-  FSighting.SubjectTally        := eQuantity.Value;
+  FSighting.SubjectTally        := eQuantity.ValueAsInteger;
   FSighting.SubjectDistance     := eDistance.Value;
   FSighting.FlightHeight        := eFlightHeight.Value;
   FSighting.FlightDirection     := cbFlightDirection.Text;
@@ -1306,9 +1295,9 @@ begin
   SetEvidences;
   SetHabitats;
   SetActivities;
-  FSighting.NewCapturesTally    := eNewCapturesTally.Value;
-  FSighting.RecapturesTally     := eRecapturesTally.Value;
-  FSighting.UnbandedTally       := eUnbandedTally.Value;
+  FSighting.NewCapturesTally    := eNewCapturesTally.ValueAsInteger;
+  FSighting.RecapturesTally     := eRecapturesTally.ValueAsInteger;
+  FSighting.UnbandedTally       := eUnbandedTally.ValueAsInteger;
   FSighting.AdultsTally         := eAdultsTally.Text;
   FSighting.ImmatureTally       := eImmaturesTally.Text;
   FSighting.NotAgedTally        := eNotAgedTally.Text;

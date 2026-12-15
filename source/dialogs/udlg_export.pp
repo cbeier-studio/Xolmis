@@ -21,101 +21,92 @@ unit udlg_export;
 interface
 
 uses
-  Classes, SysUtils, Forms, DB, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, CheckLst, StdCtrls,
-  Buttons, ComboEx, Spin, Menus, atshapelinebgra, BCPanel, ToggleSwitch,
-  io_core;
+  Classes, SysUtils, Forms, DB, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, CheckLst, StdCtrls, Buttons, ComboEx,
+  Spin, Menus, atshapelinebgra, BCPanel, ToggleSwitch, ModernComboBoxEx, ModernCheckList, ModernPopupMenu, ModernLabel,
+  ModernComboBox, ModernPanel, ModernSwitch, ModernEdit, ModernNumberBox, ModernButtonPanel, io_core;
 
 type
 
   { TdlgExport }
 
   TdlgExport = class(TForm)
-    btnHelp: TSpeedButton;
-    cbDateFormat: TComboBox;
-    cbTimeFormat: TComboBox;
-    cbCoordinatesFormat: TComboBox;
-    cbDecimalSeparator: TComboBox;
-    cbQuoteChar: TComboBox;
-    cbIndentation: TComboBox;
-    cbDelimiter: TComboBox;
-    cbEncoding: TComboBox;
-    cklbColumns: TCheckListBox;
-    cbFileType: TComboBoxEx;
-    eSheet: TEdit;
-    eKeyPath: TEdit;
-    eOther: TEdit;
-    eRecordXPath: TEdit;
+    cbCoordinatesFormat: TModernComboBox;
+    cbDateFormat: TModernComboBox;
+    cbDecimalSeparator: TModernComboBox;
+    cbDelimiter: TModernComboBox;
+    cbEncoding: TModernComboBox;
+    cbIndentation: TModernComboBox;
+    cbQuoteChar: TModernComboBox;
+    cbTimeFormat: TModernComboBox;
+    cklbColumns: TModernCheckList;
+    eKeyPath: TModernEdit;
+    eNumberFormat: TModernNumberBox;
+    eOther: TModernEdit;
+    eRecordXPath: TModernEdit;
+    eSheet: TModernEdit;
     iButtonsDark: TImageList;
     iIcons: TImageList;
     iButtons: TImageList;
     iIconsDark: TImageList;
-    lblColumns: TLabel;
-    lblFileType: TLabel;
-    lblDateFormat: TLabel;
-    lblNumberFormat: TLabel;
-    lblTimeFormat: TLabel;
-    lblCoordinatesFormat: TLabel;
-    lblDecimalSeparator: TLabel;
-    lblQuoteChar: TLabel;
-    lblIndentation: TLabel;
-    lblDelimiter: TLabel;
-    lblEncoding: TLabel;
-    lblHaveHeader: TLabel;
-    lblTrimValues: TLabel;
-    lblIgnoreNulls: TLabel;
-    lblForceNDJSON: TLabel;
-    lblTranslateFieldNames: TLabel;
-    lblIncludeChildRecords: TLabel;
-    lblKeyPath: TLabel;
-    lblRecordXPath: TLabel;
-    lblSheet: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pDateFormat: TBCPanel;
-    pmMark: TPopupMenu;
+    lblColumns: TModernLabel;
+    lblCoordinatesFormat: TModernLabel;
+    lblDateFormat: TModernLabel;
+    lblDecimalSeparator: TModernLabel;
+    lblDelimiter: TModernLabel;
+    lblForceNDJSON: TModernLabel;
+    lblHaveHeader: TModernLabel;
+    lblIgnoreNulls: TModernLabel;
+    lblIncludeChildRecords: TModernLabel;
+    lblIndentation: TModernLabel;
+    lblNumberFormat: TModernLabel;
+    lblQuoteChar: TModernLabel;
+    lblTimeFormat: TModernLabel;
+    lblTranslateFieldNames: TModernLabel;
+    lblTrimValues: TModernLabel;
+    cbFileType: TModernComboBoxEx;
+    pBottom: TModernButtonPanel;
+    pCoordinatesFormat: TModernPanel;
+    pDateFormat: TModernPanel;
+    pDecimalSeparator: TModernPanel;
+    pDelimiter: TModernPanel;
+    pEncoding: TModernPanel;
+    pForceNDJSON: TModernPanel;
+    pHaveHeader: TModernPanel;
+    pIgnoreNulls: TModernPanel;
+    pIncludeChildRecords: TModernPanel;
+    pIndentation: TModernPanel;
+    pKeyPath: TModernPanel;
+    pmMark: TModernPopupMenu;
     pmmInvertMarked: TMenuItem;
     pmmMarkAll: TMenuItem;
     pmmUnmarkAll: TMenuItem;
-    pNumberFormat: TBCPanel;
-    pTimeFormat: TBCPanel;
-    pCoordinatesFormat: TBCPanel;
-    pDecimalSeparator: TBCPanel;
-    pQuoteChar: TBCPanel;
-    pIndentation: TBCPanel;
-    pDelimiter: TBCPanel;
-    pEncoding: TBCPanel;
-    pHaveHeader: TBCPanel;
-    pTrimValues: TBCPanel;
-    pIgnoreNulls: TBCPanel;
-    pForceNDJSON: TBCPanel;
-    pTranslateFieldNames: TBCPanel;
-    pIncludeChildRecords: TBCPanel;
-    pKeyPath: TBCPanel;
+    pNumberFormat: TModernPanel;
+    pQuoteChar: TModernPanel;
+    pRootKey: TModernPanel;
+    pSheet: TModernPanel;
+    pTimeFormat: TModernPanel;
+    pTranslateFieldNames: TModernPanel;
     pOptions: TPanel;
     pContent: TPanel;
-    pBottom: TPanel;
-    pRootKey: TBCPanel;
-    pSheet: TBCPanel;
+    pTrimValues: TModernPanel;
     SaveDlg: TSaveDialog;
-    sbCancel: TButton;
-    sbRun: TButton;
     sboxOptions: TScrollBox;
-    eNumberFormat: TSpinEdit;
-    tsHaveHeader: TToggleSwitch;
-    tsTrimValues: TToggleSwitch;
-    tsIgnoreNulls: TToggleSwitch;
-    tsForceNDJSON: TToggleSwitch;
-    tsTranslateFieldNames: TToggleSwitch;
-    tsIncludeChildRecords: TToggleSwitch;
-    procedure btnHelpClick(Sender: TObject);
+    tsForceNDJSON: TModernSwitch;
+    tsHaveHeader: TModernSwitch;
+    tsIgnoreNulls: TModernSwitch;
+    tsIncludeChildRecords: TModernSwitch;
+    tsTranslateFieldNames: TModernSwitch;
+    tsTrimValues: TModernSwitch;
     procedure cbDecimalSeparatorSelect(Sender: TObject);
     procedure cbDelimiterSelect(Sender: TObject);
     procedure cbFileTypeChange(Sender: TObject);
     procedure cklbColumnsClickCheck(Sender: TObject);
     procedure FormShow(Sender: TObject);
+    procedure pBottomHelpButtonClick(Sender: TObject);
+    procedure pBottomOKButtonClick(Sender: TObject);
     procedure pmmInvertMarkedClick(Sender: TObject);
     procedure pmmMarkAllClick(Sender: TObject);
     procedure pmmUnmarkAllClick(Sender: TObject);
-    procedure sbRunClick(Sender: TObject);
   private
     FDataSet: TDataSet;
     FFileName: String;
@@ -148,58 +139,9 @@ uses
 
 procedure TdlgExport.ApplyDarkMode;
 begin
-  pEncoding.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pEncoding.Border.Color := ActiveTheme.Border.Default;
-  pTranslateFieldNames.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pTranslateFieldNames.Border.Color := ActiveTheme.Border.Default;
-  pTrimValues.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pTrimValues.Border.Color := ActiveTheme.Border.Default;
-  pForceNDJSON.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pForceNDJSON.Border.Color := ActiveTheme.Border.Default;
-  pIgnoreNulls.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pIgnoreNulls.Border.Color := ActiveTheme.Border.Default;
-  pIncludeChildRecords.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pIncludeChildRecords.Border.Color := ActiveTheme.Border.Default;
-  pIndentation.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pIndentation.Border.Color := ActiveTheme.Border.Default;
-  pHaveHeader.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pHaveHeader.Border.Color := ActiveTheme.Border.Default;
-  pDelimiter.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pDelimiter.Border.Color := ActiveTheme.Border.Default;
-  pSheet.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pSheet.Border.Color := ActiveTheme.Border.Default;
-  pQuoteChar.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pQuoteChar.Border.Color := ActiveTheme.Border.Default;
-  pDecimalSeparator.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pDecimalSeparator.Border.Color := ActiveTheme.Border.Default;
-  pRootKey.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pRootKey.Border.Color := ActiveTheme.Border.Default;
-  pKeyPath.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pKeyPath.Border.Color := ActiveTheme.Border.Default;
-  pDateFormat.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pDateFormat.Border.Color := ActiveTheme.Border.Default;
-  pTimeFormat.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pTimeFormat.Border.Color := ActiveTheme.Border.Default;
-  pNumberFormat.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pNumberFormat.Border.Color := ActiveTheme.Border.Default;
-  pCoordinatesFormat.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pCoordinatesFormat.Border.Color := ActiveTheme.Border.Default;
-
-  tsTrimValues.Color := pTrimValues.Background.Color;
-  tsForceNDJSON.Color := pForceNDJSON.Background.Color;
-  tsHaveHeader.Color := pHaveHeader.Background.Color;
-  tsIgnoreNulls.Color := pIgnoreNulls.Background.Color;
-  tsIncludeChildRecords.Color := pIncludeChildRecords.Background.Color;
-  tsTranslateFieldNames.Color := pTranslateFieldNames.Background.Color;
-
   pmMark.Images := iButtonsDark;
   cbFiletype.Images := iIconsDark;
-  btnHelp.Images := DMM.iEditsDark;
-end;
-
-procedure TdlgExport.btnHelpClick(Sender: TObject);
-begin
-  OpenHelp(HELP_EXPORTING_DATA);
+  pBottom.Images := DMM.iEditsDark;
 end;
 
 procedure TdlgExport.cbDecimalSeparatorSelect(Sender: TObject);
@@ -328,12 +270,12 @@ begin
     end;
   end;
 
-  sbRun.Enabled := IsRequiredFilled;
+  pBottom.OKButton.Enabled := IsRequiredFilled;
 end;
 
 procedure TdlgExport.cklbColumnsClickCheck(Sender: TObject);
 begin
-  sbRun.Enabled := IsRequiredFilled;
+  pBottom.OKButton.Enabled := IsRequiredFilled;
 end;
 
 procedure TdlgExport.ExportToCSV;
@@ -723,6 +665,57 @@ begin
   end;
 end;
 
+procedure TdlgExport.pBottomHelpButtonClick(Sender: TObject);
+begin
+  OpenHelp(HELP_EXPORTING_DATA);
+end;
+
+procedure TdlgExport.pBottomOKButtonClick(Sender: TObject);
+begin
+  SetExportSettings;
+
+  // Open save dialog
+  SaveDlg.InitialDir := xSettings.LastPathUsed;
+  if (cbFileType.ItemIndex = 1) and (FExportSettings.ForceNDJSON) then
+  begin
+    SaveDlg.DefaultExt := EXPORT_FILE_EXTENSIONS[5];
+    SaveDlg.Filter := EXPORT_FILE_FILTERS[5];
+  end
+  else
+  begin
+    SaveDlg.DefaultExt := EXPORT_FILE_EXTENSIONS[cbFiletype.ItemIndex];
+    SaveDlg.Filter := EXPORT_FILE_FILTERS[cbFiletype.ItemIndex];
+  end;
+  if SaveDlg.Execute then
+    FFileName := SaveDlg.FileName
+  else
+    Exit;
+
+  // Disable controls
+  pBottom.OKButton.Enabled := False;
+  cbFiletype.Enabled := False;
+  cklbColumns.Enabled := False;
+  sboxOptions.Enabled := False;
+
+  // Save the last path used
+  xSettings.LastPathUsed := ExtractFilePath(FFileName);
+  xSettings.SaveToFile;
+
+  // Export data to the filetype selected
+  LogEvent(leaStart, 'Export file: ' + FFileName);
+  case cbFiletype.ItemIndex of
+    0: ExportToCSV;
+    1: ExportToJSON;
+    2: ExportToODS;
+    3: ExportToXLSX;
+    4: ExportToXML;
+  end;
+  LogEvent(leaFinish, 'Export file: ' + FFileName);
+
+  // Close dialog
+  ModalResult := mrOk;
+end;
+
 procedure TdlgExport.pmmInvertMarkedClick(Sender: TObject);
 var
   i: Integer;
@@ -746,52 +739,6 @@ end;
 procedure TdlgExport.pmmUnmarkAllClick(Sender: TObject);
 begin
   cklbColumns.CheckAll(cbUnchecked);
-end;
-
-procedure TdlgExport.sbRunClick(Sender: TObject);
-begin
-  SetExportSettings;
-
-  // Open save dialog
-  SaveDlg.InitialDir := xSettings.LastPathUsed;
-  if (cbFileType.ItemIndex = 1) and (FExportSettings.ForceNDJSON) then
-  begin
-    SaveDlg.DefaultExt := EXPORT_FILE_EXTENSIONS[5];
-    SaveDlg.Filter := EXPORT_FILE_FILTERS[5];
-  end
-  else
-  begin
-    SaveDlg.DefaultExt := EXPORT_FILE_EXTENSIONS[cbFiletype.ItemIndex];
-    SaveDlg.Filter := EXPORT_FILE_FILTERS[cbFiletype.ItemIndex];
-  end;
-  if SaveDlg.Execute then
-    FFileName := SaveDlg.FileName
-  else
-    Exit;
-
-  // Disable controls
-  sbRun.Enabled := False;
-  cbFiletype.Enabled := False;
-  cklbColumns.Enabled := False;
-  sboxOptions.Enabled := False;
-
-  // Save the last path used
-  xSettings.LastPathUsed := ExtractFilePath(FFileName);
-  xSettings.SaveToFile;
-
-  // Export data to the filetype selected
-  LogEvent(leaStart, 'Export file: ' + FFileName);
-  case cbFiletype.ItemIndex of
-    0: ExportToCSV;
-    1: ExportToJSON;
-    2: ExportToODS;
-    3: ExportToXLSX;
-    4: ExportToXML;
-  end;
-  LogEvent(leaFinish, 'Export file: ' + FFileName);
-
-  // Close dialog
-  ModalResult := mrOk;
 end;
 
 procedure TdlgExport.SetExportSettings;
@@ -864,7 +811,7 @@ begin
   { Time format }
   FExportSettings.TimeFormat := cbTimeFormat.Text;
   { Number format }
-  FExportSettings.NumberFormat := '0.' + StringOfChar('0', eNumberFormat.Value);
+  FExportSettings.NumberFormat := '0.' + StringOfChar('0', Round(eNumberFormat.Value));
   { Date format }
   case cbCoordinatesFormat.ItemIndex of
     0: FExportSettings.CoordinatesFormat := tcfDD;

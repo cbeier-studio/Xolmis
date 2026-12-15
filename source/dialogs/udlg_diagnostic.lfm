@@ -10,26 +10,90 @@ object dlgDiagnostic: TdlgDiagnostic
   ClientWidth = 592
   PopupMode = pmAuto
   Position = poScreenCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnShow = FormShow
-  object pTitle: TPanel
+  object vlResult: TValueListEditor
+    Left = 0
+    Height = 388
+    Top = 69
+    Width = 592
+    Align = alTop
+    AutoEdit = False
+    Constraints.MinHeight = 388
+    Constraints.MinWidth = 592
+    RowCount = 2
+    ScrollBars = ssVertical
+    TabOrder = 0
+    TitleStyle = tsNative
+    OnPrepareCanvas = vlResultPrepareCanvas
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goAlwaysShowEditor, goThumbTracking]
+    TitleCaptions.Strings = (
+      'Parameter'
+      'Value'
+    )
+    ColWidths = (
+      64
+      507
+    )
+  end
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 457
+    Width = 592
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+    ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbClose: TModernBitButton
+      Left = 478
+      Height = 26
+      Top = 8
+      Width = 98
+      Align = alRight
+      Caption = 'Close'
+      ModalResult = 11
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbCopy: TModernBitButton
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 98
+      Align = alLeft
+      Caption = 'Copy'
+      ImageIndex = 0
+      Images = iButtons
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbCopyClick
+    end
+  end
+  object pTitle: TModernPanel
     Left = 0
     Height = 69
     Top = 0
     Width = 592
     Align = alTop
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 16
     ChildSizing.VerticalSpacing = 4
-    ClientHeight = 69
-    ClientWidth = 592
     Color = 16448250
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 0
-    object lblAppName: TLabel
+    TabOrder = 2
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object lblAppName: TModernLabel
       AnchorSideLeft.Control = pTitle
       AnchorSideTop.Control = pTitle
       AnchorSideTop.Side = asrCenter
@@ -42,71 +106,9 @@ object dlgDiagnostic: TdlgDiagnostic
       Font.Height = -27
       ParentColor = False
       ParentFont = False
+      Tone = mltCustom
+      ThemeManager = DMM.ModernThemes
     end
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 457
-    Width = 592
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
-    ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 592
-    TabOrder = 1
-    object sbCopy: TBitBtn
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 98
-      Align = alLeft
-      Caption = 'Copy'
-      Images = iButtons
-      ImageIndex = 0
-      TabOrder = 1
-      OnClick = sbCopyClick
-    end
-    object sbClose: TButton
-      Left = 478
-      Height = 26
-      Top = 8
-      Width = 98
-      Align = alRight
-      Caption = 'Close'
-      ModalResult = 11
-      TabOrder = 0
-    end
-  end
-  object vlResult: TValueListEditor
-    Left = 0
-    Height = 388
-    Top = 69
-    Width = 592
-    Align = alTop
-    AutoEdit = False
-    Constraints.MinHeight = 388
-    Constraints.MinWidth = 592
-    RowCount = 2
-    ScrollBars = ssVertical
-    TabOrder = 2
-    TitleStyle = tsNative
-    OnPrepareCanvas = vlResultPrepareCanvas
-    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goAlwaysShowEditor, goThumbTracking]
-    TitleCaptions.Strings = (
-      'Parameter'
-      'Value'
-    )
-    ColWidths = (
-      64
-      528
-    )
   end
   object iButtons: TImageList
     Scaled = True

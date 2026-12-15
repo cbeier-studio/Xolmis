@@ -10,109 +10,13 @@ object lstBreedingStatus: TlstBreedingStatus
   ClientWidth = 334
   PopupMode = pmAuto
   Position = poOwnerFormCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object pBottom: TPanel
-    Left = 0
-    Height = 41
-    Top = 597
-    Width = 334
-    Align = alBottom
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.Layout = cclLeftToRightThenTopToBottom
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 41
-    ClientWidth = 334
-    ParentBackground = False
-    TabOrder = 0
-    object sbOK: TBitBtn
-      Left = 16
-      Height = 25
-      Top = 8
-      Width = 147
-      Caption = 'Apply'
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      TabOrder = 0
-      OnClick = sbOKClick
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TBitBtn
-      Left = 171
-      Height = 25
-      Top = 8
-      Width = 147
-      Caption = 'Cancel'
-      TabOrder = 1
-      OnClick = sbCancelClick
-      OnKeyPress = FormKeyPress
-    end
-  end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 595
-    Width = 334
-    Align = alBottom
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pCode: TBCPanel
-    Left = 8
-    Height = 35
-    Top = 552
-    Width = 318
-    Align = alBottom
-    BorderSpacing.Left = 8
-    BorderSpacing.Right = 8
-    BorderSpacing.Bottom = 8
-    Background.Color = 16226706
-    Background.Gradient1.StartColor = clWhite
-    Background.Gradient1.EndColor = clBlack
-    Background.Gradient1.GradientType = gtLinear
-    Background.Gradient1.Point1XPercent = 0
-    Background.Gradient1.Point1YPercent = 0
-    Background.Gradient1.Point2XPercent = 0
-    Background.Gradient1.Point2YPercent = 100
-    Background.Gradient2.StartColor = clWhite
-    Background.Gradient2.EndColor = clBlack
-    Background.Gradient2.GradientType = gtLinear
-    Background.Gradient2.Point1XPercent = 0
-    Background.Gradient2.Point1YPercent = 0
-    Background.Gradient2.Point2XPercent = 0
-    Background.Gradient2.Point2YPercent = 100
-    Background.Gradient1EndPercent = 35
-    Background.Style = bbsColor
-    BevelInner = bvNone
-    BevelOuter = bvNone
-    BevelWidth = 1
-    Border.Style = bboNone
-    BorderBCStyle = bpsBorder
-    FontEx.Color = 9520964
-    FontEx.FontQuality = fqSystemClearType
-    FontEx.Height = 24
-    FontEx.Shadow = False
-    FontEx.ShadowRadius = 5
-    FontEx.ShadowOffsetX = 5
-    FontEx.ShadowOffsetY = 5
-    FontEx.Style = []
-    ParentBackground = False
-    Rounding.RoundX = 8
-    Rounding.RoundY = 8
-    TabOrder = 1
-  end
   object vtBreeding: TLazVirtualStringTree
     Left = 8
-    Height = 536
+    Height = 535
     Top = 8
     Width = 318
     Align = alClient
@@ -121,11 +25,86 @@ object lstBreedingStatus: TlstBreedingStatus
     Header.AutoSizeIndex = 0
     Header.Columns = <>
     Header.MainColumn = -1
-    TabOrder = 2
+    TabOrder = 0
     TreeOptions.MiscOptions = [toCheckSupport, toFullRepaintOnResize, toInitOnSave, toToggleOnDblClick, toWheelPanning, toEditOnClick]
     OnChecked = vtBreedingChecked
     OnGetText = vtBreedingGetText
     OnInitChildren = vtBreedingInitChildren
     OnInitNode = vtBreedingInitNode
+  end
+  object pCode: TModernPanel
+    Left = 8
+    Height = 37
+    Top = 551
+    Width = 318
+    Align = alBottom
+    AutoSize = True
+    BorderSpacing.Left = 8
+    BorderSpacing.Right = 8
+    BorderSpacing.Bottom = 8
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    Constraints.MinHeight = 37
+    TabOrder = 1
+    Tone = mstPrimarySurface
+    ThemeManager = DMM.ModernThemes
+    object lblCode: TModernLabel
+      AnchorSideLeft.Control = pCode
+      AnchorSideLeft.Side = asrCenter
+      AnchorSideTop.Control = pCode
+      Left = 156
+      Height = 21
+      Top = 8
+      Width = 6
+      Caption = '-'
+      Font.Height = -16
+      Font.Style = [fsBold]
+      ParentFont = False
+      Tone = mltPrimary
+      ThemeManager = DMM.ModernThemes
+    end
+  end
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 596
+    Width = 334
+    Align = alBottom
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 2
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbOK: TModernBitButton
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 147
+      Caption = 'Apply'
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbOKClick
+      OnKeyPress = FormKeyPress
+    end
+    object sbCancel: TModernBitButton
+      Left = 171
+      Height = 26
+      Top = 8
+      Width = 147
+      Caption = 'Cancel'
+      ModalResult = 2
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnKeyPress = FormKeyPress
+    end
   end
 end

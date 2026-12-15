@@ -1,12 +1,12 @@
 object edtVegetation: TedtVegetation
   Left = 363
-  Height = 714
+  Height = 769
   Top = 250
   Width = 416
   AutoSize = True
   BorderIcons = [biSystemMenu]
   Caption = 'New vegetation sample'
-  ClientHeight = 714
+  ClientHeight = 769
   ClientWidth = 416
   Constraints.MinWidth = 416
   PopupMode = pmAuto
@@ -15,113 +15,36 @@ object edtVegetation: TedtVegetation
   OnKeyDown = FormKeyDown
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 714
-    Width = 416
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 714
-    Width = 416
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 416
-    TabOrder = 1
-    object sbSave: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 152
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
-      Enabled = False
-      TabOrder = 0
-      OnClick = sbSaveClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 280
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      ModalResult = 2
-      TabOrder = 1
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-      OnClick = btnHelpClick
-    end
-  end
   object scrollContent: TScrollBox
     Left = 0
-    Height = 716
+    Height = 734
     Top = 0
     Width = 416
     HorzScrollBar.Page = 397
-    VertScrollBar.Page = 716
+    VertScrollBar.Page = 734
     Align = alTop
     AutoSize = True
     BorderStyle = bsNone
-    ClientHeight = 716
+    ClientHeight = 734
     ClientWidth = 416
     Constraints.MinWidth = 176
     TabOrder = 0
     object pContent: TPanel
       Left = 0
-      Height = 716
+      Height = 734
       Top = 0
       Width = 416
       Align = alTop
       AutoSize = True
       BevelOuter = bvNone
       ChildSizing.TopBottomSpacing = 8
-      ClientHeight = 716
+      ClientHeight = 734
       ClientWidth = 416
       TabOrder = 0
       object pNotes: TPanel
         Left = 0
         Height = 112
-        Top = 588
+        Top = 606
         Width = 416
         Align = alTop
         AutoSize = True
@@ -136,7 +59,7 @@ object edtVegetation: TedtVegetation
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 12
-        object lblNotes: TLabel
+        object lblNotes: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -146,15 +69,18 @@ object edtVegetation: TedtVegetation
           Caption = 'Notes:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object mNotes: TMemo
+        object mNotes: TModernMemo
+          Cursor = crIBeam
           Left = 16
           Height = 90
           Top = 22
           Width = 384
+          UseLocalThemeBackgroundColor = False
+          ThemeManager = DMM.ModernThemes
           Align = alTop
           Constraints.MinWidth = 365
-          ScrollBars = ssAutoVertical
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = FormKeyPress
@@ -162,7 +88,7 @@ object edtVegetation: TedtVegetation
       end
       object pSampleDateTime: TPanel
         Left = 0
-        Height = 45
+        Height = 47
         Top = 8
         Width = 416
         Align = alTop
@@ -175,11 +101,11 @@ object edtVegetation: TedtVegetation
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 0
-        object lblSampleDate: TLabel
+        object lblSampleDate: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -188,8 +114,9 @@ object edtVegetation: TedtVegetation
           Caption = 'Date: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblSampleTime: TLabel
+        object lblSampleTime: TModernLabel
           Left = 216
           Height = 15
           Top = 3
@@ -198,44 +125,88 @@ object edtVegetation: TedtVegetation
           Caption = 'Time:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eSampleDate: TEditButton
+        object eSampleDate: TModernDateEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
-          ButtonHint = 'Open calendar'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 1
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 0
           TextHint = 'DD/MM/YYYY'
-          OnButtonClick = eSampleDateButtonClick
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 0
           OnChange = eSampleDateChange
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          Button.Left = 159
+          Button.Height = 21
+          Button.Hint = 'Open calendar'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 1
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          ButtonWidth = 23
+          DisplayFormat = 'dd/mm/yyyy'
         end
-        object eSampleTime: TEdit
+        object eSampleTime: TModernTimeEdit
           Left = 216
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
-          TabOrder = 1
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          Images = DMM.iEdits
           TextHint = 'HH:MM'
+          AutoSize = True
+          Border.Color = clBtnShadow
+          TabOrder = 1
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          Button.Left = 159
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 2
+          ButtonWidth = 23
         end
       end
       object pHerbsDIstribution: TPanel
         Left = 0
-        Height = 45
-        Top = 197
+        Height = 47
+        Top = 203
         Width = 416
         Align = alTop
         AutoSize = True
@@ -247,11 +218,11 @@ object edtVegetation: TedtVegetation
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 4
-        object lblSampleMoment: TLabel
+        object lblSampleMoment: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -260,25 +231,48 @@ object edtVegetation: TedtVegetation
           Caption = 'Distribution: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbHerbsDistribution: TComboBox
+        object cbHerbsDistribution: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 384
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           Constraints.MinWidth = 150
-          ItemHeight = 15
-          Style = csDropDownList
           TabOrder = 0
           OnChange = eSampleDateChange
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          Button.Left = 358
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
       end
       object pHerbsProportionHeight: TPanel
         Left = 0
-        Height = 45
-        Top = 242
+        Height = 47
+        Top = 250
         Width = 416
         Align = alTop
         AutoSize = True
@@ -290,11 +284,11 @@ object edtVegetation: TedtVegetation
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 5
-        object lblCloudCover: TLabel
+        object lblCloudCover: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -303,8 +297,9 @@ object edtVegetation: TedtVegetation
           Caption = 'Proportion (%):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblTemperature: TLabel
+        object lblTemperature: TModernLabel
           Left = 216
           Height = 15
           Top = 3
@@ -313,34 +308,71 @@ object edtVegetation: TedtVegetation
           Caption = 'Average height (cm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eHerbsProportion: TSpinEdit
+        object eHerbsProportion: TModernNumberBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = '%'
+          AutoSize = True
+          Border.Color = clBtnShadow
           Constraints.MinWidth = 150
-          MaxValue = 100
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MaxValue = 100
         end
-        object eHerbsAvgHeight: TSpinEdit
+        object eHerbsAvgHeight: TModernNumberBox
           Left = 216
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'cm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           Constraints.MinWidth = 150
-          MaxValue = 999999
           TabOrder = 1
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MaxValue = 999999
         end
       end
       object pLongitudeLatitude: TPanel
         Left = 0
-        Height = 45
-        Top = 53
+        Height = 47
+        Top = 55
         Width = 416
         Align = alTop
         AutoSize = True
@@ -352,11 +384,11 @@ object edtVegetation: TedtVegetation
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 1
-        object lblLongitude: TLabel
+        object lblLongitude: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -365,8 +397,9 @@ object edtVegetation: TedtVegetation
           Caption = 'Longitude:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblLatitude: TLabel
+        object lblLatitude: TModernLabel
           Left = 216
           Height = 15
           Top = 3
@@ -375,54 +408,93 @@ object edtVegetation: TedtVegetation
           Caption = 'Latitude:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eLongitude: TEditButton
+        object eLongitude: TModernEditButton
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
-          Alignment = taRightJustify
-          ButtonHint = 'Open coordinates editor'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 3
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Alignment = taRightJustify
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eLongitudeButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eLongitudeKeyPress
+          Button.Left = 159
+          Button.Height = 21
+          Button.Hint = 'Open coordinates editor'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 3
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eLongitudeButtonClick
+          ButtonWidth = 23
         end
-        object eLatitude: TEditButton
+        object eLatitude: TModernEditButton
           Left = 216
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
-          Alignment = taRightJustify
-          ButtonHint = 'Open coordinates editor'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 3
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          AutoSize = True
+          Alignment = taRightJustify
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 1
-          OnButtonClick = eLongitudeButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eLongitudeKeyPress
+          Button.Left = 159
+          Button.Height = 21
+          Button.Hint = 'Open coordinates editor'
+          Button.Top = 2
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 3
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eLongitudeButtonClick
+          ButtonWidth = 23
         end
       end
       object pTitleHerbs: TPanel
         Left = 0
         Height = 38
-        Top = 159
+        Top = 165
         Width = 416
         Align = alTop
         Alignment = taLeftJustify
@@ -437,7 +509,7 @@ object edtVegetation: TedtVegetation
         ParentBackground = False
         ParentFont = False
         TabOrder = 3
-        object lblTitleHerbs: TLabel
+        object lblTitleHerbs: TModernLabel
           Left = 16
           Height = 28
           Top = 0
@@ -449,12 +521,14 @@ object edtVegetation: TedtVegetation
           Font.Height = -20
           ParentColor = False
           ParentFont = False
+          Tone = mltCustom
+          ThemeManager = DMM.ModernThemes
         end
       end
       object pTitleShrubs: TPanel
         Left = 0
         Height = 38
-        Top = 303
+        Top = 313
         Width = 416
         Align = alTop
         Alignment = taLeftJustify
@@ -469,7 +543,7 @@ object edtVegetation: TedtVegetation
         ParentBackground = False
         ParentFont = False
         TabOrder = 6
-        object lblTitleShrubs: TLabel
+        object lblTitleShrubs: TModernLabel
           Left = 16
           Height = 28
           Top = 0
@@ -481,12 +555,14 @@ object edtVegetation: TedtVegetation
           Font.Height = -20
           ParentColor = False
           ParentFont = False
+          Tone = mltCustom
+          ThemeManager = DMM.ModernThemes
         end
       end
       object pShrubsDistribution: TPanel
         Left = 0
-        Height = 45
-        Top = 341
+        Height = 47
+        Top = 351
         Width = 416
         Align = alTop
         AutoSize = True
@@ -498,11 +574,11 @@ object edtVegetation: TedtVegetation
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 7
-        object lblSampleMoment1: TLabel
+        object lblSampleMoment1: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -511,25 +587,48 @@ object edtVegetation: TedtVegetation
           Caption = 'Distribution: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbShrubsDistribution: TComboBox
+        object cbShrubsDistribution: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 384
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           Constraints.MinWidth = 150
-          ItemHeight = 15
-          Style = csDropDownList
           TabOrder = 0
           OnChange = eSampleDateChange
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          Button.Left = 358
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
       end
       object pShrubsProportionHeight: TPanel
         Left = 0
-        Height = 45
-        Top = 386
+        Height = 47
+        Top = 398
         Width = 416
         Align = alTop
         AutoSize = True
@@ -541,11 +640,11 @@ object edtVegetation: TedtVegetation
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 8
-        object lblCloudCover1: TLabel
+        object lblCloudCover1: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -554,8 +653,9 @@ object edtVegetation: TedtVegetation
           Caption = 'Proportion (%):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblTemperature1: TLabel
+        object lblTemperature1: TModernLabel
           Left = 216
           Height = 15
           Top = 3
@@ -564,34 +664,71 @@ object edtVegetation: TedtVegetation
           Caption = 'Average height (cm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eShrubsProportion: TSpinEdit
+        object eShrubsProportion: TModernNumberBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = '%'
+          AutoSize = True
+          Border.Color = clBtnShadow
           Constraints.MinWidth = 150
-          MaxValue = 100
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MaxValue = 100
         end
-        object eShrubsAvgHeight: TSpinEdit
+        object eShrubsAvgHeight: TModernNumberBox
           Left = 216
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'cm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           Constraints.MinWidth = 150
-          MaxValue = 999999
           TabOrder = 1
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MaxValue = 999999
         end
       end
       object pTitleTrees: TPanel
         Left = 0
         Height = 38
-        Top = 447
+        Top = 461
         Width = 416
         Align = alTop
         Alignment = taLeftJustify
@@ -606,7 +743,7 @@ object edtVegetation: TedtVegetation
         ParentBackground = False
         ParentFont = False
         TabOrder = 9
-        object lblTitleTrees: TLabel
+        object lblTitleTrees: TModernLabel
           Left = 16
           Height = 28
           Top = 0
@@ -618,12 +755,14 @@ object edtVegetation: TedtVegetation
           Font.Height = -20
           ParentColor = False
           ParentFont = False
+          Tone = mltCustom
+          ThemeManager = DMM.ModernThemes
         end
       end
       object pTreesDistribution: TPanel
         Left = 0
-        Height = 45
-        Top = 485
+        Height = 47
+        Top = 499
         Width = 416
         Align = alTop
         AutoSize = True
@@ -635,11 +774,11 @@ object edtVegetation: TedtVegetation
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 10
-        object lblSampleMoment2: TLabel
+        object lblSampleMoment2: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -648,24 +787,47 @@ object edtVegetation: TedtVegetation
           Caption = 'Distribution: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbTreesDistribution: TComboBox
+        object cbTreesDistribution: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 384
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 0
           OnChange = eSampleDateChange
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          Button.Left = 358
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
       end
       object pTreesProportionHeight: TPanel
         Left = 0
-        Height = 45
-        Top = 530
+        Height = 47
+        Top = 546
         Width = 416
         Align = alTop
         AutoSize = True
@@ -677,11 +839,11 @@ object edtVegetation: TedtVegetation
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 11
-        object lblCloudCover2: TLabel
+        object lblCloudCover2: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -690,8 +852,9 @@ object edtVegetation: TedtVegetation
           Caption = 'Proportion (%):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblTemperature2: TLabel
+        object lblTemperature2: TModernLabel
           Left = 216
           Height = 15
           Top = 3
@@ -700,34 +863,71 @@ object edtVegetation: TedtVegetation
           Caption = 'Average height (cm):'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eTreesProportion: TSpinEdit
+        object eTreesProportion: TModernNumberBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = '%'
+          AutoSize = True
+          Border.Color = clBtnShadow
           Constraints.MinWidth = 150
-          MaxValue = 100
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MaxValue = 100
         end
-        object eTreesAvgHeight: TSpinEdit
+        object eTreesAvgHeight: TModernNumberBox
           Left = 216
-          Height = 23
+          Height = 25
           Top = 22
           Width = 184
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          SuffixCaption = 'cm'
+          AutoSize = True
+          Border.Color = clBtnShadow
           Constraints.MinWidth = 150
-          MaxValue = 999999
           TabOrder = 1
           OnKeyDown = FormKeyDown
           OnKeyPress = eSampleTimeKeyPress
+          ButtonLayout = mnblRight
+          ButtonWidth = 23
+          MaxValue = 999999
         end
       end
       object pCoordinatesPrecision: TPanel
         Left = 0
-        Height = 45
-        Top = 98
+        Height = 47
+        Top = 102
         Width = 416
         Align = alTop
         AutoSize = True
@@ -739,11 +939,11 @@ object edtVegetation: TedtVegetation
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 47
         ClientWidth = 416
         ParentBackground = False
         TabOrder = 2
-        object lblCoordinatesPrecision: TLabel
+        object lblCoordinatesPrecision: TModernLabel
           Left = 16
           Height = 15
           Top = 3
@@ -752,18 +952,109 @@ object edtVegetation: TedtVegetation
           Caption = 'Coordinates precision:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object cbCoordinatePrecision: TComboBox
+        object cbCoordinatePrecision: TModernComboBox
           Left = 16
-          Height = 23
+          Height = 25
           Top = 22
           Width = 384
-          ItemHeight = 15
-          Style = csDropDownList
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           TabOrder = 0
           OnKeyDown = FormKeyDown
+          Button.Left = 358
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
+          Style = csDropDownList
         end
       end
+    end
+  end
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 734
+    Width = 416
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 300
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Cancel'
+      Constraints.MinWidth = 100
+      ModalResult = 2
+      TabOrder = 0
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object sbSave: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbCancel
+      Left = 192
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Save'
+      Constraints.MinWidth = 100
+      Enabled = False
+      TabOrder = 1
+      OnClick = sbSaveClick
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object btnHelp: TModernBitButton
+      AnchorSideLeft.Control = pBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 36
+      AutoSize = True
+      ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 2
+      OnClick = btnHelpClick
     end
   end
 end

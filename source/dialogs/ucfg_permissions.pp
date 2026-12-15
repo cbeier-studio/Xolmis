@@ -22,21 +22,19 @@ interface
 
 uses
   Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ComCtrls, ExtCtrls, StdCtrls, Buttons, Menus,
-  BCPanel, ATShapeLineBGRA, laz.VirtualTrees, ColorSpeedButton;
+  ModernSearchBox, ModernButtonPanel, ModernPanel, ModernButton, ModernDivider,
+  laz.VirtualTrees;
 
 type
 
   { TcfgPermissions }
 
   TcfgPermissions = class(TForm)
-    btnClose: TButton;
-    btnHelp: TSpeedButton;
-    eSearch: TEdit;
+    eSearch: TModernSearchBox;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    iconSearch: TImage;
-    lineBottom: TShapeLineBGRA;
     lvRoles: TListView;
+    pBottom: TModernButtonPanel;
     pmpExpandAll: TMenuItem;
     pmpCollapseAll: TMenuItem;
     pmpMarkAll: TMenuItem;
@@ -45,34 +43,27 @@ type
     pmrEdit: TMenuItem;
     pmrRefresh: TMenuItem;
     pmrDelete: TMenuItem;
-    pBottom: TPanel;
     pmRoles: TPopupMenu;
     pmPermissions: TPopupMenu;
-    pToolbar: TBCPanel;
-    pSearch: TBCPanel;
-    sbClearSearch: TColorSpeedButton;
-    sbDelete: TSpeedButton;
-    sbEdit: TSpeedButton;
-    sbNew: TSpeedButton;
-    sbRefreshRecords: TSpeedButton;
+    pToolbar: TModernPanel;
+    sbDelete: TModernButton;
+    sbEdit: TModernButton;
+    sbNew: TModernButton;
+    sbRefreshRecords: TModernButton;
     Separator1: TMenuItem;
     Separator2: TMenuItem;
     Separator3: TMenuItem;
-    Separator8: TShapeLineBGRA;
+    Separator8: TModernDivider;
     TimerFind: TTimer;
     vtPermissions: TLazVirtualStringTree;
-    procedure btnCloseClick(Sender: TObject);
-    procedure btnHelpClick(Sender: TObject);
     procedure eSearchChange(Sender: TObject);
-    procedure eSearchEnter(Sender: TObject);
-    procedure eSearchExit(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure lvRolesSelectItem(Sender: TObject; Item: TListItem; Selected: Boolean);
+    procedure pBottomHelpButtonClick(Sender: TObject);
     procedure pmpCollapseAllClick(Sender: TObject);
     procedure pmpExpandAllClick(Sender: TObject);
     procedure pmpMarkAllClick(Sender: TObject);
     procedure pmpUnmarkAllClick(Sender: TObject);
-    procedure sbClearSearchClick(Sender: TObject);
     procedure sbDeleteClick(Sender: TObject);
     procedure sbEditClick(Sender: TObject);
     procedure sbNewClick(Sender: TObject);
@@ -121,7 +112,7 @@ type
 
 procedure TcfgPermissions.ApplyDarkMode;
 begin
-  btnHelp.Images := DMM.iEditsDark;
+  pBottom.Images := DMM.iEditsDark;
   sbNew.Images := iButtonsDark;
   sbEdit.Images := iButtonsDark;
   sbRefreshRecords.Images := iButtonsDark;
@@ -129,28 +120,7 @@ begin
   pmRoles.Images := iButtonsDark;
   pmPermissions.Images := iButtonsDark;
 
-  pSearch.Background.Color := ActiveTheme.Background.ControlDefault;
-  pSearch.Border.Color := clSolidBGSecondaryDark;
-  pSearch.ParentBackground := True;
-  eSearch.Color := pSearch.Background.Color;
-  iconSearch.Images := iButtonsDark;
-  sbClearSearch.Images := iButtonsDark;
-  sbClearSearch.StateHover.Color := clSolidBGSecondaryDark;
-  sbClearSearch.StateActive.Color := clSolidBGTertiaryDark;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
-
-  pToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
-end;
-
-procedure TcfgPermissions.btnCloseClick(Sender: TObject);
-begin
-  ModalResult := mrClose;
-end;
-
-procedure TcfgPermissions.btnHelpClick(Sender: TObject);
-begin
-  OpenHelp(HELP_USERS);
+  eSearch.Images := iButtonsDark;
 end;
 
 function TcfgPermissions.CurrentRoleDescription: String;
@@ -183,43 +153,6 @@ procedure TcfgPermissions.eSearchChange(Sender: TObject);
 begin
   TimerFind.Enabled := False;
   TimerFind.Enabled := True;
-
-  sbClearSearch.Visible := Length(eSearch.Text) > 0;
-end;
-
-procedure TcfgPermissions.eSearchEnter(Sender: TObject);
-begin
-  if eSearch.Text = EmptyStr then
-    pSearch.Width := ClientWidth div 4;
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Background.Color := ActiveTheme.Background.SolidBase;
-    pSearch.Border.Color := ActiveTheme.AccentPalette.Dark1; //clSolidBGTertiaryDark;
-  end
-  else
-  begin
-    pSearch.Background.Color := clWhite;
-    pSearch.Border.Color := ActiveTheme.AccentFill.Tertiary;
-  end;
-  eSearch.Color := pSearch.Background.Color;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
-end;
-
-procedure TcfgPermissions.eSearchExit(Sender: TObject);
-begin
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Background.Color := ActiveTheme.Background.ControlDefault;
-    pSearch.Border.Color := ActiveTheme.Background.SolidSecondary;
-  end
-  else
-  begin
-    pSearch.Background.Color := ActiveTheme.Background.CardSecondary;
-    pSearch.Border.Color := ActiveTheme.Border.Default;
-  end;
-  pSearch.Border.Width := 1;
-  eSearch.Color := pSearch.Background.Color;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
 end;
 
 procedure TcfgPermissions.FormShow(Sender: TObject);
@@ -395,6 +328,11 @@ begin
     LoadCurrentRolePermissions;
 end;
 
+procedure TcfgPermissions.pBottomHelpButtonClick(Sender: TObject);
+begin
+  OpenHelp(HELP_USERS);
+end;
+
 procedure TcfgPermissions.pmpCollapseAllClick(Sender: TObject);
 begin
   vtPermissions.FullCollapse();
@@ -496,15 +434,6 @@ begin
   finally
     Qry.Free;
   end;
-end;
-
-procedure TcfgPermissions.sbClearSearchClick(Sender: TObject);
-begin
-  LogDebug('Search cleared');
-
-  eSearch.Clear;
-  if eSearch.CanSetFocus then
-    eSearch.SetFocus;
 end;
 
 procedure TcfgPermissions.sbDeleteClick(Sender: TObject);

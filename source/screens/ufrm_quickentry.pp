@@ -21,47 +21,49 @@ unit ufrm_quickentry;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Grids, Buttons, ComCtrls, StdCtrls, Menus,
-  Character, DB, SQLDB, fpjson, jsonparser, Clipbrd, LCLType, BCPanel, data_types, data_schema, io_core, Types;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Grids, Buttons, ComCtrls, StdCtrls, Menus, Character,
+  DB, SQLDB, fpjson, jsonparser, Clipbrd, LCLType, ModernMemo, ModernProgressBar, ModernBitButton, ModernLabel,
+  ModernPanel, ModernStatusBar, ModernComboBox, ModernButton, ModernPopupMenu, BCPanel, data_types, data_schema,
+  io_core, Types;
 
 type
 
   { TfrmQuickEntry }
 
   TfrmQuickEntry = class(TForm)
-    cbErrorHandling: TComboBox;
-    imgProgress: TImage;
+    cbErrorHandling: TModernComboBox;
+    cbExistingRecordPolicy: TModernComboBox;
     imgFinished: TImageList;
     imgFinishedDark: TImageList;
-    lblErrorHandling: TLabel;
-    SaveLogDlg: TSaveDialog;
-    sbSaveLog: TBitBtn;
-    cbExistingRecordPolicy: TComboBox;
-    lblExistingRecordPolicy: TLabel;
-    lblTitleImportSettings: TLabel;
-    lblTitleProgress: TLabel;
-    mProgress: TMemo;
-    OpenDlg: TOpenDialog;
-    pOptions: TBCPanel;
+    imgProgress: TImage;
+    lblErrorHandling: TModernLabel;
+    lblExistingRecordPolicy: TModernLabel;
+    lblTitleImportSettings: TModernLabel;
+    lblTitleProgress: TModernLabel;
     pmgClearAll: TMenuItem;
     pmgDeleteRow: TMenuItem;
     pmgInsertRow: TMenuItem;
-    PMGrid: TPopupMenu;
-    pProgress: TBCPanel;
-    PBar: TProgressBar;
+    PMGrid: TModernPopupMenu;
+    pOptions: TModernPanel;
+    sbAddRows: TModernButton;
+    SBar: TModernStatusBar;
+    mProgress: TModernMemo;
+    PBar: TModernProgressBar;
+    pProgress: TModernPanel;
+    SaveLogDlg: TSaveDialog;
+    OpenDlg: TOpenDialog;
     SaveDlg: TSaveDialog;
-    sbInsertRecords: TBitBtn;
+    sbClose: TModernButton;
+    sbDelRows: TModernButton;
     iButtons: TImageList;
     iButtonsDark: TImageList;
     pToolbar: TPanel;
-    sbDelRows: TSpeedButton;
-    sbClose: TSpeedButton;
-    sbAddRows: TSpeedButton;
-    sbOpen: TSpeedButton;
-    sbOptions: TSpeedButton;
-    sbSaveAs: TSpeedButton;
+    sbInsertRecords: TModernBitButton;
+    sbOpen: TModernButton;
     qeGrid: TStringGrid;
-    SBar: TStatusBar;
+    sbOptions: TModernButton;
+    sbSaveAs: TModernButton;
+    sbSaveLog: TModernBitButton;
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormCreate(Sender: TObject);
@@ -230,11 +232,6 @@ begin
   PMGrid.Images := iButtonsDark;
 
   imgProgress.Images := imgFinishedDark;
-
-  pOptions.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pOptions.Border.Color := ActiveTheme.Border.Default;
-  pProgress.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pProgress.Border.Color := ActiveTheme.Border.Default;
 
   lblTitleImportSettings.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleProgress.Font.Color := ActiveTheme.Interactive.WindowTitle;

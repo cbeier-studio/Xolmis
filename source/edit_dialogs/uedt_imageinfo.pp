@@ -22,58 +22,58 @@ interface
 
 uses
   Classes, EditBtn, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, StdCtrls, DateUtils, LazFileUtils,
-  ExtCtrls, Buttons, Menus, Character, BGRABitmap, atshapelinebgra, models_media;
+  ExtCtrls, Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernEditButton,
+  ModernDateEdit, ModernTimeEdit, ModernComboBox, ModernEdit, Character, BGRABitmap, atshapelinebgra, models_media;
 
 type
 
   { TedtImageInfo }
 
   TedtImageInfo = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbLicenseType: TComboBox;
-    cbImageType: TComboBox;
-    cbCoordinatePrecision: TComboBox;
-    eLocality: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    eImageTime: TEdit;
-    eAuthor: TEditButton;
-    eImageDate: TEditButton;
-    eTaxon: TEditButton;
-    eLicenseYear: TEdit;
-    eLicenseOwner: TEdit;
-    eLicenseNotes: TEdit;
-    eLicenseUri: TEdit;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    cbImageType: TModernComboBox;
+    cbLicenseType: TModernComboBox;
+    eAuthor: TModernEditButton;
+    eImageDate: TModernDateEdit;
+    eImageTime: TModernTimeEdit;
+    eLatitude: TModernEditButton;
+    eLicenseNotes: TModernEdit;
+    eLicenseOwner: TModernEdit;
+    eLicenseUri: TModernEdit;
+    eLicenseYear: TModernEdit;
+    eLocality: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eTaxon: TModernEditButton;
     icoFileError: TImage;
     imgThumbnail: TImage;
-    lblLatitude: TLabel;
-    lblImageDate: TLabel;
-    lblLicenseNotes: TLabel;
-    lblLicenseOwner: TLabel;
-    lblLicenseType: TLabel;
-    lblLicenseUri: TLabel;
-    lblLicenseYear: TLabel;
-    lblLongitude: TLabel;
-    lblImageType: TLabel;
-    lblCoordinatesPrecision: TLabel;
-    lblImageTime: TLabel;
-    lblSubtitle: TLabel;
-    lblAuthor: TLabel;
-    lblTaxon: TLabel;
-    lblLocality: TLabel;
-    lineBottom: TShapeLineBGRA;
+    lblAuthor: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblImageDate: TModernLabel;
+    lblImageTime: TModernLabel;
+    lblImageType: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLicenseNotes: TModernLabel;
+    lblLicenseOwner: TModernLabel;
+    lblLicenseType: TModernLabel;
+    lblLicenseUri: TModernLabel;
+    lblLicenseYear: TModernLabel;
+    lblLocality: TModernLabel;
+    lblLongitude: TModernLabel;
+    lblSubtitle: TModernLabel;
+    lblTaxon: TModernLabel;
+    mSubtitle: TModernMemo;
+    pBottom: TModernPanel;
     pHeader: TPanel;
-    pmnNewPerson: TMenuItem;
-    pmnNewLocality: TMenuItem;
-    mSubtitle: TMemo;
-    pBottom: TPanel;
     pClient: TPanel;
     pLicenseNotes: TPanel;
     pLicenseOwner: TPanel;
     pLicenseTypeYear: TPanel;
     pLicenseUri: TPanel;
-    pmNew: TPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewLocality: TMenuItem;
+    pmnNewPerson: TMenuItem;
     pSubtitle: TPanel;
     pDateTime: TPanel;
     pAuthor: TPanel;
@@ -82,16 +82,15 @@ type
     pImageType: TPanel;
     pCoordinatesPrecision: TPanel;
     pLocality: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     txtOriginalFilename: TLabel;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eAuthorButtonClick(Sender: TObject);
     procedure eAuthorKeyPress(Sender: TObject; var Key: char);
     procedure eFilePathChange(Sender: TObject);
-    procedure eImageDateButtonClick(Sender: TObject);
     procedure eImageDateChange(Sender: TObject);
     procedure eFilePathButtonClick(Sender: TObject);
     procedure eImageTimeKeyPress(Sender: TObject; var Key: char);
@@ -158,7 +157,7 @@ begin
   icoFileError.Images := DMM.iEditsDark;
   eAuthor.Images := DMM.iEditsDark;
   eImageDate.Images := DMM.iEditsDark;
-  //eFilePath.Images := DMM.iEditsDark;
+  eImageTime.Images := DMM.iEditsDark;
   eLocality.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
@@ -174,8 +173,8 @@ end;
 
 procedure TedtImageInfo.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtImageInfo.ControlEnter(Sender: TObject);
@@ -230,13 +229,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtImageInfo.eImageDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eImageDate.Text, eImageDate, Dt);
 end;
 
 procedure TedtImageInfo.eImageDateChange(Sender: TObject);

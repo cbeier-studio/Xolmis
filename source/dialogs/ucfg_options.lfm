@@ -2,434 +2,69 @@ object cfgOptions: TcfgOptions
   Left = 352
   Height = 465
   Top = 33
-  Width = 857
+  Width = 891
   BorderIcons = [biSystemMenu]
   Caption = 'Settings'
   ClientHeight = 465
-  ClientWidth = 857
+  ClientWidth = 891
   PopupMode = pmAuto
   Position = poScreenCenter
   LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 423
-    Width = 857
-    Align = alBottom
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsScaleChilds
-    ChildSizing.ShrinkHorizontal = crsScaleChilds
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 857
-    TabOrder = 2
-    object sbClose: TButton
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 740
-      Height = 25
-      Top = 9
-      Width = 101
-      Anchors = [akTop, akRight]
-      Caption = 'Close'
-      ModalResult = 11
-      TabOrder = 0
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-      OnClick = btnHelpClick
-    end
-  end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 421
-    Width = 857
-    Align = alBottom
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
   object nbPages: TNotebook
-    Left = 200
-    Height = 421
+    Left = 240
+    Height = 422
     Top = 0
-    Width = 657
-    PageIndex = 3
+    Width = 651
+    PageIndex = 0
     Align = alClient
-    TabOrder = 1
+    TabOrder = 0
     object pgGeneral: TPage
       object scrollGeneral: TScrollBox
         Left = 0
-        Height = 373
+        Height = 374
         Top = 48
-        Width = 657
+        Width = 651
         HorzScrollBar.Page = 368
-        VertScrollBar.Page = 277
+        VertScrollBar.Page = 282
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 373
-        ClientWidth = 657
+        ClientHeight = 374
+        ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
         object pContentGeneral: TPanel
           Left = 0
-          Height = 277
+          Height = 282
           Top = 0
-          Width = 657
+          Width = 651
           Align = alTop
           AutoSize = True
           BevelOuter = bvNone
           ChildSizing.LeftRightSpacing = 16
           ChildSizing.TopBottomSpacing = 8
-          ClientHeight = 277
-          ClientWidth = 657
+          ClientHeight = 282
+          ClientWidth = 651
           ParentBackground = False
           TabOrder = 0
-          object pEnterAsTab: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 63
-            Width = 625
-            Align = alTop
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-            TabOrder = 1
-            object icoEnterAsTab: TImage
-              AnchorSideLeft.Control = pEnterAsTab
-              AnchorSideTop.Control = pEnterAsTab
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 16
-              Images = iIcons
-              Proportional = True
-            end
-            object lblEnterAsTab: TLabel
-              AnchorSideLeft.Control = icoEnterAsTab
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pEnterAsTab
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 276
-              Caption = 'Use <Enter/Return> keys to jump to the next control'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object tsEnterAsTab: TToggleSwitch
-              AnchorSideTop.Control = pEnterAsTab
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pEnterAsTab
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsEnterAsTabChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
-            end
-          end
-          object pConfirmCancel: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 110
-            Width = 625
-            Align = alTop
-            BorderSpacing.Bottom = 8
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-            TabOrder = 2
-            object icoConfirmCancel: TImage
-              AnchorSideLeft.Control = pConfirmCancel
-              AnchorSideTop.Control = pConfirmCancel
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 17
-              Images = iIcons
-              Proportional = True
-            end
-            object lblConfirmCancel: TLabel
-              AnchorSideLeft.Control = icoConfirmCancel
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pConfirmCancel
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 191
-              Caption = 'Confirm data insert/edit cancelation'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object tsConfirmCancel: TToggleSwitch
-              AnchorSideTop.Control = pConfirmCancel
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pConfirmCancel
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsConfirmCancelChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
-            end
-          end
-          object pClearDeleted: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 165
-            Width = 625
-            Align = alTop
-            AutoSize = True
-            BorderSpacing.Bottom = 8
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            TabOrder = 3
-            object icoClearDeleted: TImage
-              AnchorSideLeft.Control = pClearDeleted
-              AnchorSideTop.Control = pClearDeleted
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 18
-              Images = iIcons
-              Proportional = True
-            end
-            object lblClearDeleted: TLabel
-              AnchorSideLeft.Control = icoClearDeleted
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pClearDeleted
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 234
-              Caption = 'Clear deleted records automatically (in days)'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object cbClearDeleted: TComboBox
-              AnchorSideTop.Control = pClearDeleted
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pClearDeleted
-              AnchorSideRight.Side = asrBottom
-              Left = 436
-              Height = 23
-              Top = 12
-              Width = 173
-              Anchors = [akTop, akRight]
-              Color = clWhite
-              ItemHeight = 15
-              Items.Strings = (
-                'Never'
-                '30'
-                '60'
-                '90'
-                '120'
-              )
-              Style = csDropDownList
-              TabOrder = 0
-              OnChange = cbClearDeletedChange
-            end
-          end
-          object pCheckUpdates: TBCPanel
+          object pStartPage: TModernPanel
             Left = 16
             Height = 49
-            Top = 220
-            Width = 625
+            Top = 8
+            Width = 619
             Align = alTop
             AutoSize = True
             BorderSpacing.Bottom = 8
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            TabOrder = 4
-            object icoCheckUpdates: TImage
-              AnchorSideLeft.Control = pCheckUpdates
-              AnchorSideTop.Control = pCheckUpdates
+            TabOrder = 0
+            ThemeManager = DMM.ModernThemes
+            object icoStartPage: TImage
+              AnchorSideLeft.Control = pStartPage
+              AnchorSideTop.Control = pStartPage
               AnchorSideTop.Side = asrCenter
               Left = 16
               Height = 20
@@ -437,144 +72,47 @@ object cfgOptions: TcfgOptions
               Width = 20
               AutoSize = True
               Center = True
-              ImageIndex = 19
-              Images = iIcons
-              Proportional = True
-            end
-            object lblCheckUpdates: TLabel
-              AnchorSideLeft.Control = icoCheckUpdates
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pCheckUpdates
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 17
-              Width = 135
-              Caption = 'Check for Xolmis updates'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object cbCheckUpdates: TComboBox
-              AnchorSideTop.Control = pCheckUpdates
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = sbCheckUpdatesNow
-              Left = 343
-              Height = 23
-              Top = 13
-              Width = 173
-              Anchors = [akTop, akRight]
-              Color = clWhite
-              ItemHeight = 15
-              Items.Strings = (
-                'Manually'
-                'Daily'
-                'Weekly'
-                'Monthly'
-              )
-              Style = csDropDownList
-              TabOrder = 0
-              OnChange = cbCheckUpdatesChange
-            end
-            object sbCheckUpdatesNow: TBitBtn
-              AnchorSideTop.Control = pCheckUpdates
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pCheckUpdates
-              AnchorSideRight.Side = asrBottom
-              Left = 524
-              Height = 25
-              Top = 12
-              Width = 85
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Check now'
-              TabOrder = 1
-              OnClick = sbCheckUpdatesNowClick
-            end
-          end
-          object pStartPage: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 8
-            Width = 625
-            Align = alTop
-            AutoSize = True
-            BorderSpacing.Bottom = 8
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            TabOrder = 0
-            object icoStartPage: TImage
-              AnchorSideLeft.Control = pStartPage
-              AnchorSideTop.Control = pStartPage
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
               ImageIndex = 25
               Images = iIcons
               Proportional = True
             end
-            object lblStartPage: TLabel
-              AnchorSideLeft.Control = icoStartPage
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pStartPage
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 53
-              Caption = 'Start page'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object cbStartPage: TComboBox
+            object cbStartPage: TModernComboBox
               AnchorSideTop.Control = pStartPage
               AnchorSideTop.Side = asrCenter
               AnchorSideRight.Control = pStartPage
               AnchorSideRight.Side = asrBottom
-              Left = 343
-              Height = 23
+              Left = 337
+              Height = 25
               Top = 12
               Width = 266
+              ThemeManager = DMM.ModernThemes
+              EditLabel.Left = 0
+              EditLabel.Height = 1
+              EditLabel.Top = 0
+              EditLabel.Width = 1
+              EditLabel.Visible = False
+              MessageLabel.Left = 0
+              MessageLabel.Height = 1
+              MessageLabel.Top = 0
+              MessageLabel.Width = 1
+              MessageLabel.Font.Color = clRed
+              MessageLabel.ParentFont = False
+              MessageLabel.Visible = False
               Anchors = [akTop, akRight]
+              AutoSize = True
+              Border.Color = clBtnShadow
+              ReadOnly = True
               Color = clWhite
-              ItemHeight = 15
+              TabOrder = 0
+              OnChange = cbStartPageChange
+              Button.Left = 241
+              Button.Height = 21
+              Button.Top = 2
+              Button.Width = 23
+              Button.Caption = ''
+              Button.Flat = True
+              ButtonWidth = 23
+              Style = csDropDownList
               Items.Strings = (
                 'Expeditions'
                 'Surveys'
@@ -590,9 +128,333 @@ object cfgOptions: TcfgOptions
                 'Gazetteer'
                 'Coordinates Converter'
               )
-              Style = csDropDownList
+            end
+            object lblStartPage: TModernLabel
+              AnchorSideLeft.Control = icoStartPage
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pStartPage
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 17
+              Width = 53
+              Caption = 'Start page'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pEnterAsTab: TModernPanel
+            Left = 16
+            Height = 47
+            Top = 65
+            Width = 619
+            Align = alTop
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 1
+            Corners = [mcTopLeft, mcTopRight]
+            ThemeManager = DMM.ModernThemes
+            object icoEnterAsTab: TImage
+              AnchorSideLeft.Control = pEnterAsTab
+              AnchorSideTop.Control = pEnterAsTab
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 13
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 16
+              Images = iIcons
+              Proportional = True
+            end
+            object tsEnterAsTab: TModernSwitch
+              AnchorSideTop.Control = pEnterAsTab
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pEnterAsTab
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
               TabOrder = 0
-              OnChange = cbStartPageChange
+              OnChange = tsEnterAsTabChange
+            end
+            object lblEnterAsTab: TModernLabel
+              AnchorSideLeft.Control = icoEnterAsTab
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pEnterAsTab
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 16
+              Width = 276
+              Caption = 'Use <Enter/Return> keys to jump to the next control'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pConfirmCancel: TModernPanel
+            Left = 16
+            Height = 47
+            Top = 112
+            Width = 619
+            Align = alTop
+            BorderSpacing.Bottom = 8
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 2
+            Corners = [mcBottomLeft, mcBottomRight]
+            ThemeManager = DMM.ModernThemes
+            object icoConfirmCancel: TImage
+              AnchorSideLeft.Control = pConfirmCancel
+              AnchorSideTop.Control = pConfirmCancel
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 13
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 17
+              Images = iIcons
+              Proportional = True
+            end
+            object tsConfirmCancel: TModernSwitch
+              AnchorSideTop.Control = pConfirmCancel
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pConfirmCancel
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsConfirmCancelChange
+            end
+            object lblConfirmCancel: TModernLabel
+              AnchorSideLeft.Control = icoConfirmCancel
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pConfirmCancel
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 16
+              Width = 191
+              Caption = 'Confirm data insert/edit cancelation'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pClearDeleted: TModernPanel
+            Left = 16
+            Height = 49
+            Top = 167
+            Width = 619
+            Align = alTop
+            AutoSize = True
+            BorderSpacing.Bottom = 8
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 3
+            ThemeManager = DMM.ModernThemes
+            object icoClearDeleted: TImage
+              AnchorSideLeft.Control = pClearDeleted
+              AnchorSideTop.Control = pClearDeleted
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 14
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 18
+              Images = iIcons
+              Proportional = True
+            end
+            object cbClearDeleted: TModernComboBox
+              AnchorSideTop.Control = pClearDeleted
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pClearDeleted
+              AnchorSideRight.Side = asrBottom
+              Left = 430
+              Height = 25
+              Top = 12
+              Width = 173
+              ThemeManager = DMM.ModernThemes
+              EditLabel.Left = 0
+              EditLabel.Height = 1
+              EditLabel.Top = 0
+              EditLabel.Width = 1
+              EditLabel.Visible = False
+              MessageLabel.Left = 0
+              MessageLabel.Height = 1
+              MessageLabel.Top = 0
+              MessageLabel.Width = 1
+              MessageLabel.Font.Color = clRed
+              MessageLabel.ParentFont = False
+              MessageLabel.Visible = False
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Border.Color = clBtnShadow
+              ReadOnly = True
+              Color = clWhite
+              TabOrder = 0
+              OnChange = cbClearDeletedChange
+              Button.Left = 148
+              Button.Height = 21
+              Button.Top = 2
+              Button.Width = 23
+              Button.Caption = ''
+              Button.Flat = True
+              ButtonWidth = 23
+              Style = csDropDownList
+              Items.Strings = (
+                'Never'
+                '30'
+                '60'
+                '90'
+                '120'
+              )
+            end
+            object lblClearDeleted: TModernLabel
+              AnchorSideLeft.Control = icoClearDeleted
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pClearDeleted
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 17
+              Width = 234
+              Caption = 'Clear deleted records automatically (in days)'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pCheckUpdates: TModernPanel
+            Left = 16
+            Height = 50
+            Top = 224
+            Width = 619
+            Align = alTop
+            AutoSize = True
+            BorderSpacing.Bottom = 8
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 4
+            ThemeManager = DMM.ModernThemes
+            object icoCheckUpdates: TImage
+              AnchorSideLeft.Control = pCheckUpdates
+              AnchorSideTop.Control = pCheckUpdates
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 15
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 19
+              Images = iIcons
+              Proportional = True
+            end
+            object sbCheckUpdatesNow: TModernBitButton
+              AnchorSideTop.Control = pCheckUpdates
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pCheckUpdates
+              AnchorSideRight.Side = asrBottom
+              Left = 524
+              Height = 26
+              Top = 12
+              Width = 79
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Check now'
+              TabOrder = 0
+              ThemeManager = DMM.ModernThemes
+              OnClick = sbCheckUpdatesNowClick
+            end
+            object cbCheckUpdates: TModernComboBox
+              AnchorSideTop.Control = pCheckUpdates
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = sbCheckUpdatesNow
+              Left = 343
+              Height = 25
+              Top = 13
+              Width = 173
+              ThemeManager = DMM.ModernThemes
+              EditLabel.Left = 0
+              EditLabel.Height = 1
+              EditLabel.Top = 0
+              EditLabel.Width = 1
+              EditLabel.Visible = False
+              MessageLabel.Left = 0
+              MessageLabel.Height = 1
+              MessageLabel.Top = 0
+              MessageLabel.Width = 1
+              MessageLabel.Font.Color = clRed
+              MessageLabel.ParentFont = False
+              MessageLabel.Visible = False
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Border.Color = clBtnShadow
+              ReadOnly = True
+              Color = clWhite
+              TabOrder = 1
+              OnChange = cbCheckUpdatesChange
+              Button.Left = 148
+              Button.Height = 21
+              Button.Top = 2
+              Button.Width = 23
+              Button.Caption = ''
+              Button.Flat = True
+              ButtonWidth = 23
+              Style = csDropDownList
+              Items.Strings = (
+                'Manually'
+                'Daily'
+                'Weekly'
+                'Monthly'
+              )
+            end
+            object lblCheckUpdates: TModernLabel
+              AnchorSideLeft.Control = icoCheckUpdates
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pCheckUpdates
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 18
+              Width = 135
+              Caption = 'Check for Xolmis updates'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
             end
           end
         end
@@ -601,7 +463,7 @@ object cfgOptions: TcfgOptions
         Left = 16
         Height = 28
         Top = 12
-        Width = 625
+        Width = 619
         Align = alTop
         BorderSpacing.Left = 16
         BorderSpacing.Top = 12
@@ -618,264 +480,51 @@ object cfgOptions: TcfgOptions
     object pgAppearance: TPage
       object scrollAppearance: TScrollBox
         Left = 0
-        Height = 373
+        Height = 374
         Top = 48
-        Width = 657
+        Width = 651
         HorzScrollBar.Page = 482
-        VertScrollBar.Page = 277
+        VertScrollBar.Page = 280
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 373
-        ClientWidth = 657
+        ClientHeight = 374
+        ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
         object pContentAppearance: TPanel
           Left = 0
-          Height = 277
+          Height = 280
           Top = 0
-          Width = 657
+          Width = 651
           Align = alTop
           AutoSize = True
           BevelOuter = bvNone
           ChildSizing.LeftRightSpacing = 16
           ChildSizing.TopBottomSpacing = 8
-          ClientHeight = 277
-          ClientWidth = 657
+          ClientHeight = 280
+          ClientWidth = 651
           ParentBackground = False
           TabOrder = 0
-          object pUseConditionalFormatting: TBCPanel
+          object pSelectedTheme: TModernPanel
             Left = 16
-            Height = 47
-            Top = 175
-            Width = 625
-            Align = alTop
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-            TabOrder = 3
-            object icoUseConditionalFormatting: TImage
-              AnchorSideLeft.Control = pUseConditionalFormatting
-              AnchorSideTop.Control = pUseConditionalFormatting
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 22
-              Images = iIcons
-              Proportional = True
-            end
-            object lblUseConditionalFormatting: TLabel
-              AnchorSideLeft.Control = icoUseConditionalFormatting
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pUseConditionalFormatting
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 184
-              Caption = 'Use conditional formatting in grids'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object tsUseConditionalFormatting: TToggleSwitch
-              AnchorSideTop.Control = pUseConditionalFormatting
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pUseConditionalFormatting
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsUseConditionalFormattingChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
-            end
-          end
-          object pShowOutliers: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 222
-            Width = 625
-            Align = alTop
-            BorderSpacing.Bottom = 8
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-            TabOrder = 4
-            object icoShowOutliers: TImage
-              AnchorSideLeft.Control = pShowOutliers
-              AnchorSideTop.Control = pShowOutliers
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 23
-              Images = iIcons
-              Proportional = True
-            end
-            object lblShowOutliers: TLabel
-              AnchorSideLeft.Control = icoShowOutliers
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pShowOutliers
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 229
-              Caption = 'Highlight outlier measurements in captures'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object tsShowOutliers: TToggleSwitch
-              AnchorSideTop.Control = pShowOutliers
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pShowOutliers
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsShowOutliersChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
-            end
-          end
-          object pSelectedTheme: TBCPanel
-            Left = 16
-            Height = 47
+            Height = 49
             Top = 8
-            Width = 625
+            Width = 619
             Align = alTop
             AutoSize = True
             BorderSpacing.Bottom = 8
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
             TabOrder = 0
+            ThemeManager = DMM.ModernThemes
             object icoSelectedTheme: TImage
               AnchorSideLeft.Control = pSelectedTheme
               AnchorSideTop.Control = pSelectedTheme
               AnchorSideTop.Side = asrCenter
               Left = 16
               Height = 20
-              Top = 13
+              Top = 14
               Width = 20
               AutoSize = True
               Center = True
@@ -883,48 +532,57 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
-            object lblSelectedTheme: TLabel
-              AnchorSideLeft.Control = icoSelectedTheme
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pSelectedTheme
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 37
-              Caption = 'Theme'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object cbSelectedTheme: TComboBox
+            object cbSelectedTheme: TModernComboBox
               AnchorSideTop.Control = pSelectedTheme
               AnchorSideTop.Side = asrCenter
               AnchorSideRight.Control = pSelectedTheme
               AnchorSideRight.Side = asrBottom
-              Left = 436
-              Height = 23
+              Left = 430
+              Height = 25
               Top = 12
               Width = 173
+              ThemeManager = DMM.ModernThemes
+              EditLabel.Left = 0
+              EditLabel.Height = 1
+              EditLabel.Top = 0
+              EditLabel.Width = 1
+              EditLabel.Visible = False
+              MessageLabel.Left = 0
+              MessageLabel.Height = 1
+              MessageLabel.Top = 0
+              MessageLabel.Width = 1
+              MessageLabel.Font.Color = clRed
+              MessageLabel.ParentFont = False
+              MessageLabel.Visible = False
               Anchors = [akTop, akRight]
+              AutoSize = True
+              Border.Color = clBtnShadow
+              ReadOnly = True
               Color = clWhite
-              ItemHeight = 15
+              TabOrder = 0
+              OnChange = cbSelectedThemeChange
+              Button.Left = 148
+              Button.Height = 21
+              Button.Top = 2
+              Button.Width = 23
+              Button.Caption = ''
+              Button.Flat = True
+              ButtonWidth = 23
+              Style = csDropDownList
               Items.Strings = (
                 'Default'
                 'Auto'
                 'Dark'
                 'Light'
               )
-              Style = csDropDownList
-              TabOrder = 0
-              OnChange = cbSelectedThemeChange
             end
-            object lblSelectedThemeRestart: TLabel
+            object lblSelectedThemeRestart: TModernLabel
               AnchorSideTop.Control = pSelectedTheme
               AnchorSideTop.Side = asrCenter
               AnchorSideRight.Control = cbSelectedTheme
-              Left = 191
+              Left = 185
               Height = 15
-              Top = 16
+              Top = 17
               Width = 237
               Anchors = [akTop, akRight]
               Caption = 'Xolmis need to be restarted to apply changes'
@@ -933,153 +591,36 @@ object cfgOptions: TcfgOptions
               ParentColor = False
               ParentFont = False
               Visible = False
+              Tone = mltInfo
+              ThemeManager = DMM.ModernThemes
             end
-          end
-          object pRowHeight: TBCPanel
-            Left = 16
-            Height = 49
-            Top = 118
-            Width = 625
-            Align = alTop
-            AutoSize = True
-            BorderSpacing.Bottom = 8
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            TabOrder = 2
-            object icoRowHeight: TImage
-              AnchorSideLeft.Control = pRowHeight
-              AnchorSideTop.Control = pRowHeight
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 14
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 32
-              Images = iIcons
-              Proportional = True
-            end
-            object lblRowHeight: TLabel
-              AnchorSideLeft.Control = icoRowHeight
+            object lblSelectedTheme: TModernLabel
+              AnchorSideLeft.Control = icoSelectedTheme
               AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pRowHeight
+              AnchorSideTop.Control = pSelectedTheme
               AnchorSideTop.Side = asrCenter
               Left = 44
               Height = 15
               Top = 17
-              Width = 82
-              Caption = 'Grid row height'
+              Width = 37
+              Caption = 'Theme'
               Layout = tlCenter
               ParentColor = False
-            end
-            object sliderRowHeight: TBCFluentSlider
-              AnchorSideTop.Control = pRowHeight
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pRowHeight
-              AnchorSideRight.Side = asrBottom
-              Left = 436
-              Height = 23
-              Top = 13
-              Width = 173
-              MaxValue = 22
-              Value = 2
-              OnChangeValue = sliderRowHeightChangeValue
-              Anchors = [akTop, akRight]
-            end
-            object btnDefaultRowHeight: TButton
-              AnchorSideTop.Control = pRowHeight
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = sliderRowHeight
-              Left = 346
-              Height = 25
-              Top = 12
-              Width = 82
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Set default'
-              TabOrder = 0
-              OnClick = btnDefaultRowHeightClick
+              ThemeManager = DMM.ModernThemes
             end
           end
-          object pAutoSizeColumns: TBCPanel
+          object pAutoSizeColumns: TModernPanel
             Left = 16
             Height = 47
-            Top = 63
-            Width = 625
+            Top = 65
+            Width = 619
             Align = alTop
             BorderSpacing.Bottom = 8
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
             TabOrder = 1
+            ThemeManager = DMM.ModernThemes
             object icoAutoSizeColumns: TImage
               AnchorSideLeft.Control = pAutoSizeColumns
               AnchorSideTop.Control = pAutoSizeColumns
@@ -1094,7 +635,28 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
-            object lblAutoSizeColumns: TLabel
+            object tsAutoSizeColumns: TModernSwitch
+              AnchorSideTop.Control = pAutoSizeColumns
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pAutoSizeColumns
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsAutoSizeColumnsChange
+            end
+            object lblAutoSizeColumns: TModernLabel
               AnchorSideLeft.Control = icoAutoSizeColumns
               AnchorSideLeft.Side = asrBottom
               AnchorSideTop.Control = pAutoSizeColumns
@@ -1106,24 +668,204 @@ object cfgOptions: TcfgOptions
               Caption = 'Auto size columns to fit the content'
               Layout = tlCenter
               ParentColor = False
+              ThemeManager = DMM.ModernThemes
             end
-            object tsAutoSizeColumns: TToggleSwitch
-              AnchorSideTop.Control = pAutoSizeColumns
+          end
+          object pRowHeight: TModernPanel
+            Left = 16
+            Height = 50
+            Top = 120
+            Width = 619
+            Align = alTop
+            AutoSize = True
+            BorderSpacing.Bottom = 8
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 2
+            ThemeManager = DMM.ModernThemes
+            object icoRowHeight: TImage
+              AnchorSideLeft.Control = pRowHeight
+              AnchorSideTop.Control = pRowHeight
               AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pAutoSizeColumns
+              Left = 16
+              Height = 20
+              Top = 15
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 32
+              Images = iIcons
+              Proportional = True
+            end
+            object sliderRowHeight: TModernSlider
+              AnchorSideTop.Control = pRowHeight
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pRowHeight
               AnchorSideRight.Side = asrBottom
-              Left = 559
+              Left = 430
+              Height = 23
+              Top = 14
+              Width = 173
+              Anchors = [akTop, akRight]
+              TabOrder = 0
+              Value = 2
+              Layout = mslRight
+              ThemeManager = DMM.ModernThemes
+            end
+            object btnDefaultRowHeight: TModernBitButton
+              AnchorSideTop.Control = pRowHeight
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = sliderRowHeight
+              Left = 346
+              Height = 26
+              Top = 12
+              Width = 76
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Set default'
+              TabOrder = 1
+              ThemeManager = DMM.ModernThemes
+              OnClick = btnDefaultRowHeightClick
+            end
+            object lblRowHeight: TModernLabel
+              AnchorSideLeft.Control = icoRowHeight
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pRowHeight
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 18
+              Width = 82
+              Caption = 'Grid row height'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pUseConditionalFormatting: TModernPanel
+            Left = 16
+            Height = 47
+            Top = 178
+            Width = 619
+            Align = alTop
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 3
+            Corners = [mcTopLeft, mcTopRight]
+            ThemeManager = DMM.ModernThemes
+            object icoUseConditionalFormatting: TImage
+              AnchorSideLeft.Control = pUseConditionalFormatting
+              AnchorSideTop.Control = pUseConditionalFormatting
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 13
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 22
+              Images = iIcons
+              Proportional = True
+            end
+            object tsUseConditionalFormatting: TModernSwitch
+              AnchorSideTop.Control = pUseConditionalFormatting
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pUseConditionalFormatting
+              AnchorSideRight.Side = asrBottom
+              Left = 553
               Height = 25
               Top = 11
               Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsAutoSizeColumnsChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
+              ThemeManager = DMM.ModernThemes
               Constraints.MaxHeight = 25
               Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
               TabOrder = 0
+              OnChange = tsUseConditionalFormattingChange
+            end
+            object lblUseConditionalFormatting: TModernLabel
+              AnchorSideLeft.Control = icoUseConditionalFormatting
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pUseConditionalFormatting
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 16
+              Width = 184
+              Caption = 'Use conditional formatting in grids'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pShowOutliers: TModernPanel
+            Left = 16
+            Height = 47
+            Top = 225
+            Width = 619
+            Align = alTop
+            BorderSpacing.Bottom = 8
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 4
+            Corners = [mcBottomLeft, mcBottomRight]
+            ThemeManager = DMM.ModernThemes
+            object icoShowOutliers: TImage
+              AnchorSideLeft.Control = pShowOutliers
+              AnchorSideTop.Control = pShowOutliers
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 13
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 23
+              Images = iIcons
+              Proportional = True
+            end
+            object tsShowOutliers: TModernSwitch
+              AnchorSideTop.Control = pShowOutliers
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pShowOutliers
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsShowOutliersChange
+            end
+            object lblShowOutliers: TModernLabel
+              AnchorSideLeft.Control = icoShowOutliers
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pShowOutliers
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 16
+              Width = 229
+              Caption = 'Highlight outlier measurements in captures'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
             end
           end
         end
@@ -1132,7 +874,7 @@ object cfgOptions: TcfgOptions
         Left = 16
         Height = 28
         Top = 12
-        Width = 625
+        Width = 619
         Align = alTop
         BorderSpacing.Left = 16
         BorderSpacing.Top = 12
@@ -1149,83 +891,51 @@ object cfgOptions: TcfgOptions
     object pgCollection: TPage
       object scrollCollection: TScrollBox
         Left = 0
-        Height = 373
+        Height = 374
         Top = 48
-        Width = 657
+        Width = 651
         HorzScrollBar.Page = 641
-        VertScrollBar.Page = 307
+        VertScrollBar.Page = 311
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 373
-        ClientWidth = 657
+        ClientHeight = 374
+        ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
         object pContentCollection: TPanel
           Left = 0
-          Height = 307
+          Height = 311
           Top = 0
-          Width = 657
+          Width = 651
           Align = alTop
           AutoSize = True
           BevelOuter = bvNone
           ChildSizing.LeftRightSpacing = 16
           ChildSizing.TopBottomSpacing = 8
-          ClientHeight = 307
-          ClientWidth = 657
+          ClientHeight = 311
+          ClientWidth = 651
           ParentBackground = False
           TabOrder = 0
-          object pVernacularNames: TBCPanel
+          object pVernacularNames: TModernPanel
             Left = 16
-            Height = 47
+            Height = 50
             Top = 8
-            Width = 625
+            Width = 619
             Align = alTop
             AutoSize = True
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
             TabOrder = 0
+            Corners = [mcTopLeft, mcTopRight]
+            ThemeManager = DMM.ModernThemes
             object icoVernacularNames: TImage
               AnchorSideLeft.Control = pVernacularNames
               AnchorSideTop.Control = pVernacularNames
               AnchorSideTop.Side = asrCenter
               Left = 16
               Height = 20
-              Top = 13
+              Top = 15
               Width = 20
               AutoSize = True
               Center = True
@@ -1233,86 +943,77 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
-            object lblVernacularNames: TLabel
+            object lblVernacularNames: TModernLabel
               AnchorSideLeft.Control = icoVernacularNames
               AnchorSideLeft.Side = asrBottom
               AnchorSideTop.Control = pVernacularNames
               AnchorSideTop.Side = asrCenter
               Left = 44
               Height = 15
-              Top = 16
+              Top = 18
               Width = 162
               Caption = 'Language of vernacular names'
               Layout = tlCenter
               ParentColor = False
+              ThemeManager = DMM.ModernThemes
             end
-            object cbVernacularNames: TComboBox
+            object cbVernacularNames: TModernComboBox
               AnchorSideTop.Control = pVernacularNames
               AnchorSideTop.Side = asrCenter
               AnchorSideRight.Control = pVernacularNames
               AnchorSideRight.Side = asrBottom
-              Left = 436
-              Height = 23
-              Top = 12
+              Left = 430
+              Height = 25
+              Top = 13
               Width = 173
+              ThemeManager = DMM.ModernThemes
+              EditLabel.Left = 0
+              EditLabel.Height = 1
+              EditLabel.Top = 0
+              EditLabel.Width = 1
+              EditLabel.Visible = False
+              MessageLabel.Left = 0
+              MessageLabel.Height = 1
+              MessageLabel.Top = 0
+              MessageLabel.Width = 1
+              MessageLabel.Font.Color = clRed
+              MessageLabel.ParentFont = False
+              MessageLabel.Visible = False
               Anchors = [akTop, akRight]
+              AutoSize = True
+              Border.Color = clBtnShadow
+              ReadOnly = True
               Color = clWhite
-              ItemHeight = 15
+              TabOrder = 0
+              OnChange = cbVernacularNamesChange
+              Button.Left = 148
+              Button.Height = 21
+              Button.Top = 2
+              Button.Width = 23
+              Button.Caption = ''
+              Button.Flat = True
+              ButtonWidth = 23
+              Style = csDropDownList
               Items.Strings = (
                 'Portuguese'
                 'English'
                 'Spanish'
               )
-              Style = csDropDownList
-              TabOrder = 0
-              OnChange = cbVernacularNamesChange
             end
           end
-          object pShowSynonyms: TBCPanel
+          object pShowSynonyms: TModernPanel
             Left = 16
             Height = 47
-            Top = 55
-            Width = 625
+            Top = 58
+            Width = 619
             Align = alTop
             BorderSpacing.Bottom = 8
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
             TabOrder = 1
+            Corners = [mcBottomLeft, mcBottomRight]
+            ThemeManager = DMM.ModernThemes
             object icoShowSynonyms: TImage
               AnchorSideLeft.Control = pShowSynonyms
               AnchorSideTop.Control = pShowSynonyms
@@ -1327,7 +1028,28 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
-            object lblShowSynonyms: TLabel
+            object tsShowSynonyms: TModernSwitch
+              AnchorSideTop.Control = pShowSynonyms
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pShowSynonyms
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsShowSynonymsChange
+            end
+            object lblShowSynonyms: TModernLabel
               AnchorSideLeft.Control = icoShowSynonyms
               AnchorSideLeft.Side = asrBottom
               AnchorSideTop.Control = pShowSynonyms
@@ -1339,159 +1061,136 @@ object cfgOptions: TcfgOptions
               Caption = 'Show synonyms in search results'
               Layout = tlCenter
               ParentColor = False
-            end
-            object tsShowSynonyms: TToggleSwitch
-              AnchorSideTop.Control = pShowSynonyms
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pShowSynonyms
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsShowSynonymsChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
+              ThemeManager = DMM.ModernThemes
             end
           end
-          object pAutoFillCoordinates: TBCPanel
+          object pBandSupplier: TModernPanel
             Left = 16
-            Height = 47
-            Top = 252
-            Width = 625
+            Height = 88
+            Top = 113
+            Width = 619
             Align = alTop
+            AutoSize = True
             BorderSpacing.Bottom = 8
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-            TabOrder = 4
-            object icoAutoFillCoordinates: TImage
-              AnchorSideLeft.Control = pAutoFillCoordinates
-              AnchorSideTop.Control = pAutoFillCoordinates
+            ChildSizing.VerticalSpacing = 8
+            TabOrder = 2
+            ThemeManager = DMM.ModernThemes
+            object icoBandSupplier: TImage
+              AnchorSideLeft.Control = pBandSupplier
               AnchorSideTop.Side = asrCenter
               Left = 16
               Height = 20
               Top = 13
               Width = 20
+              AutoSize = True
               Center = True
-              ImageIndex = -1
+              ImageIndex = 36
+              Images = iIcons
               Proportional = True
             end
-            object lblAutoFillCoordinates: TLabel
-              AnchorSideLeft.Control = icoAutoFillCoordinates
+            object btnClearBandSupplier: TModernBitButton
+              AnchorSideTop.Control = pBandSupplier
+              AnchorSideRight.Control = pBandSupplier
+              AnchorSideRight.Side = asrBottom
+              Left = 556
+              Height = 26
+              Top = 12
+              Width = 47
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Clear'
+              TabOrder = 0
+              ThemeManager = DMM.ModernThemes
+              OnClick = btnClearBandSupplierClick
+            end
+            object eBandSupplier: TModernEditButton
+              AnchorSideTop.Control = btnClearBandSupplier
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = btnClearBandSupplier
+              Left = 304
+              Height = 25
+              Top = 13
+              Width = 244
+              ThemeManager = DMM.ModernThemes
+              EditLabel.Left = 0
+              EditLabel.Height = 1
+              EditLabel.Top = 0
+              EditLabel.Width = 1
+              EditLabel.Visible = False
+              MessageLabel.Left = 0
+              MessageLabel.Height = 1
+              MessageLabel.Top = 0
+              MessageLabel.Width = 1
+              MessageLabel.Font.Color = clRed
+              MessageLabel.ParentFont = False
+              MessageLabel.Visible = False
+              Images = DMM.iEdits
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Border.Color = clBtnShadow
+              TabOrder = 1
+              OnKeyPress = eBandSupplierKeyPress
+              Button.Left = 219
+              Button.Height = 21
+              Button.Top = 2
+              Button.Width = 23
+              Button.Caption = ''
+              Button.Images = DMM.iEdits
+              Button.ImageIndex = 0
+              OnButtonClick = eBandSupplierButtonClick
+              ButtonWidth = 23
+            end
+            object lblBandSupplier: TModernLabel
+              AnchorSideLeft.Control = icoBandSupplier
               AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pAutoFillCoordinates
+              AnchorSideTop.Control = icoBandSupplier
               AnchorSideTop.Side = asrCenter
               Left = 44
               Height = 15
               Top = 16
-              Width = 343
-              Caption = 'Auto fill blank coordinates with gazetteer coordinates, if available'
+              Width = 113
+              Caption = 'Default band supplier'
               Layout = tlCenter
               ParentColor = False
+              ThemeManager = DMM.ModernThemes
             end
-            object tsAutoFillCoordinates: TToggleSwitch
-              AnchorSideTop.Control = pAutoFillCoordinates
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pAutoFillCoordinates
+            object lblBandSupplierInfo: TModernLabel
+              AnchorSideLeft.Control = icoBandSupplier
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = eBandSupplier
+              AnchorSideTop.Side = asrBottom
+              AnchorSideRight.Control = pBandSupplier
               AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsAutoFillCoordinatesChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
+              Left = 44
+              Height = 30
+              Top = 46
+              Width = 559
+              Anchors = [akTop, akLeft, akRight]
+              Caption = 'When importing data, if a band (ring) does not exist in the database, Xolmis will try to create it using the default band supplier. In Brazil, the CEMAVE is the band supplier.'
+              Font.Color = clGrayText
+              Layout = tlCenter
+              ParentColor = False
+              ParentFont = False
+              WordWrap = True
+              Tone = mltMuted
+              ThemeManager = DMM.ModernThemes
             end
           end
-          object pRememberCollectionInfo: TBCPanel
+          object pRememberCollectionInfo: TModernPanel
             Left = 16
             Height = 47
-            Top = 205
-            Width = 625
+            Top = 209
+            Width = 619
             Align = alTop
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
             TabOrder = 3
+            Corners = [mcTopLeft, mcTopRight]
+            ThemeManager = DMM.ModernThemes
             object icoRememberCollectionInfo: TImage
               AnchorSideLeft.Control = pRememberCollectionInfo
               AnchorSideTop.Control = pRememberCollectionInfo
@@ -1506,7 +1205,28 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
-            object lblRememberCollectionInfo: TLabel
+            object tsRememberCollectionInfo: TModernSwitch
+              AnchorSideTop.Control = pRememberCollectionInfo
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pRememberCollectionInfo
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsRememberCollectionInfoChange
+            end
+            object lblRememberCollectionInfo: TModernLabel
               AnchorSideLeft.Control = icoRememberCollectionInfo
               AnchorSideLeft.Side = asrBottom
               AnchorSideTop.Control = pRememberCollectionInfo
@@ -1518,153 +1238,68 @@ object cfgOptions: TcfgOptions
               Caption = 'Remember and pre-fill locality, observer and method when editing a new record'
               Layout = tlCenter
               ParentColor = False
-            end
-            object tsRememberCollectionInfo: TToggleSwitch
-              AnchorSideTop.Control = pRememberCollectionInfo
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pRememberCollectionInfo
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsRememberCollectionInfoChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
+              ThemeManager = DMM.ModernThemes
             end
           end
-          object pBandSupplier: TBCPanel
+          object pAutoFillCoordinates: TModernPanel
             Left = 16
-            Height = 87
-            Top = 110
-            Width = 625
+            Height = 47
+            Top = 256
+            Width = 619
             Align = alTop
-            AutoSize = True
             BorderSpacing.Bottom = 8
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            ChildSizing.VerticalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            TabOrder = 2
-            object icoBandSupplier: TImage
-              AnchorSideLeft.Control = pBandSupplier
-              AnchorSideTop.Control = btnClearBandSupplier
+            TabOrder = 4
+            Corners = [mcBottomLeft, mcBottomRight]
+            ThemeManager = DMM.ModernThemes
+            object icoAutoFillCoordinates: TImage
+              AnchorSideLeft.Control = pAutoFillCoordinates
+              AnchorSideTop.Control = pAutoFillCoordinates
               AnchorSideTop.Side = asrCenter
               Left = 16
               Height = 20
-              Top = 14
+              Top = 13
               Width = 20
-              AutoSize = True
               Center = True
-              ImageIndex = 36
-              Images = iIcons
+              ImageIndex = -1
               Proportional = True
             end
-            object lblBandSupplier: TLabel
-              AnchorSideLeft.Control = icoBandSupplier
+            object tsAutoFillCoordinates: TModernSwitch
+              AnchorSideTop.Control = pAutoFillCoordinates
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pAutoFillCoordinates
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsAutoFillCoordinatesChange
+            end
+            object lblAutoFillCoordinates: TModernLabel
+              AnchorSideLeft.Control = icoAutoFillCoordinates
               AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = icoBandSupplier
+              AnchorSideTop.Control = pAutoFillCoordinates
               AnchorSideTop.Side = asrCenter
               Left = 44
               Height = 15
-              Top = 17
-              Width = 113
-              Caption = 'Default band supplier'
+              Top = 16
+              Width = 343
+              Caption = 'Auto fill blank coordinates with gazetteer coordinates, if available'
               Layout = tlCenter
               ParentColor = False
-            end
-            object btnClearBandSupplier: TButton
-              AnchorSideTop.Control = pBandSupplier
-              AnchorSideRight.Control = pBandSupplier
-              AnchorSideRight.Side = asrBottom
-              Left = 556
-              Height = 25
-              Top = 12
-              Width = 53
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Clear'
-              TabOrder = 1
-              OnClick = btnClearBandSupplierClick
-            end
-            object eBandSupplier: TEditButton
-              AnchorSideTop.Control = btnClearBandSupplier
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = btnClearBandSupplier
-              Left = 304
-              Height = 23
-              Top = 13
-              Width = 244
-              Anchors = [akTop, akRight]
-              ButtonHint = 'Find band supplier'
-              ButtonWidth = 23
-              DirectInput = False
-              Images = DMM.iEdits
-              ImageIndex = 0
-              MaxLength = 0
-              NumGlyphs = 1
-              PasswordChar = #0
-              Spacing = 0
-              TabOrder = 0
-              OnButtonClick = eBandSupplierButtonClick
-              OnKeyPress = eBandSupplierKeyPress
-            end
-            object lblBandSupplierInfo: TLabel
-              AnchorSideLeft.Control = icoBandSupplier
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = btnClearBandSupplier
-              AnchorSideTop.Side = asrBottom
-              AnchorSideRight.Control = pBandSupplier
-              AnchorSideRight.Side = asrBottom
-              Left = 44
-              Height = 30
-              Top = 45
-              Width = 565
-              Anchors = [akTop, akLeft, akRight]
-              Caption = 'When importing data, if a band (ring) does not exist in the database, Xolmis will try to create it using the default band supplier. In Brazil, the CEMAVE is the band supplier.'
-              Font.Color = clGrayText
-              Layout = tlCenter
-              ParentColor = False
-              ParentFont = False
-              WordWrap = True
+              ThemeManager = DMM.ModernThemes
             end
           end
         end
@@ -1673,7 +1308,7 @@ object cfgOptions: TcfgOptions
         Left = 16
         Height = 28
         Top = 12
-        Width = 625
+        Width = 619
         Align = alTop
         BorderSpacing.Left = 16
         BorderSpacing.Top = 12
@@ -1690,77 +1325,45 @@ object cfgOptions: TcfgOptions
     object pgMedia: TPage
       object scrollMedia: TScrollBox
         Left = 0
-        Height = 373
+        Height = 374
         Top = 48
-        Width = 657
-        HorzScrollBar.Page = 415
-        VertScrollBar.Page = 281
+        Width = 651
+        HorzScrollBar.Page = 403
+        VertScrollBar.Page = 284
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 373
-        ClientWidth = 657
+        ClientHeight = 374
+        ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
         object pContentMedia: TPanel
           Left = 0
-          Height = 281
+          Height = 284
           Top = 0
-          Width = 657
+          Width = 651
           Align = alTop
           AutoSize = True
           BevelOuter = bvNone
           ChildSizing.LeftRightSpacing = 16
           ChildSizing.TopBottomSpacing = 8
-          ClientHeight = 281
-          ClientWidth = 657
+          ClientHeight = 284
+          ClientWidth = 651
           ParentBackground = False
           TabOrder = 0
-          object pMediaPath: TBCPanel
+          object pMediaPath: TModernPanel
             Left = 16
             Height = 65
             Top = 8
-            Width = 625
+            Width = 619
             Align = alTop
             AutoSize = True
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
             ChildSizing.VerticalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
             TabOrder = 0
+            Corners = [mcTopLeft, mcTopRight]
+            ThemeManager = DMM.ModernThemes
             object icoMediaPath: TImage
               AnchorSideLeft.Control = pMediaPath
               AnchorSideTop.Control = pMediaPath
@@ -1774,7 +1377,37 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
-            object lblMediaPath: TLabel
+            object btnForceMediaMigration: TModernBitButton
+              AnchorSideTop.Control = pMediaPath
+              AnchorSideRight.Control = pMediaPath
+              AnchorSideRight.Side = asrBottom
+              Left = 499
+              Height = 26
+              Top = 12
+              Width = 104
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Force migration'
+              TabOrder = 0
+              ThemeManager = DMM.ModernThemes
+              Visible = False
+              OnClick = btnForceMediaMigrationClick
+            end
+            object btnChangeMediaPath: TModernBitButton
+              AnchorSideTop.Control = pMediaPath
+              AnchorSideRight.Control = btnForceMediaMigration
+              Left = 396
+              Height = 26
+              Top = 12
+              Width = 95
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Change folder'
+              TabOrder = 1
+              ThemeManager = DMM.ModernThemes
+              OnClick = btnChangeMediaPathClick
+            end
+            object lblMediaPath: TModernLabel
               AnchorSideLeft.Control = icoMediaPath
               AnchorSideLeft.Side = asrBottom
               AnchorSideTop.Control = icoMediaPath
@@ -1786,21 +1419,9 @@ object cfgOptions: TcfgOptions
               Caption = 'Media storage folder'
               Layout = tlCenter
               ParentColor = False
+              ThemeManager = DMM.ModernThemes
             end
-            object btnChangeMediaPath: TButton
-              AnchorSideTop.Control = pMediaPath
-              AnchorSideRight.Control = btnForceMediaMigration
-              Left = 390
-              Height = 25
-              Top = 12
-              Width = 101
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Change folder'
-              TabOrder = 0
-              OnClick = btnChangeMediaPathClick
-            end
-            object txtMediaPath: TLabel
+            object txtMediaPath: TModernLabel
               AnchorSideLeft.Control = lblMediaPath
               AnchorSideTop.Control = lblMediaPath
               AnchorSideTop.Side = asrBottom
@@ -1808,7 +1429,7 @@ object cfgOptions: TcfgOptions
               Left = 44
               Height = 15
               Top = 38
-              Width = 338
+              Width = 344
               Anchors = [akTop, akLeft, akRight]
               Caption = 'C:\Xolmis\storage'
               Font.Color = 6579300
@@ -1816,75 +1437,101 @@ object cfgOptions: TcfgOptions
               ParentColor = False
               ParentFont = False
               ShowAccelChar = False
-            end
-            object btnForceMediaMigration: TButton
-              AnchorSideTop.Control = pMediaPath
-              AnchorSideRight.Control = pMediaPath
-              AnchorSideRight.Side = asrBottom
-              Left = 499
-              Height = 25
-              Top = 12
-              Width = 110
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Force migration'
-              TabOrder = 1
-              Visible = False
-              OnClick = btnForceMediaMigrationClick
+              Tone = mltMuted
+              ThemeManager = DMM.ModernThemes
             end
           end
-          object pMoveMedia: TBCPanel
+          object pThumbnailCache: TModernPanel
             Left = 16
-            Height = 47
-            Top = 122
-            Width = 625
+            Height = 50
+            Top = 73
+            Width = 619
             Align = alTop
             AutoSize = True
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare, rrBottomRightSquare, rrBottomLeftSquare]
+            TabOrder = 1
+            RoundedCorners = False
+            ThemeManager = DMM.ModernThemes
+            object icoThumbCache: TImage
+              AnchorSideLeft.Control = pThumbnailCache
+              AnchorSideTop.Control = pThumbnailCache
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 15
+              Width = 20
+              Center = True
+              ImageIndex = -1
+              Proportional = True
+            end
+            object btnClearThumbnailCache: TModernBitButton
+              AnchorSideTop.Control = pThumbnailCache
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pThumbnailCache
+              AnchorSideRight.Side = asrBottom
+              Left = 522
+              Height = 26
+              Top = 12
+              Width = 81
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Clear cache'
+              TabOrder = 0
+              ThemeManager = DMM.ModernThemes
+              OnClick = btnClearThumbnailCacheClick
+            end
+            object lblThumbnailCache: TModernLabel
+              AnchorSideLeft.Control = icoThumbCache
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pThumbnailCache
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 18
+              Width = 125
+              Caption = 'Image thumbnail cache'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+            object txtThumbnailCacheSize: TModernLabel
+              AnchorSideLeft.Control = lblThumbnailCache
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pThumbnailCache
+              AnchorSideTop.Side = asrCenter
+              Left = 177
+              Height = 15
+              Top = 18
+              Width = 23
+              Caption = '0 KB'
+              Font.Color = 6579300
+              ParentFont = False
+              Tone = mltMuted
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pMoveMedia: TModernPanel
+            Left = 16
+            Height = 49
+            Top = 123
+            Width = 619
+            Align = alTop
+            AutoSize = True
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
             TabOrder = 2
+            RoundedCorners = False
+            ThemeManager = DMM.ModernThemes
             object icoMoveMedia: TImage
               AnchorSideLeft.Control = pMoveMedia
               AnchorSideTop.Control = pMoveMedia
               AnchorSideTop.Side = asrCenter
               Left = 16
               Height = 20
-              Top = 13
+              Top = 14
               Width = 20
               AutoSize = True
               Center = True
@@ -1892,175 +1539,76 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
-            object lblMoveMedia: TLabel
+            object cbMoveMediaFile: TModernComboBox
+              AnchorSideTop.Control = pMoveMedia
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pMoveMedia
+              AnchorSideRight.Side = asrBottom
+              Left = 434
+              Height = 25
+              Top = 12
+              Width = 169
+              ThemeManager = DMM.ModernThemes
+              EditLabel.Left = 0
+              EditLabel.Height = 1
+              EditLabel.Top = 0
+              EditLabel.Width = 1
+              EditLabel.Visible = False
+              MessageLabel.Left = 0
+              MessageLabel.Height = 1
+              MessageLabel.Top = 0
+              MessageLabel.Width = 1
+              MessageLabel.Font.Color = clRed
+              MessageLabel.ParentFont = False
+              MessageLabel.Visible = False
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Border.Color = clBtnShadow
+              ReadOnly = True
+              TabOrder = 0
+              OnChange = cbMoveMediaFileChange
+              Button.Left = 144
+              Button.Height = 21
+              Button.Top = 2
+              Button.Width = 23
+              Button.Caption = ''
+              Button.Flat = True
+              ButtonWidth = 23
+              Style = csDropDownList
+              Items.Strings = (
+                'Always move'
+                'Create copy'
+              )
+            end
+            object lblMoveMedia: TModernLabel
               AnchorSideLeft.Control = icoMoveMedia
               AnchorSideLeft.Side = asrBottom
               AnchorSideTop.Control = pMoveMedia
               AnchorSideTop.Side = asrCenter
               Left = 44
               Height = 15
-              Top = 16
+              Top = 17
               Width = 149
               Caption = 'When adding media records'
               Layout = tlCenter
               ParentColor = False
-            end
-            object cbMoveMediaFile: TComboBox
-              AnchorSideTop.Control = pMoveMedia
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pMoveMedia
-              AnchorSideRight.Side = asrBottom
-              Left = 440
-              Height = 23
-              Top = 12
-              Width = 169
-              Anchors = [akTop, akRight]
-              ItemHeight = 15
-              Items.Strings = (
-                'Always move'
-                'Create copy'
-              )
-              Style = csDropDownList
-              TabOrder = 0
-              OnChange = cbMoveMediaFileChange
+              ThemeManager = DMM.ModernThemes
             end
           end
-          object pOpenAfterExport: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 226
-            Width = 625
-            Align = alTop
-            BorderSpacing.Bottom = 8
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            TabOrder = 4
-            object icoOpenAfterExport: TImage
-              AnchorSideLeft.Control = pOpenAfterExport
-              AnchorSideTop.Control = pOpenAfterExport
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 24
-              Images = iIcons
-              Proportional = True
-            end
-            object lblOpenAfterExport: TLabel
-              AnchorSideLeft.Control = icoOpenAfterExport
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pOpenAfterExport
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 116
-              Caption = 'Open files after export'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object tsOpenAfterExport: TToggleSwitch
-              AnchorSideTop.Control = pOpenAfterExport
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pOpenAfterExport
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsOpenAfterExportChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
-            end
-          end
-          object pDeleteMedia: TBCPanel
+          object pDeleteMedia: TModernPanel
             Left = 16
             Height = 49
-            Top = 169
-            Width = 625
+            Top = 172
+            Width = 619
             Align = alTop
             AutoSize = True
             BorderSpacing.Bottom = 8
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
             TabOrder = 3
+            Corners = [mcBottomLeft, mcBottomRight]
+            ThemeManager = DMM.ModernThemes
             object icoDeleteMedia: TImage
               AnchorSideLeft.Control = pDeleteMedia
               AnchorSideTop.Control = pDeleteMedia
@@ -2075,7 +1623,28 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
-            object lblDeleteMedia: TLabel
+            object tsDeleteMediaFile: TModernSwitch
+              AnchorSideTop.Control = pDeleteMedia
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pDeleteMedia
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 12
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsDeleteMediaFileChange
+            end
+            object lblDeleteMedia: TModernLabel
               AnchorSideLeft.Control = icoDeleteMedia
               AnchorSideLeft.Side = asrBottom
               AnchorSideTop.Control = pDeleteMedia
@@ -2087,123 +1656,69 @@ object cfgOptions: TcfgOptions
               Caption = 'Delete media file when deleting media record'
               Layout = tlCenter
               ParentColor = False
-            end
-            object tsDeleteMediaFile: TToggleSwitch
-              AnchorSideTop.Control = pDeleteMedia
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pDeleteMedia
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 12
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsDeleteMediaFileChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
+              ThemeManager = DMM.ModernThemes
             end
           end
-          object pThumbnailCache: TBCPanel
+          object pOpenAfterExport: TModernPanel
             Left = 16
-            Height = 49
-            Top = 73
-            Width = 625
+            Height = 47
+            Top = 229
+            Width = 619
             Align = alTop
-            AutoSize = True
+            BorderSpacing.Bottom = 8
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare, rrBottomRightSquare, rrBottomLeftSquare]
-            TabOrder = 1
-            object icoThumbCache: TImage
-              AnchorSideLeft.Control = pThumbnailCache
-              AnchorSideTop.Control = pThumbnailCache
+            TabOrder = 4
+            ThemeManager = DMM.ModernThemes
+            object icoOpenAfterExport: TImage
+              AnchorSideLeft.Control = pOpenAfterExport
+              AnchorSideTop.Control = pOpenAfterExport
               AnchorSideTop.Side = asrCenter
               Left = 16
               Height = 20
-              Top = 14
+              Top = 13
               Width = 20
+              AutoSize = True
               Center = True
-              ImageIndex = -1
+              ImageIndex = 24
+              Images = iIcons
               Proportional = True
             end
-            object lblThumbnailCache: TLabel
-              AnchorSideLeft.Control = icoThumbCache
+            object tsOpenAfterExport: TModernSwitch
+              AnchorSideTop.Control = pOpenAfterExport
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pOpenAfterExport
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsOpenAfterExportChange
+            end
+            object lblOpenAfterExport: TModernLabel
+              AnchorSideLeft.Control = icoOpenAfterExport
               AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pThumbnailCache
+              AnchorSideTop.Control = pOpenAfterExport
               AnchorSideTop.Side = asrCenter
               Left = 44
               Height = 15
-              Top = 17
-              Width = 125
-              Caption = 'Image thumbnail cache'
+              Top = 16
+              Width = 116
+              Caption = 'Open files after export'
               Layout = tlCenter
               ParentColor = False
-            end
-            object btnClearThumbnailCache: TButton
-              AnchorSideTop.Control = pThumbnailCache
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pThumbnailCache
-              AnchorSideRight.Side = asrBottom
-              Left = 522
-              Height = 25
-              Top = 12
-              Width = 87
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Clear cache'
-              TabOrder = 0
-              OnClick = btnClearThumbnailCacheClick
-            end
-            object txtThumbnailCacheSize: TLabel
-              AnchorSideLeft.Control = lblThumbnailCache
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pThumbnailCache
-              AnchorSideTop.Side = asrCenter
-              Left = 177
-              Height = 15
-              Top = 17
-              Width = 23
-              Caption = '0 KB'
-              Font.Color = 6579300
-              ParentFont = False
+              ThemeManager = DMM.ModernThemes
             end
           end
         end
@@ -2212,7 +1727,7 @@ object cfgOptions: TcfgOptions
         Left = 16
         Height = 28
         Top = 12
-        Width = 625
+        Width = 619
         Align = alTop
         BorderSpacing.Left = 16
         BorderSpacing.Top = 12
@@ -2229,465 +1744,44 @@ object cfgOptions: TcfgOptions
     object pgSecurity: TPage
       object scrollSecurity: TScrollBox
         Left = 0
-        Height = 373
+        Height = 374
         Top = 48
-        Width = 657
+        Width = 651
         HorzScrollBar.Page = 345
         VertScrollBar.Page = 303
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 373
-        ClientWidth = 657
+        ClientHeight = 374
+        ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
         object pContentSecurity: TPanel
           Left = 0
           Height = 303
           Top = 0
-          Width = 657
+          Width = 651
           Align = alTop
           AutoSize = True
           BevelOuter = bvNone
           ChildSizing.LeftRightSpacing = 16
           ChildSizing.TopBottomSpacing = 8
           ClientHeight = 303
-          ClientWidth = 657
+          ClientWidth = 651
           ParentBackground = False
           TabOrder = 0
-          object pRememberConnection: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 8
-            Width = 625
-            Align = alTop
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-            TabOrder = 0
-            object icoRememberConnection: TImage
-              AnchorSideLeft.Control = pRememberConnection
-              AnchorSideTop.Control = pRememberConnection
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 6
-              Images = iIcons
-              Proportional = True
-            end
-            object lblRememberConnection: TLabel
-              AnchorSideLeft.Control = icoRememberConnection
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pRememberConnection
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 212
-              Caption = 'Remember connection from last session'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object tsRememberConnection: TToggleSwitch
-              AnchorSideTop.Control = pRememberConnection
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pRememberConnection
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsRememberConnectionChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
-            end
-          end
-          object pRememberUser: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 55
-            Width = 625
-            Align = alTop
-            BorderSpacing.Bottom = 8
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-            TabOrder = 1
-            object icoRememberUser: TImage
-              AnchorSideLeft.Control = pRememberUser
-              AnchorSideTop.Control = pRememberUser
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 7
-              Images = iIcons
-              Proportional = True
-            end
-            object lblRememberUser: TLabel
-              AnchorSideLeft.Control = icoRememberUser
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pRememberUser
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 174
-              Caption = 'Remember user from last session'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object tsRememberUser: TToggleSwitch
-              AnchorSideTop.Control = pRememberUser
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pRememberUser
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsRememberUserChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 0
-            end
-          end
-          object pAllowWriteLog: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 110
-            Width = 625
-            Align = alTop
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-            TabOrder = 2
-            object icoAllowWriteLog: TImage
-              AnchorSideLeft.Control = pAllowWriteLog
-              AnchorSideTop.Control = pAllowWriteLog
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 8
-              Images = iIcons
-              Proportional = True
-            end
-            object lblAllowWriteLog: TLabel
-              AnchorSideLeft.Control = icoAllowWriteLog
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pAllowWriteLog
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 253
-              Caption = 'Allow Xolmis to log events for technical support'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object sbClearLogFiles: TBitBtn
-              AnchorSideTop.Control = pAllowWriteLog
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = tsWriteLogs
-              Left = 454
-              Height = 25
-              Top = 11
-              Width = 97
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Clear log files'
-              TabOrder = 0
-              OnClick = sbClearLogFilesClick
-            end
-            object tsWriteLogs: TToggleSwitch
-              AnchorSideTop.Control = pAllowWriteLog
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pAllowWriteLog
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsWriteLogsChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 1
-            end
-          end
-          object pAllowUsageData: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 204
-            Width = 625
-            Align = alTop
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare, rrBottomRightSquare, rrBottomLeftSquare]
-            TabOrder = 4
-            Visible = False
-            object icoAllowUsageData: TImage
-              AnchorSideLeft.Control = pAllowUsageData
-              AnchorSideTop.Control = pAllowUsageData
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 9
-              Images = iIcons
-              Proportional = True
-            end
-            object lblAllowUsageData: TLabel
-              AnchorSideLeft.Control = icoAllowUsageData
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pAllowUsageData
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 247
-              Caption = 'Allow Xolmis to collect anonymous usage data'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object sbClearUsageData: TBitBtn
-              AnchorSideTop.Control = pAllowUsageData
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = tsAllowUsageData
-              Left = 438
-              Height = 25
-              Top = 11
-              Width = 113
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Clear usage data'
-              TabOrder = 0
-            end
-            object tsAllowUsageData: TToggleSwitch
-              AnchorSideTop.Control = pAllowUsageData
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pAllowUsageData
-              AnchorSideRight.Side = asrBottom
-              Left = 559
-              Height = 25
-              Top = 11
-              Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsAllowUsageDataChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
-              Constraints.MaxHeight = 25
-              Constraints.MaxWidth = 50
-              TabOrder = 1
-            end
-          end
-          object pPrivacyTerms: TBCPanel
+          object pPrivacyTerms: TModernPanel
             Left = 16
             Height = 44
             Top = 251
-            Width = 625
+            Width = 619
             Align = alTop
             AutoSize = True
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-            TabOrder = 5
+            TabOrder = 0
+            Corners = [mcBottomLeft, mcBottomRight]
+            ThemeManager = DMM.ModernThemes
             OnClick = lblPrivacyTermsClick
             object lblPrivacyTerms: TLabel
               AnchorSideLeft.Control = pPrivacyTerms
@@ -2709,7 +1803,7 @@ object cfgOptions: TcfgOptions
               AnchorSideTop.Side = asrCenter
               AnchorSideRight.Control = pPrivacyTerms
               AnchorSideRight.Side = asrBottom
-              Left = 589
+              Left = 583
               Height = 20
               Top = 12
               Width = 20
@@ -2722,50 +1816,220 @@ object cfgOptions: TcfgOptions
               OnClick = lblPrivacyTermsClick
             end
           end
-          object pWriteDetailedLogs: TBCPanel
+          object pRememberConnection: TModernPanel
             Left = 16
             Height = 47
-            Top = 157
-            Width = 625
+            Top = 8
+            Width = 619
             Align = alTop
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare, rrBottomRightSquare, rrBottomLeftSquare]
+            TabOrder = 1
+            Corners = [mcTopLeft, mcTopRight]
+            ThemeManager = DMM.ModernThemes
+            object icoRememberConnection: TImage
+              AnchorSideLeft.Control = pRememberConnection
+              AnchorSideTop.Control = pRememberConnection
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 13
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 6
+              Images = iIcons
+              Proportional = True
+            end
+            object tsRememberConnection: TModernSwitch
+              AnchorSideTop.Control = pRememberConnection
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pRememberConnection
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsRememberConnectionChange
+            end
+            object lblRememberConnection: TModernLabel
+              AnchorSideLeft.Control = icoRememberConnection
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pRememberConnection
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 16
+              Width = 212
+              Caption = 'Remember connection from last session'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pRememberUser: TModernPanel
+            Left = 16
+            Height = 47
+            Top = 55
+            Width = 619
+            Align = alTop
+            BorderSpacing.Bottom = 8
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 2
+            Corners = [mcBottomLeft, mcBottomRight]
+            ThemeManager = DMM.ModernThemes
+            object icoRememberUser: TImage
+              AnchorSideLeft.Control = pRememberUser
+              AnchorSideTop.Control = pRememberUser
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 13
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 7
+              Images = iIcons
+              Proportional = True
+            end
+            object tsRememberUser: TModernSwitch
+              AnchorSideTop.Control = pRememberUser
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pRememberUser
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsRememberUserChange
+            end
+            object lblRememberUser: TModernLabel
+              AnchorSideLeft.Control = icoRememberUser
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pRememberUser
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 16
+              Width = 174
+              Caption = 'Remember user from last session'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pAllowWriteLog: TModernPanel
+            Left = 16
+            Height = 47
+            Top = 110
+            Width = 619
+            Align = alTop
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
             TabOrder = 3
+            Corners = [mcTopLeft, mcTopRight]
+            ThemeManager = DMM.ModernThemes
+            object icoAllowWriteLog: TImage
+              AnchorSideLeft.Control = pAllowWriteLog
+              AnchorSideTop.Control = pAllowWriteLog
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 13
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 8
+              Images = iIcons
+              Proportional = True
+            end
+            object tsWriteLogs: TModernSwitch
+              AnchorSideTop.Control = pAllowWriteLog
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pAllowWriteLog
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsWriteLogsChange
+            end
+            object sbClearLogFiles: TModernBitButton
+              AnchorSideTop.Control = pAllowWriteLog
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = tsWriteLogs
+              Left = 454
+              Height = 26
+              Top = 10
+              Width = 91
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Clear log files'
+              TabOrder = 1
+              ThemeManager = DMM.ModernThemes
+              OnClick = sbClearLogFilesClick
+            end
+            object lblAllowWriteLog: TModernLabel
+              AnchorSideLeft.Control = icoAllowWriteLog
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pAllowWriteLog
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 16
+              Width = 253
+              Caption = 'Allow Xolmis to log events for technical support'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pWriteDetailedLogs: TModernPanel
+            Left = 16
+            Height = 47
+            Top = 157
+            Width = 619
+            Align = alTop
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 4
+            RoundedCorners = False
+            ThemeManager = DMM.ModernThemes
             object icoWriteDetailedLogs: TImage
               AnchorSideLeft.Control = pWriteDetailedLogs
               AnchorSideTop.Control = pWriteDetailedLogs
@@ -2779,7 +2043,28 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
-            object lblWriteDetailedLogs: TLabel
+            object tsWriteDetailedLogs: TModernSwitch
+              AnchorSideTop.Control = pWriteDetailedLogs
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pWriteDetailedLogs
+              AnchorSideRight.Side = asrBottom
+              Left = 553
+              Height = 25
+              Top = 11
+              Width = 50
+              ThemeManager = DMM.ModernThemes
+              Constraints.MaxHeight = 25
+              Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
+              TabOrder = 0
+              OnChange = tsWriteDetailedLogsChange
+            end
+            object lblWriteDetailedLogs: TModernLabel
               AnchorSideLeft.Control = icoWriteDetailedLogs
               AnchorSideLeft.Side = asrBottom
               AnchorSideTop.Control = pWriteDetailedLogs
@@ -2791,24 +2076,84 @@ object cfgOptions: TcfgOptions
               Caption = 'Enable detailed commands logging'
               Layout = tlCenter
               ParentColor = False
+              ThemeManager = DMM.ModernThemes
             end
-            object tsWriteDetailedLogs: TToggleSwitch
-              AnchorSideTop.Control = pWriteDetailedLogs
+          end
+          object pAllowUsageData: TModernPanel
+            Left = 16
+            Height = 47
+            Top = 204
+            Width = 619
+            Align = alTop
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 5
+            Visible = False
+            RoundedCorners = False
+            ThemeManager = DMM.ModernThemes
+            object icoAllowUsageData: TImage
+              AnchorSideLeft.Control = pAllowUsageData
+              AnchorSideTop.Control = pAllowUsageData
               AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pWriteDetailedLogs
+              Left = 16
+              Height = 20
+              Top = 13
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 9
+              Images = iIcons
+              Proportional = True
+            end
+            object tsAllowUsageData: TModernSwitch
+              AnchorSideTop.Control = pAllowUsageData
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pAllowUsageData
               AnchorSideRight.Side = asrBottom
-              Left = 559
+              Left = 553
               Height = 25
               Top = 11
               Width = 50
-              OnColor = 13066075
-              OffColor = clSilver
-              OnChange = tsWriteDetailedLogsChange
-              Anchors = [akTop, akRight]
-              Color = 16448250
+              ThemeManager = DMM.ModernThemes
               Constraints.MaxHeight = 25
               Constraints.MaxWidth = 50
+              CaptionChecked = 'On'
+              CaptionUnchecked = 'Off'
+              Anchors = [akTop, akRight]
+              Color = 16448250
+              ParentColor = False
+              Transparent = True
               TabOrder = 0
+              OnChange = tsAllowUsageDataChange
+            end
+            object sbClearUsageData: TModernBitButton
+              AnchorSideTop.Control = pAllowUsageData
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = tsAllowUsageData
+              Left = 438
+              Height = 26
+              Top = 10
+              Width = 107
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Clear usage data'
+              TabOrder = 1
+              ThemeManager = DMM.ModernThemes
+            end
+            object lblAllowUsageData: TModernLabel
+              AnchorSideLeft.Control = icoAllowUsageData
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pAllowUsageData
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 16
+              Width = 247
+              Caption = 'Allow Xolmis to collect anonymous usage data'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
             end
           end
         end
@@ -2817,7 +2162,7 @@ object cfgOptions: TcfgOptions
         Left = 16
         Height = 28
         Top = 12
-        Width = 625
+        Width = 619
         Align = alTop
         BorderSpacing.Left = 16
         BorderSpacing.Top = 12
@@ -2834,398 +2179,43 @@ object cfgOptions: TcfgOptions
     object pgBackup: TPage
       object scrollBackup: TScrollBox
         Left = 0
-        Height = 373
+        Height = 374
         Top = 48
-        Width = 657
-        HorzScrollBar.Page = 311
-        VertScrollBar.Page = 222
+        Width = 651
+        HorzScrollBar.Page = 300
+        VertScrollBar.Page = 227
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 373
-        ClientWidth = 657
+        ClientHeight = 374
+        ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
         object pContentBackup: TPanel
           Left = 0
-          Height = 222
+          Height = 227
           Top = 0
-          Width = 657
+          Width = 651
           Align = alTop
           AutoSize = True
           BevelOuter = bvNone
           ChildSizing.LeftRightSpacing = 16
           ChildSizing.TopBottomSpacing = 8
-          ClientHeight = 222
-          ClientWidth = 657
+          ClientHeight = 227
+          ClientWidth = 651
           ParentBackground = False
           TabOrder = 0
-          object pBackupPath: TBCPanel
+          object pSettingsBackup: TModernPanel
             Left = 16
             Height = 47
-            Top = 8
-            Width = 625
-            Align = alTop
-            AutoSize = True
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-            TabOrder = 0
-            object icoBackupPath: TImage
-              AnchorSideLeft.Control = pBackupPath
-              AnchorSideTop.Control = pBackupPath
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 4
-              Images = iIcons
-              Proportional = True
-            end
-            object lblBackupPath: TLabel
-              AnchorSideLeft.Control = icoBackupPath
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pBackupPath
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 100
-              Caption = 'Data backup folder'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object eBackupPath: TDirectoryEdit
-              AnchorSideLeft.Control = lblBackupPath
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pBackupPath
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pBackupPath
-              AnchorSideRight.Side = asrBottom
-              Left = 160
-              Height = 23
-              Top = 12
-              Width = 449
-              DialogOptions = [ofPathMustExist, ofEnableSizing]
-              ShowHidden = False
-              ButtonWidth = 24
-              DirectInput = False
-              NumGlyphs = 1
-              Images = DMM.iEdits
-              ImageIndex = 6
-              Anchors = [akTop, akLeft, akRight]
-              BorderSpacing.Left = 16
-              MaxLength = 0
-              TabOrder = 0
-              Spacing = 0
-              OnChange = eBackupPathChange
-            end
-          end
-          object pStartupBackup: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 55
-            Width = 625
-            Align = alTop
-            AutoSize = True
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare, rrBottomRightSquare, rrBottomLeftSquare]
-            TabOrder = 1
-            object icoStartupBackup: TImage
-              AnchorSideLeft.Control = pStartupBackup
-              AnchorSideTop.Control = pStartupBackup
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 20
-              Top = 13
-              Width = 20
-              AutoSize = True
-              Center = True
-              ImageIndex = 5
-              Images = iIcons
-              Proportional = True
-            end
-            object lblStartupBackup: TLabel
-              AnchorSideLeft.Control = icoStartupBackup
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pStartupBackup
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 208
-              Caption = 'Create data backup when Xolmis closes'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object cbStartupBackup: TComboBox
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pStartupBackup
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pStartupBackup
-              AnchorSideRight.Side = asrBottom
-              Left = 434
-              Height = 23
-              Top = 12
-              Width = 175
-              Anchors = [akTop, akRight]
-              ItemHeight = 15
-              Items.Strings = (
-                'Never'
-                'Daily'
-                'Weekly'
-                'Monthly'
-              )
-              Style = csDropDownList
-              TabOrder = 0
-              OnSelect = cbStartupBackupSelect
-            end
-          end
-          object pManageBackups: TBCPanel
-            Left = 16
-            Height = 49
-            Top = 102
-            Width = 625
-            Align = alTop
-            AutoSize = True
-            BorderSpacing.Bottom = 16
-            ChildSizing.LeftRightSpacing = 16
-            ChildSizing.TopBottomSpacing = 12
-            ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-            TabOrder = 2
-            object lblManageBackups: TLabel
-              AnchorSideLeft.Control = pManageBackups
-              AnchorSideTop.Control = pManageBackups
-              AnchorSideTop.Side = asrCenter
-              Left = 16
-              Height = 15
-              Top = 17
-              Width = 116
-              Caption = 'Manage data backups'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object sbNewBackup: TBitBtn
-              AnchorSideTop.Control = pManageBackups
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = sbRestoreBackup
-              Left = 434
-              Height = 25
-              Top = 12
-              Width = 102
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Create backup'
-              TabOrder = 0
-              OnClick = sbNewBackupClick
-            end
-            object sbRestoreBackup: TBitBtn
-              AnchorSideTop.Control = pManageBackups
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pManageBackups
-              AnchorSideRight.Side = asrBottom
-              Left = 544
-              Height = 25
-              Top = 12
-              Width = 65
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Restore'
-              TabOrder = 1
-              OnClick = sbRestoreBackupClick
-            end
-          end
-          object pSettingsBackup: TBCPanel
-            Left = 16
-            Height = 47
-            Top = 167
-            Width = 625
+            Top = 172
+            Width = 619
             Align = alTop
             BorderSpacing.Bottom = 8
             ChildSizing.LeftRightSpacing = 16
             ChildSizing.TopBottomSpacing = 12
             ChildSizing.HorizontalSpacing = 8
-            Background.Color = 16448250
-            Background.Gradient1.StartColor = clWhite
-            Background.Gradient1.EndColor = clBlack
-            Background.Gradient1.GradientType = gtLinear
-            Background.Gradient1.Point1XPercent = 0
-            Background.Gradient1.Point1YPercent = 0
-            Background.Gradient1.Point2XPercent = 0
-            Background.Gradient1.Point2YPercent = 100
-            Background.Gradient2.StartColor = clWhite
-            Background.Gradient2.EndColor = clBlack
-            Background.Gradient2.GradientType = gtLinear
-            Background.Gradient2.Point1XPercent = 0
-            Background.Gradient2.Point1YPercent = 0
-            Background.Gradient2.Point2XPercent = 0
-            Background.Gradient2.Point2YPercent = 100
-            Background.Gradient1EndPercent = 35
-            Background.Style = bbsColor
-            BevelInner = bvNone
-            BevelOuter = bvNone
-            BevelWidth = 1
-            Border.Color = 13750737
-            Border.Style = bboSolid
-            BorderBCStyle = bpsBorder
-            FontEx.Color = clDefault
-            FontEx.FontQuality = fqSystemClearType
-            FontEx.Shadow = False
-            FontEx.ShadowRadius = 5
-            FontEx.ShadowOffsetX = 5
-            FontEx.ShadowOffsetY = 5
-            FontEx.Style = []
-            ParentBackground = True
-            Rounding.RoundX = 8
-            Rounding.RoundY = 8
-            TabOrder = 3
-            object lblSettingsBackup: TLabel
-              AnchorSideLeft.Control = icoSettingsBackup
-              AnchorSideLeft.Side = asrBottom
-              AnchorSideTop.Control = pSettingsBackup
-              AnchorSideTop.Side = asrCenter
-              Left = 44
-              Height = 15
-              Top = 16
-              Width = 84
-              Caption = 'Settings backup'
-              Layout = tlCenter
-              ParentColor = False
-            end
-            object btnRestoreSettingsBackup: TBitBtn
-              AnchorSideTop.Control = pSettingsBackup
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = pSettingsBackup
-              AnchorSideRight.Side = asrBottom
-              Left = 500
-              Height = 25
-              Top = 11
-              Width = 109
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Restore settings'
-              TabOrder = 0
-              OnClick = btnRestoreSettingsBackupClick
-            end
-            object btnNewSettingsBackup: TBitBtn
-              AnchorSideTop.Control = pSettingsBackup
-              AnchorSideTop.Side = asrCenter
-              AnchorSideRight.Control = btnRestoreSettingsBackup
-              Left = 383
-              Height = 25
-              Top = 11
-              Width = 109
-              Anchors = [akTop, akRight]
-              AutoSize = True
-              Caption = 'Backup settings'
-              TabOrder = 1
-              OnClick = btnNewSettingsBackupClick
-            end
+            TabOrder = 0
+            ThemeManager = DMM.ModernThemes
             object icoSettingsBackup: TImage
               AnchorSideLeft.Control = pSettingsBackup
               AnchorSideTop.Control = pSettingsBackup
@@ -3240,6 +2230,280 @@ object cfgOptions: TcfgOptions
               Images = iIcons
               Proportional = True
             end
+            object btnRestoreSettingsBackup: TModernBitButton
+              AnchorSideTop.Control = pSettingsBackup
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pSettingsBackup
+              AnchorSideRight.Side = asrBottom
+              Left = 500
+              Height = 26
+              Top = 10
+              Width = 103
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Restore settings'
+              TabOrder = 0
+              ThemeManager = DMM.ModernThemes
+              OnClick = btnRestoreSettingsBackupClick
+            end
+            object btnNewSettingsBackup: TModernBitButton
+              AnchorSideTop.Control = pSettingsBackup
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = btnRestoreSettingsBackup
+              Left = 389
+              Height = 26
+              Top = 10
+              Width = 103
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Backup settings'
+              TabOrder = 1
+              ThemeManager = DMM.ModernThemes
+              OnClick = btnNewSettingsBackupClick
+            end
+            object lblSettingsBackup: TModernLabel
+              AnchorSideLeft.Control = icoSettingsBackup
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pSettingsBackup
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 16
+              Width = 84
+              Caption = 'Settings backup'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pBackupPath: TModernPanel
+            Left = 16
+            Height = 49
+            Top = 8
+            Width = 619
+            Align = alTop
+            AutoSize = True
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 1
+            Corners = [mcTopLeft, mcTopRight]
+            ThemeManager = DMM.ModernThemes
+            object icoBackupPath: TImage
+              AnchorSideLeft.Control = pBackupPath
+              AnchorSideTop.Control = pBackupPath
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 14
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 4
+              Images = iIcons
+              Proportional = True
+            end
+            object eBackupPath: TModernDirectoryEdit
+              AnchorSideLeft.Control = lblBackupPath
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pBackupPath
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pBackupPath
+              AnchorSideRight.Side = asrBottom
+              Left = 160
+              Height = 25
+              Top = 12
+              Width = 443
+              ThemeManager = DMM.ModernThemes
+              EditLabel.Left = 0
+              EditLabel.Height = 1
+              EditLabel.Top = 0
+              EditLabel.Width = 1
+              EditLabel.Visible = False
+              MessageLabel.Left = 0
+              MessageLabel.Height = 1
+              MessageLabel.Top = 0
+              MessageLabel.Width = 1
+              MessageLabel.Font.Color = clRed
+              MessageLabel.ParentFont = False
+              MessageLabel.Visible = False
+              Images = DMM.iEdits
+              Anchors = [akTop, akLeft, akRight]
+              BorderSpacing.Left = 16
+              AutoSize = True
+              Border.Color = clBtnShadow
+              TabOrder = 0
+              OnChange = eBackupPathChange
+              Button.Left = 417
+              Button.Height = 21
+              Button.Top = 2
+              Button.Width = 24
+              Button.Caption = ''
+              Button.Images = DMM.iEdits
+              Button.ImageIndex = 6
+              ButtonWidth = 24
+              DirectInput = False
+              DialogOptions = [ofPathMustExist, ofEnableSizing]
+            end
+            object lblBackupPath: TModernLabel
+              AnchorSideLeft.Control = icoBackupPath
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pBackupPath
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 17
+              Width = 100
+              Caption = 'Data backup folder'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pStartupBackup: TModernPanel
+            Left = 16
+            Height = 49
+            Top = 57
+            Width = 619
+            Align = alTop
+            AutoSize = True
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 2
+            RoundedCorners = False
+            ThemeManager = DMM.ModernThemes
+            object icoStartupBackup: TImage
+              AnchorSideLeft.Control = pStartupBackup
+              AnchorSideTop.Control = pStartupBackup
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 20
+              Top = 14
+              Width = 20
+              AutoSize = True
+              Center = True
+              ImageIndex = 5
+              Images = iIcons
+              Proportional = True
+            end
+            object cbStartupBackup: TModernComboBox
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pStartupBackup
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pStartupBackup
+              AnchorSideRight.Side = asrBottom
+              Left = 428
+              Height = 25
+              Top = 12
+              Width = 175
+              ThemeManager = DMM.ModernThemes
+              EditLabel.Left = 0
+              EditLabel.Height = 1
+              EditLabel.Top = 0
+              EditLabel.Width = 1
+              EditLabel.Visible = False
+              MessageLabel.Left = 0
+              MessageLabel.Height = 1
+              MessageLabel.Top = 0
+              MessageLabel.Width = 1
+              MessageLabel.Font.Color = clRed
+              MessageLabel.ParentFont = False
+              MessageLabel.Visible = False
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Border.Color = clBtnShadow
+              ReadOnly = True
+              TabOrder = 0
+              Button.Left = 150
+              Button.Height = 21
+              Button.Top = 2
+              Button.Width = 23
+              Button.Caption = ''
+              Button.Flat = True
+              ButtonWidth = 23
+              OnSelect = cbStartupBackupSelect
+              Style = csDropDownList
+              Items.Strings = (
+                'Never'
+                'Daily'
+                'Weekly'
+                'Monthly'
+              )
+            end
+            object lblStartupBackup: TModernLabel
+              AnchorSideLeft.Control = icoStartupBackup
+              AnchorSideLeft.Side = asrBottom
+              AnchorSideTop.Control = pStartupBackup
+              AnchorSideTop.Side = asrCenter
+              Left = 44
+              Height = 15
+              Top = 17
+              Width = 208
+              Caption = 'Create data backup when Xolmis closes'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
+          end
+          object pManageBackups: TModernPanel
+            Left = 16
+            Height = 50
+            Top = 106
+            Width = 619
+            Align = alTop
+            AutoSize = True
+            BorderSpacing.Bottom = 16
+            ChildSizing.LeftRightSpacing = 16
+            ChildSizing.TopBottomSpacing = 12
+            ChildSizing.HorizontalSpacing = 8
+            TabOrder = 3
+            Corners = [mcBottomLeft, mcBottomRight]
+            ThemeManager = DMM.ModernThemes
+            object sbRestoreBackup: TModernBitButton
+              AnchorSideTop.Control = pManageBackups
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = pManageBackups
+              AnchorSideRight.Side = asrBottom
+              Left = 544
+              Height = 26
+              Top = 12
+              Width = 59
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Restore'
+              TabOrder = 0
+              ThemeManager = DMM.ModernThemes
+              OnClick = sbRestoreBackupClick
+            end
+            object sbNewBackup: TModernBitButton
+              AnchorSideTop.Control = pManageBackups
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = sbRestoreBackup
+              Left = 440
+              Height = 26
+              Top = 12
+              Width = 96
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Create backup'
+              TabOrder = 1
+              ThemeManager = DMM.ModernThemes
+              OnClick = sbNewBackupClick
+            end
+            object lblManageBackups: TModernLabel
+              AnchorSideLeft.Control = pManageBackups
+              AnchorSideTop.Control = pManageBackups
+              AnchorSideTop.Side = asrCenter
+              Left = 16
+              Height = 15
+              Top = 18
+              Width = 116
+              Caption = 'Manage data backups'
+              Layout = tlCenter
+              ParentColor = False
+              ThemeManager = DMM.ModernThemes
+            end
           end
         end
       end
@@ -3247,7 +2511,7 @@ object cfgOptions: TcfgOptions
         Left = 16
         Height = 28
         Top = 12
-        Width = 625
+        Width = 619
         Align = alTop
         BorderSpacing.Left = 16
         BorderSpacing.Top = 12
@@ -3262,42 +2526,132 @@ object cfgOptions: TcfgOptions
       end
     end
   end
-  object tvMenu: TTreeView
-    Left = 8
-    Height = 405
-    Top = 8
-    Width = 192
+  object pBottom: TModernButtonPanel
+    Left = 0
+    Height = 43
+    Top = 422
+    Width = 891
+    TabOrder = 1
+    ThemeManager = DMM.ModernThemes
+    Border.Color = clDefault
+    CancelButton.Left = 749
+    CancelButton.Height = 26
+    CancelButton.Top = 9
+    CancelButton.Width = 100
+    CancelButton.Align = alCustom
+    CancelButton.Caption = 'Cancel'
+    CancelButton.Images = DMM.iEdits
+    CancelButton.ModalResult = 2
+    CancelButton.TabOrder = 4
+    CancelButton.ThemeManager = DMM.ModernThemes
+    CancelButton.Visible = False
+    CloseButton.Left = 783
+    CloseButton.Height = 26
+    CloseButton.Top = 9
+    CloseButton.Width = 100
+    CloseButton.Align = alCustom
+    CloseButton.Caption = '&Close'
+    CloseButton.Images = DMM.iEdits
+    CloseButton.ModalResult = 11
+    CloseButton.TabOrder = 3
+    CloseButton.ThemeManager = DMM.ModernThemes
+    HelpButton.Left = 8
+    HelpButton.Height = 26
+    HelpButton.Top = 9
+    HelpButton.Width = 100
+    HelpButton.Align = alCustom
+    HelpButton.Caption = '&Help'
+    HelpButton.ImageIndex = 9
+    HelpButton.Images = DMM.iEdits
+    HelpButton.TabOrder = 0
+    HelpButton.ThemeManager = DMM.ModernThemes
+    HelpButton.OnClick = pBottomHelpButtonClick
+    OKButton.Left = 813
+    OKButton.Height = 26
+    OKButton.Top = 9
+    OKButton.Width = 100
+    OKButton.Align = alCustom
+    OKButton.Caption = '&OK'
+    OKButton.Images = DMM.iEdits
+    OKButton.ModalResult = 1
+    OKButton.TabOrder = 5
+    OKButton.ThemeManager = DMM.ModernThemes
+    OKButton.Visible = False
+    NextButton.Left = 0
+    NextButton.Height = 30
+    NextButton.Top = 0
+    NextButton.Width = 100
+    NextButton.Align = alCustom
+    NextButton.Caption = '&Next'
+    NextButton.Images = DMM.iEdits
+    NextButton.TabOrder = 2
+    NextButton.ThemeManager = DMM.ModernThemes
+    NextButton.Visible = False
+    PreviousButton.Left = 0
+    PreviousButton.Height = 30
+    PreviousButton.Top = 0
+    PreviousButton.Width = 100
+    PreviousButton.Align = alCustom
+    PreviousButton.Caption = '&Previous'
+    PreviousButton.Images = DMM.iEdits
+    PreviousButton.TabOrder = 1
+    PreviousButton.ThemeManager = DMM.ModernThemes
+    PreviousButton.Visible = False
+    ShowButtons = [mpbClose, mpbHelp]
+    ButtonWidth = 100
+    Images = DMM.iEdits
+  end
+  object navMenu: TModernNavDrawer
+    Left = 0
+    Height = 422
+    Top = 0
+    Width = 240
     Align = alLeft
-    BorderSpacing.Left = 8
-    BorderSpacing.Top = 8
-    BorderSpacing.Bottom = 8
-    BackgroundColor = clBtnFace
-    BorderStyle = bsNone
-    Color = clBtnFace
-    DefaultItemHeight = 32
-    HideSelection = False
+    Color = clWindow
+    ParentColor = False
+    TabOrder = 2
+    Title = ''
+    Items = <    
+      item
+        Caption = 'General'
+        ImageIndex = 0
+      end    
+      item
+        Caption = 'Appearance'
+        ImageIndex = 20
+      end    
+      item
+        Caption = 'Collection'
+        ImageIndex = 1
+      end    
+      item
+        Caption = 'Media'
+        ImageIndex = 2
+      end    
+      item
+        Caption = 'Security and privacy'
+        ImageIndex = 3
+      end    
+      item
+        Caption = 'Backup and restore'
+        ImageIndex = 4
+      end>
     Images = iIcons
-    Indent = 16
-    ReadOnly = True
-    RightClickSelect = True
-    RowSelect = True
-    ScrollBars = ssNone
-    SelectionColor = 16226706
-    SelectionFontColorUsed = True
-    ShowRoot = False
-    TabOrder = 0
-    Options = [tvoKeepCollapsedNodes, tvoReadOnly, tvoRightClickSelect, tvoRowSelect, tvoShowButtons, tvoShowLines, tvoToolTips]
-    Items.Data = {
-      F9FFFFFF020006000000000000001A000000FFFFFFFFFFFFFFFF000000000000
-      0000000700000047656E6572616C140000001B000000FFFFFFFFFFFFFFFF0000
-      000000000000000A000000417070656172616E6365010000001C000000FFFFFF
-      FFFFFFFFFF0000000000000000000A000000436F6C6C656374696F6E02000000
-      1D000000FFFFFFFFFFFFFFFF000000000000000000050000004D656469610300
-      00001E000000FFFFFFFFFFFFFFFF000000000000000000140000005365637572
-      69747920616E642070726976616379040000001F000000FFFFFFFFFFFFFFFF00
-      0000000000000000120000004261636B757020616E6420726573746F7265
-    }
-    OnSelectionChanged = tvMenuSelectionChanged
+    SelectedIndex = 0
+    AllowCollapse = False
+    ShowBorder = False
+    Padding.Top = 8
+    Padding.Bottom = 8
+    Header.Avatar.Font.Color = clHighlightText
+    Header.Avatar.Font.Style = [fsBold]
+    Header.Avatar.ParentFont = False
+    Header.Avatar.ThemeManager = DMM.ModernThemes
+    Footer.Avatar.Font.Color = clHighlightText
+    Footer.Avatar.Font.Style = [fsBold]
+    Footer.Avatar.ParentFont = False
+    Footer.Avatar.ThemeManager = DMM.ModernThemes
+    ThemeManager = DMM.ModernThemes
+    OnNavigate = navMenuNavigate
   end
   object OpenDlg: TOpenDialog
     Left = 40

@@ -21,7 +21,7 @@ unit udlg_splash;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ComCtrls;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ComCtrls, ModernProgressBar, ModernLabel;
 
 type
 
@@ -29,9 +29,9 @@ type
 
   TdlgSplash = class(TForm)
     icoAppIcon: TImage;
-    lblProgress: TLabel;
-    lblAppName: TLabel;
-    PBar: TProgressBar;
+    lblAppName: TModernLabel;
+    lblProgress: TModernLabel;
+    PBar: TModernProgressBar;
     procedure FormShow(Sender: TObject);
   private
     procedure ApplyDarkMode;

@@ -21,26 +21,25 @@ unit uedt_collector;
 interface
 
 uses
-  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, atshapelinebgra, Buttons, StdCtrls,
-  Character, Dialogs, Menus, models_specimens;
+  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, atshapelinebgra, Buttons, StdCtrls, Character,
+  Dialogs, Menus, ModernEditButton, ModernLabel, ModernPanel, ModernBitButton, ModernPopupMenu, models_specimens;
 
 type
 
   { TedtCollector }
 
   TedtCollector = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    eCollector: TEditButton;
-    lblCollector: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewPerson: TMenuItem;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    eCollector: TModernEditButton;
+    lblCollector: TModernLabel;
+    pBottom: TModernPanel;
     pContent: TPanel;
     pCollector: TPanel;
-    pmNew: TPopupMenu;
-    sbCancel: TButton;
-    sbSave: TButton;
+    pmNew: TModernPopupMenu;
+    pmnNewPerson: TMenuItem;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eCollectorButtonClick(Sender: TObject);
@@ -95,8 +94,8 @@ end;
 
 procedure TedtCollector.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtCollector.eCollectorButtonClick(Sender: TObject);

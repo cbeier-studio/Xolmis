@@ -21,64 +21,39 @@ unit udlg_newdatabase;
 interface
 
 uses
-  Buttons, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, DBCtrls, EditBtn, atshapelinebgra, DB,
-  SQLDB;
+  Buttons, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, DBCtrls, EditBtn, ModernLabel,
+  ModernEditButton, ModernEdit, ModernBitButton, ModernPanel, atshapelinebgra, DB, SQLDB;
 
 type
 
   { TdlgNewDatabase }
 
   TdlgNewDatabase = class(TForm)
-    btnHelp: TSpeedButton;
-    eAudiosPath: TDirectoryEdit;
-    eDocumentsPath: TDirectoryEdit;
-    eImagesPath: TDirectoryEdit;
-    eVideosPath: TDirectoryEdit;
-    lblRequired: TLabel;
-    lblSubtitleMedia: TLabel;
-    lblTitleMedia: TLabel;
-    lblDocumentsPath: TLabel;
-    lblAudiosPath: TLabel;
-    lblImagesPath: TLabel;
-    lblVideosPath: TLabel;
-    pContentMedia: TPanel;
-    pApplyMedia: TPanel;
-    pgMedia: TPage;
-    pTitleUser1: TPanel;
+    btnHelp: TModernBitButton;
+    eAuthor: TModernEdit;
+    eConfirmPass: TModernEditButton;
+    eDBFile: TModernEditButton;
+    eDescription: TModernEdit;
+    eName: TModernEdit;
+    eNewPass: TModernEditButton;
+    eUserConfirmPass: TModernEditButton;
+    eUserFullName: TModernEdit;
+    eUserName: TModernEdit;
+    eUserNewPass: TModernEditButton;
+    lblRequired: TModernLabel;
+    lblSubtitleAdmin: TModernLabel;
+    lblSubtitleConnection: TModernLabel;
+    lblSubtitleUser: TModernLabel;
+    lblTitleAuthentication: TModernLabel;
+    lblTitleConnection: TModernLabel;
+    lblTitleUser: TModernLabel;
+    pBottom: TModernPanel;
     SaveDlg: TSaveDialog;
-    sbCreateDB: TBitBtn;
-    sbCreateUser: TBitBtn;
-    sbApplyAdmin: TBitBtn;
-    eConfirmPass: TEditButton;
-    eAuthor: TEdit;
-    eDescription: TEdit;
-    eUserConfirmPass: TEditButton;
-    eDBFile: TEditButton;
-    eName: TEdit;
-    eUserName: TEdit;
-    eUserFullName: TEdit;
-    eNewPass: TEditButton;
-    eUserNewPass: TEditButton;
+    sbApplyAdmin: TModernBitButton;
+    sbCancel: TModernBitButton;
+    sbCreateDB: TModernBitButton;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    lblAuthor: TLabel;
-    lblDescription: TLabel;
-    lblSubtitleUser: TLabel;
-    lblUserConfirmPass: TLabel;
-    lblSubtitleConnection: TLabel;
-    lblSubtitleAdmin: TLabel;
-    lblDBFile: TLabel;
-    lblUserName: TLabel;
-    lblUserFullName: TLabel;
-    lblNewPass: TLabel;
-    lblConfirmPass: TLabel;
-    lblName: TLabel;
-    lblUserNewPass: TLabel;
-    lblTitleAuthentication: TLabel;
-    lblTitleUser: TLabel;
-    lblTitleConnection: TLabel;
-    lineBottom: TShapeLineBGRA;
     nbPages: TNotebook;
     pCreateUser: TPanel;
     pContentUser: TPanel;
@@ -88,13 +63,11 @@ type
     pContentConnection: TPanel;
     pCreateDB: TPanel;
     pApplyAdmin: TPanel;
-    pBottom: TPanel;
     pContentAdmin: TPanel;
     pTitleAuthentication: TPanel;
     pTitleUser: TPanel;
     pTitleConnection: TPanel;
-    sbCancel: TButton;
-    sbApplyMedia: TBitBtn;
+    sbCreateUser: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure eConfirmPassButtonClick(Sender: TObject);
     procedure eDBFileButtonClick(Sender: TObject);
@@ -151,12 +124,10 @@ begin
   sbCreateDB.Images := iButtonsDark;
   sbApplyAdmin.Images := iButtonsDark;
   sbCreateUser.Images := iButtonsDark;
-  sbApplyMedia.Images := iButtonsDark;
 
   lblTitleConnection.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleAuthentication.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleUser.Font.Color := ActiveTheme.Interactive.WindowTitle;
-  lblTitleMedia.Font.Color := ActiveTheme.Interactive.WindowTitle;
 end;
 
 procedure TdlgNewDatabase.btnHelpClick(Sender: TObject);
@@ -273,11 +244,6 @@ procedure TdlgNewDatabase.FormShow(Sender: TObject);
 begin
   if IsDarkModeEnabled then
     ApplyDarkMode;
-
-  eImagesPath.Directory := xSettings.ImagesFolder;
-  eAudiosPath.Directory := xSettings.AudiosFolder;
-  eVideosPath.Directory := xSettings.VideosFolder;
-  eDocumentsPath.Directory := xSettings.DocumentsFolder;
 end;
 
 function TdlgNewDatabase.IsRequiredAdminFilled: Boolean;
@@ -349,10 +315,10 @@ begin
       if not uTrans.Active then
         uTrans.StartTransaction;
 
-      WriteDatabaseMetadata(uCon, 'media_images_folder', eImagesPath.Directory);
-      WriteDatabaseMetadata(uCon, 'media_audios_folder', eAudiosPath.Directory);
-      WriteDatabaseMetadata(uCon, 'media_videos_folder', eVideosPath.Directory);
-      WriteDatabaseMetadata(uCon, 'media_documents_folder', eDocumentsPath.Directory);
+      //WriteDatabaseMetadata(uCon, 'media_images_folder', eImagesPath.Directory);
+      //WriteDatabaseMetadata(uCon, 'media_audios_folder', eAudiosPath.Directory);
+      //WriteDatabaseMetadata(uCon, 'media_videos_folder', eVideosPath.Directory);
+      //WriteDatabaseMetadata(uCon, 'media_documents_folder', eDocumentsPath.Directory);
 
       uTrans.CommitRetaining;
       Self.ModalResult := mrOK;

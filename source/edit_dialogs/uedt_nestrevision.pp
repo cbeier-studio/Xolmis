@@ -21,62 +21,62 @@ unit uedt_nestrevision;
 interface
 
 uses
-  BCPanel, Classes, EditBtn, Spin, SysUtils, Character, DB, Forms, Controls,
-  Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Menus, DateUtils,
-  atshapelinebgra, models_breeding;
+  BCPanel, Classes, EditBtn, Spin, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
+  Buttons, Menus, ModernPopupMenu, ModernPanel, ModernLabel, ModernEditButton, ModernBitButton, ModernDateEdit,
+  ModernTimeEdit, ModernComboBox, ModernNumberBox, ModernCheckBox, ModernMemo, DateUtils, atshapelinebgra,
+  models_breeding;
 
 type
 
   { TedtNestRevision }
 
   TedtNestRevision = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    ckHasPhilornisLarvae: TCheckBox;
-    cbNestStage: TComboBox;
-    cbNestStatus: TComboBox;
-    eNest: TEditButton;
-    eRevisionTime: TEdit;
-    eRevisionDate: TEditButton;
-    eObserver1: TEditButton;
-    eObserver2: TEditButton;
-    eNidoparasite: TEditButton;
-    lblHostNestlingsTally: TLabel;
-    lblNest: TLabel;
-    lblNestStage: TLabel;
-    lblNestStatus: TLabel;
-    lblNidoparasiteEggsTally: TLabel;
-    lblHostEggsTally: TLabel;
-    lblNidoparasiteNestlingsTally: TLabel;
-    lblObserver2: TLabel;
-    lblRevisionDate: TLabel;
-    lblNidoparasite: TLabel;
-    lblObserver1: TLabel;
-    lblNotes: TLabel;
-    lblRevisionTime: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewNest: TMenuItem;
-    pmnNewPerson: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbNestStage: TModernComboBox;
+    cbNestStatus: TModernComboBox;
+    ckHasPhilornisLarvae: TModernCheckBox;
+    eHostEggsTally: TModernNumberBox;
+    eHostNestlingsTally: TModernNumberBox;
+    eNest: TModernEditButton;
+    eNidoparasite: TModernEditButton;
+    eNidoparasiteEggsTally: TModernNumberBox;
+    eNidoparasiteNestlingsTally: TModernNumberBox;
+    eObserver1: TModernEditButton;
+    eObserver2: TModernEditButton;
+    eRevisionDate: TModernDateEdit;
+    eRevisionTime: TModernTimeEdit;
+    lblHostEggsTally: TModernLabel;
+    lblHostNestlingsTally: TModernLabel;
+    lblNest: TModernLabel;
+    lblNestStage: TModernLabel;
+    lblNestStatus: TModernLabel;
+    lblNidoparasite: TModernLabel;
+    lblNidoparasiteEggsTally: TModernLabel;
+    lblNidoparasiteNestlingsTally: TModernLabel;
+    lblNotes: TModernLabel;
+    lblObserver1: TModernLabel;
+    lblObserver2: TModernLabel;
+    lblRevisionDate: TModernLabel;
+    lblRevisionTime: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pContent: TPanel;
     pHostEggsTally: TPanel;
-    pNest: TBCPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewNest: TMenuItem;
+    pmnNewPerson: TMenuItem;
+    pNest: TModernPanel;
     pNidoparasiteEggsTally: TPanel;
     pNestStage: TPanel;
-    pmNew: TPopupMenu;
     pPhilornis: TPanel;
     pRevisionDate: TPanel;
     pNotes: TPanel;
     pObserver1: TPanel;
     pNidoparasite: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     sBox: TScrollBox;
-    sbSave: TButton;
-    eHostEggsTally: TSpinEdit;
-    eHostNestlingsTally: TSpinEdit;
-    eNidoparasiteEggsTally: TSpinEdit;
-    eNidoparasiteNestlingsTally: TSpinEdit;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure cbNestStageSelect(Sender: TObject);
@@ -88,7 +88,6 @@ type
     procedure eObserver1KeyPress(Sender: TObject; var Key: char);
     procedure eObserver2ButtonClick(Sender: TObject);
     procedure eObserver2KeyPress(Sender: TObject; var Key: char);
-    procedure eRevisionDateButtonClick(Sender: TObject);
     procedure eRevisionDateChange(Sender: TObject);
     procedure eRevisionTimeKeyPress(Sender: TObject; var Key: char);
     procedure FormCreate(Sender: TObject);
@@ -131,11 +130,9 @@ uses
 
 procedure TedtNestRevision.ApplyDarkMode;
 begin
-  pNest.Background.Color := clSolidBGSecondaryDark;
-  pNest.Border.Color := clSystemSolidNeutralFGDark;
-
   eNest.Images := DMM.iEditsDark;
   eRevisionDate.Images := DMM.iEditsDark;
+  eRevisionTime.Images := DMM.iEditsDark;
   eObserver1.Images := DMM.iEditsDark;
   eObserver2.Images := DMM.iEditsDark;
   eNidoparasite.Images := DMM.iEditsDark;
@@ -150,8 +147,8 @@ end;
 
 procedure TedtNestRevision.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtNestRevision.cbNestStageSelect(Sender: TObject);
@@ -294,13 +291,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtNestRevision.eRevisionDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eRevisionDate.Text, eRevisionDate, Dt);
 end;
 
 procedure TedtNestRevision.eRevisionDateChange(Sender: TObject);
@@ -466,11 +456,11 @@ begin
   FRevision.Observer2Id  := FObserver2Id;
   FRevision.NestStage := StrToNestStage(cbNestStage.Text);
   FRevision.NestStatus := StrToNestStatus(cbNestStatus.Text);
-  FRevision.HostEggsTally              := eHostEggsTally.Value;
-  FRevision.HostNestlingsTally         := eHostNestlingsTally.Value;
+  FRevision.HostEggsTally              := eHostEggsTally.ValueAsInteger;
+  FRevision.HostNestlingsTally         := eHostNestlingsTally.ValueAsInteger;
   FRevision.NidoparasiteId             := FNidoparasiteId;
-  FRevision.NidoparasiteEggsTally      := eNidoparasiteEggsTally.Value;
-  FRevision.NidoparasiteNestlingsTally := eNidoparasiteNestlingsTally.Value;
+  FRevision.NidoparasiteEggsTally      := eNidoparasiteEggsTally.ValueAsInteger;
+  FRevision.NidoparasiteNestlingsTally := eNidoparasiteNestlingsTally.ValueAsInteger;
   FRevision.HavePhilornisLarvae        := ckHasPhilornisLarvae.Checked;
   FRevision.Notes                      := mNotes.Text;
 end;

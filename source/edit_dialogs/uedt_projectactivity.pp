@@ -21,47 +21,44 @@ unit uedt_projectactivity;
 interface
 
 uses
-  atshapelinebgra, Classes, DB, EditBtn, ExtCtrls, StdCtrls, SysUtils, Forms, Character, DateUtils,
-  Controls, Graphics, Dialogs, Buttons, Menus, models_projects;
+  atshapelinebgra, Classes, DB, EditBtn, ExtCtrls, StdCtrls, SysUtils, Forms, Character, DateUtils, Controls, Graphics,
+  Dialogs, Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernComboBox,
+  ModernDateEdit, ModernEditButton, models_projects;
 
 type
 
   { TedtProjectActivity }
 
   TedtProjectActivity = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbStatus: TComboBox;
-    eEndDate: TEditButton;
-    eGoal: TEditButton;
-    eStartDate: TEditButton;
-    eTargetDate: TEditButton;
-    lblDescription: TLabel;
-    lblEndDate: TLabel;
-    lblGoal: TLabel;
-    lblTargetDate: TLabel;
-    lblStatus: TLabel;
-    lblStartDate: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mDescription: TMemo;
-    pmnNewGoal: TMenuItem;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbStatus: TModernComboBox;
+    eEndDate: TModernDateEdit;
+    eGoal: TModernEditButton;
+    eStartDate: TModernDateEdit;
+    eTargetDate: TModernDateEdit;
+    lblDescription: TModernLabel;
+    lblEndDate: TModernLabel;
+    lblGoal: TModernLabel;
+    lblStartDate: TModernLabel;
+    lblStatus: TModernLabel;
+    lblTargetDate: TModernLabel;
+    mDescription: TModernMemo;
+    pBottom: TModernPanel;
     pContent: TPanel;
     pDescription: TPanel;
     pGoal: TPanel;
-    pmNew: TPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewGoal: TMenuItem;
     pTargetEndDate: TPanel;
     pStatusStartDate: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure cbStatusKeyPress(Sender: TObject; var Key: char);
-    procedure eEndDateButtonClick(Sender: TObject);
     procedure eGoalButtonClick(Sender: TObject);
     procedure eGoalKeyPress(Sender: TObject; var Key: char);
-    procedure eStartDateButtonClick(Sender: TObject);
-    procedure eTargetDateButtonClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
@@ -116,8 +113,8 @@ end;
 
 procedure TedtProjectActivity.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtProjectActivity.cbStatusKeyPress(Sender: TObject; var Key: char);
@@ -133,13 +130,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtProjectActivity.eEndDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eEndDate.Text, eEndDate, Dt);
 end;
 
 procedure TedtProjectActivity.eGoalButtonClick(Sender: TObject);
@@ -174,20 +164,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtProjectActivity.eStartDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eStartDate.Text, eStartDate, Dt);
-end;
-
-procedure TedtProjectActivity.eTargetDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eTargetDate.Text, eTargetDate, Dt);
 end;
 
 procedure TedtProjectActivity.FormKeyDown(Sender: TObject;

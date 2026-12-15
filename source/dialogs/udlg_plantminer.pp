@@ -23,7 +23,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ValEdit, ExtCtrls, Buttons, Types, Grids,
-  fphttpclient, openssl, opensslsockets, LCLIntf, StdCtrls, ATShapeLineBGRA, fpjson;
+  fphttpclient, openssl, opensslsockets, LCLIntf, StdCtrls, ModernButtonPanel, ModernAlert, ATShapeLineBGRA, fpjson;
 
 type
 
@@ -75,18 +75,12 @@ type
   { TdlgPlantminer }
 
   TdlgPlantminer = class(TForm)
-    icoInfo: TImage;
     iIcons: TImageList;
     iIconsDark: TImageList;
-    msgInfo: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pInfo: TPanel;
-    sbSave: TBitBtn;
-    sbCancel: TBitBtn;
-    pBottom: TPanel;
+    pInfo: TModernAlert;
+    pBottom: TModernButtonPanel;
     VL: TValueListEditor;
-    procedure sbSaveClick(Sender: TObject);
-    procedure sbCancelClick(Sender: TObject);
+    procedure pBottomOKButtonClick(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
     procedure VLDrawCell(Sender: TObject; aCol, aRow: Integer; aRect: TRect;
@@ -210,7 +204,6 @@ end;
 
 procedure TdlgPlantminer.ApplyDarkMode;
 begin
-  icoInfo.Images := iIconsDark;
 end;
 
 procedure TdlgPlantminer.FormKeyPress(Sender: TObject; var Key: char);
@@ -225,25 +218,6 @@ begin
     Key := #0;
     ModalResult := mrCancel;
   end;
-end;
-
-procedure TdlgPlantminer.sbCancelClick(Sender: TObject);
-begin
-  GravaStat(Name, 'SBCancel', 'click');
-  ModalResult := mrCancel;
-end;
-
-procedure TdlgPlantminer.sbSaveClick(Sender: TObject);
-begin
-  GravaStat(Name, 'SBSave', 'click');
-  Genero := PM.Genus;
-  Especie := PM.Name;
-  Familia := PM.Family;
-  NivelInfra := PM.InfraRank;
-  EpitetoInfra := PM.InfraEpithet;
-  Autor := PM.Authorship;
-
-  ModalResult := mrOK;
 end;
 
 procedure TdlgPlantminer.FormShow(Sender: TObject);
@@ -350,6 +324,16 @@ begin
   finally
     Free;
   end;
+end;
+
+procedure TdlgPlantminer.pBottomOKButtonClick(Sender: TObject);
+begin
+  Genero := PM.Genus;
+  Especie := PM.Name;
+  Familia := PM.Family;
+  NivelInfra := PM.InfraRank;
+  EpitetoInfra := PM.InfraEpithet;
+  Autor := PM.Authorship;
 end;
 
 procedure TdlgPlantminer.SetDialogPosition(X, Y: Integer; ControlWidth, ControlHeight: Integer);

@@ -1,8 +1,9 @@
 {"version":1,"strings":[
 {"hash":211274882,"name":"tedtuser.caption","sourcebytes":[78,101,119,32,117,115,101,114],"value":"New user"},
-{"hash":366789,"name":"tedtuser.sbsave.caption","sourcebytes":[83,97,118,101],"value":"Save"},
-{"hash":77089212,"name":"tedtuser.sbcancel.caption","sourcebytes":[67,97,110,99,101,108],"value":"Cancel"},
 {"hash":71241914,"name":"tedtuser.lblusername.caption","sourcebytes":[85,115,101,114,110,97,109,101,58,32,42],"value":"Username: *"},
 {"hash":242270122,"name":"tedtuser.lblfullname.caption","sourcebytes":[70,117,108,108,32,110,97,109,101,58],"value":"Full name:"},
-{"hash":84012698,"name":"tedtuser.lblrank.caption","sourcebytes":[65,99,99,101,115,115,32,108,101,118,101,108,58,32,42],"value":"Access level: *"}
+{"hash":84012698,"name":"tedtuser.lblrank.caption","sourcebytes":[65,99,99,101,115,115,32,108,101,118,101,108,58,32,42],"value":"Access level: *"},
+{"hash":4294967295,"name":"tedtuser.cbuserrank.button.caption","sourcebytes":[],"value":""},
+{"hash":77089212,"name":"tedtuser.sbcancel.caption","sourcebytes":[67,97,110,99,101,108],"value":"Cancel"},
+{"hash":366789,"name":"tedtuser.sbsave.caption","sourcebytes":[83,97,118,101],"value":"Save"}
 ]}

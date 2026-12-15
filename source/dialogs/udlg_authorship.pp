@@ -21,8 +21,9 @@ unit udlg_authorship;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, LCLType,
-  Character, utils_system, models_sampling, models_record_types;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, LCLType, ModernPanel,
+  ModernListBox, ModernLabel, ModernButton, ModernBitButton, Character, utils_system, models_sampling,
+  models_record_types;
 
 type
 
@@ -31,16 +32,16 @@ type
   TdlgAuthorship = class(TForm)
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    lblTotal: TLabel;
-    lbColetor: TListBox;
-    pBottom: TPanel;
-    pRight: TPanel;
-    sbCancel: TBitBtn;
-    sbDel: TSpeedButton;
-    sbAdd: TSpeedButton;
-    sbDown: TSpeedButton;
-    sbOK: TBitBtn;
-    sbUp: TSpeedButton;
+    lbColetor: TModernListBox;
+    lblTotal: TModernLabel;
+    pBottom: TModernPanel;
+    pRight: TModernPanel;
+    sbAdd: TModernButton;
+    sbCancel: TModernBitButton;
+    sbDel: TModernButton;
+    sbDown: TModernButton;
+    sbOK: TModernBitButton;
+    sbUp: TModernButton;
     procedure FormCreate(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);

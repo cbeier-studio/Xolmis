@@ -15,114 +15,6 @@ object dlgImportXMobile: TdlgImportXMobile
   OnDestroy = FormDestroy
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 430
-    Width = 887
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 432
-    Width = 887
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsScaleChilds
-    ChildSizing.ShrinkHorizontal = crsScaleChilds
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 887
-    TabOrder = 1
-    object sbCancel: TButton
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 741
-      Height = 26
-      Top = 8
-      Width = 130
-      Anchors = [akTop, akRight]
-      BorderSpacing.Left = 16
-      Caption = '&Cancel'
-      TabOrder = 3
-      OnClick = sbCancelClick
-    end
-    object sbNext: TButton
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 595
-      Height = 26
-      Top = 8
-      Width = 130
-      Anchors = [akTop, akRight]
-      Caption = '&Next'
-      Enabled = False
-      TabOrder = 2
-      OnClick = sbNextClick
-    end
-    object btnHelp: TBitBtn
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 71
-      AutoSize = True
-      Caption = '&Help'
-      DisabledImageIndex = 6
-      Images = iButtons
-      ImageIndex = 5
-      TabOrder = 0
-      OnClick = btnHelpClick
-    end
-    object sbPrevious: TButton
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbNext
-      Left = 457
-      Height = 26
-      Top = 8
-      Width = 130
-      Anchors = [akTop, akRight]
-      Caption = '&Previous'
-      Enabled = False
-      TabOrder = 1
-      Visible = False
-      OnClick = sbPreviousClick
-    end
-    object btnNew: TBitBtn
-      AnchorSideLeft.Control = btnHelp
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      Left = 103
-      Height = 26
-      Top = 8
-      Width = 70
-      AutoSize = True
-      BorderSpacing.Left = 16
-      Caption = 'New'
-      Images = DMM.iEdits
-      ImageIndex = 8
-      TabOrder = 4
-      Visible = False
-      OnClick = btnNewClick
-    end
-  end
   object nbPages: TNotebook
     Left = 0
     Height = 430
@@ -167,85 +59,19 @@ object dlgImportXMobile: TdlgImportXMobile
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          object lblTitleSource: TLabel
+          object lblTitleSource: TModernLabel
             Left = 0
             Height = 28
             Top = 0
             Width = 60
             Align = alLeft
             Caption = 'Source'
+            Tone = mltCustom
+            ThemeManager = DMM.ModernThemes
           end
-        end
-        object lblSourceFile: TLabel
-          AnchorSideLeft.Control = pContentSource
-          AnchorSideTop.Control = lblSourceInstruction
-          AnchorSideTop.Side = asrBottom
-          Left = 16
-          Height = 15
-          Top = 83
-          Width = 66
-          BorderSpacing.Bottom = 4
-          Caption = 'Source file: *'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eSourceFile: TEditButton
-          AnchorSideLeft.Control = pContentSource
-          AnchorSideTop.Control = lblSourceFile
-          AnchorSideTop.Side = asrBottom
-          AnchorSideRight.Control = pContentSource
-          AnchorSideRight.Side = asrBottom
-          Left = 16
-          Height = 23
-          Top = 102
-          Width = 855
-          Anchors = [akTop, akLeft, akRight]
-          BorderSpacing.Bottom = 4
-          ButtonHint = 'Select file'
-          ButtonWidth = 24
-          Images = iButtons
-          ImageIndex = 2
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 1
-          TextHint = 'Select a file...'
-          OnButtonClick = eSourceFileButtonClick
-          OnChange = eSourceFileChange
-        end
-        object lblSourceInstruction: TLabel
-          AnchorSideLeft.Control = pContentSource
-          AnchorSideTop.Control = pTitleSource
-          AnchorSideTop.Side = asrBottom
-          AnchorSideRight.Control = pContentSource
-          AnchorSideRight.Side = asrBottom
-          Left = 16
-          Height = 15
-          Top = 52
-          Width = 855
-          Anchors = [akTop, akLeft, akRight]
-          BorderSpacing.Bottom = 16
-          Caption = 'Select a source file to import. Fields with asterisk are required.'
-        end
-        object msgSourceFile: TLabel
-          AnchorSideLeft.Control = pContentSource
-          AnchorSideTop.Control = eSourceFile
-          AnchorSideTop.Side = asrBottom
-          Left = 16
-          Height = 15
-          Top = 129
-          Width = 88
-          BorderSpacing.Bottom = 8
-          Caption = 'File not selected.'
-          Layout = tlCenter
-          ParentColor = False
         end
         object icoFileStatus: TImage
           AnchorSideLeft.Control = pContentSource
-          AnchorSideTop.Control = msgSourceFile
           AnchorSideTop.Side = asrBottom
           AnchorSideBottom.Control = pContentSource
           AnchorSideBottom.Side = asrBottom
@@ -260,265 +86,36 @@ object dlgImportXMobile: TdlgImportXMobile
           ImageIndex = 5
           Images = imgFinished
         end
-        object pExistingRecordPolicy: TBCPanel
-          AnchorSideLeft.Control = icoFileStatus
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = lblTitleImportSettings
+        object lblSourceInstruction: TModernLabel
+          AnchorSideLeft.Control = pContentSource
+          AnchorSideTop.Control = pTitleSource
           AnchorSideTop.Side = asrBottom
           AnchorSideRight.Control = pContentSource
           AnchorSideRight.Side = asrBottom
-          Left = 136
-          Height = 48
-          Top = 236
-          Width = 735
+          Left = 16
+          Height = 15
+          Top = 52
+          Width = 855
           Anchors = [akTop, akLeft, akRight]
-          AutoSize = True
-          BorderSpacing.Top = 8
-          ChildSizing.LeftRightSpacing = 16
-          ChildSizing.TopBottomSpacing = 12
-          ChildSizing.HorizontalSpacing = 8
-          Background.Color = 16448250
-          Background.Gradient1.StartColor = clWhite
-          Background.Gradient1.EndColor = clBlack
-          Background.Gradient1.GradientType = gtLinear
-          Background.Gradient1.Point1XPercent = 0
-          Background.Gradient1.Point1YPercent = 0
-          Background.Gradient1.Point2XPercent = 0
-          Background.Gradient1.Point2YPercent = 100
-          Background.Gradient2.StartColor = clWhite
-          Background.Gradient2.EndColor = clBlack
-          Background.Gradient2.GradientType = gtLinear
-          Background.Gradient2.Point1XPercent = 0
-          Background.Gradient2.Point1YPercent = 0
-          Background.Gradient2.Point2XPercent = 0
-          Background.Gradient2.Point2YPercent = 100
-          Background.Gradient1EndPercent = 35
-          Background.Style = bbsColor
-          BevelInner = bvNone
-          BevelOuter = bvNone
-          BevelWidth = 1
-          Border.Color = 13750737
-          Border.Style = bboSolid
-          BorderBCStyle = bpsBorder
-          FontEx.Color = clDefault
-          FontEx.FontQuality = fqSystemClearType
-          FontEx.Shadow = False
-          FontEx.ShadowRadius = 5
-          FontEx.ShadowOffsetX = 5
-          FontEx.ShadowOffsetY = 5
-          FontEx.Style = []
-          ParentBackground = True
-          Rounding.RoundX = 8
-          Rounding.RoundY = 8
-          Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-          TabOrder = 3
-          object lblExistingRecordPolicy: TLabel
-            AnchorSideLeft.Control = pExistingRecordPolicy
-            AnchorSideTop.Control = pExistingRecordPolicy
-            AnchorSideTop.Side = asrCenter
-            Left = 16
-            Height = 15
-            Top = 17
-            Width = 117
-            Caption = 'Existing records policy'
-            Layout = tlCenter
-            ParentColor = False
-          end
-          object cbExistingRecordPolicy: TComboBox
-            AnchorSideTop.Control = pExistingRecordPolicy
-            AnchorSideTop.Side = asrCenter
-            AnchorSideRight.Control = pExistingRecordPolicy
-            AnchorSideRight.Side = asrBottom
-            Left = 490
-            Height = 23
-            Top = 13
-            Width = 229
-            Anchors = [akTop, akRight]
-            Color = clWhite
-            ItemHeight = 15
-            ItemIndex = 1
-            Items.Strings = (
-              'Ignore existing'
-              'Replace existing'
-            )
-            Style = csDropDownList
-            TabOrder = 0
-            Text = 'Replace existing'
-          end
+          BorderSpacing.Bottom = 16
+          Caption = 'Select a source file to import. Fields with asterisk are required.'
+          ThemeManager = DMM.ModernThemes
         end
-        object pErrorHandling: TBCPanel
-          AnchorSideLeft.Control = icoFileStatus
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = pUnknownTaxa
+        object msgSourceFile: TModernLabel
+          AnchorSideLeft.Control = pContentSource
+          AnchorSideTop.Control = eSourceFile
           AnchorSideTop.Side = asrBottom
-          AnchorSideRight.Control = pContentSource
-          AnchorSideRight.Side = asrBottom
-          Left = 136
-          Height = 47
-          Top = 331
-          Width = 735
-          Anchors = [akTop, akLeft, akRight]
-          AutoSize = True
+          Left = 16
+          Height = 15
+          Top = 131
+          Width = 88
           BorderSpacing.Bottom = 8
-          ChildSizing.LeftRightSpacing = 16
-          ChildSizing.TopBottomSpacing = 12
-          ChildSizing.HorizontalSpacing = 8
-          Background.Color = 16448250
-          Background.Gradient1.StartColor = clWhite
-          Background.Gradient1.EndColor = clBlack
-          Background.Gradient1.GradientType = gtLinear
-          Background.Gradient1.Point1XPercent = 0
-          Background.Gradient1.Point1YPercent = 0
-          Background.Gradient1.Point2XPercent = 0
-          Background.Gradient1.Point2YPercent = 100
-          Background.Gradient2.StartColor = clWhite
-          Background.Gradient2.EndColor = clBlack
-          Background.Gradient2.GradientType = gtLinear
-          Background.Gradient2.Point1XPercent = 0
-          Background.Gradient2.Point1YPercent = 0
-          Background.Gradient2.Point2XPercent = 0
-          Background.Gradient2.Point2YPercent = 100
-          Background.Gradient1EndPercent = 35
-          Background.Style = bbsColor
-          BevelInner = bvNone
-          BevelOuter = bvNone
-          BevelWidth = 1
-          Border.Color = 13750737
-          Border.Style = bboSolid
-          BorderBCStyle = bpsBorder
-          FontEx.Color = clDefault
-          FontEx.FontQuality = fqSystemClearType
-          FontEx.Shadow = False
-          FontEx.ShadowRadius = 5
-          FontEx.ShadowOffsetX = 5
-          FontEx.ShadowOffsetY = 5
-          FontEx.Style = []
-          ParentBackground = True
-          Rounding.RoundX = 8
-          Rounding.RoundY = 8
-          Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare]
-          TabOrder = 5
-          object lblErrorHandling: TLabel
-            AnchorSideLeft.Control = pErrorHandling
-            AnchorSideTop.Control = pErrorHandling
-            AnchorSideTop.Side = asrCenter
-            Left = 16
-            Height = 15
-            Top = 16
-            Width = 166
-            Caption = 'If an error occurs during import'
-            Layout = tlCenter
-            ParentColor = False
-          end
-          object cbErrorHandling: TComboBox
-            AnchorSideTop.Control = pErrorHandling
-            AnchorSideTop.Side = asrCenter
-            AnchorSideRight.Control = pErrorHandling
-            AnchorSideRight.Side = asrBottom
-            Left = 490
-            Height = 23
-            Top = 12
-            Width = 229
-            Anchors = [akTop, akRight]
-            Color = clWhite
-            ItemHeight = 15
-            ItemIndex = 0
-            Items.Strings = (
-              'Abort on first error'
-              'Ignore and log errors'
-            )
-            Style = csDropDownList
-            TabOrder = 0
-            Text = 'Abort on first error'
-          end
+          Caption = 'File not selected.'
+          Layout = tlCenter
+          ParentColor = False
+          ThemeManager = DMM.ModernThemes
         end
-        object pUnknownTaxa: TBCPanel
-          AnchorSideLeft.Control = icoFileStatus
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = pExistingRecordPolicy
-          AnchorSideTop.Side = asrBottom
-          AnchorSideRight.Control = pContentSource
-          AnchorSideRight.Side = asrBottom
-          Left = 136
-          Height = 47
-          Top = 284
-          Width = 735
-          Anchors = [akTop, akLeft, akRight]
-          AutoSize = True
-          ChildSizing.LeftRightSpacing = 16
-          ChildSizing.TopBottomSpacing = 12
-          ChildSizing.HorizontalSpacing = 8
-          Background.Color = 16448250
-          Background.Gradient1.StartColor = clWhite
-          Background.Gradient1.EndColor = clBlack
-          Background.Gradient1.GradientType = gtLinear
-          Background.Gradient1.Point1XPercent = 0
-          Background.Gradient1.Point1YPercent = 0
-          Background.Gradient1.Point2XPercent = 0
-          Background.Gradient1.Point2YPercent = 100
-          Background.Gradient2.StartColor = clWhite
-          Background.Gradient2.EndColor = clBlack
-          Background.Gradient2.GradientType = gtLinear
-          Background.Gradient2.Point1XPercent = 0
-          Background.Gradient2.Point1YPercent = 0
-          Background.Gradient2.Point2XPercent = 0
-          Background.Gradient2.Point2YPercent = 100
-          Background.Gradient1EndPercent = 35
-          Background.Style = bbsColor
-          BevelInner = bvNone
-          BevelOuter = bvNone
-          BevelWidth = 1
-          Border.Color = 13750737
-          Border.Style = bboSolid
-          BorderBCStyle = bpsBorder
-          FontEx.Color = clDefault
-          FontEx.FontQuality = fqSystemClearType
-          FontEx.Shadow = False
-          FontEx.ShadowRadius = 5
-          FontEx.ShadowOffsetX = 5
-          FontEx.ShadowOffsetY = 5
-          FontEx.Style = []
-          ParentBackground = True
-          Rounding.RoundX = 8
-          Rounding.RoundY = 8
-          Rounding.RoundOptions = [rrTopLeftSquare, rrTopRightSquare, rrBottomRightSquare, rrBottomLeftSquare]
-          TabOrder = 4
-          object lblUnknownTaxa: TLabel
-            AnchorSideLeft.Control = pUnknownTaxa
-            AnchorSideTop.Control = pUnknownTaxa
-            AnchorSideTop.Side = asrCenter
-            Left = 16
-            Height = 15
-            Top = 16
-            Width = 118
-            Caption = 'Unknown taxon found'
-            Layout = tlCenter
-            ParentColor = False
-          end
-          object cbUnknownTaxa: TComboBox
-            AnchorSideTop.Control = pUnknownTaxa
-            AnchorSideTop.Side = asrCenter
-            AnchorSideRight.Control = pUnknownTaxa
-            AnchorSideRight.Side = asrBottom
-            Left = 490
-            Height = 23
-            Top = 12
-            Width = 229
-            Anchors = [akTop, akRight]
-            Color = clWhite
-            ItemHeight = 15
-            ItemIndex = 1
-            Items.Strings = (
-              'Add temporary taxon name'
-              'Ask what to do'
-              'Abort importing'
-            )
-            Style = csDropDownList
-            TabOrder = 0
-            Text = 'Ask what to do'
-          end
-        end
-        object lblTitleImportSettings: TLabel
+        object lblTitleImportSettings: TModernLabel
           AnchorSideLeft.Control = icoFileStatus
           AnchorSideLeft.Side = asrBottom
           AnchorSideTop.Control = pExpedition
@@ -526,7 +123,7 @@ object dlgImportXMobile: TdlgImportXMobile
           AnchorSideRight.Side = asrBottom
           Left = 136
           Height = 21
-          Top = 207
+          Top = 211
           Width = 105
           BorderSpacing.Top = 8
           BorderSpacing.Bottom = 4
@@ -536,8 +133,57 @@ object dlgImportXMobile: TdlgImportXMobile
           Layout = tlCenter
           ParentColor = False
           ParentFont = False
+          Tone = mltCustom
+          ThemeManager = DMM.ModernThemes
         end
-        object pExpedition: TBCPanel
+        object eSourceFile: TModernEditButton
+          AnchorSideLeft.Control = pContentSource
+          AnchorSideTop.Control = lblSourceInstruction
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = pContentSource
+          AnchorSideRight.Side = asrBottom
+          Left = 16
+          Height = 44
+          Top = 83
+          Width = 855
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 66
+          EditLabel.Caption = 'Source file: *'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          Images = iButtons
+          TextHint = 'Select a file...'
+          Anchors = [akTop, akLeft, akRight]
+          BorderSpacing.Bottom = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 1
+          OnChange = eSourceFileChange
+          Button.Left = 829
+          Button.Height = 21
+          Button.Hint = 'Select file'
+          Button.Top = 21
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Images = iButtons
+          Button.ImageIndex = 2
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eSourceFileButtonClick
+          ButtonWidth = 24
+        end
+        object pExpedition: TModernPanel
           AnchorSideLeft.Control = icoFileStatus
           AnchorSideLeft.Side = asrBottom
           AnchorSideTop.Control = msgSourceFile
@@ -545,8 +191,8 @@ object dlgImportXMobile: TdlgImportXMobile
           AnchorSideRight.Control = pContentSource
           AnchorSideRight.Side = asrBottom
           Left = 136
-          Height = 47
-          Top = 152
+          Height = 49
+          Top = 154
           Width = 735
           Anchors = [akTop, akLeft, akRight]
           AutoSize = True
@@ -555,80 +201,23 @@ object dlgImportXMobile: TdlgImportXMobile
           ChildSizing.LeftRightSpacing = 16
           ChildSizing.TopBottomSpacing = 12
           ChildSizing.HorizontalSpacing = 8
-          Background.Color = 16448250
-          Background.Gradient1.StartColor = clWhite
-          Background.Gradient1.EndColor = clBlack
-          Background.Gradient1.GradientType = gtLinear
-          Background.Gradient1.Point1XPercent = 0
-          Background.Gradient1.Point1YPercent = 0
-          Background.Gradient1.Point2XPercent = 0
-          Background.Gradient1.Point2YPercent = 100
-          Background.Gradient2.StartColor = clWhite
-          Background.Gradient2.EndColor = clBlack
-          Background.Gradient2.GradientType = gtLinear
-          Background.Gradient2.Point1XPercent = 0
-          Background.Gradient2.Point1YPercent = 0
-          Background.Gradient2.Point2XPercent = 0
-          Background.Gradient2.Point2YPercent = 100
-          Background.Gradient1EndPercent = 35
-          Background.Style = bbsColor
-          BevelInner = bvNone
-          BevelOuter = bvNone
-          BevelWidth = 1
-          Border.Color = 13750737
-          Border.Style = bboSolid
-          BorderBCStyle = bpsBorder
-          FontEx.Color = clDefault
-          FontEx.FontQuality = fqSystemClearType
-          FontEx.Shadow = False
-          FontEx.ShadowRadius = 5
-          FontEx.ShadowOffsetX = 5
-          FontEx.ShadowOffsetY = 5
-          FontEx.Style = []
-          ParentBackground = True
-          Rounding.RoundX = 8
-          Rounding.RoundY = 8
           TabOrder = 2
           Visible = False
-          object lblExpedition: TLabel
+          ThemeManager = DMM.ModernThemes
+          object lblExpedition: TModernLabel
             AnchorSideLeft.Control = pExpedition
             AnchorSideTop.Control = pExpedition
             AnchorSideTop.Side = asrCenter
             Left = 16
             Height = 15
-            Top = 16
+            Top = 17
             Width = 55
             Caption = 'Expedition'
             Layout = tlCenter
             ParentColor = False
+            ThemeManager = DMM.ModernThemes
           end
-          object eExpedition: TEditButton
-            AnchorSideLeft.Control = lblExpedition
-            AnchorSideLeft.Side = asrBottom
-            AnchorSideTop.Control = pExpedition
-            AnchorSideRight.Control = sbAddExpedition
-            Left = 87
-            Height = 23
-            Top = 12
-            Width = 600
-            Anchors = [akTop, akLeft, akRight]
-            BorderSpacing.Left = 16
-            BorderSpacing.Bottom = 4
-            ButtonHint = 'Find expedition'
-            ButtonWidth = 24
-            Images = iButtons
-            ImageIndex = 10
-            MaxLength = 0
-            NumGlyphs = 1
-            ParentShowHint = False
-            PasswordChar = #0
-            ShowHint = True
-            Spacing = 0
-            TabOrder = 0
-            OnButtonClick = eExpeditionButtonClick
-            OnKeyPress = eExpeditionKeyPress
-          end
-          object sbAddExpedition: TSpeedButton
+          object sbAddExpedition: TModernButton
             AnchorSideTop.Control = pExpedition
             AnchorSideTop.Side = asrCenter
             AnchorSideRight.Control = pExpedition
@@ -636,13 +225,287 @@ object dlgImportXMobile: TdlgImportXMobile
             Left = 695
             Height = 23
             Hint = 'New expedition'
-            Top = 12
+            Top = 13
             Width = 24
             Anchors = [akTop, akRight]
             DisabledImageIndex = 4
             Images = iButtons
             ImageIndex = 3
             OnClick = sbAddExpeditionClick
+            ThemeManager = DMM.ModernThemes
+          end
+          object eExpedition: TModernEditButton
+            AnchorSideLeft.Control = lblExpedition
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = pExpedition
+            AnchorSideRight.Control = sbAddExpedition
+            Left = 87
+            Height = 25
+            Top = 12
+            Width = 600
+            ThemeManager = DMM.ModernThemes
+            EditLabel.Left = 0
+            EditLabel.Height = 1
+            EditLabel.Top = 0
+            EditLabel.Width = 1
+            EditLabel.Visible = False
+            MessageLabel.Left = 0
+            MessageLabel.Height = 1
+            MessageLabel.Top = 0
+            MessageLabel.Width = 1
+            MessageLabel.Font.Color = clRed
+            MessageLabel.ParentFont = False
+            MessageLabel.Visible = False
+            Images = iButtons
+            Anchors = [akTop, akLeft, akRight]
+            BorderSpacing.Left = 16
+            BorderSpacing.Bottom = 4
+            AutoSize = True
+            Border.Color = clBtnShadow
+            ShowHint = True
+            ParentShowHint = False
+            TabOrder = 0
+            OnKeyPress = eExpeditionKeyPress
+            Button.Left = 574
+            Button.Height = 21
+            Button.Hint = 'Find expedition'
+            Button.Top = 2
+            Button.Width = 24
+            Button.Caption = ''
+            Button.Images = iButtons
+            Button.ImageIndex = 10
+            Button.ShowHint = True
+            Button.ParentShowHint = False
+            OnButtonClick = eExpeditionButtonClick
+            ButtonWidth = 24
+          end
+        end
+        object pExistingRecordPolicy: TModernPanel
+          AnchorSideLeft.Control = icoFileStatus
+          AnchorSideLeft.Side = asrBottom
+          AnchorSideTop.Control = lblTitleImportSettings
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = pContentSource
+          AnchorSideRight.Side = asrBottom
+          Left = 136
+          Height = 50
+          Top = 240
+          Width = 735
+          Anchors = [akTop, akLeft, akRight]
+          AutoSize = True
+          BorderSpacing.Top = 8
+          ChildSizing.LeftRightSpacing = 16
+          ChildSizing.TopBottomSpacing = 12
+          ChildSizing.HorizontalSpacing = 8
+          TabOrder = 3
+          Corners = [mcTopLeft, mcTopRight]
+          ThemeManager = DMM.ModernThemes
+          object lblExistingRecordPolicy: TModernLabel
+            AnchorSideLeft.Control = pExistingRecordPolicy
+            AnchorSideTop.Control = pExistingRecordPolicy
+            AnchorSideTop.Side = asrCenter
+            Left = 16
+            Height = 15
+            Top = 18
+            Width = 117
+            Caption = 'Existing records policy'
+            Layout = tlCenter
+            ParentColor = False
+          end
+          object cbExistingRecordPolicy: TModernComboBox
+            AnchorSideTop.Control = pExistingRecordPolicy
+            AnchorSideTop.Side = asrCenter
+            AnchorSideRight.Control = pExistingRecordPolicy
+            AnchorSideRight.Side = asrBottom
+            Left = 490
+            Height = 25
+            Top = 13
+            Width = 229
+            Text = 'Replace existing'
+            ThemeManager = DMM.ModernThemes
+            EditLabel.Left = 0
+            EditLabel.Height = 1
+            EditLabel.Top = 0
+            EditLabel.Width = 1
+            EditLabel.Visible = False
+            MessageLabel.Left = 0
+            MessageLabel.Height = 1
+            MessageLabel.Top = 0
+            MessageLabel.Width = 1
+            MessageLabel.Font.Color = clRed
+            MessageLabel.ParentFont = False
+            MessageLabel.Visible = False
+            Anchors = [akTop, akRight]
+            AutoSize = True
+            Border.Color = clBtnShadow
+            ReadOnly = True
+            Color = clWhite
+            TabOrder = 0
+            Button.Left = 203
+            Button.Height = 21
+            Button.Top = 2
+            Button.Width = 24
+            Button.Caption = ''
+            Button.Flat = True
+            ButtonWidth = 24
+            Style = csDropDownList
+            Items.Strings = (
+              'Ignore existing'
+              'Replace existing'
+            )
+            ItemIndex = 1
+          end
+        end
+        object pUnknownTaxa: TModernPanel
+          AnchorSideLeft.Control = icoFileStatus
+          AnchorSideLeft.Side = asrBottom
+          AnchorSideTop.Control = pExistingRecordPolicy
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = pContentSource
+          AnchorSideRight.Side = asrBottom
+          Left = 136
+          Height = 49
+          Top = 290
+          Width = 735
+          Anchors = [akTop, akLeft, akRight]
+          AutoSize = True
+          ChildSizing.LeftRightSpacing = 16
+          ChildSizing.TopBottomSpacing = 12
+          ChildSizing.HorizontalSpacing = 8
+          TabOrder = 4
+          RoundedCorners = False
+          ThemeManager = DMM.ModernThemes
+          object lblUnknownTaxa: TModernLabel
+            AnchorSideLeft.Control = pUnknownTaxa
+            AnchorSideTop.Control = pUnknownTaxa
+            AnchorSideTop.Side = asrCenter
+            Left = 16
+            Height = 15
+            Top = 17
+            Width = 118
+            Caption = 'Unknown taxon found'
+            Layout = tlCenter
+            ParentColor = False
+          end
+          object cbUnknownTaxa: TModernComboBox
+            AnchorSideTop.Control = pUnknownTaxa
+            AnchorSideTop.Side = asrCenter
+            AnchorSideRight.Control = pUnknownTaxa
+            AnchorSideRight.Side = asrBottom
+            Left = 490
+            Height = 25
+            Top = 12
+            Width = 229
+            Text = 'Ask what to do'
+            ThemeManager = DMM.ModernThemes
+            EditLabel.Left = 0
+            EditLabel.Height = 1
+            EditLabel.Top = 0
+            EditLabel.Width = 1
+            EditLabel.Visible = False
+            MessageLabel.Left = 0
+            MessageLabel.Height = 1
+            MessageLabel.Top = 0
+            MessageLabel.Width = 1
+            MessageLabel.Font.Color = clRed
+            MessageLabel.ParentFont = False
+            MessageLabel.Visible = False
+            Anchors = [akTop, akRight]
+            AutoSize = True
+            Border.Color = clBtnShadow
+            ReadOnly = True
+            Color = clWhite
+            TabOrder = 0
+            Button.Left = 203
+            Button.Height = 21
+            Button.Top = 2
+            Button.Width = 24
+            Button.Caption = ''
+            Button.Flat = True
+            ButtonWidth = 24
+            Style = csDropDownList
+            Items.Strings = (
+              'Add temporary taxon name'
+              'Ask what to do'
+              'Abort importing'
+            )
+            ItemIndex = 1
+          end
+        end
+        object pErrorHandling: TModernPanel
+          AnchorSideLeft.Control = icoFileStatus
+          AnchorSideLeft.Side = asrBottom
+          AnchorSideTop.Control = pUnknownTaxa
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = pContentSource
+          AnchorSideRight.Side = asrBottom
+          Left = 136
+          Height = 49
+          Top = 339
+          Width = 735
+          Anchors = [akTop, akLeft, akRight]
+          AutoSize = True
+          BorderSpacing.Bottom = 8
+          ChildSizing.LeftRightSpacing = 16
+          ChildSizing.TopBottomSpacing = 12
+          ChildSizing.HorizontalSpacing = 8
+          TabOrder = 5
+          Corners = [mcBottomLeft, mcBottomRight]
+          ThemeManager = DMM.ModernThemes
+          object lblErrorHandling: TModernLabel
+            AnchorSideLeft.Control = pErrorHandling
+            AnchorSideTop.Control = pErrorHandling
+            AnchorSideTop.Side = asrCenter
+            Left = 16
+            Height = 15
+            Top = 17
+            Width = 166
+            Caption = 'If an error occurs during import'
+            Layout = tlCenter
+            ParentColor = False
+          end
+          object cbErrorHandling: TModernComboBox
+            AnchorSideTop.Control = pErrorHandling
+            AnchorSideTop.Side = asrCenter
+            AnchorSideRight.Control = pErrorHandling
+            AnchorSideRight.Side = asrBottom
+            Left = 490
+            Height = 25
+            Top = 12
+            Width = 229
+            Text = 'Abort on first error'
+            ThemeManager = DMM.ModernThemes
+            EditLabel.Left = 0
+            EditLabel.Height = 1
+            EditLabel.Top = 0
+            EditLabel.Width = 1
+            EditLabel.Visible = False
+            MessageLabel.Left = 0
+            MessageLabel.Height = 1
+            MessageLabel.Top = 0
+            MessageLabel.Width = 1
+            MessageLabel.Font.Color = clRed
+            MessageLabel.ParentFont = False
+            MessageLabel.Visible = False
+            Anchors = [akTop, akRight]
+            AutoSize = True
+            Border.Color = clBtnShadow
+            ReadOnly = True
+            Color = clWhite
+            TabOrder = 0
+            Button.Left = 203
+            Button.Height = 21
+            Button.Top = 2
+            Button.Width = 24
+            Button.Caption = ''
+            Button.Flat = True
+            ButtonWidth = 24
+            Style = csDropDownList
+            Items.Strings = (
+              'Abort on first error'
+              'Ignore and log errors'
+            )
+            ItemIndex = 0
           end
         end
       end
@@ -652,21 +515,21 @@ object dlgImportXMobile: TdlgImportXMobile
         Left = 0
         Height = 430
         Top = 0
-        Width = 815
+        Width = 887
         Align = alClient
         AutoSize = True
         BevelOuter = bvNone
         ChildSizing.LeftRightSpacing = 16
         ChildSizing.TopBottomSpacing = 16
         ClientHeight = 430
-        ClientWidth = 815
+        ClientWidth = 887
         Constraints.MinWidth = 815
         TabOrder = 0
         object pTitleMap: TPanel
           Left = 16
           Height = 28
           Top = 16
-          Width = 783
+          Width = 855
           Align = alTop
           Alignment = taLeftJustify
           AutoSize = True
@@ -674,38 +537,28 @@ object dlgImportXMobile: TdlgImportXMobile
           BorderSpacing.Bottom = 8
           BevelOuter = bvNone
           ClientHeight = 28
-          ClientWidth = 783
+          ClientWidth = 855
           Font.Color = 13066075
           Font.Height = -20
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          object lblTitleMap: TLabel
+          object lblTitleMap: TModernLabel
             Left = 0
             Height = 28
             Top = 0
             Width = 69
             Align = alLeft
             Caption = 'Records'
+            Tone = mltCustom
+            ThemeManager = DMM.ModernThemes
           end
-        end
-        object lblMapInstruction: TLabel
-          Left = 16
-          Height = 15
-          Top = 52
-          Width = 783
-          Align = alTop
-          BorderSpacing.Left = 16
-          BorderSpacing.Right = 16
-          BorderSpacing.Bottom = 16
-          Caption = 'Confirm the relations between the data to be imported and the database. '
-          WordWrap = True
         end
         object gridMap: TStringGrid
           Left = 16
           Height = 331
           Top = 83
-          Width = 783
+          Width = 855
           Align = alClient
           AutoFillColumns = True
           ColCount = 6
@@ -737,13 +590,13 @@ object dlgImportXMobile: TdlgImportXMobile
               ButtonStyle = cbsEllipsis
               MinSize = 200
               Title.Caption = 'Locality *'
-              Width = 229
+              Width = 263
             end          
             item
               ButtonStyle = cbsEllipsis
               MinSize = 200
               Title.Caption = 'Record'
-              Width = 228
+              Width = 262
             end>
           FixedCols = 0
           Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goEditing, goTabs, goThumbTracking, goSmoothScroll, goCellEllipsis, goRowHighlight]
@@ -758,9 +611,22 @@ object dlgImportXMobile: TdlgImportXMobile
             150
             64
             64
-            229
-            228
+            263
+            262
           )
+        end
+        object lblMapInstruction: TModernLabel
+          Left = 16
+          Height = 15
+          Top = 52
+          Width = 855
+          Align = alTop
+          BorderSpacing.Left = 16
+          BorderSpacing.Right = 16
+          BorderSpacing.Bottom = 16
+          Caption = 'Confirm the relations between the data to be imported and the database. '
+          WordWrap = True
+          ThemeManager = DMM.ModernThemes
         end
       end
     end
@@ -769,70 +635,15 @@ object dlgImportXMobile: TdlgImportXMobile
         Left = 0
         Height = 430
         Top = 0
-        Width = 813
+        Width = 887
         Align = alClient
         AutoSize = True
         BevelOuter = bvNone
         ChildSizing.LeftRightSpacing = 16
         ClientHeight = 430
-        ClientWidth = 813
+        ClientWidth = 887
         Constraints.MinWidth = 560
         TabOrder = 0
-        object lblProgressInstruction: TLabel
-          AnchorSideLeft.Control = icoImportFinished
-          AnchorSideLeft.Side = asrBottom
-          AnchorSideTop.Control = lblTitleProgress
-          AnchorSideTop.Side = asrBottom
-          AnchorSideRight.Control = pContentProgress
-          AnchorSideRight.Side = asrBottom
-          Left = 128
-          Height = 15
-          Top = 62
-          Width = 669
-          Anchors = [akTop, akLeft, akRight]
-          BorderSpacing.Left = 16
-          BorderSpacing.Top = 8
-          BorderSpacing.Right = 16
-          BorderSpacing.Bottom = 16
-          Caption = 'Please wait while importing the data. '
-          WordWrap = True
-        end
-        object PBar: TProgressBar
-          AnchorSideLeft.Control = pContentProgress
-          AnchorSideTop.Control = icoImportFinished
-          AnchorSideTop.Side = asrBottom
-          AnchorSideRight.Control = pContentProgress
-          AnchorSideRight.Side = asrBottom
-          Left = 16
-          Height = 13
-          Top = 96
-          Width = 781
-          Anchors = [akTop, akLeft, akRight]
-          BorderSpacing.Bottom = 8
-          TabOrder = 0
-        end
-        object mProgress: TMemo
-          AnchorSideLeft.Control = pContentProgress
-          AnchorSideTop.Control = PBar
-          AnchorSideTop.Side = asrBottom
-          AnchorSideRight.Control = pContentProgress
-          AnchorSideRight.Side = asrBottom
-          AnchorSideBottom.Control = sbRetry
-          Left = 16
-          Height = 271
-          Top = 117
-          Width = 781
-          Anchors = [akTop, akLeft, akRight, akBottom]
-          BorderSpacing.Bottom = 8
-          Font.Name = 'Fira Code'
-          Lines.Strings = (
-            'mProgress'
-          )
-          ParentFont = False
-          ReadOnly = True
-          ScrollBars = ssBoth
-          TabOrder = 1
-        end
         object icoImportFinished: TImage
           AnchorSideLeft.Control = pContentProgress
           AnchorSideTop.Control = pContentProgress
@@ -845,7 +656,7 @@ object dlgImportXMobile: TdlgImportXMobile
           ImageIndex = 4
           Images = imgFinished
         end
-        object lblTitleProgress: TLabel
+        object lblTitleProgress: TModernLabel
           AnchorSideLeft.Control = icoImportFinished
           AnchorSideLeft.Side = asrBottom
           AnchorSideTop.Control = pContentProgress
@@ -859,8 +670,44 @@ object dlgImportXMobile: TdlgImportXMobile
           Font.Color = 13066075
           Font.Height = -31
           ParentFont = False
+          Tone = mltCustom
+          ThemeManager = DMM.ModernThemes
         end
-        object sbRetry: TBitBtn
+        object lblProgressInstruction: TModernLabel
+          AnchorSideLeft.Control = icoImportFinished
+          AnchorSideLeft.Side = asrBottom
+          AnchorSideTop.Control = lblTitleProgress
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = pContentProgress
+          AnchorSideRight.Side = asrBottom
+          Left = 128
+          Height = 15
+          Top = 62
+          Width = 743
+          Anchors = [akTop, akLeft, akRight]
+          BorderSpacing.Left = 16
+          BorderSpacing.Top = 8
+          BorderSpacing.Right = 16
+          BorderSpacing.Bottom = 16
+          Caption = 'Please wait while importing the data. '
+          WordWrap = True
+          ThemeManager = DMM.ModernThemes
+        end
+        object PBar: TModernProgressBar
+          AnchorSideLeft.Control = pContentProgress
+          AnchorSideTop.Control = icoImportFinished
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = pContentProgress
+          AnchorSideRight.Side = asrBottom
+          Left = 16
+          Height = 13
+          Top = 96
+          Width = 855
+          Anchors = [akTop, akLeft, akRight]
+          BorderSpacing.Bottom = 8
+          ThemeManager = DMM.ModernThemes
+        end
+        object sbRetry: TModernBitButton
           AnchorSideLeft.Control = pContentProgress
           AnchorSideBottom.Control = pContentProgress
           AnchorSideBottom.Side = asrBottom
@@ -873,18 +720,19 @@ object dlgImportXMobile: TdlgImportXMobile
           BorderSpacing.Bottom = 8
           Caption = 'Try again'
           Constraints.MinWidth = 100
-          Images = iButtons
           ImageIndex = 9
-          TabOrder = 2
+          Images = iButtons
+          TabOrder = 0
+          ThemeManager = DMM.ModernThemes
           OnClick = sbRetryClick
         end
-        object sbSaveLog: TBitBtn
+        object sbSaveLog: TModernBitButton
           AnchorSideTop.Side = asrBottom
           AnchorSideRight.Control = pContentProgress
           AnchorSideRight.Side = asrBottom
           AnchorSideBottom.Control = pContentProgress
           AnchorSideBottom.Side = asrBottom
-          Left = 697
+          Left = 771
           Height = 26
           Top = 396
           Width = 100
@@ -893,12 +741,142 @@ object dlgImportXMobile: TdlgImportXMobile
           BorderSpacing.Bottom = 8
           Caption = 'Save log'
           Constraints.MinWidth = 100
-          Images = iButtons
           ImageIndex = 11
-          TabOrder = 3
+          Images = iButtons
+          TabOrder = 1
+          ThemeManager = DMM.ModernThemes
           OnClick = sbSaveLogClick
         end
+        object mProgress: TModernMemo
+          AnchorSideLeft.Control = pContentProgress
+          AnchorSideTop.Control = PBar
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = pContentProgress
+          AnchorSideRight.Side = asrBottom
+          AnchorSideBottom.Control = sbRetry
+          Cursor = crIBeam
+          Left = 16
+          Height = 271
+          Top = 117
+          Width = 855
+          UseLocalThemeBackgroundColor = False
+          ThemeManager = DMM.ModernThemes
+          Anchors = [akTop, akLeft, akRight, akBottom]
+          BorderSpacing.Bottom = 8
+          Font.Name = 'Fira Code'
+          ParentFont = False
+          TabOrder = 2
+          Lines.Strings = (
+            'mProgress'
+          )
+          ScrollBars = ssBoth
+          ReadOnly = True
+        end
       end
+    end
+  end
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 430
+    Width = 887
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsScaleChilds
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object btnHelp: TModernBitButton
+      AnchorSideLeft.Control = pBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 65
+      AutoSize = True
+      Caption = '&Help'
+      DisabledImageIndex = 6
+      ImageIndex = 5
+      Images = iButtons
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnHelpClick
+    end
+    object btnNew: TModernBitButton
+      AnchorSideLeft.Control = btnHelp
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pBottom
+      Left = 97
+      Height = 26
+      Top = 8
+      Width = 80
+      AutoSize = True
+      BorderSpacing.Left = 16
+      Caption = 'New'
+      DropDownMenu = pmNew
+      ImageIndex = 8
+      Images = DMM.iEdits
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      Visible = False
+      OnClick = btnNewClick
+    end
+    object sbCancel: TModernBitButton
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 741
+      Height = 26
+      Top = 8
+      Width = 130
+      Anchors = [akTop, akRight]
+      BorderSpacing.Left = 16
+      Caption = '&Cancel'
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbCancelClick
+    end
+    object sbNext: TModernBitButton
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbCancel
+      Left = 595
+      Height = 26
+      Top = 8
+      Width = 130
+      Anchors = [akTop, akRight]
+      Caption = '&Next'
+      Enabled = False
+      TabOrder = 3
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbNextClick
+    end
+    object sbPrevious: TModernBitButton
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbNext
+      Left = 457
+      Height = 26
+      Top = 8
+      Width = 130
+      Anchors = [akTop, akRight]
+      Caption = '&Previous'
+      Enabled = False
+      TabOrder = 4
+      ThemeManager = DMM.ModernThemes
+      Visible = False
+      OnClick = sbPreviousClick
     end
   end
   object iButtons: TImageList
@@ -1877,7 +1855,8 @@ object dlgImportXMobile: TdlgImportXMobile
     Left = 520
     Top = 8
   end
-  object pmNew: TPopupMenu
+  object pmNew: TModernPopupMenu
+    Font.Color = clMenuText
     Left = 104
     Top = 376
     object pmnNewPerson: TMenuItem

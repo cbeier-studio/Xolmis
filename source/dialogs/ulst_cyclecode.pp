@@ -21,27 +21,27 @@ unit ulst_cyclecode;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, atshapelinebgra, BCPanel;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, ModernPanel, ModernBitButton,
+  ModernRadioGroup, ModernLabel;
 
 type
 
   { TlstCycleCode }
 
   TlstCycleCode = class(TForm)
-    lineBottom: TShapeLineBGRA;
+    lblCode: TModernLabel;
+    rgFirst: TModernRadioGroup;
+    pBottom: TModernPanel;
+    pCode: TModernPanel;
     pContent: TPanel;
-    pBottom: TPanel;
-    pCode: TBCPanel;
-    rgFirst: TRadioGroup;
-    rgSecond: TRadioGroup;
-    rgThird: TRadioGroup;
-    sbCancel: TBitBtn;
-    sbOK: TBitBtn;
+    rgThird: TModernRadioGroup;
+    rgSecond: TModernRadioGroup;
+    sbCancel: TModernBitButton;
+    sbOK: TModernBitButton;
     procedure FormCreate(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
-    procedure rgFirstClick(Sender: TObject);
-    procedure sbCancelClick(Sender: TObject);
+    procedure rgFirstSelectionChanged(Sender: TObject);
     procedure sbOKClick(Sender: TObject);
   private
     xCiclo: String;
@@ -64,7 +64,7 @@ uses utils_locale, utils_global, utils_dialogs, utils_themes, uDarkStyleParams;
 
 procedure TlstCycleCode.ApplyDarkMode;
 begin
-  pCode.Background.Color := ActiveTheme.Interactive.SelectionBackground;
+
 end;
 
 function TlstCycleCode.CycleCode: String;
@@ -107,7 +107,7 @@ end;
 
 procedure TlstCycleCode.FormCreate(Sender: TObject);
 begin
-  Ciclo := '';
+  xCiclo := '';
 end;
 
 procedure TlstCycleCode.FormKeyPress(Sender: TObject; var Key: char);
@@ -115,7 +115,6 @@ begin
   { CANCELAR = Esc }
   if Key = #27 then
   begin
-    GravaStat(Name, '', 'Esc');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Esc');
     {$ENDIF}
@@ -125,7 +124,6 @@ begin
   { APLICAR = Enter }
   if Key = #13 then
   begin
-    GravaStat(Name, '', 'Enter');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Enter/Return');
     {$ENDIF}
@@ -146,9 +144,9 @@ begin
   rgSecond.Items.CommaText := rsMoltings;
   rgThird.Items.CommaText := rsPlumages;
 
-  if Length(Ciclo) > 0 then
+  if Length(xCiclo) > 0 then
   begin
-    C := Ciclo[1];
+    C := xCiclo[1];
     case C of
       '-': rgFirst.ItemIndex := -1;
       'U': rgFirst.ItemIndex := 0;
@@ -159,14 +157,14 @@ begin
       '4': rgFirst.ItemIndex := 5;
       '5': rgFirst.ItemIndex := 6;
     end;
-    C := Ciclo[2];
+    C := xCiclo[2];
     case C of
       '-': rgSecond.ItemIndex := -1;
       'C': rgSecond.ItemIndex := 0;
       'P': rgSecond.ItemIndex := 1;
       'A': rgSecond.ItemIndex := 2;
     end;
-    C := Ciclo[3];
+    C := xCiclo[3];
     case C of
       '-': rgThird.ItemIndex := -1;
       'U': rgThird.ItemIndex := 0;
@@ -176,31 +174,24 @@ begin
       'B': rgThird.ItemIndex := 4;
       'A': rgThird.ItemIndex := 5;
     end;
-    pCode.Caption := Ciclo;
+    lblCode.Caption := xCiclo;
   end;
 end;
 
-procedure TlstCycleCode.rgFirstClick(Sender: TObject);
+procedure TlstCycleCode.rgFirstSelectionChanged(Sender: TObject);
 begin
-  pCode.Caption := CycleCode;
-end;
-
-procedure TlstCycleCode.sbCancelClick(Sender: TObject);
-begin
-  GravaStat(Name, 'SBCancel', 'click');
-  ModalResult := mrCancel;
+  lblCode.Caption := CycleCode;
 end;
 
 procedure TlstCycleCode.sbOKClick(Sender: TObject);
 begin
-  GravaStat(Name, 'SBSave', 'click');
   if (rgFirst.ItemIndex < 0) or (rgSecond.ItemIndex < 0) or (rgThird.ItemIndex < 0) then
   begin
     MsgDlg('', rsCycleNotSelected, mtError);
     Exit;
   end;
 
-  Ciclo := CycleCode;
+  xCiclo := CycleCode;
 
   ModalResult := mrOK;
 end;

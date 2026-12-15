@@ -1,13 +1,13 @@
 object dlgLogin: TdlgLogin
   Left = 352
-  Height = 359
+  Height = 363
   Top = 33
   Width = 280
   AutoSize = True
   BorderIcons = [biSystemMenu]
   BorderStyle = bsDialog
   Caption = 'Xolmis'
-  ClientHeight = 359
+  ClientHeight = 363
   ClientWidth = 280
   Font.Height = -12
   PopupMode = pmAuto
@@ -17,14 +17,13 @@ object dlgLogin: TdlgLogin
   OnClose = FormClose
   OnCreate = FormCreate
   OnShow = FormShow
-  object pBottom: TPanel
+  object pBottom: TModernPanel
     Left = 0
     Height = 43
-    Top = 316
+    Top = 320
     Width = 280
     Align = alBottom
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 8
     ChildSizing.HorizontalSpacing = 8
@@ -32,10 +31,11 @@ object dlgLogin: TdlgLogin
     ChildSizing.ShrinkHorizontal = crsSameSize
     ChildSizing.Layout = cclLeftToRightThenTopToBottom
     ChildSizing.ControlsPerLine = 2
-    ClientHeight = 43
-    ClientWidth = 280
-    TabOrder = 1
-    object sbOK: TButton
+    TabOrder = 0
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbOK: TModernBitButton
       Left = 16
       Height = 27
       Top = 8
@@ -48,9 +48,10 @@ object dlgLogin: TdlgLogin
       Font.Name = 'Segoe UI Semibold'
       ParentFont = False
       TabOrder = 0
+      ThemeManager = DMM.ModernThemes
       OnClick = sbOKClick
     end
-    object sbCancel: TButton
+    object sbCancel: TModernBitButton
       Left = 144
       Height = 27
       Top = 8
@@ -59,31 +60,22 @@ object dlgLogin: TdlgLogin
       Constraints.MinWidth = 120
       ModalResult = 2
       TabOrder = 1
+      ThemeManager = DMM.ModernThemes
     end
   end
-  object lineBottom: TShapeLineBGRA
+  object pClient: TModernPanel
     Left = 0
-    Height = 2
-    Top = 314
-    Width = 280
-    Align = alBottom
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pClient: TPanel
-    Left = 0
-    Height = 314
+    Height = 320
     Top = 0
     Width = 280
     Align = alClient
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 16
-    ClientHeight = 314
-    ClientWidth = 280
-    TabOrder = 0
+    TabOrder = 1
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
     object imgLogin: TImage
       Left = 16
       Height = 128
@@ -99,42 +91,7 @@ object dlgLogin: TdlgLogin
       Images = DMM.iLogos
       Proportional = True
     end
-    object eUsername: TEdit
-      Left = 16
-      Height = 23
-      Top = 225
-      Width = 248
-      Align = alTop
-      BorderSpacing.Bottom = 8
-      TabOrder = 0
-      OnChange = eUsernameChange
-      OnKeyDown = eUsernameKeyDown
-      OnKeyPress = eUsernameKeyPress
-    end
-    object ePassword: TEditButton
-      Left = 16
-      Height = 23
-      Top = 275
-      Width = 248
-      Align = alTop
-      BorderSpacing.Bottom = 8
-      ButtonHint = 'Show/hide password'
-      ButtonWidth = 23
-      EchoMode = emPassword
-      Images = iButtons
-      ImageIndex = 0
-      MaxLength = 0
-      NumGlyphs = 1
-      ParentShowHint = False
-      PasswordChar = '*'
-      ShowHint = True
-      Spacing = 0
-      TabOrder = 1
-      OnButtonClick = ePasswordButtonClick
-      OnKeyDown = eUsernameKeyDown
-      OnKeyPress = eUsernameKeyPress
-    end
-    object lblLogin: TLabel
+    object lblLogin: TModernLabel
       Left = 16
       Height = 30
       Top = 160
@@ -149,28 +106,76 @@ object dlgLogin: TdlgLogin
       Layout = tlCenter
       ParentColor = False
       ParentFont = False
+      Tone = mltCustom
+      ThemeManager = DMM.ModernThemes
     end
-    object lblUsername: TLabel
+    object eUsername: TModernEdit
       Left = 16
-      Height = 15
+      Height = 44
       Top = 206
       Width = 248
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 56
+      EditLabel.Caption = 'Username:'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
       Align = alTop
-      BorderSpacing.Bottom = 4
-      Caption = 'Username:'
-      Layout = tlCenter
-      ParentColor = False
+      BorderSpacing.Bottom = 8
+      AutoSize = True
+      Border.Color = clBtnShadow
+      TabOrder = 0
+      OnChange = eUsernameChange
+      OnKeyDown = eUsernameKeyDown
+      OnKeyPress = eUsernameKeyPress
     end
-    object lblPassword: TLabel
+    object ePassword: TModernEditButton
       Left = 16
-      Height = 15
-      Top = 256
+      Height = 44
+      Top = 258
       Width = 248
+      EchoMode = emPassword
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 53
+      EditLabel.Caption = 'Password:'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      PasswordChar = '*'
+      Images = iButtons
       Align = alTop
-      BorderSpacing.Bottom = 4
-      Caption = 'Password:'
-      Layout = tlCenter
-      ParentColor = False
+      BorderSpacing.Bottom = 8
+      AutoSize = True
+      Border.Color = clBtnShadow
+      ShowHint = True
+      ParentShowHint = False
+      TabOrder = 1
+      OnKeyDown = eUsernameKeyDown
+      OnKeyPress = eUsernameKeyPress
+      Button.Left = 223
+      Button.Height = 21
+      Button.Top = 21
+      Button.Width = 23
+      Button.Caption = ''
+      Button.Flat = True
+      Button.Images = iButtons
+      Button.ImageIndex = 0
+      OnButtonClick = ePasswordButtonClick
+      ButtonWidth = 23
     end
   end
   object iButtons: TImageList

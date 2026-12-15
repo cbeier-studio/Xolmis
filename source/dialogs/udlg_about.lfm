@@ -1,85 +1,18 @@
 object dlgAbout: TdlgAbout
   Left = 352
-  Height = 481
+  Height = 505
   Top = 33
   Width = 573
   AutoSize = True
   BorderStyle = bsDialog
   Caption = 'About'
-  ClientHeight = 481
+  ClientHeight = 505
   ClientWidth = 573
   Font.Height = -12
   PopupMode = pmAuto
   Position = poScreenCenter
   LCLVersion = '4.8.0.0'
   OnShow = FormShow
-  object lineBottom: TShapeLineBGRA
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = pContent
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 0
-    Height = 2
-    Top = 422
-    Width = 573
-    Anchors = [akTop, akLeft, akRight]
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = lineBottom
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 0
-    Height = 42
-    Top = 424
-    Width = 573
-    Anchors = [akTop, akLeft, akRight]
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
-    ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 573
-    TabOrder = 0
-    object sbCopy: TBitBtn
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 98
-      Caption = 'Copy'
-      Images = iButtons
-      ImageIndex = 0
-      TabOrder = 1
-      OnClick = sbCopyClick
-    end
-    object sbClose: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 459
-      Height = 26
-      Top = 8
-      Width = 98
-      Anchors = [akTop, akRight]
-      Caption = 'Close'
-      Default = True
-      ModalResult = 11
-      TabOrder = 0
-    end
-  end
   object pContent: TPanel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = pTitle
@@ -87,7 +20,7 @@ object dlgAbout: TdlgAbout
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 0
-    Height = 321
+    Height = 336
     Top = 101
     Width = 573
     Anchors = [akTop, akLeft, akRight]
@@ -96,80 +29,11 @@ object dlgAbout: TdlgAbout
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 16
     ChildSizing.HorizontalSpacing = 16
-    ClientHeight = 321
+    ClientHeight = 336
     ClientWidth = 573
     ParentBackground = False
     ParentColor = False
-    TabOrder = 1
-    object linkPrivacy: TATLabelLink
-      AnchorSideLeft.Control = pContent
-      AnchorSideTop.Control = linkThirdParty
-      AnchorSideTop.Side = asrBottom
-      Cursor = crHandPoint
-      Left = 32
-      Height = 15
-      Top = 206
-      Width = 38
-      BorderSpacing.Left = 32
-      BorderSpacing.Right = 32
-      BorderSpacing.Bottom = 8
-      Caption = 'Privacy'
-      Font.Color = 13066075
-      Font.Height = -12
-      ParentColor = False
-      ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
-      OnClick = linkPrivacyClick
-      ColorLinkNormal = 13066075
-      ColorLinkMouseover = 9520964
-    end
-    object linkLicense: TATLabelLink
-      AnchorSideLeft.Control = pContent
-      AnchorSideTop.Control = linkPrivacy
-      AnchorSideTop.Side = asrBottom
-      Cursor = crHandPoint
-      Left = 32
-      Height = 15
-      Top = 229
-      Width = 72
-      BorderSpacing.Left = 32
-      BorderSpacing.Right = 32
-      BorderSpacing.Bottom = 8
-      Caption = 'License terms'
-      Font.Color = 13066075
-      Font.Height = -12
-      ParentColor = False
-      ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
-      OnClick = linkLicenseClick
-      ColorLinkNormal = 13066075
-      ColorLinkMouseover = 9520964
-    end
-    object linkThirdParty: TATLabelLink
-      AnchorSideLeft.Control = pContent
-      AnchorSideTop.Control = linkWebsite
-      AnchorSideTop.Side = asrBottom
-      Cursor = crHandPoint
-      Left = 32
-      Height = 15
-      Top = 183
-      Width = 149
-      BorderSpacing.Left = 32
-      BorderSpacing.Right = 32
-      BorderSpacing.Bottom = 8
-      Caption = 'Third-party announcements'
-      Font.Color = 13066075
-      Font.Height = -12
-      ParentColor = False
-      ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
-      OnClick = linkThirdPartyClick
-      ColorLinkNormal = 13066075
-      ColorLinkMouseover = 9520964
-    end
+    TabOrder = 0
     object lblAppCopyright: TLabel
       AnchorSideLeft.Control = pContent
       AnchorSideTop.Control = pContent
@@ -181,190 +45,6 @@ object dlgAbout: TdlgAbout
       Caption = '© 2020-2026 Christian Beier'
       ParentColor = False
     end
-    object linkWebsite: TATLabelLink
-      AnchorSideLeft.Control = pContent
-      AnchorSideTop.Control = pClements
-      AnchorSideTop.Side = asrBottom
-      Cursor = crHandPoint
-      Left = 32
-      Height = 15
-      Hint = 'https://xolmis.app'
-      Top = 152
-      Width = 42
-      BorderSpacing.Left = 32
-      BorderSpacing.Right = 32
-      BorderSpacing.Bottom = 16
-      Caption = 'Website'
-      Font.Color = 13066075
-      Font.Height = -12
-      ParentColor = False
-      ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
-      Link = 'https://xolmis.app'
-      ColorLinkNormal = 13066075
-      ColorLinkMouseover = 9520964
-    end
-    object pVersion: TBCPanel
-      AnchorSideLeft.Control = pContent
-      AnchorSideTop.Control = lblAppCopyright
-      AnchorSideTop.Side = asrBottom
-      AnchorSideRight.Control = pSponsors
-      Left = 16
-      Height = 43
-      Top = 47
-      Width = 275
-      Anchors = [akTop, akLeft, akRight]
-      AutoSize = True
-      BorderSpacing.Bottom = 8
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 8
-      ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      Constraints.MinWidth = 275
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      TabOrder = 0
-      object lblAppVersion: TLabel
-        Left = 17
-        Height = 25
-        Top = 9
-        Width = 38
-        Align = alLeft
-        Caption = 'Version'
-        Layout = tlCenter
-      end
-      object pAppVersion: TLabel
-        Left = 199
-        Height = 25
-        Top = 9
-        Width = 59
-        Align = alRight
-        BorderSpacing.Left = 16
-        Caption = '0.1.0.0'
-        Font.Color = 7880253
-        Font.Height = -19
-        Font.Style = [fsBold]
-        Layout = tlCenter
-        ParentFont = False
-      end
-    end
-    object pClements: TBCPanel
-      AnchorSideLeft.Control = pContent
-      AnchorSideTop.Control = pVersion
-      AnchorSideTop.Side = asrBottom
-      AnchorSideRight.Control = pVersion
-      AnchorSideRight.Side = asrBottom
-      Left = 16
-      Height = 38
-      Top = 98
-      Width = 275
-      Anchors = [akTop, akLeft, akRight]
-      AutoSize = True
-      BorderSpacing.Bottom = 16
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 8
-      ChildSizing.HorizontalSpacing = 8
-      ChildSizing.VerticalSpacing = 8
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      TabOrder = 1
-      object pClementsVersion: TLabel
-        AnchorSideTop.Control = pClements
-        AnchorSideRight.Control = pClements
-        AnchorSideRight.Side = asrBottom
-        Left = 222
-        Height = 20
-        Top = 9
-        Width = 36
-        Anchors = [akTop, akRight]
-        Caption = '2021'
-        Font.Color = 13066075
-        Font.Height = -15
-        Font.Style = [fsBold]
-        Layout = tlCenter
-        ParentColor = False
-        ParentFont = False
-      end
-      object linkClementsVersion: TATLabelLink
-        Cursor = crHandPoint
-        Left = 17
-        Height = 15
-        Hint = 'Clements, J. F., P. C. Rasmussen, T. S. Schulenberg, M. J. Iliff, J. A. Gerbracht, '#13#10'D. Lepage, A. Spencer, S. M. Billerman, B. L. Sullivan, M. Smith, and '#13#10'C. L. Wood. 2025. The eBird/Clements checklist of Birds of the World: v2025. '#13#10'Downloaded from https://www.birds.cornell.edu/clementschecklist/download/'
-        Top = 12
-        Width = 82
-        Caption = 'Clements/eBird'
-        Font.Color = 13066075
-        ParentFont = False
-        ParentShowHint = False
-        ShowAccelChar = False
-        ShowHint = True
-        OnClick = linkClementsVersionClick
-        ColorLinkNormal = 13066075
-        ColorLinkMouseover = 9520964
-      end
-    end
     object pSponsors: TPanel
       AnchorSideTop.Control = pContent
       AnchorSideRight.Control = pContent
@@ -372,15 +52,15 @@ object dlgAbout: TdlgAbout
       AnchorSideBottom.Control = pContent
       AnchorSideBottom.Side = asrBottom
       Left = 306
-      Height = 289
+      Height = 304
       Top = 16
       Width = 251
       Anchors = [akTop, akRight, akBottom]
       BevelOuter = bvNone
-      ClientHeight = 289
+      ClientHeight = 304
       ClientWidth = 251
       ParentBackground = False
-      TabOrder = 2
+      TabOrder = 0
       object lblPlatinumSponsor: TLabel
         AnchorSideLeft.Control = pSponsors
         AnchorSideLeft.Side = asrCenter
@@ -10347,6 +10027,192 @@ object dlgAbout: TdlgAbout
         OnClick = imgMasterSponsor1Click
       end
     end
+    object linkWebsite: TModernHyperlink
+      AnchorSideLeft.Control = pContent
+      AnchorSideTop.Control = pClements
+      AnchorSideTop.Side = asrBottom
+      Left = 32
+      Height = 32
+      Hint = 'https://xolmis.app'
+      Top = 160
+      Width = 50
+      ThemeManager = DMM.ModernThemes
+      URL = 'https://xolmis.app'
+      AutoSize = True
+      BorderSpacing.Left = 32
+      BorderSpacing.Right = 32
+      BorderSpacing.Bottom = 16
+      Caption = 'Website'
+      Font.Color = 13066075
+      Font.Height = -12
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 1
+    end
+    object linkThirdParty: TModernHyperlink
+      AnchorSideLeft.Control = pContent
+      AnchorSideTop.Control = linkWebsite
+      AnchorSideTop.Side = asrBottom
+      Left = 32
+      Height = 32
+      Top = 208
+      Width = 157
+      ThemeManager = DMM.ModernThemes
+      AutoSize = True
+      BorderSpacing.Left = 32
+      BorderSpacing.Right = 32
+      BorderSpacing.Bottom = 8
+      Caption = 'Third-party announcements'
+      Font.Color = 13066075
+      Font.Height = -12
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 2
+      OnClick = linkThirdPartyClick
+    end
+    object linkPrivacy: TModernHyperlink
+      AnchorSideLeft.Control = pContent
+      AnchorSideTop.Control = linkThirdParty
+      AnchorSideTop.Side = asrBottom
+      Left = 32
+      Height = 32
+      Top = 248
+      Width = 46
+      ThemeManager = DMM.ModernThemes
+      AutoSize = True
+      BorderSpacing.Left = 32
+      BorderSpacing.Right = 32
+      BorderSpacing.Bottom = 8
+      Caption = 'Privacy'
+      Font.Color = 13066075
+      Font.Height = -12
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 3
+      OnClick = linkPrivacyClick
+    end
+    object linkLicense: TModernHyperlink
+      AnchorSideLeft.Control = pContent
+      AnchorSideTop.Control = linkPrivacy
+      AnchorSideTop.Side = asrBottom
+      Left = 32
+      Height = 32
+      Top = 288
+      Width = 80
+      ThemeManager = DMM.ModernThemes
+      AutoSize = True
+      BorderSpacing.Left = 32
+      BorderSpacing.Right = 32
+      BorderSpacing.Bottom = 8
+      Caption = 'License terms'
+      Font.Color = 13066075
+      Font.Height = -12
+      ParentFont = False
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 4
+      OnClick = linkLicenseClick
+    end
+    object pVersion: TModernPanel
+      AnchorSideLeft.Control = pContent
+      AnchorSideTop.Control = lblAppCopyright
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = pSponsors
+      Left = 16
+      Height = 41
+      Top = 47
+      Width = 275
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = True
+      BorderSpacing.Bottom = 8
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 8
+      ChildSizing.HorizontalSpacing = 8
+      Constraints.MinWidth = 275
+      TabOrder = 5
+      ThemeManager = DMM.ModernThemes
+      object lblAppVersion: TLabel
+        Left = 16
+        Height = 25
+        Top = 8
+        Width = 38
+        Align = alLeft
+        Caption = 'Version'
+        Layout = tlCenter
+      end
+      object pAppVersion: TLabel
+        Left = 200
+        Height = 25
+        Top = 8
+        Width = 59
+        Align = alRight
+        BorderSpacing.Left = 16
+        Caption = '0.1.0.0'
+        Font.Color = 7880253
+        Font.Height = -19
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentFont = False
+      end
+    end
+    object pClements: TModernPanel
+      AnchorSideLeft.Control = pContent
+      AnchorSideTop.Control = pVersion
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 16
+      Height = 48
+      Top = 96
+      Width = 275
+      Anchors = [akTop, akLeft, akRight]
+      AutoSize = True
+      BorderSpacing.Bottom = 16
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 8
+      ChildSizing.HorizontalSpacing = 8
+      ChildSizing.VerticalSpacing = 8
+      TabOrder = 6
+      ThemeManager = DMM.ModernThemes
+      object pClementsVersion: TLabel
+        AnchorSideTop.Control = pClements
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = pClements
+        AnchorSideRight.Side = asrBottom
+        Left = 223
+        Height = 20
+        Top = 14
+        Width = 36
+        Anchors = [akTop, akRight]
+        Caption = '2021'
+        Font.Color = 13066075
+        Font.Height = -15
+        Font.Style = [fsBold]
+        Layout = tlCenter
+        ParentColor = False
+        ParentFont = False
+      end
+      object linkClementsVersion: TModernHyperlink
+        AnchorSideLeft.Control = pClements
+        AnchorSideTop.Control = pClements
+        Left = 16
+        Height = 32
+        Hint = 'Clements, J. F., P. C. Rasmussen, T. S. Schulenberg, M. J. Iliff, J. A. Gerbracht, '#13#10'D. Lepage, A. Spencer, S. M. Billerman, B. L. Sullivan, M. Smith, and '#13#10'C. L. Wood. 2025. The eBird/Clements checklist of Birds of the World: v2025. '#13#10'Downloaded from https://www.birds.cornell.edu/clementschecklist/download/'
+        Top = 8
+        Width = 90
+        ThemeManager = DMM.ModernThemes
+        URL = 'https://www.birds.cornell.edu/clementschecklist/download/'
+        AutoSize = True
+        Caption = 'Clements/eBird'
+        Font.Color = 13066075
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+      end
+    end
   end
   object pTitle: TPanel
     AnchorSideLeft.Control = Owner
@@ -10368,7 +10234,7 @@ object dlgAbout: TdlgAbout
     Color = 16448250
     ParentBackground = False
     ParentColor = False
-    TabOrder = 2
+    TabOrder = 1
     object lblAppName: TLabel
       AnchorSideLeft.Control = pTitle
       AnchorSideTop.Control = pTitle
@@ -10397,6 +10263,59 @@ object dlgAbout: TdlgAbout
       ParentColor = False
       ParentFont = False
       WordWrap = True
+    end
+  end
+  object pBottom: TModernPanel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 42
+    Top = 438
+    Width = 573
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+    ChildSizing.ShrinkHorizontal = crsHomogenousChildResize
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 2
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbClose: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 459
+      Height = 26
+      Top = 8
+      Width = 98
+      Anchors = [akTop, akRight]
+      Caption = 'Close'
+      Default = True
+      ModalResult = 11
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbCopy: TModernBitButton
+      AnchorSideLeft.Control = pBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 98
+      Caption = 'Copy'
+      ImageIndex = 0
+      Images = iButtons
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbCopyClick
     end
   end
   object iButtons: TImageList

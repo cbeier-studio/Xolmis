@@ -14,19 +14,9 @@ object dlgNewDatabase: TdlgNewDatabase
   OnDestroy = FormDestroy
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 355
-    Width = 390
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
   object nbPages: TNotebook
     Left = 0
-    Height = 355
+    Height = 363
     Top = 0
     Width = 390
     PageIndex = 0
@@ -36,7 +26,7 @@ object dlgNewDatabase: TdlgNewDatabase
     object pgConnection: TPage
       object pContentConnection: TPanel
         Left = 0
-        Height = 355
+        Height = 363
         Top = 0
         Width = 390
         Align = alTop
@@ -44,7 +34,7 @@ object dlgNewDatabase: TdlgNewDatabase
         BevelOuter = bvNone
         ChildSizing.LeftRightSpacing = 16
         ChildSizing.TopBottomSpacing = 16
-        ClientHeight = 355
+        ClientHeight = 363
         ClientWidth = 390
         Constraints.MinWidth = 390
         TabOrder = 0
@@ -66,85 +56,21 @@ object dlgNewDatabase: TdlgNewDatabase
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          object lblTitleConnection: TLabel
+          object lblTitleConnection: TModernLabel
             Left = 0
             Height = 28
             Top = 0
             Width = 123
             Align = alLeft
             Caption = 'New database'
+            Tone = mltCustom
+            ThemeManager = DMM.ModernThemes
           end
-        end
-        object lblName: TLabel
-          Left = 16
-          Height = 15
-          Top = 148
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Connection name: *'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eName: TEdit
-          Left = 16
-          Height = 23
-          Top = 167
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 8
-          MaxLength = 40
-          TabOrder = 2
-          OnChange = eNameChange
-          OnKeyPress = eNameKeyPress
-        end
-        object lblDBFile: TLabel
-          Left = 16
-          Height = 15
-          Top = 98
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Database file: *'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eDBFile: TEditButton
-          Left = 16
-          Height = 23
-          Top = 117
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 8
-          ButtonHint = 'Select file'
-          ButtonWidth = 24
-          Images = iButtons
-          ImageIndex = 2
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 1
-          OnButtonClick = eDBFileButtonClick
-          OnChange = eNameChange
-          OnKeyPress = eNameKeyPress
-        end
-        object lblSubtitleConnection: TLabel
-          Left = 16
-          Height = 30
-          Top = 52
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 16
-          Caption = 'Choose where to save the database file and assign a name to identify it in your list of connections.'
-          WordWrap = True
         end
         object pCreateDB: TPanel
           Left = 16
           Height = 41
-          Top = 298
+          Top = 306
           Width = 358
           Align = alTop
           BevelOuter = bvNone
@@ -153,8 +79,8 @@ object dlgNewDatabase: TdlgNewDatabase
           ClientHeight = 41
           ClientWidth = 358
           ParentBackground = False
-          TabOrder = 5
-          object sbCreateDB: TBitBtn
+          TabOrder = 1
+          object sbCreateDB: TModernBitButton
             AnchorSideLeft.Control = pCreateDB
             AnchorSideLeft.Side = asrCenter
             AnchorSideTop.Control = pCreateDB
@@ -167,65 +93,157 @@ object dlgNewDatabase: TdlgNewDatabase
             Caption = 'Create database'
             Constraints.MinWidth = 130
             Enabled = False
-            Images = iButtons
             ImageIndex = 3
+            Images = iButtons
             TabOrder = 0
+            ThemeManager = DMM.ModernThemes
             OnClick = sbCreateDBClick
             OnKeyPress = FormKeyPress
           end
         end
-        object eAuthor: TEdit
+        object lblSubtitleConnection: TModernLabel
           Left = 16
-          Height = 23
-          Top = 217
+          Height = 30
+          Top = 52
           Width = 358
           Align = alTop
+          BorderSpacing.Bottom = 16
+          Caption = 'Choose where to save the database file and assign a name to identify it in your list of connections.'
+          WordWrap = True
+          ThemeManager = DMM.ModernThemes
+        end
+        object eDBFile: TModernEditButton
+          Left = 16
+          Height = 44
+          Top = 98
+          Width = 358
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 78
+          EditLabel.Caption = 'Database file: *'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          Images = iButtons
+          Align = alTop
           BorderSpacing.Bottom = 8
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 2
+          OnChange = eNameChange
+          OnKeyPress = eNameKeyPress
+          Button.Left = 332
+          Button.Height = 21
+          Button.Hint = 'Select file'
+          Button.Top = 21
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Images = iButtons
+          Button.ImageIndex = 2
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eDBFileButtonClick
+          ButtonWidth = 24
+        end
+        object eName: TModernEdit
+          Left = 16
+          Height = 44
+          Top = 150
+          Width = 358
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 106
+          EditLabel.Caption = 'Connection name: *'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          Align = alTop
+          BorderSpacing.Bottom = 8
+          AutoSize = True
+          Border.Color = clBtnShadow
           MaxLength = 40
           TabOrder = 3
           OnChange = eNameChange
           OnKeyPress = eNameKeyPress
         end
-        object lblAuthor: TLabel
+        object eAuthor: TModernEdit
           Left = 16
-          Height = 15
-          Top = 198
+          Height = 44
+          Top = 202
           Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Author name:'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eDescription: TEdit
-          Left = 16
-          Height = 23
-          Top = 267
-          Width = 358
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 73
+          EditLabel.Caption = 'Author name:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Align = alTop
           BorderSpacing.Bottom = 8
+          AutoSize = True
+          Border.Color = clBtnShadow
           MaxLength = 40
           TabOrder = 4
           OnChange = eNameChange
           OnKeyPress = eNameKeyPress
         end
-        object lblDescription: TLabel
+        object eDescription: TModernEdit
           Left = 16
-          Height = 15
-          Top = 248
+          Height = 44
+          Top = 254
           Width = 358
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 113
+          EditLabel.Caption = 'Database description:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Database description:'
-          Layout = tlCenter
-          ParentColor = False
+          BorderSpacing.Bottom = 8
+          AutoSize = True
+          Border.Color = clBtnShadow
+          MaxLength = 40
+          TabOrder = 5
+          OnChange = eNameChange
+          OnKeyPress = eNameKeyPress
         end
       end
     end
     object pgAdmin: TPage
       object pContentAdmin: TPanel
         Left = 0
-        Height = 240
+        Height = 244
         Top = 0
         Width = 390
         Align = alTop
@@ -233,7 +251,7 @@ object dlgNewDatabase: TdlgNewDatabase
         BevelOuter = bvNone
         ChildSizing.LeftRightSpacing = 16
         ChildSizing.TopBottomSpacing = 16
-        ClientHeight = 240
+        ClientHeight = 244
         ClientWidth = 390
         Constraints.MinWidth = 390
         TabOrder = 0
@@ -255,87 +273,21 @@ object dlgNewDatabase: TdlgNewDatabase
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          object lblTitleAuthentication: TLabel
+          object lblTitleAuthentication: TModernLabel
             Left = 0
             Height = 28
             Top = 0
             Width = 146
             Align = alLeft
             Caption = 'Admin password'
+            Tone = mltCustom
+            ThemeManager = DMM.ModernThemes
           end
-        end
-        object eNewPass: TEditButton
-          Left = 16
-          Height = 23
-          Top = 102
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 8
-          ButtonHint = 'Show/hide password'
-          ButtonWidth = 24
-          EchoMode = emPassword
-          Images = iButtons
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = '*'
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 1
-          OnButtonClick = eNewPassButtonClick
-          OnChange = eNewPassChange
-          OnKeyPress = eNewPassKeyPress
-        end
-        object lblNewPass: TLabel
-          Left = 16
-          Height = 15
-          Top = 83
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'New password:'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object lblConfirmPass: TLabel
-          Left = 16
-          Height = 15
-          Top = 133
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Confirm password:'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eConfirmPass: TEditButton
-          Left = 16
-          Height = 23
-          Top = 152
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 8
-          ButtonHint = 'Show/hide password'
-          ButtonWidth = 24
-          EchoMode = emPassword
-          Images = iButtons
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = '*'
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 2
-          OnButtonClick = eConfirmPassButtonClick
-          OnChange = eNewPassChange
-          OnKeyPress = eNewPassKeyPress
         end
         object pApplyAdmin: TPanel
           Left = 16
           Height = 41
-          Top = 183
+          Top = 187
           Width = 358
           Align = alTop
           BevelOuter = bvNone
@@ -344,8 +296,8 @@ object dlgNewDatabase: TdlgNewDatabase
           ClientHeight = 41
           ClientWidth = 358
           ParentBackground = False
-          TabOrder = 3
-          object sbApplyAdmin: TBitBtn
+          TabOrder = 1
+          object sbApplyAdmin: TModernBitButton
             AnchorSideLeft.Side = asrCenter
             AnchorSideTop.Side = asrCenter
             Left = 114
@@ -356,14 +308,15 @@ object dlgNewDatabase: TdlgNewDatabase
             Caption = 'Apply'
             Constraints.MinWidth = 130
             Enabled = False
-            Images = iButtons
             ImageIndex = 4
+            Images = iButtons
             TabOrder = 0
+            ThemeManager = DMM.ModernThemes
             OnClick = sbApplyAdminClick
             OnKeyPress = FormKeyPress
           end
         end
-        object lblSubtitleAdmin: TLabel
+        object lblSubtitleAdmin: TModernLabel
           Left = 16
           Height = 15
           Top = 52
@@ -372,13 +325,104 @@ object dlgNewDatabase: TdlgNewDatabase
           BorderSpacing.Bottom = 16
           Caption = 'Set a password for the Admin user. '
           WordWrap = True
+          ThemeManager = DMM.ModernThemes
+        end
+        object eNewPass: TModernEditButton
+          Left = 16
+          Height = 44
+          Top = 83
+          Width = 358
+          ThemeManager = DMM.ModernThemes
+          EchoMode = emPassword
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 80
+          EditLabel.Caption = 'New password:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          PasswordChar = '*'
+          Images = iButtons
+          Align = alTop
+          BorderSpacing.Bottom = 8
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 2
+          OnChange = eNewPassChange
+          OnKeyPress = eNewPassKeyPress
+          Button.Left = 332
+          Button.Height = 21
+          Button.Hint = 'Show/hide password'
+          Button.Top = 21
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          Button.Images = iButtons
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eNewPassButtonClick
+          ButtonWidth = 24
+        end
+        object eConfirmPass: TModernEditButton
+          Left = 16
+          Height = 44
+          Top = 135
+          Width = 358
+          ThemeManager = DMM.ModernThemes
+          EchoMode = emPassword
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 100
+          EditLabel.Caption = 'Confirm password:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          PasswordChar = '*'
+          Images = iButtons
+          Align = alTop
+          BorderSpacing.Bottom = 8
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 3
+          OnChange = eNewPassChange
+          OnKeyPress = eNewPassKeyPress
+          Button.Left = 332
+          Button.Height = 21
+          Button.Hint = 'Show/hide password'
+          Button.Top = 21
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          Button.Images = iButtons
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eConfirmPassButtonClick
+          ButtonWidth = 24
         end
       end
     end
     object pgUser: TPage
       object pContentUser: TPanel
         Left = 0
-        Height = 355
+        Height = 363
         Top = 0
         Width = 390
         Align = alTop
@@ -386,7 +430,7 @@ object dlgNewDatabase: TdlgNewDatabase
         BevelOuter = bvNone
         ChildSizing.LeftRightSpacing = 16
         ChildSizing.TopBottomSpacing = 16
-        ClientHeight = 355
+        ClientHeight = 363
         ClientWidth = 390
         Constraints.MinWidth = 390
         TabOrder = 0
@@ -408,87 +452,21 @@ object dlgNewDatabase: TdlgNewDatabase
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          object lblTitleUser: TLabel
+          object lblTitleUser: TModernLabel
             Left = 0
             Height = 28
             Top = 0
             Width = 97
             Align = alLeft
             Caption = 'Create user'
+            Tone = mltCustom
+            ThemeManager = DMM.ModernThemes
           end
-        end
-        object eUserNewPass: TEditButton
-          Left = 16
-          Height = 23
-          Top = 217
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 8
-          ButtonHint = 'Show/hide password'
-          ButtonWidth = 24
-          EchoMode = emPassword
-          Images = iButtons
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = '*'
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 3
-          OnButtonClick = eUserNewPassButtonClick
-          OnChange = eUserNewPassChange
-          OnKeyPress = eNewPassKeyPress
-        end
-        object lblUserNewPass: TLabel
-          Left = 16
-          Height = 15
-          Top = 198
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'New password: *'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object lblUserConfirmPass: TLabel
-          Left = 16
-          Height = 15
-          Top = 248
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Confirm password: *'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eUserConfirmPass: TEditButton
-          Left = 16
-          Height = 23
-          Top = 267
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 8
-          ButtonHint = 'Show/hide password'
-          ButtonWidth = 24
-          EchoMode = emPassword
-          Images = iButtons
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = '*'
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 4
-          OnButtonClick = eUserConfirmPassButtonClick
-          OnChange = eUserConfirmPassChange
-          OnKeyPress = eNewPassKeyPress
         end
         object pCreateUser: TPanel
           Left = 16
           Height = 41
-          Top = 298
+          Top = 306
           Width = 358
           Align = alTop
           BevelOuter = bvNone
@@ -497,8 +475,8 @@ object dlgNewDatabase: TdlgNewDatabase
           ClientHeight = 41
           ClientWidth = 358
           ParentBackground = False
-          TabOrder = 5
-          object sbCreateUser: TBitBtn
+          TabOrder = 1
+          object sbCreateUser: TModernBitButton
             AnchorSideLeft.Side = asrCenter
             AnchorSideTop.Side = asrCenter
             Left = 114
@@ -509,14 +487,15 @@ object dlgNewDatabase: TdlgNewDatabase
             Caption = 'Create user'
             Constraints.MinWidth = 130
             Enabled = False
-            Images = iButtons
             ImageIndex = 5
+            Images = iButtons
             TabOrder = 0
+            ThemeManager = DMM.ModernThemes
             OnClick = sbCreateUserClick
             OnKeyPress = FormKeyPress
           end
         end
-        object lblSubtitleUser: TLabel
+        object lblSubtitleUser: TModernLabel
           Left = 16
           Height = 30
           Top = 52
@@ -525,278 +504,175 @@ object dlgNewDatabase: TdlgNewDatabase
           BorderSpacing.Bottom = 16
           Caption = 'Enter your username and set a password. This account will have full permissions and be associated with your records in the system.'
           WordWrap = True
+          ThemeManager = DMM.ModernThemes
         end
-        object lblUserName: TLabel
+        object eUserName: TModernEdit
           Left = 16
-          Height = 15
+          Height = 44
           Top = 98
           Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'User name: *'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eUserName: TEdit
-          Left = 16
-          Height = 23
-          Top = 117
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 8
-          MaxLength = 30
-          TabOrder = 1
-          OnChange = eUserNameChange
-          OnKeyPress = eNameKeyPress
-        end
-        object lblUserFullName: TLabel
-          Left = 16
-          Height = 15
-          Top = 148
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Full name:'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eUserFullName: TEdit
-          Left = 16
-          Height = 23
-          Top = 167
-          Width = 358
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 67
+          EditLabel.Caption = 'User name: *'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Align = alTop
           BorderSpacing.Bottom = 8
-          MaxLength = 60
-          TabOrder = 2
-          OnChange = eUserNameChange
-          OnKeyPress = eNameKeyPress
-        end
-      end
-    end
-    object pgMedia: TPage
-      object pContentMedia: TPanel
-        Left = 0
-        Height = 355
-        Top = 0
-        Width = 390
-        Align = alTop
-        AutoSize = True
-        BevelOuter = bvNone
-        ChildSizing.LeftRightSpacing = 16
-        ChildSizing.TopBottomSpacing = 16
-        ClientHeight = 355
-        ClientWidth = 390
-        Constraints.MinWidth = 390
-        TabOrder = 0
-        object pTitleUser1: TPanel
-          Left = 16
-          Height = 28
-          Top = 16
-          Width = 358
-          Align = alTop
-          Alignment = taLeftJustify
           AutoSize = True
-          BorderSpacing.Top = 16
-          BorderSpacing.Bottom = 8
-          BevelOuter = bvNone
-          ClientHeight = 28
-          ClientWidth = 358
-          Font.Color = 13066075
-          Font.Height = -20
-          ParentBackground = False
-          ParentFont = False
-          TabOrder = 0
-          object lblTitleMedia: TLabel
-            Left = 0
-            Height = 28
-            Top = 0
-            Width = 55
-            Align = alLeft
-            Caption = 'Media'
-          end
-        end
-        object lblVideosPath: TLabel
-          Left = 16
-          Height = 15
-          Top = 198
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Videos path:'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object lblDocumentsPath: TLabel
-          Left = 16
-          Height = 15
-          Top = 248
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Documents path:'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object pApplyMedia: TPanel
-          Left = 16
-          Height = 41
-          Top = 298
-          Width = 358
-          Align = alTop
-          BevelOuter = bvNone
-          ChildSizing.TopBottomSpacing = 8
-          ChildSizing.HorizontalSpacing = 8
-          ClientHeight = 41
-          ClientWidth = 358
-          ParentBackground = False
-          TabOrder = 1
-          object sbApplyMedia: TBitBtn
-            AnchorSideLeft.Side = asrCenter
-            AnchorSideTop.Side = asrCenter
-            Left = 114
-            Height = 26
-            Top = 7
-            Width = 130
-            AutoSize = True
-            Caption = 'Apply'
-            Constraints.MinWidth = 130
-            Images = iButtons
-            ImageIndex = 4
-            TabOrder = 0
-            OnClick = sbApplyMediaClick
-            OnKeyPress = FormKeyPress
-          end
-        end
-        object lblSubtitleMedia: TLabel
-          Left = 16
-          Height = 30
-          Top = 52
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 16
-          Caption = 'Choose where Xolmis will store images, audios, videos, and documents. These folders can be changed later.'
-          WordWrap = True
-        end
-        object lblImagesPath: TLabel
-          Left = 16
-          Height = 15
-          Top = 98
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Images path:'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object lblAudiosPath: TLabel
-          Left = 16
-          Height = 15
-          Top = 148
-          Width = 358
-          Align = alTop
-          BorderSpacing.Bottom = 4
-          Caption = 'Audio recordings path:'
-          Layout = tlCenter
-          ParentColor = False
-        end
-        object eImagesPath: TDirectoryEdit
-          Left = 16
-          Height = 23
-          Top = 117
-          Width = 358
-          DialogOptions = [ofPathMustExist, ofEnableSizing]
-          ShowHidden = False
-          ButtonWidth = 24
-          DirectInput = False
-          NumGlyphs = 1
-          Images = DMM.iEdits
-          ImageIndex = 6
-          Align = alTop
-          BorderSpacing.Bottom = 8
-          Color = clDefault
-          MaxLength = 0
+          Border.Color = clBtnShadow
+          MaxLength = 30
           TabOrder = 2
-          Spacing = 0
+          OnChange = eUserNameChange
+          OnKeyPress = eNameKeyPress
         end
-        object eAudiosPath: TDirectoryEdit
+        object eUserFullName: TModernEdit
           Left = 16
-          Height = 23
-          Top = 167
+          Height = 44
+          Top = 150
           Width = 358
-          DialogOptions = [ofPathMustExist, ofEnableSizing]
-          ShowHidden = False
-          ButtonWidth = 24
-          DirectInput = False
-          NumGlyphs = 1
-          Images = DMM.iEdits
-          ImageIndex = 6
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 55
+          EditLabel.Caption = 'Full name:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Align = alTop
           BorderSpacing.Bottom = 8
-          Color = clDefault
-          MaxLength = 0
+          AutoSize = True
+          Border.Color = clBtnShadow
+          MaxLength = 60
           TabOrder = 3
-          Spacing = 0
+          OnChange = eUserNameChange
+          OnKeyPress = eNameKeyPress
         end
-        object eVideosPath: TDirectoryEdit
+        object eUserNewPass: TModernEditButton
           Left = 16
-          Height = 23
-          Top = 217
+          Height = 44
+          Top = 202
           Width = 358
-          DialogOptions = [ofPathMustExist, ofEnableSizing]
-          ShowHidden = False
-          ButtonWidth = 24
-          DirectInput = False
-          NumGlyphs = 1
-          Images = DMM.iEdits
-          ImageIndex = 6
+          ThemeManager = DMM.ModernThemes
+          EchoMode = emPassword
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 88
+          EditLabel.Caption = 'New password: *'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          PasswordChar = '*'
+          Images = iButtons
           Align = alTop
           BorderSpacing.Bottom = 8
-          Color = clDefault
-          MaxLength = 0
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
           TabOrder = 4
-          Spacing = 0
-        end
-        object eDocumentsPath: TDirectoryEdit
-          Left = 16
-          Height = 23
-          Top = 267
-          Width = 358
-          DialogOptions = [ofPathMustExist, ofEnableSizing]
-          ShowHidden = False
+          OnChange = eUserNewPassChange
+          OnKeyPress = eNewPassKeyPress
+          Button.Left = 332
+          Button.Height = 21
+          Button.Hint = 'Show/hide password'
+          Button.Top = 21
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          Button.Images = iButtons
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eUserNewPassButtonClick
           ButtonWidth = 24
-          DirectInput = False
-          NumGlyphs = 1
-          Images = DMM.iEdits
-          ImageIndex = 6
+        end
+        object eUserConfirmPass: TModernEditButton
+          Left = 16
+          Height = 44
+          Top = 254
+          Width = 358
+          ThemeManager = DMM.ModernThemes
+          EchoMode = emPassword
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 108
+          EditLabel.Caption = 'Confirm password: *'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          PasswordChar = '*'
+          Images = iButtons
           Align = alTop
           BorderSpacing.Bottom = 8
-          Color = clDefault
-          MaxLength = 0
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
           TabOrder = 5
-          Spacing = 0
+          OnChange = eUserConfirmPassChange
+          OnKeyPress = eNewPassKeyPress
+          Button.Left = 332
+          Button.Height = 21
+          Button.Hint = 'Show/hide password'
+          Button.Top = 21
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          Button.Images = iButtons
+          Button.ImageIndex = 0
+          Button.ShowHint = True
+          Button.ParentShowHint = False
+          OnButtonClick = eUserConfirmPassButtonClick
+          ButtonWidth = 24
         end
       end
     end
   end
-  object pBottom: TPanel
+  object pBottom: TModernPanel
     Left = 0
     Height = 42
-    Top = 357
+    Top = 363
     Width = 390
     Align = alTop
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 8
     ChildSizing.HorizontalSpacing = 8
     ChildSizing.EnlargeHorizontal = crsScaleChilds
     ChildSizing.ShrinkHorizontal = crsScaleChilds
     ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 390
     TabOrder = 1
-    object sbCancel: TButton
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
@@ -810,38 +686,42 @@ object dlgNewDatabase: TdlgNewDatabase
       Caption = 'Cancel'
       ModalResult = 2
       TabOrder = 0
+      ThemeManager = DMM.ModernThemes
       OnKeyPress = FormKeyPress
     end
-    object lblRequired: TLabel
-      AnchorSideLeft.Control = btnHelp
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 50
-      Height = 15
-      Top = 14
-      Width = 52
-      Caption = '* required'
-      Layout = tlCenter
-    end
-    object btnHelp: TSpeedButton
+    object btnHelp: TModernBitButton
       AnchorSideLeft.Control = pBottom
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
       Left = 16
       Height = 26
       Top = 8
-      Width = 26
+      Width = 36
       AutoSize = True
-      Images = DMM.iEdits
       ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
       OnClick = btnHelpClick
+    end
+    object lblRequired: TModernLabel
+      AnchorSideLeft.Control = btnHelp
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 60
+      Height = 15
+      Top = 14
+      Width = 52
+      Caption = '* required'
+      Layout = tlCenter
+      ThemeManager = DMM.ModernThemes
     end
   end
   object iButtons: TImageList
     Scaled = True
-    Left = 28
-    Top = 229
+    Left = 24
+    Top = 304
     Bitmap = {
       4C7A060000001000000010000000300500000000000078DAED985D4C5C4514C7
       59F4C1D8D8A65AE34762225020067C2001976210844A2D4F0D6952309442EA47
@@ -1021,8 +901,8 @@ object dlgNewDatabase: TdlgNewDatabase
   end
   object iButtonsDark: TImageList
     Scaled = True
-    Left = 80
-    Top = 229
+    Left = 76
+    Top = 304
     Bitmap = {
       4C7A0600000010000000100000000A0400000000000078DAED986948545114C7
       F3430B054625142D10D607751A2130671A5B51DB342BCAF2955A6029B4420442

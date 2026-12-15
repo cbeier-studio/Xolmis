@@ -21,55 +21,51 @@ unit udlg_geoassist;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, MaskEdit, Spin, DBGrids,
-  ComCtrls, mvMapViewer, mvTypes, mvGpsObj, mvDE_BGRA, atshapelinebgra, BCPanel, SpinEx, Types,
-  utils_gis, DB, mvDrawingEngine, mvPluginCommon, mvMapScalePlugin, mvPlugins;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, MaskEdit, Spin, DBGrids, ComCtrls,
+  ModernCheckBox, ModernPanel, ModernLabel, ModernNumberBox, ModernButtonGroup, ModernButtonPanel, ModernPageControl,
+  mvMapViewer, mvTypes, mvGpsObj, mvDE_BGRA, atshapelinebgra, BCPanel, SpinEx, Types, utils_gis, DB, mvDrawingEngine,
+  mvPluginCommon, mvMapScalePlugin, mvPlugins;
 
 type
 
   { TdlgGeoAssist }
 
   TdlgGeoAssist = class(TForm)
-    btnHelp: TSpeedButton;
-    cbLatHem: TComboBox;
-    cbLongHem: TComboBox;
-    ckDeleteUsed: TCheckBox;
+    bgLatHem: TModernButtonGroup;
+    bgLongHem: TModernButtonGroup;
+    ckDeleteUsed: TModernCheckBox;
     dsGeoBank: TDataSource;
-    eLatDeg: TSpinEdit;
-    eLatMin: TSpinEdit;
-    eLatSec: TFloatSpinEdit;
-    eLongDeg: TSpinEdit;
-    eLongMin: TSpinEdit;
-    eLongSec: TFloatSpinEdit;
+    eLatDeg: TModernNumberBox;
+    eLatMin: TModernNumberBox;
+    eLatSec: TModernNumberBox;
+    eLongDeg: TModernNumberBox;
+    eLongMin: TModernNumberBox;
+    eLongSec: TModernNumberBox;
     gridBank: TDBGrid;
-    lblLatitude: TLabel;
-    lblLongitude: TLabel;
+    lblDecimal: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLongitude: TModernLabel;
     mapGeo: TMapView;
+    PG: TModernPageControl;
+    pgImported: TModernTabSheet;
     MvBGRADraw: TMvBGRADrawingEngine;
     MvPluginManager: TMvPluginManager;
     MvPluginManagerLegalNoticePlugin1: TLegalNoticePlugin;
     MvPluginManagerMapScalePlugin1: TMapScalePlugin;
-    pContent: TBCPanel;
-    pDecimal: TBCPanel;
-    PG: TPageControl;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
-    pLat: TBCPanel;
-    pLong: TBCPanel;
-    sbCancel: TButton;
-    sbOK: TButton;
-    tabConvert: TTabSheet;
-    tabImported: TTabSheet;
-    procedure btnHelpClick(Sender: TObject);
+    pBottom: TModernButtonPanel;
+    pDecimal: TModernPanel;
+    pgConvert: TModernTabSheet;
+    pLat: TModernPanel;
+    pLong: TModernPanel;
     procedure eLongDegEditingDone(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
     procedure gridBankCellClick(Column: TColumn);
     procedure longSecKeyPress(Sender: TObject; var Key: char);
     procedure mapGeoDrawGpsPoint(Sender: TObject; ADrawer: TMvCustomDrawingEngine; APoint: TGpsPoint);
+    procedure pBottomHelpButtonClick(Sender: TObject);
+    procedure pBottomOKButtonClick(Sender: TObject);
     procedure PGChange(Sender: TObject);
-    procedure sbCancelClick(Sender: TObject);
-    procedure sbOKClick(Sender: TObject);
   private
     xAxis: TMapAxis;
     xLinha: String;
@@ -180,6 +176,30 @@ begin
   ADrawer.TextOut(P.X - ext.CX div 2, P.Y + 5, APoint.Name);
 end;
 
+procedure TdlgGeoAssist.pBottomHelpButtonClick(Sender: TObject);
+begin
+  OpenHelp(HELP_ADDING_AND_EDITING_DATA, 'geoassist');
+end;
+
+procedure TdlgGeoAssist.pBottomOKButtonClick(Sender: TObject);
+var
+  FOptions: TCoordinateFormatOptions;
+begin
+  GravaStat(Name, 'sbOK', 'click');
+
+  FOptions := DefaultCoordinateOptions;
+
+  if PG.ActivePage = pgImported then
+  begin
+    FDecPoint.X := dsGeoBank.DataSet.FieldByName('longitude').AsFloat;
+    FDecPoint.Y := dsGeoBank.DataSet.FieldByName('latitude').AsFloat;
+    // Delete used coordinates
+    if ckDeleteUsed.Checked then
+      dsGeoBank.DataSet.Delete;
+  end;
+  FPointStr := FDecPoint.ToString(FOptions.Precision, FOptions.Separator);
+end;
+
 procedure TdlgGeoAssist.PGChange(Sender: TObject);
 begin
   FChangeZoom := True;
@@ -198,7 +218,7 @@ begin
   mapGeo.GPSItems.Clear(1);
   mapGeo.Refresh;
 
-  if PG.ActivePage = tabConvert then
+  if PG.ActivePage = pgConvert then
   begin
     ConvertCoordinate;
 
@@ -213,7 +233,7 @@ begin
     end;
   end
   else
-  if PG.ActivePage = tabImported then
+  if PG.ActivePage = pgImported then
   begin
     with dsGeoBank.DataSet do
     begin
@@ -270,34 +290,6 @@ begin
   end;
 end;
 
-procedure TdlgGeoAssist.sbCancelClick(Sender: TObject);
-begin
-  GravaStat(Name, 'sbCancel', 'click');
-  // Cancelar
-  ModalResult := mrCancel;
-end;
-
-procedure TdlgGeoAssist.sbOKClick(Sender: TObject);
-var
-  FOptions: TCoordinateFormatOptions;
-begin
-  GravaStat(Name, 'sbOK', 'click');
-
-  FOptions := DefaultCoordinateOptions;
-
-  if PG.ActivePage = tabImported then
-  begin
-    FDecPoint.X := dsGeoBank.DataSet.FieldByName('longitude').AsFloat;
-    FDecPoint.Y := dsGeoBank.DataSet.FieldByName('latitude').AsFloat;
-    // Delete used coordinates
-    if ckDeleteUsed.Checked then
-      dsGeoBank.DataSet.Delete;
-  end;
-  FPointStr := FDecPoint.ToString(FOptions.Precision, FOptions.Separator);
-
-  ModalResult := mrOK;
-end;
-
 procedure TdlgGeoAssist.SetDialogPosition(X, Y: Integer; ControlWidth, ControlHeight: Integer);
 begin
   if ControlWidth > Self.Width then
@@ -316,26 +308,12 @@ end;
 
 procedure TdlgGeoAssist.UpdateButtons;
 begin
-  sbOK.Enabled := (FDecPoint.X <> 0) and (FDecPoint.Y <> 0);
+  pBottom.OKButton.Enabled := (FDecPoint.X <> 0) and (FDecPoint.Y <> 0);
 end;
 
 procedure TdlgGeoAssist.ApplyDarkMode;
 begin
-  pLong.Background.Color := ActiveTheme.Background.CardDefault;
-  pLong.Border.Color := ActiveTheme.Border.Default;
-  pLat.Background.Color := ActiveTheme.Background.CardDefault;
-  pLat.Border.Color := ActiveTheme.Border.Default;
-  pDecimal.Background.Color := ActiveTheme.Background.CardDefault;
-  pDecimal.Border.Color := ActiveTheme.Border.Default;
-
-  pDecimal.FontEx.Color := ActiveTheme.Interactive.WindowTitle;
-
-  btnHelp.Images := DMM.iEditsDark;
-end;
-
-procedure TdlgGeoAssist.btnHelpClick(Sender: TObject);
-begin
-  OpenHelp(HELP_ADDING_AND_EDITING_DATA, 'geoassist');
+  pBottom.Images := DMM.iEditsDark;
 end;
 
 procedure TdlgGeoAssist.ConvertCoordinate;
@@ -346,27 +324,31 @@ var
 begin
   FOptions := DefaultCoordinateOptions;
 
-  FDmsPoint.X.Degrees := elongDeg.Value;
-  FDmsPoint.X.Minutes := elongMin.Value;
+  FDmsPoint.X.Degrees := Round(elongDeg.Value);
+  FDmsPoint.X.Minutes := Round(elongMin.Value);
   FDmsPoint.X.Seconds := elongSec.Value;
-  if cblongHem.ItemIndex >= 0 then
-    FDmsPoint.X.Hemisphere := cblongHem.Text[1]
+  case bglongHem.ItemIndex of
+    0: FDmsPoint.X.Hemisphere := 'E';
+    1: FDmsPoint.X.Hemisphere := 'W';
   else
     FDmsPoint.X.Hemisphere := 'W';
+  end;
 
-  FDmsPoint.Y.Degrees := elatDeg.Value;
-  FDmsPoint.Y.Minutes := elatMin.Value;
+  FDmsPoint.Y.Degrees := Round(elatDeg.Value);
+  FDmsPoint.Y.Minutes := Round(elatMin.Value);
   FDmsPoint.Y.Seconds := elatSec.Value;
-  if cblatHem.ItemIndex >= 0 then
-    FDmsPoint.Y.Hemisphere := cblatHem.Text[1]
+  case bglatHem.ItemIndex of
+    0: FDmsPoint.Y.Hemisphere := 'N';
+    1: FDmsPoint.Y.Hemisphere := 'S';
   else
     FDmsPoint.Y.Hemisphere := 'S';
+  end;
 
   DmsCoord := TDMSCoord.Create(FDmsPoint);
   DecCoord := TCoordinateConverter.Convert(DmsCoord, mcDecimal);
   FDecPoint := DecCoord.ToDecimal;
 
-  pDecimal.Caption := FDecPoint.ToString(FOptions.Precision, FOptions.Separator);
+  lblDecimal.Caption := FDecPoint.ToString(FOptions.Precision, FOptions.Separator);
 
   FChangeZoom := True;
 end;
@@ -426,20 +408,26 @@ begin
     elongDeg.Value := FDMSPoint.X.Degrees;
     elongMin.Value := FDMSPoint.X.Minutes;
     elongSec.Value := FDMSPoint.X.Seconds;
-    cblongHem.ItemIndex := cblongHem.Items.IndexOf(FDMSPoint.X.Hemisphere);
+    case FDMSPoint.X.Hemisphere of
+      'E': bgLongHem.ItemIndex := 0;
+      'W': bgLongHem.ItemIndex := 1;
+    end;
 
     elatDeg.Value := FDMSPoint.Y.Degrees;
     elatMin.Value := FDMSPoint.Y.Minutes;
     elatSec.Value := FDMSPoint.Y.Seconds;
-    cblatHem.ItemIndex := cblatHem.Items.IndexOf(FDMSPoint.Y.Hemisphere);
+    case FDMSPoint.Y.Hemisphere of
+      'N': bgLatHem.ItemIndex := 0;
+      'S': bgLatHem.ItemIndex := 1;
+    end;
   end;
 
-  if cblongHem.ItemIndex < 0 then
-    cblongHem.ItemIndex := 1;
-  if cblatHem.ItemIndex < 0 then
-    cblatHem.ItemIndex := 1;
+  if bglongHem.ItemIndex < 0 then
+    bglongHem.ItemIndex := 1;
+  if bglatHem.ItemIndex < 0 then
+    bglatHem.ItemIndex := 1;
 
-  pDecimal.Caption := FDecPoint.ToString(FOptions.Precision, FOptions.Separator);
+  lblDecimal.Caption := FDecPoint.ToString(FOptions.Precision, FOptions.Separator);
 
   if not dsGeoBank.DataSet.Active then
     dsGeoBank.DataSet.Open;

@@ -22,52 +22,51 @@ interface
 
 uses
   Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, ComCtrls, StdCtrls, BCButton,
-  BCFluentSlider, BCPanel, LCLIntf, ExtDlgs, Menus, LazFileUtils, BGRABitmap, BGRABitmapTypes, Types, Math;
+  BCFluentSlider, BCPanel, LCLIntf, ExtDlgs, Menus, ModernSlider, ModernLabel, ModernButton, ModernPanel, ModernAlert,
+  ModernPopupMenu, LazFileUtils, BGRABitmap, BGRABitmapTypes, Types, Math;
 
 type
 
   { TfrmImageViewer }
 
   TfrmImageViewer = class(TForm)
-    pSnackbar: TBCPanel;
-    icoSnackbar: TImage;
-    lblSnackbar: TLabel;
-    tbZoom: TBCFluentSlider;
+    lblSize: TModernLabel;
+    lblZoom: TModernLabel;
+    pmCopy: TMenuItem;
+    pmFlipHorizontal: TMenuItem;
+    pmFlipVertical: TMenuItem;
+    pmImage: TModernPopupMenu;
+    pmOpenExternal: TMenuItem;
+    pmRotateLeft: TMenuItem;
+    pmRotateRight: TMenuItem;
+    pmSaveAs: TMenuItem;
+    pSnackBar: TModernAlert;
     btnPrior: TBCButton;
     btnNext: TBCButton;
     dsLink: TDataSource;
     iButtons: TImageList;
     iButtonsDark: TImageList;
     imgView: TImage;
-    lblZoom: TLabel;
-    lblSize: TLabel;
-    pmCopy: TMenuItem;
-    pmSaveAs: TMenuItem;
-    pmOpenExternal: TMenuItem;
-    pmRotateLeft: TMenuItem;
-    pmRotateRight: TMenuItem;
-    pmFlipHorizontal: TMenuItem;
-    pmFlipVertical: TMenuItem;
-    pmImage: TPopupMenu;
-    pToolbar: TPanel;
-    pStatusBar: TPanel;
+    pStatusBar: TModernPanel;
+    pToolbar: TModernPanel;
     SaveDlg: TSavePictureDialog;
-    sbClose: TSpeedButton;
-    sbCopyImage: TSpeedButton;
-    sbZoom100: TSpeedButton;
+    sbClose: TModernButton;
+    sbCopyImage: TModernButton;
+    sbFlipHorizontal: TModernButton;
+    sbFlipVertical: TModernButton;
+    sbImageInfo: TModernButton;
+    sbOpen: TModernButton;
+    sbRotateLeft: TModernButton;
+    sbRotateRight: TModernButton;
+    sbSaveAs: TModernButton;
+    sbZoom100: TModernButton;
+    sbZoomAdjust: TModernButton;
+    sbZoomIn: TModernButton;
+    sbZoomOut: TModernButton;
     scrollView: TScrollBox;
-    sbOpen: TSpeedButton;
-    sbZoomAdjust: TSpeedButton;
-    sbImageInfo: TSpeedButton;
-    sbRotateLeft: TSpeedButton;
-    sbRotateRight: TSpeedButton;
-    sbFlipHorizontal: TSpeedButton;
-    sbFlipVertical: TSpeedButton;
-    sbSaveAs: TSpeedButton;
-    sbZoomIn: TSpeedButton;
-    sbZoomOut: TSpeedButton;
     Separator1: TMenuItem;
     Separator2: TMenuItem;
+    tbZoom: TModernSlider;
     procedure btnNextClick(Sender: TObject);
     procedure btnPriorClick(Sender: TObject);
     procedure dsLinkDataChange(Sender: TObject; Field: TField);
@@ -141,7 +140,6 @@ begin
   sbZoomOut.Images := iButtonsDark;
   sbZoomIn.Images := iButtonsDark;
   sbClose.Images := iButtonsDark;
-  icoSnackbar.Images := iButtonsDark;
 
   pmImage.Images := iButtonsDark;
 
@@ -191,7 +189,7 @@ begin
 
   SetImageActionsEnabled(False);
 
-  lblSnackbar.Caption := AMessage;
+  pSnackbar.Caption := AMessage;
   pSnackbar.Visible := True;
 end;
 
@@ -250,11 +248,10 @@ procedure TfrmImageViewer.FormShow(Sender: TObject);
 begin
   if IsDarkModeEnabled then
     ApplyDarkMode;
-  pSnackbar.Background.Color := ActiveTheme.System.CriticalBG;
 
   LoadImage;
   if FOrigHeight > 0 then
-    tbZoom.Value := EnsureRange((scrollView.Height * 100) div FOrigHeight, tbZoom.MinValue, tbZoom.MaxValue)
+    tbZoom.Value := EnsureRange((scrollView.Height * 100) div FOrigHeight, tbZoom.Min, tbZoom.Max)
   else
     tbZoom.Value := 100;
 end;
@@ -461,14 +458,14 @@ end;
 procedure TfrmImageViewer.sbZoomAdjustClick(Sender: TObject);
 begin
   if FOrigHeight > 0 then
-    tbZoom.Value := EnsureRange((scrollView.Height * 100) div FOrigHeight, tbZoom.MinValue, tbZoom.MaxValue)
+    tbZoom.Value := EnsureRange((scrollView.Height * 100) div FOrigHeight, tbZoom.Min, tbZoom.Max)
   else
     tbZoom.Value := 100;
 end;
 
 procedure TfrmImageViewer.sbZoomInClick(Sender: TObject);
 begin
-  if tbZoom.Value < tbZoom.MaxValue then
+  if tbZoom.Value < tbZoom.Max then
     if tbZoom.Value >= 100 then
       tbZoom.Value := tbZoom.Value + 100
     else
@@ -477,7 +474,7 @@ end;
 
 procedure TfrmImageViewer.sbZoomOutClick(Sender: TObject);
 begin
-  if tbZoom.Value > tbZoom.MinValue then
+  if tbZoom.Value > tbZoom.Min then
     if tbZoom.Value > 100 then
       tbZoom.Value := tbZoom.Value - 100
     else

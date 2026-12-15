@@ -1,12 +1,12 @@
 object dlgConnect: TdlgConnect
   Left = 352
-  Height = 482
+  Height = 495
   Top = 33
   Width = 280
   AutoSize = True
   BorderStyle = bsDialog
   Caption = 'Xolmis'
-  ClientHeight = 482
+  ClientHeight = 495
   ClientWidth = 280
   Font.Height = -12
   PopupMode = pmExplicit
@@ -15,22 +15,67 @@ object dlgConnect: TdlgConnect
   LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnShow = FormShow
-  object pClient: TPanel
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 43
+    Top = 443
+    Width = 280
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 2
+    Color = 15987699
+    TabOrder = 0
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbOK: TModernBitButton
+      Left = 16
+      Height = 27
+      Top = 8
+      Width = 120
+      Caption = 'Connect'
+      Constraints.MinHeight = 27
+      Constraints.MinWidth = 120
+      Enabled = False
+      Font.Height = -12
+      Font.Name = 'Segoe UI Semibold'
+      ParentFont = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbOKClick
+    end
+    object sbCancel: TModernBitButton
+      Left = 144
+      Height = 27
+      Top = 8
+      Width = 120
+      Caption = 'Cancel'
+      Constraints.MinWidth = 120
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbCancelClick
+    end
+  end
+  object pClient: TModernPanel
     Left = 0
     Height = 443
     Top = 0
     Width = 280
     Align = alTop
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 16
-    ClientHeight = 443
-    ClientWidth = 280
     Color = clBtnFace
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 0
+    TabOrder = 1
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
     object imgLogin: TImage
       Left = 16
       Height = 128
@@ -44,43 +89,133 @@ object dlgConnect: TdlgConnect
       Images = DMM.iLogos
       Proportional = True
     end
-    object eUsername: TEdit
+    object cbConnection: TModernComboBox
       Left = 16
-      Height = 23
-      Top = 348
+      Height = 44
+      Top = 231
       Width = 248
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 106
+      EditLabel.Caption = 'Select a connection:'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
       Align = alTop
       BorderSpacing.Bottom = 12
-      TabOrder = 1
-      OnChange = eUsernameChange
-      OnKeyDown = eUsernameKeyDown
+      AutoSize = True
+      Border.Color = clBtnShadow
+      ReadOnly = True
+      TabOrder = 0
+      OnChange = cbConnectionChange
       OnKeyPress = eUsernameKeyPress
+      Button.Left = 222
+      Button.Height = 21
+      Button.Top = 21
+      Button.Width = 24
+      Button.Caption = ''
+      Button.Flat = True
+      ButtonWidth = 24
+      Style = csDropDownList
     end
-    object ePassword: TEditButton
+    object linkManageConn: TModernHyperlink
       Left = 16
-      Height = 23
-      Top = 404
+      Height = 15
+      Top = 287
       Width = 248
+      ThemeManager = DMM.ModernThemes
+      AutoSize = True
       Align = alTop
-      BorderSpacing.Bottom = 12
-      ButtonHint = 'Show/hide password'
-      ButtonWidth = 23
-      EchoMode = emPassword
-      Images = iButtons
-      ImageIndex = 0
-      MaxLength = 0
-      NumGlyphs = 1
+      BorderSpacing.Bottom = 25
+      Caption = 'Manage connections'
+      Font.Color = 13066075
+      Font.Height = -12
+      ParentFont = False
       ParentShowHint = False
-      PasswordChar = '*'
       ShowHint = True
-      Spacing = 0
+      TabOrder = 1
+      Visible = False
+      OnClick = linkManageConnClick
+    end
+    object eUsername: TModernEdit
+      Left = 16
+      Height = 44
+      Top = 327
+      Width = 248
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 56
+      EditLabel.Caption = 'Username:'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      Align = alTop
+      BorderSpacing.Bottom = 12
+      AutoSize = True
+      Border.Color = clBtnShadow
       TabOrder = 2
-      OnButtonClick = ePasswordButtonClick
       OnChange = eUsernameChange
       OnKeyDown = eUsernameKeyDown
       OnKeyPress = eUsernameKeyPress
     end
-    object lblLogin: TLabel
+    object ePassword: TModernEditButton
+      Left = 16
+      Height = 44
+      Top = 383
+      Width = 248
+      ThemeManager = DMM.ModernThemes
+      EchoMode = emPassword
+      EditLabel.Left = 0
+      EditLabel.Height = 15
+      EditLabel.Top = 0
+      EditLabel.Width = 53
+      EditLabel.Caption = 'Password:'
+      ShowLabel = True
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      PasswordChar = '*'
+      Images = iButtons
+      Align = alTop
+      BorderSpacing.Bottom = 12
+      AutoSize = True
+      Border.Color = clBtnShadow
+      ShowHint = True
+      ParentShowHint = False
+      TabOrder = 3
+      OnChange = eUsernameChange
+      OnKeyDown = eUsernameKeyDown
+      OnKeyPress = eUsernameKeyPress
+      Button.Left = 223
+      Button.Height = 21
+      Button.Top = 21
+      Button.Width = 23
+      Button.Caption = ''
+      Button.Flat = True
+      Button.Images = iButtons
+      Button.ImageIndex = 0
+      OnButtonClick = ePasswordButtonClick
+      ButtonWidth = 23
+    end
+    object lblLogin: TModernLabel
       Left = 16
       Height = 37
       Top = 169
@@ -95,131 +230,9 @@ object dlgConnect: TdlgConnect
       Layout = tlCenter
       ParentColor = False
       ParentFont = False
+      Tone = mltCustom
+      ThemeManager = DMM.ModernThemes
     end
-    object lblUsername: TLabel
-      Left = 16
-      Height = 15
-      Top = 327
-      Width = 248
-      Align = alTop
-      BorderSpacing.Bottom = 6
-      Caption = 'Username:'
-      Layout = tlCenter
-      ParentColor = False
-    end
-    object lblPassword: TLabel
-      Left = 16
-      Height = 15
-      Top = 383
-      Width = 248
-      Align = alTop
-      BorderSpacing.Bottom = 6
-      Caption = 'Password:'
-      Layout = tlCenter
-      ParentColor = False
-    end
-    object lblConnection: TLabel
-      Left = 16
-      Height = 15
-      Top = 231
-      Width = 248
-      Align = alTop
-      BorderSpacing.Bottom = 6
-      Caption = 'Select a connection:'
-      Layout = tlCenter
-      ParentColor = False
-    end
-    object cbConnection: TComboBox
-      Left = 16
-      Height = 23
-      Top = 252
-      Width = 248
-      Align = alTop
-      BorderSpacing.Bottom = 12
-      ItemHeight = 15
-      Style = csDropDownList
-      TabOrder = 0
-      OnChange = cbConnectionChange
-      OnKeyPress = eUsernameKeyPress
-    end
-    object linkManageConn: TATLabelLink
-      Cursor = crHandPoint
-      Left = 16
-      Height = 15
-      Top = 287
-      Width = 248
-      Align = alTop
-      Alignment = taRightJustify
-      BorderSpacing.Bottom = 25
-      Caption = 'Manage connections'
-      Font.Color = 13066075
-      Font.Height = -12
-      ParentColor = False
-      ParentFont = False
-      ParentShowHint = False
-      ShowHint = True
-      Visible = False
-      OnClick = linkManageConnClick
-      ColorLinkNormal = 13066075
-      ColorLinkMouseover = 9520964
-    end
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 43
-    Top = 445
-    Width = 280
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.Layout = cclLeftToRightThenTopToBottom
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 43
-    ClientWidth = 280
-    Color = 15987699
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 1
-    object sbOK: TButton
-      Left = 16
-      Height = 27
-      Top = 8
-      Width = 120
-      Caption = 'Connect'
-      Constraints.MinHeight = 27
-      Constraints.MinWidth = 120
-      Enabled = False
-      Font.Height = -12
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      TabOrder = 0
-      OnClick = sbOKClick
-    end
-    object sbCancel: TButton
-      Left = 144
-      Height = 27
-      Top = 8
-      Width = 120
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      TabOrder = 1
-      OnClick = sbCancelClick
-    end
-  end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 443
-    Width = 280
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
   end
   object iButtons: TImageList
     Scaled = True

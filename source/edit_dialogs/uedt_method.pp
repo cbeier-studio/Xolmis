@@ -22,30 +22,29 @@ interface
 
 uses
   Classes, SysUtils, DB, SQLDB, LResources, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons,
-  atshapelinebgra, models_methods;
+  ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernComboBox, ModernMemo, atshapelinebgra, models_methods;
 
 type
 
   { TedtMethod }
 
   TedtMethod = class(TForm)
-    btnHelp: TSpeedButton;
-    cbCategory: TComboBox;
-    eName: TEdit;
-    eAbbreviation: TEdit;
-    eEbirdName: TEdit;
-    lblAcronym: TLabel;
-    lblCategory: TLabel;
-    lblDescription: TLabel;
-    lblRecommendedUses: TLabel;
-    lblNotes: TLabel;
-    lblEbirdName: TLabel;
-    lblName: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mDescription: TMemo;
-    mRecommendedUses: TMemo;
-    mNotes: TMemo;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    cbCategory: TModernComboBox;
+    eAbbreviation: TModernEdit;
+    eEbirdName: TModernEdit;
+    eName: TModernEdit;
+    lblAcronym: TModernLabel;
+    lblCategory: TModernLabel;
+    lblDescription: TModernLabel;
+    lblEbirdName: TModernLabel;
+    lblName: TModernLabel;
+    lblNotes: TModernLabel;
+    lblRecommendedUses: TModernLabel;
+    mDescription: TModernMemo;
+    mNotes: TModernMemo;
+    mRecommendedUses: TModernMemo;
+    pBottom: TModernPanel;
     pContent: TPanel;
     pDescription: TPanel;
     pRecommendedUses: TPanel;
@@ -53,9 +52,9 @@ type
     pEbirdName: TPanel;
     pName: TPanel;
     pAcronym: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     scrollContent: TScrollBox;
-    sbSave: TButton;
     procedure btnHelpClick(Sender: TObject);
     procedure eNameChange(Sender: TObject);
     procedure eNameKeyPress(Sender: TObject; var Key: char);

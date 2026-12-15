@@ -21,51 +21,48 @@ unit uedt_permit;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, LResources, DateUtils, Character, Forms,
-  Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Menus,
-  atshapelinebgra, BCPanel, models_permits;
+  Classes, EditBtn, SysUtils, DB, LResources, DateUtils, Character, Forms, Controls, Graphics, Dialogs, ExtCtrls,
+  StdCtrls, Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernEdit,
+  ModernComboBox, ModernDateEdit, ModernMemo, atshapelinebgra, BCPanel, models_permits;
 
 type
 
   { TedtPermit }
 
   TedtPermit = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbPermitType: TComboBox;
-    eName: TEdit;
-    ePermitNumber: TEdit;
-    eDispatcher: TEdit;
-    eDispatchDate: TEditButton;
-    eExpireDate: TEditButton;
-    eProject: TEditButton;
-    lblExpireDate: TLabel;
-    lblPermitType: TLabel;
-    lblNotes: TLabel;
-    lblDispatcher: TLabel;
-    lblDispatchDate: TLabel;
-    lblPermitNumber: TLabel;
-    lblName: TLabel;
-    lblProject: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewProject: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbPermitType: TModernComboBox;
+    eDispatchDate: TModernDateEdit;
+    eDispatcher: TModernEdit;
+    eExpireDate: TModernDateEdit;
+    eName: TModernEdit;
+    ePermitNumber: TModernEdit;
+    eProject: TModernEditButton;
+    lblDispatchDate: TModernLabel;
+    lblDispatcher: TModernLabel;
+    lblExpireDate: TModernLabel;
+    lblName: TModernLabel;
+    lblNotes: TModernLabel;
+    lblPermitNumber: TModernLabel;
+    lblPermitType: TModernLabel;
+    lblProject: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pClient: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewProject: TMenuItem;
     pNotes: TPanel;
     pDispatcher: TPanel;
     pDispatchExpireDate: TPanel;
-    pmNew: TPopupMenu;
     pPermitNumberType: TPanel;
     pName: TPanel;
-    pProject: TBCPanel;
-    sbCancel: TButton;
+    pProject: TModernPanel;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
-    procedure eDispatchDateButtonClick(Sender: TObject);
-    procedure eExpireDateButtonClick(Sender: TObject);
     procedure eNameChange(Sender: TObject);
     procedure eNameKeyPress(Sender: TObject; var Key: char);
     procedure eProjectButtonClick(Sender: TObject);
@@ -107,9 +104,6 @@ uses
 
 procedure TedtPermit.ApplyDarkMode;
 begin
-  pProject.Background.Color := clCardBGDefaultDark;
-  pProject.Border.Color := clCardBGSecondaryDark;
-
   eProject.Images := DMM.iEditsDark;
   eDispatchDate.Images := DMM.iEditsDark;
   eExpireDate.Images := DMM.iEditsDark;
@@ -126,20 +120,6 @@ procedure TedtPermit.btnNewClick(Sender: TObject);
 begin
   with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
     pmNew.Popup(X, Y);
-end;
-
-procedure TedtPermit.eDispatchDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDispatchDate.Text, eDispatchDate, Dt);
-end;
-
-procedure TedtPermit.eExpireDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eExpireDate.Text, eExpireDate, Dt);
 end;
 
 procedure TedtPermit.eNameChange(Sender: TObject);

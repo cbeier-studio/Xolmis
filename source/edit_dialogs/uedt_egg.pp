@@ -21,63 +21,64 @@ unit uedt_egg;
 interface
 
 uses
-  BCPanel, Classes, EditBtn, Spin, SysUtils, DB, Forms, Controls, Graphics,
-  Dialogs, ExtCtrls, StdCtrls, Buttons, Menus, DateUtils, Character,
-  atshapelinebgra, models_breeding;
+  BCPanel, Classes, EditBtn, Spin, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Menus,
+  ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernEdit, ModernNumberBox,
+  ModernDateEdit, ModernButton, ModernComboBox, ModernCheckBox, ModernMemo, DateUtils, Character, atshapelinebgra,
+  models_breeding;
 
 type
 
   { TedtEgg }
 
   TedtEgg = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    ckHatched: TCheckBox;
-    cbShape: TComboBox;
-    cbShellPattern: TComboBox;
-    cbShellTexture: TComboBox;
-    eNest: TEditButton;
-    eStage: TEdit;
-    eShellColor: TEdit;
-    eMeasureDate: TEditButton;
-    eTaxon: TEditButton;
-    eObserver: TEditButton;
-    eIndividual: TEditButton;
-    eFieldNumber: TEdit;
-    eMass: TFloatSpinEdit;
-    eWidth: TFloatSpinEdit;
-    eLength: TFloatSpinEdit;
-    eEggSeq: TSpinEdit;
-    lblNest: TLabel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbShape: TModernComboBox;
+    cbShellPattern: TModernComboBox;
+    cbShellTexture: TModernComboBox;
+    ckHatched: TModernCheckBox;
+    eEggSeq: TModernNumberBox;
+    eFieldNumber: TModernEdit;
+    eIndividual: TModernEditButton;
+    eLength: TModernNumberBox;
+    eMass: TModernNumberBox;
+    eMeasureDate: TModernDateEdit;
+    eNest: TModernEditButton;
+    eObserver: TModernEditButton;
+    eShellColor: TModernEdit;
+    eStage: TModernEdit;
+    eTaxon: TModernEditButton;
+    eWidth: TModernNumberBox;
+    lblEggSeq: TModernLabel;
+    lblFieldNumber: TModernLabel;
+    lblFieldNumber1: TModernLabel;
+    lblIndividual: TModernLabel;
+    lblLength: TModernLabel;
+    lblMeasureDate: TModernLabel;
+    lblNest: TModernLabel;
+    lblNotes: TModernLabel;
+    lblObserver: TModernLabel;
+    lblShape: TModernLabel;
+    lblShellColor: TModernLabel;
+    lblShellPattern: TModernLabel;
+    lblShellTexture: TModernLabel;
+    lblShellTexture1: TModernLabel;
+    lblStage: TModernLabel;
+    lblTaxon: TModernLabel;
+    lblVolume: TModernLabel;
+    lblWeight: TModernLabel;
+    lblWidth: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewIndividual: TMenuItem;
     pmnNewNest: TMenuItem;
     pmnNewPerson: TMenuItem;
-    pmnNewIndividual: TMenuItem;
-    pNest: TBCPanel;
-    pmNew: TPopupMenu;
-    sbAddCustomTaxon: TSpeedButton;
-    txtVolume: TLabel;
-    lblFieldNumber1: TLabel;
-    lblLength: TLabel;
-    lblMeasureDate: TLabel;
-    lblShellPattern: TLabel;
-    lblShellTexture1: TLabel;
-    lblStage: TLabel;
-    lblFieldNumber: TLabel;
-    lblVolume: TLabel;
-    lblWeight: TLabel;
-    lblWidth: TLabel;
-    lblEggSeq: TLabel;
-    lblTaxon: TLabel;
-    lblObserver: TLabel;
-    lblIndividual: TLabel;
-    lblShape: TLabel;
-    lblShellColor: TLabel;
-    lblNotes: TLabel;
-    lblShellTexture: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mNotes: TMemo;
+    pNest: TModernPanel;
+    sbAddCustomTaxon: TModernButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     pClient: TPanel;
-    pBottom: TPanel;
     pEggSeq: TPanel;
     pFieldNumber: TPanel;
     pHatched: TPanel;
@@ -90,16 +91,14 @@ type
     pShellTexture: TPanel;
     pTaxon: TPanel;
     pWeight: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
     sBox: TScrollBox;
+    txtVolume: TModernLabel;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eEggSeqChange(Sender: TObject);
     procedure eFieldNumberKeyPress(Sender: TObject; var Key: char);
     procedure eIndividualButtonClick(Sender: TObject);
     procedure eIndividualKeyPress(Sender: TObject; var Key: char);
-    procedure eMeasureDateButtonClick(Sender: TObject);
     procedure eNestButtonClick(Sender: TObject);
     procedure eNestKeyPress(Sender: TObject; var Key: char);
     procedure eObserverButtonClick(Sender: TObject);
@@ -152,9 +151,6 @@ uses
 
 procedure TedtEgg.ApplyDarkMode;
 begin
-  pNest.Background.Color := clSolidBGSecondaryDark;
-  pNest.Border.Color := clSystemSolidNeutralFGDark;
-
   eNest.Images := DMM.iEditsDark;
   eMeasureDate.Images := DMM.iEditsDark;
   eTaxon.Images := DMM.iEditsDark;
@@ -172,8 +168,8 @@ end;
 
 procedure TedtEgg.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtEgg.eEggSeqChange(Sender: TObject);
@@ -227,13 +223,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtEgg.eMeasureDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eMeasureDate.Text, eMeasureDate, Dt);
 end;
 
 procedure TedtEgg.eNestButtonClick(Sender: TObject);
@@ -586,7 +575,7 @@ procedure TedtEgg.SetRecord;
 begin
   FEgg.NestId         := FNestId;
   FEgg.FieldNumber    := eFieldNumber.Text;
-  FEgg.EggSeq         := eEggSeq.Value;
+  FEgg.EggSeq         := eEggSeq.ValueAsInteger;
   FEgg.MeasureDate    := StrToDateDef(eMeasureDate.Text, NullDate);
   FEgg.TaxonId        := FTaxonId;
   FEgg.CustomTaxonName := FCustomTaxonName;

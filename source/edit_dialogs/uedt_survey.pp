@@ -21,68 +21,74 @@ unit uedt_survey;
 interface
 
 uses
-  Classes, EditBtn, Spin, SysUtils, Character, DB, SQLDB, Forms, Controls, Graphics, DateUtils,
-  Dialogs, ExtCtrls, StdCtrls, Buttons, Menus, atshapelinebgra, BCPanel, models_sampling;
+  Classes, EditBtn, Spin, SysUtils, Character, DB, SQLDB, Forms, Controls, Graphics, DateUtils, Dialogs, ExtCtrls,
+  StdCtrls, Buttons, Menus, ModernPopupMenu, ModernBitButton, ModernPanel, ModernLabel, ModernEditButton,
+  ModernDateEdit, ModernNumberBox, ModernTimeEdit, ModernComboBox, ModernEdit, ModernMemo, atshapelinebgra, BCPanel,
+  models_sampling;
 
 type
 
   { TedtSurvey }
 
   TedtSurvey = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbCoordinatePrecision: TComboBox;
-    eSampleId: TEdit;
-    eEndLatitude: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    eEndLongitude: TEditButton;
-    eStartTime: TEdit;
-    eEndTime: TEdit;
-    eDate: TEditButton;
-    eExpedition: TEditButton;
-    eMethod: TEditButton;
-    eLocality: TEditButton;
-    eNetStation: TEditButton;
-    eProject: TEditButton;
-    eArea: TFloatSpinEdit;
-    eDistance: TFloatSpinEdit;
-    lblCoordinatesPrecision: TLabel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    eArea: TModernNumberBox;
+    eDate: TModernDateEdit;
+    eDistance: TModernNumberBox;
+    eDuration: TModernNumberBox;
+    eEndLatitude: TModernEditButton;
+    eEndLongitude: TModernEditButton;
+    eEndTime: TModernTimeEdit;
+    eExpedition: TModernEditButton;
+    eLatitude: TModernEditButton;
+    eLocality: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eMethod: TModernEditButton;
+    eNetStation: TModernEditButton;
+    eObserversTally: TModernNumberBox;
+    eProject: TModernEditButton;
+    eSampleId: TModernEdit;
+    eStartTime: TModernTimeEdit;
+    eTotalNets: TModernNumberBox;
+    lblArea: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblDistance: TModernLabel;
+    lblDuration: TModernLabel;
+    lblEndLatitude: TModernLabel;
+    lblEndLongitude: TModernLabel;
+    lblEndTime: TModernLabel;
+    lblExpedition: TModernLabel;
+    lblHabitat: TModernLabel;
+    lblLocality: TModernLabel;
+    lblMethod: TModernLabel;
+    lblNetEffort: TModernLabel;
+    lblNetRounds: TModernLabel;
+    lblNetStation: TModernLabel;
+    lblNetsTotal: TModernLabel;
+    lblNotes: TModernLabel;
+    lblObserversTally: TModernLabel;
+    lblProject: TModernLabel;
+    lblSampleId: TModernLabel;
+    lblStartLatitude: TModernLabel;
+    lblStartLongitude: TModernLabel;
+    lblStartTime: TModernLabel;
+    lblSurveyDate: TModernLabel;
+    mHabitat: TModernMemo;
+    mNetRounds: TModernMemo;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pCoordinatesPrecision: TPanel;
+    pExpedition: TModernPanel;
+    pmNew: TModernPopupMenu;
     pmnNewExpedition: TMenuItem;
-    pmnNewMethod: TMenuItem;
     pmnNewLocality: TMenuItem;
+    pmnNewMethod: TMenuItem;
     pmnNewMistnetStation: TMenuItem;
     pmnNewProject: TMenuItem;
-    pmNew: TPopupMenu;
-    txtNetEffort: TLabel;
-    lblNetStation: TLabel;
-    lblEndLatitude: TLabel;
-    lblDistance: TLabel;
-    lblNetEffort: TLabel;
-    lblExpedition: TLabel;
-    lblSurveyDate: TLabel;
-    lblStartLongitude: TLabel;
-    lblEndLongitude: TLabel;
-    lblArea: TLabel;
-    lblNetsTotal: TLabel;
-    lblDuration: TLabel;
-    lblStartLatitude: TLabel;
-    lblNotes: TLabel;
-    lblHabitat: TLabel;
-    lblNetRounds: TLabel;
-    lblStartTime: TLabel;
-    lblMethod: TLabel;
-    lblObserversTally: TLabel;
-    lblEndTime: TLabel;
-    lblSampleId: TLabel;
-    lblLocality: TLabel;
-    lblProject: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mHabitat: TMemo;
-    mNotes: TMemo;
-    mNetRounds: TMemo;
-    pBottom: TPanel;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     pClient: TPanel;
     pNotes: TPanel;
     pHabitat: TPanel;
@@ -98,16 +104,10 @@ type
     pNetsTotalEffort: TPanel;
     pLocality: TPanel;
     pProject: TPanel;
-    pExpedition: TBCPanel;
-    sbCancel: TButton;
     SBox: TScrollBox;
-    sbSave: TButton;
-    eDuration: TSpinEdit;
-    eObserversTally: TSpinEdit;
-    eTotalNets: TSpinEdit;
+    txtNetEffort: TModernLabel;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
-    procedure eDateButtonClick(Sender: TObject);
     procedure eDateChange(Sender: TObject);
     procedure eDurationKeyPress(Sender: TObject; var Key: char);
     procedure eEndLongitudeButtonClick(Sender: TObject);
@@ -171,11 +171,10 @@ uses
 
 procedure TedtSurvey.ApplyDarkMode;
 begin
-  pExpedition.Background.Color := clSolidBGSecondaryDark;
-  pExpedition.Border.Color := clSystemSolidNeutralFGDark;
-
   eExpedition.Images := DMM.iEditsDark;
   eDate.Images := DMM.iEditsDark;
+  eStartTime.Images := DMM.iEditsDark;
+  eEndTime.Images := DMM.iEditsDark;
   eMethod.Images := DMM.iEditsDark;
   eLocality.Images := DMM.iEditsDark;
   eNetStation.Images := DMM.iEditsDark;
@@ -224,8 +223,8 @@ end;
 
 procedure TedtSurvey.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtSurvey.ControlEnter(Sender: TObject);
@@ -247,13 +246,6 @@ begin
   else
   if R.Top < 0 then
     SBox.VertScrollBar.Position := SBox.VertScrollBar.Position + R.Top - 8 - lblStartLongitude.Height;
-end;
-
-procedure TedtSurvey.eDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDate.Text, eDate, Dt);
 end;
 
 procedure TedtSurvey.eDateChange(Sender: TObject);
@@ -561,12 +553,12 @@ begin
   // Recalculate end time
   if (eDuration.Value > 0) and (eStartTime.Text <> EmptyStr) and (Sender <> eEndTime) then
     if (TryStrToTime(eStartTime.Text, st1)) then
-      eEndTime.Text := FormatDateTime('hh:nn', IncMinute(st1, eDuration.Value));
+      eEndTime.Text := FormatDateTime('hh:nn', IncMinute(st1, eDuration.ValueAsInteger));
 
   // Recalculate start time
   if (eDuration.Value > 0) and (eEndTime.Text <> EmptyStr) and (Sender <> eStartTime) then
     if (TryStrToTime(eEndTime.Text, et1)) then
-      eStartTime.Text := FormatDateTime('hh:nn', IncMinute(et1, (eDuration.Value * -1)));
+      eStartTime.Text := FormatDateTime('hh:nn', IncMinute(et1, (eDuration.ValueAsInteger * -1)));
 end;
 
 procedure TedtSurvey.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -750,7 +742,7 @@ procedure TedtSurvey.SetRecord;
 begin
   FSurvey.ExpeditionId   := FExpeditionId;
   FSurvey.SurveyDate     := StrToDate(eDate.Text);
-  FSurvey.Duration       := eDuration.Value;
+  FSurvey.Duration       := eDuration.ValueAsInteger;
   FSurvey.StartTime      := StrToTimeDef(eStartTime.Text, NullTime);
   FSurvey.EndTime        := StrToTimeDef(eEndTime.Text, NullTime);
   FSurvey.MethodId       := FMethodId;
@@ -762,11 +754,11 @@ begin
   FSurvey.EndLongitude   := StrToFloatDef(eEndLongitude.Text, 0.0);
   FSurvey.EndLatitude    := StrToFloatDef(eEndLatitude.Text, 0.0);
   FSurvey.CoordinatePrecision := StrToCoordinatePrecision(cbCoordinatePrecision.Text);
-  FSurvey.ObserversTally := eObserversTally.Value;
+  FSurvey.ObserversTally := eObserversTally.ValueAsInteger;
   FSurvey.SampleId       := eSampleId.Text;
   FSurvey.TotalArea      := eArea.Value;
   FSurvey.TotalDistance  := eDistance.Value;
-  FSurvey.TotalNets      := eTotalNets.Value;
+  FSurvey.TotalNets      := eTotalNets.ValueAsInteger;
   FSurvey.Habitat        := mHabitat.Text;
   FSurvey.NetRounds      := mNetRounds.Text;
   FSurvey.Notes          := mNotes.Text;

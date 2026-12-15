@@ -21,19 +21,20 @@ unit udlg_bigtip;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, utils_dialogs;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, ModernLabel, ModernBitButton,
+  utils_dialogs;
 
 type
 
   { TdlgBigTip }
 
   TdlgBigTip = class(TForm)
-    btnClose: TButton;
+    btnClose: TModernBitButton;
     iTip: TImageList;
     imgTip: TImage;
     iTipDark: TImageList;
-    lblTitle: TLabel;
-    lblText: TLabel;
+    lblText: TModernLabel;
+    lblTitle: TModernLabel;
     procedure btnCloseClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
   private

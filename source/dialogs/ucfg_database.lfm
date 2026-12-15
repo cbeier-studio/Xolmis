@@ -1,27 +1,27 @@
 object cfgDatabase: TcfgDatabase
   Left = 352
-  Height = 438
+  Height = 449
   Top = 33
   Width = 344
   BorderStyle = bsDialog
   Caption = 'Xolmis - Manage connections'
-  ClientHeight = 438
+  ClientHeight = 449
   ClientWidth = 344
   Font.Height = -12
   Position = poScreenCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnKeyPress = FormKeyPress
   OnShow = FormShow
   object pClient: TPanel
     Left = 0
-    Height = 396
+    Height = 406
     Top = 0
     Width = 344
     Align = alClient
     BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 16
-    ClientHeight = 396
+    ClientHeight = 406
     ClientWidth = 344
     ParentBackground = False
     ParentColor = False
@@ -35,8 +35,8 @@ object cfgDatabase: TcfgDatabase
       AnchorSideBottom.Control = pClient
       AnchorSideBottom.Side = asrBottom
       Left = 16
-      Height = 284
-      Top = 96
+      Height = 296
+      Top = 94
       Width = 312
       Anchors = [akTop, akLeft, akRight, akBottom]
       DefaultNodeHeight = 24
@@ -63,99 +63,72 @@ object cfgDatabase: TcfgDatabase
       DBOptions.SortColumnBgColor = 14745599
       DBOptions.AdvOptions = [aoShowHorzLines, aoAutoInsertIndicator, aoAllowSorting, aoHighlightSortColumn, aoHourGlassCursor, aoSortDBFieldColumns, aoEditDBFieldColumns, aoFullRowSelect]
     end
-    object pChildToolbar: TBCPanel
+    object eSearch: TModernSearchBox
       AnchorSideLeft.Control = pClient
-      AnchorSideTop.Control = pSearch
+      AnchorSideTop.Control = pClient
+      AnchorSideRight.Control = pClient
+      AnchorSideRight.Side = asrBottom
+      Left = 16
+      Height = 26
+      Top = 16
+      Width = 312
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 1
+      EditLabel.Top = 0
+      EditLabel.Width = 1
+      EditLabel.Visible = False
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      Images = iButtons
+      ImageIndex = 13
+      TextHint = 'Search'
+      Anchors = [akTop, akLeft, akRight]
+      BorderSpacing.Bottom = 8
+      AutoSize = True
+      Border.Color = clBtnShadow
+      TabOrder = 1
+      OnChange = eSearchChange
+      OnKeyPress = FormKeyPress
+      Button.Left = 0
+      Button.Height = 0
+      Button.Top = 0
+      Button.Width = 0
+      Button.Caption = '⋯'
+      Button.Flat = True
+      Button.Images = iButtons
+      Button.Visible = False
+      ClearOnlyWhenNotEmpty = True
+      ClearImageIndex = 14
+    end
+    object pChildToolbar: TModernPanel
+      AnchorSideLeft.Control = pClient
+      AnchorSideTop.Control = eSearch
       AnchorSideTop.Side = asrBottom
       AnchorSideRight.Control = pClient
       AnchorSideRight.Side = asrBottom
       Left = 16
       Height = 44
-      Top = 52
+      Top = 50
       Width = 312
       Anchors = [akTop, akLeft, akRight]
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.TopBottomSpacing = 8
       ChildSizing.HorizontalSpacing = 4
-      Background.Color = 16448250
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvRaised
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = True
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
-      Rounding.RoundOptions = [rrBottomRightSquare, rrBottomLeftSquare]
-      TabOrder = 1
-      object sbDelete: TSpeedButton
-        Left = 261
-        Height = 26
-        Hint = 'Delete connection'
-        Top = 9
-        Width = 34
-        Align = alRight
-        AutoSize = True
-        BorderSpacing.Left = 13
-        BorderSpacing.Bottom = 6
-        DisabledImageIndex = 8
-        Flat = True
-        Images = iButtons
-        ImageIndex = 7
-        ImageWidth = 24
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbDeleteClick
-      end
-      object sbEdit: TSpeedButton
-        Left = 55
-        Height = 26
-        Hint = 'Edit selected connection'
-        Top = 9
-        Width = 34
-        Align = alLeft
-        AutoSize = True
-        BorderSpacing.Right = 13
-        BorderSpacing.Bottom = 6
-        DisabledImageIndex = 4
-        Flat = True
-        Images = iButtons
-        ImageIndex = 3
-        ImageWidth = 24
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbEditClick
-      end
-      object sbNew: TSpeedButton
-        Left = 17
-        Height = 26
+      TabOrder = 2
+      Corners = [mcTopLeft, mcTopRight]
+      ThemeManager = DMM.ModernThemes
+      object sbNew: TModernButton
+        Left = 16
+        Height = 28
         Hint = 'New connection'
-        Top = 9
-        Width = 34
+        Top = 8
+        Width = 50
         Align = alLeft
         AutoSize = True
         BorderSpacing.Bottom = 6
@@ -166,29 +139,39 @@ object cfgDatabase: TcfgDatabase
         ImageWidth = 24
         ShowHint = True
         ParentShowHint = False
-        OnClick = sbNewClick
+        ThemeManager = DMM.ModernThemes
+        DropDownMenu = pmNew
       end
-      object Separator7: TShapeLineBGRA
-        Left = 102
-        Height = 26
-        Top = 9
-        Width = 2
-        Align = alLeft
-        Direction = drUpDown
-        LineColor = 12829635
-        ArrowColor = clBlack
-        LineWidth = 1
-      end
-      object sbMore: TSpeedButton
-        Left = 117
-        Height = 26
-        Hint = 'More options'
-        Top = 9
+      object sbEdit: TModernButton
+        Left = 70
+        Height = 28
+        Hint = 'Edit selected connection'
+        Top = 8
         Width = 34
         Align = alLeft
         AutoSize = True
-        BorderSpacing.Left = 13
-        BorderSpacing.Right = 13
+        BorderSpacing.Right = 8
+        BorderSpacing.Bottom = 6
+        DisabledImageIndex = 4
+        Flat = True
+        Images = iButtons
+        ImageIndex = 3
+        ImageWidth = 24
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbEditClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbMore: TModernButton
+        Left = 121
+        Height = 28
+        Hint = 'More options'
+        Top = 8
+        Width = 50
+        Align = alLeft
+        AutoSize = True
+        BorderSpacing.Left = 8
+        BorderSpacing.Right = 8
         DisabledImageIndex = 10
         Flat = True
         Images = iButtons
@@ -196,29 +179,19 @@ object cfgDatabase: TcfgDatabase
         ImageWidth = 24
         ShowHint = True
         ParentShowHint = False
-        OnClick = sbMoreClick
+        ThemeManager = DMM.ModernThemes
+        DropDownMenu = pmTools
       end
-      object Separator8: TShapeLineBGRA
-        Left = 246
-        Height = 26
-        Top = 9
-        Width = 2
-        Align = alRight
-        Direction = drUpDown
-        LineColor = 12829635
-        ArrowColor = clBlack
-        LineWidth = 1
-      end
-      object sbRefreshRecords: TSpeedButton
-        Left = 199
-        Height = 26
+      object sbRefreshRecords: TModernButton
+        Left = 211
+        Height = 28
         Hint = 'Refresh records'
-        Top = 9
+        Top = 8
         Width = 34
         Align = alRight
         AutoSize = True
-        BorderSpacing.Left = 13
-        BorderSpacing.Right = 13
+        BorderSpacing.Left = 8
+        BorderSpacing.Right = 8
         DisabledImageIndex = 6
         Flat = True
         Images = iButtons
@@ -228,179 +201,119 @@ object cfgDatabase: TcfgDatabase
         ShowHint = True
         ParentShowHint = False
         OnClick = sbRefreshRecordsClick
+        ThemeManager = DMM.ModernThemes
       end
-    end
-    object pSearch: TBCPanel
-      AnchorSideLeft.Control = pClient
-      AnchorSideTop.Control = pClient
-      AnchorSideRight.Control = pClient
-      AnchorSideRight.Side = asrBottom
-      AnchorSideBottom.Side = asrBottom
-      Left = 16
-      Height = 28
-      Top = 16
-      Width = 312
-      Anchors = [akTop, akLeft, akRight]
-      AutoSize = True
-      BorderSpacing.Bottom = 8
-      ChildSizing.LeftRightSpacing = 4
-      ChildSizing.TopBottomSpacing = 1
-      ChildSizing.HorizontalSpacing = 4
-      Background.Color = 16382457
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvNone
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      Color = 15987699
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      FontEx.TextAlignment = bcaLeftCenter
-      FontEx.PaddingLeft = 42
-      ParentBackground = False
-      Rounding.RoundX = 4
-      Rounding.RoundY = 4
-      TabOrder = 2
-      object iconSearch: TImage
-        AnchorSideLeft.Control = pSearch
-        AnchorSideTop.Control = pSearch
-        AnchorSideTop.Side = asrCenter
-        Left = 4
-        Height = 22
-        Top = 3
-        Width = 22
-        AntialiasingMode = amOn
-        Center = True
-        ImageIndex = 13
-        ImageWidth = 16
-        Images = iButtons
-        Proportional = True
-        Transparent = True
-      end
-      object eSearch: TEdit
-        AnchorSideLeft.Control = iconSearch
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pSearch
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = sbClearSearch
-        Left = 30
-        Height = 15
-        Top = 7
-        Width = 252
-        Anchors = [akTop, akLeft, akRight]
-        BorderSpacing.Top = 3
-        BorderSpacing.Bottom = 2
-        BorderStyle = bsNone
-        Color = 16382457
-        ParentFont = False
-        TabOrder = 0
-        TextHint = 'Search'
-        OnChange = eSearchChange
-        OnEnter = eSearchEnter
-        OnExit = eSearchExit
-        OnKeyPress = FormKeyPress
-      end
-      object sbClearSearch: TColorSpeedButton
-        AnchorSideTop.Control = pSearch
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = pSearch
-        AnchorSideRight.Side = asrBottom
-        Left = 286
-        Height = 22
-        Hint = 'Clear search'
-        Top = 3
-        Width = 22
-        Anchors = [akTop, akRight]
-        BorderSpacing.Top = 3
-        BorderSpacing.Bottom = 3
-        DisabledImageIndex = 15
+      object sbDelete: TModernButton
+        Left = 262
+        Height = 28
+        Hint = 'Delete connection'
+        Top = 8
+        Width = 34
+        Align = alRight
+        AutoSize = True
+        BorderSpacing.Left = 8
+        BorderSpacing.Bottom = 6
+        DisabledImageIndex = 8
         Flat = True
-        Font.Color = clBlack
         Images = iButtons
-        ImageIndex = 14
-        ImageWidth = 16
-        Visible = False
-        ShowCaption = False
+        ImageIndex = 7
+        ImageWidth = 24
         ShowHint = True
-        ParentFont = False
         ParentShowHint = False
-        OnClick = sbClearSearchClick
-        TextAutoSize = True
-        Toggle = False
-        Pressed = False
-        PopupMode = False
-        StateNormal.Color = 16382457
-        StateNormal.BorderColor = 11382189
-        StateNormal.BorderWidth = 0
-        StateHover.Color = 15987699
-        StateHover.BorderColor = 14120960
-        StateHover.BorderWidth = 0
-        StateActive.Color = 15658734
-        StateActive.BorderColor = 10048512
-        StateActive.BorderWidth = 0
-        StateDisabled.Color = 13158600
-        StateDisabled.BorderColor = 12566463
-        StateDisabled.BorderWidth = 0
+        OnClick = sbDeleteClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object Separator8: TModernDivider
+        Left = 253
+        Height = 28
+        Top = 8
+        Width = 1
+        Align = alRight
+        AutoSize = True
+        Orientation = mdoVertical
+        LineColor = 12829635
+        ThemeManager = DMM.ModernThemes
+      end
+      object Separator7: TModernDivider
+        Left = 112
+        Height = 28
+        Top = 8
+        Width = 1
+        Align = alLeft
+        AutoSize = True
+        Orientation = mdoVertical
+        LineColor = 12829635
+        ThemeManager = DMM.ModernThemes
       end
     end
   end
-  object pBottom: TPanel
+  object pBottom: TModernButtonPanel
     Left = 0
-    Height = 40
-    Top = 398
+    Height = 43
+    Top = 406
     Width = 344
-    Align = alBottom
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ClientHeight = 40
-    ClientWidth = 344
+    AutoSize = False
     TabOrder = 1
-    object sbClose: TButton
-      Left = 217
-      Height = 24
-      Top = 8
-      Width = 111
-      Align = alRight
-      Caption = 'Close'
-      ModalResult = 11
-      TabOrder = 0
-      OnClick = sbCloseClick
-      OnKeyPress = FormKeyPress
-    end
-  end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 396
-    Width = 344
-    Align = alBottom
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
+    ThemeManager = DMM.ModernThemes
+    Border.Color = clDefault
+    CancelButton.Left = 236
+    CancelButton.Height = 26
+    CancelButton.Top = 9
+    CancelButton.Width = 110
+    CancelButton.Align = alCustom
+    CancelButton.Caption = 'Cancel'
+    CancelButton.ModalResult = 2
+    CancelButton.TabOrder = 4
+    CancelButton.ThemeManager = DMM.ModernThemes
+    CancelButton.Visible = False
+    CloseButton.Left = 226
+    CloseButton.Height = 26
+    CloseButton.Top = 9
+    CloseButton.Width = 110
+    CloseButton.Align = alCustom
+    CloseButton.Caption = '&Close'
+    CloseButton.ModalResult = 11
+    CloseButton.TabOrder = 3
+    CloseButton.ThemeManager = DMM.ModernThemes
+    HelpButton.Left = 0
+    HelpButton.Height = 30
+    HelpButton.Top = 0
+    HelpButton.Width = 110
+    HelpButton.Align = alCustom
+    HelpButton.Caption = '&Help'
+    HelpButton.TabOrder = 0
+    HelpButton.ThemeManager = DMM.ModernThemes
+    HelpButton.Visible = False
+    OKButton.Left = 300
+    OKButton.Height = 26
+    OKButton.Top = 9
+    OKButton.Width = 110
+    OKButton.Align = alCustom
+    OKButton.Caption = '&OK'
+    OKButton.ModalResult = 1
+    OKButton.TabOrder = 5
+    OKButton.ThemeManager = DMM.ModernThemes
+    OKButton.Visible = False
+    NextButton.Left = 0
+    NextButton.Height = 30
+    NextButton.Top = 0
+    NextButton.Width = 110
+    NextButton.Align = alCustom
+    NextButton.Caption = '&Next'
+    NextButton.TabOrder = 2
+    NextButton.ThemeManager = DMM.ModernThemes
+    NextButton.Visible = False
+    PreviousButton.Left = 0
+    PreviousButton.Height = 30
+    PreviousButton.Top = 0
+    PreviousButton.Width = 110
+    PreviousButton.Align = alCustom
+    PreviousButton.Caption = '&Previous'
+    PreviousButton.TabOrder = 1
+    PreviousButton.ThemeManager = DMM.ModernThemes
+    PreviousButton.Visible = False
+    ShowButtons = [mpbClose]
+    ButtonWidth = 110
   end
   object iconDB: TImageList
     Height = 20
@@ -686,27 +599,6 @@ object cfgDatabase: TcfgDatabase
     OnStateChange = dsConnStateChange
     Left = 177
     Top = 266
-  end
-  object pmTools: TPopupMenu
-    Images = iButtons
-    Left = 177
-    Top = 144
-    object mmTestConnection: TMenuItem
-      Caption = 'Test connection'
-      ImageIndex = 0
-      OnClick = mmTestConnectionClick
-    end
-    object Separator4: TMenuItem
-      Caption = '-'
-    end
-    object mmOptimizeDB: TMenuItem
-      Caption = 'Optimize database'
-      OnClick = mmOptimizeDBClick
-    end
-    object mmVacuumDB: TMenuItem
-      Caption = 'Vacuum database'
-      OnClick = mmVacuumDBClick
-    end
   end
   object iButtons: TImageList
     Scaled = True
@@ -1272,45 +1164,6 @@ object cfgDatabase: TcfgDatabase
       7F8E01ED31B23CA734E079DDDF5A2D1CCBF1EEFF009019CCF2
     }
   end
-  object pmGrid: TPopupMenu
-    Images = iButtons
-    Left = 245
-    Top = 144
-    object pmgRefresh: TMenuItem
-      Caption = 'Refresh'
-      ImageIndex = 3
-      OnClick = sbRefreshRecordsClick
-    end
-    object Separator3: TMenuItem
-      Caption = '-'
-    end
-    object pmgNew: TMenuItem
-      Caption = 'New connection'
-      ImageIndex = 1
-      OnClick = sbNewClick
-    end
-    object pmgEdit: TMenuItem
-      Caption = 'Edit connection'
-      ImageIndex = 2
-      OnClick = sbEditClick
-    end
-    object Separator2: TMenuItem
-      Caption = '-'
-    end
-    object pmgTest: TMenuItem
-      Caption = 'Test connection'
-      ImageIndex = 0
-      OnClick = mmTestConnectionClick
-    end
-    object Separator1: TMenuItem
-      Caption = '-'
-    end
-    object pmgDelete: TMenuItem
-      Caption = 'Delete'
-      ImageIndex = 4
-      OnClick = sbDeleteClick
-    end
-  end
   object iButtonsDark: TImageList
     Scaled = True
     Left = 245
@@ -1746,8 +1599,17 @@ object cfgDatabase: TcfgDatabase
       B5C508C4BFDE83FA2BD2DF93EFDA0BFF02113BCCCF
     }
   end
-  object pmNew: TPopupMenu
+  object TimerFind: TTimer
+    Enabled = False
+    Interval = 300
+    OnTimer = TimerFindTimer
+    Left = 112
+    Top = 266
+  end
+  object pmNew: TModernPopupMenu
     Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
     Left = 112
     Top = 144
     object pmNewDatabase: TMenuItem
@@ -1759,11 +1621,67 @@ object cfgDatabase: TcfgDatabase
       OnClick = pmAddExistingDatabaseClick
     end
   end
-  object TimerFind: TTimer
-    Enabled = False
-    Interval = 300
-    OnTimer = TimerFindTimer
-    Left = 112
-    Top = 266
+  object pmTools: TModernPopupMenu
+    Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
+    Left = 177
+    Top = 144
+    object mmTestConnection: TMenuItem
+      Caption = 'Test connection'
+      ImageIndex = 0
+      OnClick = mmTestConnectionClick
+    end
+    object Separator4: TMenuItem
+      Caption = '-'
+    end
+    object mmOptimizeDB: TMenuItem
+      Caption = 'Optimize database'
+      OnClick = mmOptimizeDBClick
+    end
+    object mmVacuumDB: TMenuItem
+      Caption = 'Vacuum database'
+      OnClick = mmVacuumDBClick
+    end
+  end
+  object pmGrid: TModernPopupMenu
+    Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
+    Left = 245
+    Top = 144
+    object pmgRefresh: TMenuItem
+      Caption = 'Refresh'
+      ImageIndex = 3
+      OnClick = sbRefreshRecordsClick
+    end
+    object Separator3: TMenuItem
+      Caption = '-'
+    end
+    object pmgNew: TMenuItem
+      Caption = 'New connection'
+      ImageIndex = 1
+    end
+    object pmgEdit: TMenuItem
+      Caption = 'Edit connection'
+      ImageIndex = 2
+      OnClick = sbEditClick
+    end
+    object Separator2: TMenuItem
+      Caption = '-'
+    end
+    object pmgTest: TMenuItem
+      Caption = 'Test connection'
+      ImageIndex = 0
+      OnClick = mmTestConnectionClick
+    end
+    object Separator1: TMenuItem
+      Caption = '-'
+    end
+    object pmgDelete: TMenuItem
+      Caption = 'Delete'
+      ImageIndex = 4
+      OnClick = sbDeleteClick
+    end
   end
 end

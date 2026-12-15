@@ -21,7 +21,8 @@ unit ubatch_bandstransfer;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, EditBtn, Spin, StdCtrls, Buttons, Menus,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, EditBtn, Spin, StdCtrls, Buttons, Menus, ModernPanel,
+  ModernBitButton, ModernPopupMenu, ModernDateEdit, ModernComboBox, ModernNumberBox, ModernEditButton, ModernLabel,
   ATShapeLineBGRA, DateUtils, Character;
 
 type
@@ -29,28 +30,23 @@ type
   { TbatchBandsTransfer }
 
   TbatchBandsTransfer = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbBandSize: TComboBox;
-    eEndNumber: TSpinEdit;
-    eTransferDate: TEditButton;
-    eRequester: TEditButton;
-    eStartNumber: TSpinEdit;
-    lblTransferDate: TLabel;
-    lblBandSize: TLabel;
-    lblEndNumber: TLabel;
-    lblRequester: TLabel;
-    lblStartNumber: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewPerson: TMenuItem;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbBandSize: TModernComboBox;
+    eEndNumber: TModernNumberBox;
+    eRequester: TModernEditButton;
+    eStartNumber: TModernNumberBox;
+    eTransferDate: TModernDateEdit;
+    lblRequester: TModernLabel;
+    pBottom: TModernPanel;
     pEdit: TPanel;
     pFromToNumber: TPanel;
-    pmNew: TPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewPerson: TMenuItem;
     pRequester: TPanel;
     pSizeType: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eRequesterButtonClick(Sender: TObject);
@@ -102,8 +98,8 @@ end;
 
 procedure TbatchBandsTransfer.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TbatchBandsTransfer.eRequesterButtonClick(Sender: TObject);
@@ -137,10 +133,10 @@ begin
 end;
 
 procedure TbatchBandsTransfer.eTransferDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
+//var
+//  Dt: TDate;
 begin
-  CalendarDlg(eTransferDate.Text, eTransferDate, Dt);
+  //CalendarDlg(eTransferDate.Text, eTransferDate, Dt);
 end;
 
 procedure TbatchBandsTransfer.eTransferDateEditingDone(Sender: TObject);
@@ -211,7 +207,7 @@ end;
 
 procedure TbatchBandsTransfer.sbSaveClick(Sender: TObject);
 begin
-  if not ValidateData(eStartNumber.Value, eEndNumber.Value) then
+  if not ValidateData(Round(eStartNumber.Value), Round(eEndNumber.Value)) then
     Exit;
 
   TransferBands;
@@ -233,16 +229,16 @@ begin
 
   dlgLoading.Show;
   dlgLoading.UpdateProgress(rsProgressTransferingBands, 0);
-  dlgLoading.Min := eStartNumber.Value;
-  dlgLoading.Max := eEndNumber.Value;
+  dlgLoading.Min := Round(eStartNumber.Value);
+  dlgLoading.Max := Round(eEndNumber.Value);
 
   BandRepo := TBandRepository.Create(DMM.sqlCon);
   HistoryRepo := TBandHistoryRepository.Create(DMM.sqlCon);
   FRecord := TBand.Create();
   FHistory := TBandHistory.Create();
   FMoveBand := TBandMovementService.Create(BandRepo);
-  Ini := eStartNumber.Value;
-  Fim := eEndNumber.Value;
+  Ini := Round(eStartNumber.Value);
+  Fim := Round(eEndNumber.Value);
   Msgs := TStringList.Create;
   try
     if not DMM.sqlTrans.Active then

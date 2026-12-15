@@ -7,201 +7,180 @@ interface
 uses
   BCPanel, Buttons, Classes, ComCtrls, DB, fgl, mvDE_BGRA, mvMapViewer, mvTypes, mvGpsObj, SQLDB, DBCtrls, DBGrids,
   httpprotocol, LCLIntf, LCLType, ExtCtrls, Menus, StdCtrls, ColorSpeedButton, BGRAShape, SysUtils, Forms, RegExpr,
-  Controls, Graphics, Dialogs, data_types, Grids, attabs, TADbSource, TAGraph, TAGUIConnectorBGRA, Translations,
-  TASeries, TASources, Types, mvDrawingEngine, mvPluginCommon, mvMarkerPlugins, mvPlugins, mvMapScalePlugin,
-  TACustomSeries, TARadialSeries, TADrawUtils, TAChartUtils, TATools;
+  Controls, Graphics, Dialogs, data_types, Grids, ModernChips, ModernLabel, ModernPanel, ModernSearchBox, ModernTabs,
+  ModernBadge, ModernButton, ModernDBText, ModernSegmentedGauge, ModernPopupMenu, attabs, TADbSource, TAGraph,
+  TAGUIConnectorBGRA, Translations, TASeries, TASources, Types, mvDrawingEngine, mvPluginCommon, mvMarkerPlugins,
+  mvPlugins, mvMapScalePlugin, TACustomSeries, TARadialSeries, TADrawUtils, TAChartUtils, TATools;
 
 type
 
   { TfrmTaxa }
 
   TfrmTaxa = class(TForm)
+    badgeConservationStatus: TModernBadge;
+    chartNestFate: TChart;
+    chartSeasonality: TChart;
+    chartYear: TChart;
+    chipBirdsOfTheWorld: TModernChip;
+    chipEbird: TModernChip;
+    chipGbif: TModernChip;
+    chipGoogleImages: TModernChip;
+    chipGoogleScholar: TModernChip;
+    chipGoogleSearch: TModernChip;
+    chipIucn: TModernChip;
+    chipWikiaves: TModernChip;
+    eSearch: TModernSearchBox;
+    lblCapturesCount: TModernLabel;
+    lblDistributionTitle: TModernLabel;
+    lblEggsCount: TModernLabel;
+    lblEmptyQuery: TModernLabel;
+    lblIndividualsCount: TModernLabel;
+    lblMapLegendCaptures: TModernLabel;
+    lblMapLegendNests: TModernLabel;
+    lblMapLegendSightings: TModernLabel;
+    lblMapLegendSpecimens: TModernLabel;
+    lblNestFateTitle: TModernLabel;
+    lblNestLossCausesTitle: TModernLabel;
+    lblNestProductivity: TModernLabel;
+    lblNestsCount: TModernLabel;
+    lblRecordsMapTitle: TModernLabel;
+    lblRecordsPerYearTitle: TModernLabel;
+    lblSeasonalityTitle: TModernLabel;
+    lblSightingsCount: TModernLabel;
+    lblSpecimensCount: TModernLabel;
+    lblSynonymsTitle: TModernLabel;
+    lblTopLocalitiesTitle: TModernLabel;
+    lblTotalNests: TModernLabel;
+    lblTotalRecords: TModernLabel;
+    mapView: TMapView;
+    monthlySeries: TBarSeries;
     MvPluginMan: TMvPluginManager;
     mvpLegalNoticePlugin: TLegalNoticePlugin;
     mvpMapScalePlugin: TMapScalePlugin;
     mvpMarkerHintPlugin: TMarkerHintPlugin;
-    SaveChartDlg: TSaveDialog;
-    sbCopyNestFateChart: TSpeedButton;
-    sbCopySeasonalityChart: TSpeedButton;
-    sbSaveNestFateChart: TSpeedButton;
-    sbSaveSeasonalityChart: TSpeedButton;
-    shpMapLegendSightings: TBGRAShape;
-    shpMapLegendCaptures: TBGRAShape;
-    shpMapLegendNests: TBGRAShape;
-    shpMapLegendSpecimens: TBGRAShape;
-    chartNestFate: TChart;
-    chartSeasonality: TChart;
-    chartTools: TChartToolset;
-    chartToolsDataPointHintTool1: TDataPointHintTool;
-    chartYear: TChart;
-    chipConservationStatus: TBCPanel;
-    eSearch: TEdit;
-    gridTaxa: TDBGrid;
-    iconSearch: TImage;
-    lblMapLegendSightings: TLabel;
-    lblMapLegendCaptures: TLabel;
-    lblMapLegendNests: TLabel;
-    lblMapLegendSpecimens: TLabel;
-    lblRecordsMapTitle: TLabel;
-    lblTopLocalitiesTitle: TLabel;
-    mapView: TMapView;
-    pMapLegendSightings: TPanel;
+    navTabs: TModernTabs;
+    nbContent: TNotebook;
+    NestFateSeries: TPieSeries;
+    pBreedingIndicators: TFlowPanel;
+    pCapturesCountIndicator: TModernPanel;
+    pChartNestFate: TModernPanel;
+    pChartNestLossCauses: TModernPanel;
+    pChartRecordsPerYear: TModernPanel;
+    pChartSeasonality: TModernPanel;
+    pChartsYearSeasonality: TPanel;
+    pContent: TModernPanel;
+    pDistribution: TModernPanel;
+    pDistributionSynonyms: TPanel;
+    pEggsCountIndicator: TModernPanel;
+    pEmptyQueryOptions: TModernPanel;
+    pExternalLinks: TFlowPanel;
+    pgBreeding: TPage;
+    pgCaptures: TPage;
+    pgEcology: TPage;
+    pgOccurrence: TPage;
+    pgQuality: TPage;
+    pgSummary: TPage;
+    pHeader: TModernPanel;
+    pIndividualsCountIndicator: TModernPanel;
+    pMapLegend: TPanel;
     pMapLegendCaptures: TPanel;
     pMapLegendNests: TPanel;
+    pMapLegendSightings: TPanel;
     pMapLegendSpecimens: TPanel;
-    pMapLegend: TPanel;
-    pTaxonList: TPanel;
-    pRecordsMap: TBCPanel;
     pMapLocalities: TPanel;
-    pSearch: TBCPanel;
-    pSummaryIndicators: TFlowPanel;
-    pExternalLinks: TFlowPanel;
-    pBreedingIndicators: TFlowPanel;
-    icoBirdsOfTheWorld: TImage;
-    icoEbird: TImage;
-    icoWikiaves: TImage;
-    icoIucn: TImage;
-    icoGbif: TImage;
-    icoGoogle: TImage;
-    icoGoogleImages: TImage;
-    icoGoogleScholar: TImage;
-    lblTotalRecords: TLabel;
-    lblDistributionTitle: TLabel;
-    lblEbird: TLabel;
-    lblWikiaves: TLabel;
-    lblIucn: TLabel;
-    lblGbif: TLabel;
-    lblGoogle: TLabel;
-    lblGoogleImages: TLabel;
-    lblGoogleScholar: TLabel;
-    lblRecordsPerYearTitle: TLabel;
-    lblSeasonalityTitle: TLabel;
-    lblTotalNests: TLabel;
-    lblNestProductivity: TLabel;
-    lblNestFateTitle: TLabel;
-    lblNestLossCausesTitle: TLabel;
-    monthlySeries: TBarSeries;
-    NestFateSeries: TPieSeries;
-    pChartsYearSeasonality: TPanel;
+    pmfShowRecordedTaxa: TMenuItem;
+    pmOptions: TModernPopupMenu;
+    pmPrint: TModernPopupMenu;
+    pmPrintTaxa: TMenuItem;
+    pmPrintTaxaHierarchical: TMenuItem;
+    pmPrintTaxaRecorded: TMenuItem;
+    pmPrintTaxaRecordedByLocality: TMenuItem;
     pNestFateLosses: TPanel;
-    pChartRecordsPerYear: TBCPanel;
-    pChartSeasonality: TBCPanel;
-    pTopLocalities: TBCPanel;
-    pTotalNestsIndicator: TBCPanel;
-    pNestProductivityIndicator: TBCPanel;
-    pChartNestFate: TBCPanel;
-    pChartNestLossCauses: TBCPanel;
-    sbClearSearch: TColorSpeedButton;
-    sbOptionsSearch: TColorSpeedButton;
-    scrollCaptures: TScrollBox;
-    scrollBreeding: TScrollBox;
-    scrollQuality: TScrollBox;
-    scrollEcology: TScrollBox;
-    scrollOccurrence: TScrollBox;
-    sbShareRecords: TSpeedButton;
-    sbPrint: TSpeedButton;
-    sbSaveRecordsYearChart: TSpeedButton;
-    sbCopyRecordsYearChart: TSpeedButton;
-    txtNestProductivity: TLabel;
-    txtSynonyms: TLabel;
-    lblSynonymsTitle: TLabel;
-    lblSightingsCount: TLabel;
-    lblIndividualsCount: TLabel;
-    lblCapturesCount: TLabel;
-    lblSpecimensCount: TLabel;
-    lblNestsCount: TLabel;
-    lblEggsCount: TLabel;
-    lblBirdsOfTheWorld: TLabel;
-    navTabs: TATTabs;
-    nbContent: TNotebook;
-    pDistributionSynonyms: TPanel;
-    pgQuality: TPage;
-    pgEcology: TPage;
-    pgCaptures: TPage;
-    pgBreeding: TPage;
-    pgOccurrence: TPage;
-    pgSummary: TPage;
-    pTotalRecordsIndicator: TBCPanel;
-    chipBirdsOfTheWorld: TBCPanel;
-    chipEbird: TBCPanel;
-    chipWikiaves: TBCPanel;
-    chipIucn: TBCPanel;
-    chipGbif: TBCPanel;
-    chipGoogle: TBCPanel;
-    chipGoogleImage: TBCPanel;
-    chipGoogleScholar: TBCPanel;
-    pDistribution: TBCPanel;
-    pSynonyms: TBCPanel;
-    pSightingsCountIndicator: TBCPanel;
-    pIndividualsCountIndicator: TBCPanel;
-    pCapturesCountIndicator: TBCPanel;
-    pSpecimensCountIndicator: TBCPanel;
-    pNestsCountIndicator: TBCPanel;
-    pEggsCountIndicator: TBCPanel;
-    scrollSummary: TScrollBox;
-    txtDistribution: TDBText;
-    txtExtinctionYear: TDBText;
-    txtHierarchy: TLabel;
-    txtTotalRecords: TLabel;
-    txtSightingsCount: TLabel;
-    txtIndividualsCount: TLabel;
-    txtCapturesCount: TLabel;
-    txtSpecimensCount: TLabel;
-    txtNestsCount: TLabel;
-    txtEggsCount: TLabel;
-    txtTotalNests: TLabel;
-    txtVernacularNames: TLabel;
-    txtConservationStatus: TLabel;
-    pHeader: TBCPanel;
+    pNestProductivityIndicator: TModernPanel;
+    pNestsCountIndicator: TModernPanel;
+    pRecordsMap: TModernPanel;
+    pSightingsCountIndicator: TModernPanel;
+    pSpecimensCountIndicator: TModernPanel;
+    pSummaryIndicators: TFlowPanel;
+    pSynonyms: TModernPanel;
+    pTopLocalities: TModernPanel;
+    pTotalNestsIndicator: TModernPanel;
+    pTotalRecordsIndicator: TModernPanel;
+    SaveChartDlg: TSaveDialog;
+    sbCopyNestFateChart: TModernButton;
+    sbCopyRecordsYearChart: TModernButton;
+    sbCopySeasonalityChart: TModernButton;
+    sbEmptyClearAll: TModernChip;
+    sbEmptyGotoSearch: TModernChip;
+    chartTools: TChartToolset;
+    chartToolsDataPointHintTool1: TDataPointHintTool;
+    gridTaxa: TDBGrid;
+    pTaxonList: TPanel;
     dsVernacular: TDataSource;
-    lblEmptyQuery: TLabel;
-    pEmptyQueryOptions: TBCPanel;
-    sbEmptyClearAll: TSpeedButton;
-    sbEmptyGotoSearch: TSpeedButton;
-    txtAuthorship: TDBText;
-    txtRank: TDBText;
-    txtScientificName: TDBText;
     chartBGRA: TChartGUIConnectorBGRA;
     dsSynonyms: TDataSource;
     dsChilds: TDataSource;
     MvBGRA: TMvBGRADrawingEngine;
     pEmptyQuery: TPanel;
-    pmfShowRecordedTaxa: TMenuItem;
-    pmOptions: TPopupMenu;
     iButtons: TImageList;
     iButtonsDark: TImageList;
     imgIUCN: TImageList;
     iSearch: TImageList;
     iSearchDark: TImageList;
-    pContent: TPanel;
-    pmPrint: TPopupMenu;
-    pmPrintTaxa: TMenuItem;
-    pmPrintTaxaHierarchical: TMenuItem;
-    pmPrintTaxaRecorded: TMenuItem;
-    pmPrintTaxaRecordedByLocality: TMenuItem;
+    sbPrint: TModernButton;
+    sbSaveNestFateChart: TModernButton;
+    sbSaveRecordsYearChart: TModernButton;
+    sbSaveSeasonalityChart: TModernButton;
+    sbShareRecords: TModernButton;
+    scrollBreeding: TScrollBox;
+    scrollCaptures: TScrollBox;
+    scrollEcology: TScrollBox;
+    scrollOccurrence: TScrollBox;
+    scrollQuality: TScrollBox;
+    scrollSummary: TScrollBox;
+    shpMapLegendCaptures: TBGRAShape;
+    shpMapLegendNests: TBGRAShape;
+    shpMapLegendSightings: TBGRAShape;
+    shpMapLegendSpecimens: TBGRAShape;
     SplitRight: TSplitter;
     TimerData: TTimer;
     TimerFind: TTimer;
     dsLink: TDataSource;
-    txtEnglishLang: TLabel;
-    txtVernacularLang: TLabel;
-    txtEnglishNames: TLabel;
-    txtVernacularDiv: TLabel;
+    txtAuthorship: TModernDBText;
+    txtCapturesCount: TModernLabel;
+    txtDistribution: TModernDBText;
+    txtEggsCount: TModernLabel;
+    txtEnglishLang: TModernLabel;
+    txtEnglishNames: TModernLabel;
+    txtExtinctionYear: TModernDBText;
+    txtHierarchy: TModernLabel;
+    txtIndividualsCount: TModernLabel;
+    txtNestProductivity: TModernLabel;
+    txtNestsCount: TModernLabel;
+    txtRank: TModernDBText;
+    txtScientificName: TModernDBText;
+    txtSightingsCount: TModernLabel;
+    txtSpecimensCount: TModernLabel;
+    txtSynonyms: TModernLabel;
+    txtTotalNests: TModernLabel;
+    txtTotalRecords: TModernLabel;
+    txtVernacularDiv: TModernLabel;
+    txtVernacularLang: TModernLabel;
+    txtVernacularNames: TModernLabel;
     yearlySeries: TBarSeries;
     procedure chartToolsDataPointHintTool1Hint(ATool: TDataPointHintTool; const APoint: TPoint; var AHint: String);
     procedure chipBirdsOfTheWorldClick(Sender: TObject);
     procedure chipEbirdClick(Sender: TObject);
     procedure chipGbifClick(Sender: TObject);
-    procedure chipGoogleClick(Sender: TObject);
-    procedure chipGoogleImageClick(Sender: TObject);
+    procedure chipGoogleSearchClick(Sender: TObject);
+    procedure chipGoogleImagesClick(Sender: TObject);
     procedure chipGoogleScholarClick(Sender: TObject);
     procedure chipIucnClick(Sender: TObject);
     procedure chipWikiavesClick(Sender: TObject);
     procedure dsLinkDataChange(Sender: TObject; Field: TField);
     procedure dsLinkStateChange(Sender: TObject);
+    procedure eSearchButtonClick(Sender: TObject);
     procedure eSearchChange(Sender: TObject);
-    procedure eSearchEnter(Sender: TObject);
-    procedure eSearchExit(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
@@ -214,7 +193,7 @@ type
     procedure mapViewDrawGpsPoint
       (Sender: TObject; ADrawer: TMvCustomDrawingEngine; APoint: TGpsPoint);
     procedure mvpMarkerHintPluginCreateHintWindow(AMapView: TMapView; out AHintWindow: THintWindow);
-    procedure navTabsTabClick(Sender: TObject);
+    procedure navTabsChange(Sender: TObject);
     procedure pCapturesCountIndicatorClick(Sender: TObject);
     procedure pEggsCountIndicatorClick(Sender: TObject);
     procedure pIndividualsCountIndicatorClick(Sender: TObject);
@@ -222,13 +201,11 @@ type
     procedure pNestsCountIndicatorClick(Sender: TObject);
     procedure pSightingsCountIndicatorClick(Sender: TObject);
     procedure pSpecimensCountIndicatorClick(Sender: TObject);
-    procedure sbClearSearchClick(Sender: TObject);
     procedure sbCopyNestFateChartClick(Sender: TObject);
     procedure sbCopyRecordsYearChartClick(Sender: TObject);
     procedure sbCopySeasonalityChartClick(Sender: TObject);
     procedure sbEmptyClearAllClick(Sender: TObject);
     procedure sbEmptyGotoSearchClick(Sender: TObject);
-    procedure sbOptionsSearchClick(Sender: TObject);
     procedure sbPrintClick(Sender: TObject);
     procedure sbSaveNestFateChartClick(Sender: TObject);
     procedure sbSaveRecordsYearChartClick(Sender: TObject);
@@ -292,47 +269,31 @@ begin
   sbEmptyGotoSearch.Images := iButtonsDark;
   sbEmptyClearAll.Images := iButtonsDark;
 
-  pEmptyQueryOptions.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pEmptyQueryOptions.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pEmptyQueryOptions.Color := pEmptyQuery.Color;
-
-  pSearch.Background.Color := ActiveTheme.Background.ControlDefault;
-  pSearch.Border.Color := ActiveTheme.Border.Default; // ActiveTheme.Background.SolidSecondary;
-  pSearch.ParentBackground := True;
-  eSearch.Color := pSearch.Background.Color;
-  sbClearSearch.StateHover.Color := ActiveTheme.Background.SolidSecondary;
-  sbClearSearch.StateActive.Color := ActiveTheme.Background.SolidTertiary;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
-  sbOptionsSearch.StateHover.Color := ActiveTheme.Background.SolidSecondary;
-  sbOptionsSearch.StateActive.Color := ActiveTheme.Background.SolidTertiary;
-  sbOptionsSearch.StateNormal.Color := pSearch.Background.Color;
-  iconSearch.Images := iSearchDark;
-  sbClearSearch.Images := iSearchDark;
-  sbOptionsSearch.Images := iSearchDark;
+  eSearch.Images := iSearchDark;
 
   sbShareRecords.Images := iButtonsDark;
   sbPrint.Images := iButtonsDark;
 
   pContent.Color := clDefault;
 
-  navTabs.ColorBg := clBtnFace;
-  navTabs.ColorTabActive := clBtnFace;
-  navTabs.ColorTabOver := clBtnFace;
-  navTabs.ColorTabPassive := clSolidBGBaseDark;
-  navTabs.ColorFontActive := clTextPrimaryDark;
-  navTabs.ColorFontHot := clTextPrimaryDark;
+  chipGoogleSearch.Images := iButtonsDark;
+  chipGoogleImages.Images := iButtonsDark;
+  chipGoogleScholar.Images := iButtonsDark;
+  chipBirdsOfTheWorld.Images := iButtonsDark;
+  chipEbird.Images := iButtonsDark;
+  chipWikiaves.Images := iButtonsDark;
+  chipIUCN.Images := iButtonsDark;
+  chipGBIF.Images := iButtonsDark;
 
-  icoGoogle.Images := iButtonsDark;
-  icoGoogleImages.Images := iButtonsDark;
-  icoGoogleScholar.Images := iButtonsDark;
-  icoBirdsOfTheWorld.Images := iButtonsDark;
-  icoEbird.Images := iButtonsDark;
-  icoWikiaves.Images := iButtonsDark;
-  icoIUCN.Images := iButtonsDark;
-  icoGBIF.Images := iButtonsDark;
+  sbCopyRecordsYearChart.Images := iButtonsDark;
+  sbSaveRecordsYearChart.Images := iButtonsDark;
+  sbCopySeasonalityChart.Images := iButtonsDark;
+  sbSaveSeasonalityChart.Images := iButtonsDark;
+  sbCopyNestFateChart.Images := iButtonsDark;
+  sbSaveNestFateChart.Images := iButtonsDark;
 
-  chartSeasonality.Color := ActiveTheme.Background.CardDefault;
-  chartSeasonality.BackColor := ActiveTheme.Background.CardDefault;
+  chartSeasonality.Color := DMM.ModernThemes.CurrentTheme.TopSurfaceColor;
+  chartSeasonality.BackColor := DMM.ModernThemes.CurrentTheme.TopSurfaceColor;
   chartSeasonality.Title.Font.Color := ActiveTheme.Foreground.TextPrimary;
   chartSeasonality.Legend.Font.Color := ActiveTheme.Foreground.TextPrimary;
   chartSeasonality.BottomAxis.Title.LabelFont.Color := ActiveTheme.Foreground.TextPrimary;
@@ -341,8 +302,8 @@ begin
   chartSeasonality.LeftAxis.Marks.LabelFont.Color := ActiveTheme.Foreground.TextPrimary;
   chartSeasonality.LeftAxis.Grid.Color := ActiveTheme.Border.Default;
 
-  chartYear.Color := ActiveTheme.Background.CardDefault;
-  chartYear.BackColor := ActiveTheme.Background.CardDefault;
+  chartYear.Color := DMM.ModernThemes.CurrentTheme.TopSurfaceColor;
+  chartYear.BackColor := DMM.ModernThemes.CurrentTheme.TopSurfaceColor;
   chartYear.Title.Font.Color := ActiveTheme.Foreground.TextPrimary;
   chartYear.Legend.Font.Color := ActiveTheme.Foreground.TextPrimary;
   chartYear.BottomAxis.Title.LabelFont.Color := ActiveTheme.Foreground.TextPrimary;
@@ -351,74 +312,15 @@ begin
   chartYear.LeftAxis.Marks.LabelFont.Color := ActiveTheme.Foreground.TextPrimary;
   chartYear.LeftAxis.Grid.Color := ActiveTheme.Border.Default;
 
-  chartNestFate.Color := ActiveTheme.Background.CardDefault;
-  chartNestFate.BackColor := ActiveTheme.Background.CardDefault;
+  chartNestFate.Color := DMM.ModernThemes.CurrentTheme.TopSurfaceColor;
+  chartNestFate.BackColor := DMM.ModernThemes.CurrentTheme.TopSurfaceColor;
   chartNestFate.Title.Font.Color := ActiveTheme.Foreground.TextPrimary;
   chartNestFate.Legend.Font.Color := ActiveTheme.Foreground.TextPrimary;
   NestFateSeries.Marks.LabelFont.Color := ActiveTheme.Foreground.TextPrimary;
 
-  pNestProductivityIndicator.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pNestProductivityIndicator.Border.Color := ActiveTheme.Border.Control;
-
   txtTotalRecords.Font.Color := ActiveTheme.Interactive.WindowTitle;
 
-  pTotalRecordsIndicator.Background.Color := ActiveTheme.Background.CardDefault;
-  pTotalRecordsIndicator.Border.Color := ActiveTheme.Border.Control;
-  pSightingsCountIndicator.Background.Color := ActiveTheme.Background.CardDefault;
-  pSightingsCountIndicator.Border.Color := ActiveTheme.Border.Control;
-  pIndividualsCountIndicator.Background.Color := ActiveTheme.Background.CardDefault;
-  pIndividualsCountIndicator.Border.Color := ActiveTheme.Border.Control;
-  pCapturesCountIndicator.Background.Color := ActiveTheme.Background.CardDefault;
-  pCapturesCountIndicator.Border.Color := ActiveTheme.Border.Control;
-  pSpecimensCountIndicator.Background.Color := ActiveTheme.Background.CardDefault;
-  pSpecimensCountIndicator.Border.Color := ActiveTheme.Border.Control;
-  pNestsCountIndicator.Background.Color := ActiveTheme.Background.CardDefault;
-  pNestsCountIndicator.Border.Color := ActiveTheme.Border.Control;
-  pEggsCountIndicator.Background.Color := ActiveTheme.Background.CardDefault;
-  pEggsCountIndicator.Border.Color := ActiveTheme.Border.Control;
-
-  pDistribution.Background.Color := ActiveTheme.Background.CardDefault;
-  pDistribution.Border.Color := ActiveTheme.Border.Control;
-  pSynonyms.Background.Color := ActiveTheme.Background.CardDefault;
-  pSynonyms.Border.Color := ActiveTheme.Border.Control;
-
-  chipBirdsOfTheWorld.Background.Color := ActiveTheme.Background.CardDefault;
-  chipBirdsOfTheWorld.Border.Color := ActiveTheme.Border.Control;
-  chipEbird.Background.Color := ActiveTheme.Background.CardDefault;
-  chipEbird.Border.Color := ActiveTheme.Border.Control;
-  chipGbif.Background.Color := ActiveTheme.Background.CardDefault;
-  chipGbif.Border.Color := ActiveTheme.Border.Control;
-  chipGoogle.Background.Color := ActiveTheme.Background.CardDefault;
-  chipGoogle.Border.Color := ActiveTheme.Border.Control;
-  chipGoogleImage.Background.Color := ActiveTheme.Background.CardDefault;
-  chipGoogleImage.Border.Color := ActiveTheme.Border.Control;
-  chipGoogleScholar.Background.Color := ActiveTheme.Background.CardDefault;
-  chipGoogleScholar.Border.Color := ActiveTheme.Border.Control;
-  chipIucn.Background.Color := ActiveTheme.Background.CardDefault;
-  chipIucn.Border.Color := ActiveTheme.Border.Control;
-  chipWikiaves.Background.Color := ActiveTheme.Background.CardDefault;
-  chipWikiaves.Border.Color := ActiveTheme.Border.Control;
-
-  pChartRecordsPerYear.Background.Color := ActiveTheme.Background.CardDefault;
-  pChartRecordsPerYear.Border.Color := ActiveTheme.Border.Control;
-  pChartSeasonality.Background.Color := ActiveTheme.Background.CardDefault;
-  pChartSeasonality.Border.Color := ActiveTheme.Border.Control;
-
-  pRecordsMap.Background.Color := ActiveTheme.Background.CardDefault;
-  pRecordsMap.Border.Color := ActiveTheme.Border.Control;
-  pMapLegend.Color := ActiveTheme.Background.CardDefault;
-  pTopLocalities.Background.Color := ActiveTheme.Background.CardDefault;
-  pTopLocalities.Border.Color := ActiveTheme.Border.Control;
-
-  pTotalNestsIndicator.Background.Color := ActiveTheme.Background.CardDefault;
-  pTotalNestsIndicator.Border.Color := ActiveTheme.Border.Control;
-  pNestProductivityIndicator.Background.Color := ActiveTheme.Background.CardDefault;
-  pNestProductivityIndicator.Border.Color := ActiveTheme.Border.Control;
-
-  pChartNestFate.Background.Color := ActiveTheme.Background.CardDefault;
-  pChartNestFate.Border.Color := ActiveTheme.Border.Control;
-  pChartNestLossCauses.Background.Color := ActiveTheme.Background.CardDefault;
-  pChartNestLossCauses.Border.Color := ActiveTheme.Border.Control;
+  pMapLegend.Color := DMM.ModernThemes.CurrentTheme.TopSurfaceColor;
 end;
 
 procedure TfrmTaxa.chartToolsDataPointHintTool1Hint(ATool: TDataPointHintTool; const APoint: TPoint;
@@ -497,7 +399,7 @@ begin
   OpenUrl(Url);
 end;
 
-procedure TfrmTaxa.chipGoogleClick(Sender: TObject);
+procedure TfrmTaxa.chipGoogleSearchClick(Sender: TObject);
 var
   FUrlSearch: String;
   Url: String;
@@ -512,7 +414,7 @@ begin
   OpenUrl(Url);
 end;
 
-procedure TfrmTaxa.chipGoogleImageClick(Sender: TObject);
+procedure TfrmTaxa.chipGoogleImagesClick(Sender: TObject);
 var
   FUrlSearch: String;
   Url: String;
@@ -597,53 +499,18 @@ begin
   UpdateButtons;
 end;
 
+procedure TfrmTaxa.eSearchButtonClick(Sender: TObject);
+begin
+  with TModernSearchBox(Sender).ClientToScreen(point(0, TModernSearchBox(Sender).Height + 1)) do
+    pmOptions.Popup(X, Y);
+end;
+
 procedure TfrmTaxa.eSearchChange(Sender: TObject);
 begin
   TimerFind.Enabled := False;
   TimerFind.Enabled := True;
 
-  sbClearSearch.Visible := Length(eSearch.Text) > 0;
-  sbEmptyClearAll.Visible := sbClearSearch.Visible;
-end;
-
-procedure TfrmTaxa.eSearchEnter(Sender: TObject);
-begin
-  //if eSearch.Text = EmptyStr then
-  //  pSearch.Width := ClientWidth div 4;
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Background.Color := ActiveTheme.Background.SolidBase;
-    pSearch.Border.Color := ActiveTheme.AccentPalette.Dark1; //clSolidBGTertiaryDark;
-  end
-  else
-  begin
-    pSearch.Background.Color := clWhite;
-    pSearch.Border.Color := ActiveTheme.AccentFill.Tertiary;
-  end;
-  //pSearch.Border.Width := 2;
-  eSearch.Color := pSearch.Background.Color;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
-  sbOptionsSearch.StateNormal.Color := pSearch.Background.Color;
-end;
-
-procedure TfrmTaxa.eSearchExit(Sender: TObject);
-begin
-  //if eSearch.Text = EmptyStr then
-  //  pSearch.Width := 148;
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Background.Color := ActiveTheme.Background.ControlDefault;
-    pSearch.Border.Color := ActiveTheme.Border.Default; // ActiveTheme.Background.SolidSecondary;
-  end
-  else
-  begin
-    pSearch.Background.Color := ActiveTheme.Background.CardSecondary;
-    pSearch.Border.Color := ActiveTheme.Border.Default;
-  end;
-  pSearch.Border.Width := 1;
-  eSearch.Color := pSearch.Background.Color;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
-  sbOptionsSearch.StateNormal.Color := pSearch.Background.Color;
+  sbEmptyClearAll.Visible := Length(eSearch.Text) > 0;
 end;
 
 procedure TfrmTaxa.FormCreate(Sender: TObject);
@@ -672,7 +539,7 @@ begin
   { <ESC> key }
   if (Key = #27) then
   begin
-    sbClearSearchClick(nil);  { Clear search }
+    eSearch.Clear;  { Clear search }
 
     Key := #0;
   end;
@@ -691,12 +558,12 @@ begin
   if IsDarkModeEnabled then
     ApplyDarkMode;
 
-  navTabs.GetTabData(0).TabCaption := rsTaxonSummary;
-  navTabs.GetTabData(1).TabCaption := rsTaxonOccurrence;
-  navTabs.GetTabData(2).TabCaption := rsTaxonBreeding;
-  navTabs.GetTabData(3).TabCaption := rsTaxonCapturesAndMorphometry;
-  navTabs.GetTabData(4).TabCaption := rsTaxonEcology;
-  navTabs.GetTabData(5).TabCaption := rsTaxonQualityAndGaps;
+  navTabs.Tabs[0].Caption := rsTaxonSummary;
+  navTabs.Tabs[1].Caption := rsTaxonOccurrence;
+  navTabs.Tabs[2].Caption := rsTaxonBreeding;
+  //navTabs.Tabs[3].Caption := rsTaxonCapturesAndMorphometry;
+  //navTabs.Tabs[4].Caption := rsTaxonEcology;
+  //navTabs.Tabs[5].Caption := rsTaxonQualityAndGaps;
 
   FSearch := TCustomSearch.Create(tbZooTaxa);
   FSearch.DataSet := DMG.qTaxa;
@@ -721,21 +588,21 @@ begin
   pEmptyQuery.Anchors := [akLeft, akRight, akTop, akBottom];
   pEmptyQuery.BringToFront;
 
-  if IsDarkModeEnabled then
-  begin
-    pHeader.Background.Color := ActiveTheme.Brand.JacarandaDeep;
-    pHeader.Border.Color := ActiveTheme.Brand.JacarandaContainer;
-  end
-  else
-  begin
-    pHeader.Background.Color := ActiveTheme.Brand.JacarandaContainer;
-    pHeader.Border.Color := ActiveTheme.Brand.JacarandaDeep;
-  end;
-  if IsDarkModeEnabled then
-    txtScientificName.Font.Color := ActiveTheme.Brand.JacarandaContainer
-  else
-    txtScientificName.Font.Color := ActiveTheme.Brand.JacarandaDeep;
-  txtAuthorship.Font.Color := ActiveTheme.Foreground.TextPrimary;
+  //if IsDarkModeEnabled then
+  //begin
+  //  pHeader.Background.Color := ActiveTheme.Brand.JacarandaDeep;
+  //  pHeader.Border.Color := ActiveTheme.Brand.JacarandaContainer;
+  //end
+  //else
+  //begin
+  //  pHeader.Background.Color := ActiveTheme.Brand.JacarandaContainer;
+  //  pHeader.Border.Color := ActiveTheme.Brand.JacarandaDeep;
+  //end;
+  //if IsDarkModeEnabled then
+  //  txtScientificName.Font.Color := ActiveTheme.Brand.JacarandaContainer
+  //else
+  //  txtScientificName.Font.Color := ActiveTheme.Brand.JacarandaDeep;
+  //txtAuthorship.Font.Color := ActiveTheme.Foreground.TextPrimary;
 
   mapView.CachePath := IncludeTrailingPathDelimiter(ConcatPaths([AppDataDir, 'map-cache']));
   mapView.Active := True;
@@ -1660,7 +1527,7 @@ begin
   AHintWindow := THintWindow.Create(AMapView);
 end;
 
-procedure TfrmTaxa.navTabsTabClick(Sender: TObject);
+procedure TfrmTaxa.navTabsChange(Sender: TObject);
 begin
   nbContent.PageIndex := navTabs.TabIndex;
 end;
@@ -1696,7 +1563,7 @@ begin
   if txtCapturesCount.Enabled then
   begin
     frmMain.actOpenCapturesExecute(nil);
-    frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
+    //frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
   end;
 end;
 
@@ -1705,7 +1572,7 @@ begin
   if txtEggsCount.Enabled then
   begin
     frmMain.actOpenEggsExecute(nil);
-    frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
+    //frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
   end;
 end;
 
@@ -1714,7 +1581,7 @@ begin
   if txtIndividualsCount.Enabled then
   begin
     frmMain.actOpenIndividualsExecute(nil);
-    frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
+    //frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
   end;
 end;
 
@@ -1729,7 +1596,7 @@ begin
   if txtNestsCount.Enabled then
   begin
     frmMain.actOpenNestsExecute(nil);
-    frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
+    //frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
   end;
 end;
 
@@ -1738,7 +1605,7 @@ begin
   if txtSightingsCount.Enabled then
   begin
     frmMain.actOpenSightingsExecute(nil);
-    frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
+    //frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
   end;
 end;
 
@@ -1747,7 +1614,7 @@ begin
   if txtSpecimensCount.Enabled then
   begin
     frmMain.actOpenSpecimensExecute(nil);
-    frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
+    //frmMain.eSearch.Text := dsLink.DataSet.FieldByName('scientific_name').AsString;
   end;
 end;
 
@@ -1780,13 +1647,6 @@ begin
   end;
 end;
 
-procedure TfrmTaxa.sbClearSearchClick(Sender: TObject);
-begin
-  eSearch.Clear;
-  if eSearch.CanSetFocus then
-    eSearch.SetFocus;
-end;
-
 procedure TfrmTaxa.sbCopyNestFateChartClick(Sender: TObject);
 begin
   chartNestFate.CopyToClipboardBitmap;
@@ -1804,8 +1664,7 @@ end;
 
 procedure TfrmTaxa.sbEmptyClearAllClick(Sender: TObject);
 begin
-  if sbClearSearch.Visible then
-    sbClearSearchClick(nil);
+  eSearch.Clear;
 end;
 
 procedure TfrmTaxa.sbEmptyGotoSearchClick(Sender: TObject);
@@ -1814,16 +1673,10 @@ begin
     eSearch.SetFocus;
 end;
 
-procedure TfrmTaxa.sbOptionsSearchClick(Sender: TObject);
-begin
-  with TColorSpeedButton(Sender).ClientToScreen(point(0, TColorSpeedButton(Sender).Height + 1)) do
-    pmOptions.Popup(X, Y);
-end;
-
 procedure TfrmTaxa.sbPrintClick(Sender: TObject);
 begin
-  with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
-    pmPrint.Popup(X, Y);
+  //with TSpeedButton(Sender).ClientToScreen(point(0, TSpeedButton(Sender).Height + 1)) do
+  //  pmPrint.Popup(X, Y);
 end;
 
 procedure TfrmTaxa.sbSaveNestFateChartClick(Sender: TObject);
@@ -1981,7 +1834,7 @@ end;
 
 procedure TfrmTaxa.SplitRightMoved(Sender: TObject);
 begin
-  pSearch.Width := gridTaxa.Width - pSearch.BorderSpacing.Left - pSearch.BorderSpacing.Right;
+  eSearch.Width := gridTaxa.Width - eSearch.BorderSpacing.Left - eSearch.BorderSpacing.Right;
 end;
 
 procedure TfrmTaxa.TimerDataTimer(Sender: TObject);
@@ -2004,67 +1857,58 @@ begin
     case DMG.qTaxa.FieldByName('iucn_status').AsString of
       'LC':
       begin
-        chipConservationStatus.Background.Color := ActiveTheme.System.SuccessBG;
-        chipConservationStatus.Border.Color := ActiveTheme.System.SuccessFG;
-        txtConservationStatus.Font.Color := ActiveTheme.System.SuccessSolid;
-        txtConservationStatus.Caption := 'LC - ' + rsLeastConcern;
+        badgeConservationStatus.Color := ActiveTheme.System.SuccessFG;
+        //badgeConservationStatus.Font.Color := ActiveTheme.System.SuccessSolid;
+        badgeConservationStatus.Caption := 'LC - ' + rsLeastConcern;
       end;
       'NT':
       begin
-        chipConservationStatus.Background.Color := ActiveTheme.System.CautionBG;
-        chipConservationStatus.Border.Color := ActiveTheme.System.CautionFG;
-        txtConservationStatus.Font.Color := ActiveTheme.System.CautionSolid;
-        txtConservationStatus.Caption := 'NT - ' + rsNearThreatened;
+        badgeConservationStatus.Color := ActiveTheme.System.CautionFG;
+        //badgeConservationStatus.Font.Color := ActiveTheme.System.CautionSolid;
+        badgeConservationStatus.Caption := 'NT - ' + rsNearThreatened;
       end;
       'VU':
       begin
-        chipConservationStatus.Background.Color := ActiveTheme.System.MediumBG;
-        chipConservationStatus.Border.Color := ActiveTheme.System.MediumFG;
-        txtConservationStatus.Font.Color := ActiveTheme.System.MediumFG;
-        txtConservationStatus.Caption := 'VU - ' + rsVulnerable;
+        badgeConservationStatus.Color := ActiveTheme.System.MediumFG;
+        //badgeConservationStatus.Font.Color := ActiveTheme.System.MediumFG;
+        badgeConservationStatus.Caption := 'VU - ' + rsVulnerable;
       end;
       'EN':
       begin
-        chipConservationStatus.Background.Color := ActiveTheme.Categorical.Pitanga.Background;
-        chipConservationStatus.Border.Color := ActiveTheme.Categorical.Pitanga.Foreground;
-        txtConservationStatus.Font.Color := ActiveTheme.Categorical.Pitanga.Foreground;
-        txtConservationStatus.Caption := 'EN - ' + rsEndangered;
+        badgeConservationStatus.Color := ActiveTheme.Categorical.Pitanga.Foreground;
+        //badgeConservationStatus.Font.Color := ActiveTheme.Categorical.Pitanga.Foreground;
+        badgeConservationStatus.Caption := 'EN - ' + rsEndangered;
       end;
       'CR':
       begin
-        chipConservationStatus.Background.Color := ActiveTheme.System.CriticalBG;
-        chipConservationStatus.Border.Color := ActiveTheme.System.CriticalFG;
-        txtConservationStatus.Font.Color := ActiveTheme.System.CriticalSolid;
-        txtConservationStatus.Caption := 'CR - ' + rsCriticallyEndangered;
+        badgeConservationStatus.Color := ActiveTheme.System.CriticalFG;
+        //badgeConservationStatus.Font.Color := ActiveTheme.System.CriticalSolid;
+        badgeConservationStatus.Caption := 'CR - ' + rsCriticallyEndangered;
       end;
       'EW':
       begin
-        chipConservationStatus.Background.Color := ActiveTheme.System.AlternativeBG;
-        chipConservationStatus.Border.Color := ActiveTheme.System.AlternativeFG;
-        txtConservationStatus.Font.Color := ActiveTheme.System.AlternativeSolid;
-        txtConservationStatus.Caption := 'EW - ' + rsExtinctInTheWild;
+        badgeConservationStatus.Color := ActiveTheme.System.AlternativeFG;
+        //badgeConservationStatus.Font.Color := ActiveTheme.System.AlternativeSolid;
+        badgeConservationStatus.Caption := 'EW - ' + rsExtinctInTheWild;
       end;
       'EX':
       begin
-        chipConservationStatus.Background.Color := clBlack;
-        chipConservationStatus.Border.Color := clWhite;
-        txtConservationStatus.Font.Color := clWhite;
-        txtConservationStatus.Caption := 'EX - ' + rsExtinct;
+        badgeConservationStatus.Color := clBlack;
+        //badgeConservationStatus.Font.Color := clWhite;
+        badgeConservationStatus.Caption := 'EX - ' + rsExtinct;
       end;
       'DD':
       begin
-        chipConservationStatus.Background.Color := ActiveTheme.Categorical.Outros.Background;
-        chipConservationStatus.Border.Color := ActiveTheme.Categorical.Outros.Foreground;
-        txtConservationStatus.Font.Color := ActiveTheme.Categorical.Outros.Foreground;
-        txtConservationStatus.Caption := 'DD - ' + rsDataDeficient;
+        badgeConservationStatus.Color := ActiveTheme.Categorical.Outros.Foreground;
+        //badgeConservationStatus.Font.Color := ActiveTheme.Categorical.Outros.Foreground;
+        badgeConservationStatus.Caption := 'DD - ' + rsDataDeficient;
       end
     else
-      chipConservationStatus.Background.Color := ActiveTheme.Categorical.Outros.Background;
-      chipConservationStatus.Border.Color := ActiveTheme.Categorical.Outros.Foreground;
-      txtConservationStatus.Font.Color := ActiveTheme.Categorical.Outros.Foreground;
-      txtConservationStatus.Caption := 'NE - ' + rsNotEvaluated;
+      badgeConservationStatus.Color := ActiveTheme.Categorical.Outros.Foreground;
+      //badgeConservationStatus.Font.Color := ActiveTheme.Categorical.Outros.Foreground;
+      badgeConservationStatus.Caption := 'NE - ' + rsNotEvaluated;
     end;
-    chipConservationStatus.ParentBackground := True;
+    //badgeConservationStatus.ParentBackground := True;
 
     GetVernacular(dsLink.DataSet.FieldByName('taxon_id').AsInteger);
 

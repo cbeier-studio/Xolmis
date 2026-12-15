@@ -22,23 +22,22 @@ interface
 
 uses
   Classes, laz.VirtualTrees, SysUtils, Forms, Controls, Graphics, Dialogs,
-  ExtCtrls, Buttons, atshapelinebgra, BCPanel;
+  ExtCtrls, Buttons, ModernPanel, ModernBitButton, ModernLabel;
 
 type
 
   { TlstHowSexedAged }
 
   TlstHowSexedAged = class(TForm)
+    lblCode: TModernLabel;
+    pBottom: TModernPanel;
+    pCode: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbOK: TModernBitButton;
     vtAged: TLazVirtualStringTree;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
-    pCode: TBCPanel;
-    sbCancel: TBitBtn;
-    sbOK: TBitBtn;
     procedure FormCreate(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
-    procedure sbCancelClick(Sender: TObject);
     procedure sbOKClick(Sender: TObject);
     procedure vtAgedChecked(Sender: TBaseVirtualTree; Node: PVirtualNode);
     procedure vtAgedGetText
@@ -78,7 +77,7 @@ type
 
 procedure TlstHowSexedAged.ApplyDarkMode;
 begin
-  pCode.Background.Color := ActiveTheme.Interactive.SelectionBackground;
+
 end;
 
 procedure TlstHowSexedAged.FormCreate(Sender: TObject);
@@ -95,7 +94,6 @@ begin
   { CANCELAR = Esc }
   if Key = #27 then
   begin
-    GravaStat(Name, '', 'Esc');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Esc');
     {$ENDIF}
@@ -105,7 +103,6 @@ begin
   { APLICAR = Enter }
   if Key = #13 then
   begin
-    GravaStat(Name, '', 'Enter');
     {$IFDEF DEBUG}
     LogDebug('HOTKEY: Enter/Return');
     {$ENDIF}
@@ -121,22 +118,15 @@ begin
 
   if Length(FHowAged) > 0 then
   begin
-    pCode.Caption := FHowAged;
+    lblCode.Caption := FHowAged;
     UpdateCheckedByCode;
   end;
 
   vtAged.FullExpand();
 end;
 
-procedure TlstHowSexedAged.sbCancelClick(Sender: TObject);
-begin
-  GravaStat(Name, 'SBCancel', 'click');
-  ModalResult := mrCancel;
-end;
-
 procedure TlstHowSexedAged.sbOKClick(Sender: TObject);
 begin
-  GravaStat(Name, 'SBSave', 'click');
   if FHowAged = '' then
   begin
     MsgDlg('', rsListCheckedNone, mtError);
@@ -192,7 +182,7 @@ begin
     Node := vtAged.GetNext(Node);
   end;
   FHowAged := CheckedString;
-  pCode.Caption := FHowAged;
+  lblCode.Caption := FHowAged;
 end;
 
 procedure TlstHowSexedAged.vtAgedChecked

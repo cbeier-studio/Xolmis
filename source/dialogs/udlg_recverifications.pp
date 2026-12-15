@@ -21,32 +21,30 @@ unit udlg_recverifications;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, DBCtrls, StdCtrls,
-  Buttons, Menus, data_types, Grids;
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, DBCtrls, StdCtrls, Buttons,
+  Menus, data_types, Grids, ModernPanel, ModernLabel, ModernDBText, ModernButton, ModernDBCheckBox, ModernButtonPanel;
 
 type
 
   { TdlgRecVerifications }
 
   TdlgRecVerifications = class(TForm)
-    btnHelp: TSpeedButton;
-    ckAtivo: TDBCheckBox;
-    ckExportado: TDBCheckBox;
-    ckMarcado: TDBCheckBox;
+    ckAtivo: TModernDBCheckBox;
+    ckExportado: TModernDBCheckBox;
+    ckMarcado: TModernDBCheckBox;
     dbgHistory: TDBGrid;
     dsHistory: TDataSource;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    lblRecordId: TLabel;
+    lblRecordId: TModernLabel;
+    pBottom: TModernButtonPanel;
     pmmNewVerification: TMenuItem;
     pmmDelVerification: TMenuItem;
     pmGrid: TPopupMenu;
-    sbDelRecord: TSpeedButton;
-    sbInsertRecord: TSpeedButton;
+    pTop: TModernPanel;
+    sbDelRecord: TModernButton;
+    sbInsertRecord: TModernButton;
     Separator1: TMenuItem;
-    txtRecordId: TDBText;
-    pBottom: TPanel;
-    pTop: TPanel;
     qHistory: TSQLQuery;
     qHistorynotes: TMemoField;
     qHistoryperson_id: TLongintField;
@@ -56,14 +54,14 @@ type
     qHistoryverification_date: TDateTimeField;
     qHistoryverification_id: TLongintField;
     qHistoryverification_status: TStringField;
-    sbClose: TBitBtn;
-    procedure btnHelpClick(Sender: TObject);
+    txtRecordId: TModernDBText;
     procedure dbgHistoryPrepareCanvas(sender: TObject; DataCol: Integer; Column: TColumn; AState: TGridDrawState
       );
     procedure dsHistoryStateChange(Sender: TObject);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
+    procedure pBottomHelpButtonClick(Sender: TObject);
     procedure qHistoryverification_statusGetText(Sender: TField; var aText: string; DisplayText: Boolean);
     procedure qHistoryverification_statusSetText(Sender: TField; const aText: string);
     procedure sbDelRecordClick(Sender: TObject);
@@ -99,16 +97,11 @@ procedure TdlgRecVerifications.ApplyDarkMode;
 begin
   sbInsertRecord.Images := iButtonsDark;
   sbDelRecord.Images := iButtonsDark;
-  btnHelp.Images := DMM.iEditsDark;
+  pBottom.Images := DMM.iEditsDark;
 
   pmGrid.Images := iButtonsDark;
 
   txtRecordId.Font.Color := ActiveTheme.Interactive.WindowTitle;
-end;
-
-procedure TdlgRecVerifications.btnHelpClick(Sender: TObject);
-begin
-  OpenHelp(HELP_RECORD_VERIFICATIONS);
 end;
 
 procedure TdlgRecVerifications.dbgHistoryPrepareCanvas(sender: TObject; DataCol: Integer; Column: TColumn;
@@ -224,6 +217,11 @@ begin
     //DataSource := DS;
     Open;
   end;
+end;
+
+procedure TdlgRecVerifications.pBottomHelpButtonClick(Sender: TObject);
+begin
+  OpenHelp(HELP_RECORD_VERIFICATIONS);
 end;
 
 procedure TdlgRecVerifications.qHistoryverification_statusGetText(Sender: TField; var aText: string;

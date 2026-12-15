@@ -21,106 +21,106 @@ unit ubatch_feathers;
 interface
 
 uses
-  atshapelinebgra, Classes, ExtCtrls, Spin, SysUtils, Forms, Controls, StdCtrls, EditBtn, Character,
-  Graphics, Dialogs, Buttons, Menus, DateUtils;
+  atshapelinebgra, Classes, ExtCtrls, Spin, SysUtils, Forms, Controls, StdCtrls, EditBtn, Character, Graphics, Dialogs,
+  Buttons, Menus, ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernNumberBox, ModernEditButton,
+  ModernDateEdit, ModernTimeEdit, ModernComboBox, DateUtils;
 
 type
 
   { TbatchFeathers }
 
   TbatchFeathers = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbSource: TComboBox;
-    cbSymmetry: TComboBox;
-    eDate: TEditButton;
-    eLocality: TEditButton;
-    eObserver: TEditButton;
-    eP1: TFloatSpinEdit;
-    eP10: TFloatSpinEdit;
-    eP2: TFloatSpinEdit;
-    eP3: TFloatSpinEdit;
-    eP4: TFloatSpinEdit;
-    eP5: TFloatSpinEdit;
-    eP6: TFloatSpinEdit;
-    eP7: TFloatSpinEdit;
-    eP8: TFloatSpinEdit;
-    eP9: TFloatSpinEdit;
-    eR1: TFloatSpinEdit;
-    eR2: TFloatSpinEdit;
-    eR3: TFloatSpinEdit;
-    eR4: TFloatSpinEdit;
-    eR5: TFloatSpinEdit;
-    eR6: TFloatSpinEdit;
-    eS1: TFloatSpinEdit;
-    eS2: TFloatSpinEdit;
-    eS3: TFloatSpinEdit;
-    eS4: TFloatSpinEdit;
-    eS5: TFloatSpinEdit;
-    eS6: TFloatSpinEdit;
-    eS7: TFloatSpinEdit;
-    eS8: TFloatSpinEdit;
-    eS9: TFloatSpinEdit;
-    eTaxon: TEditButton;
-    eIndividual: TEditButton;
-    eSighting: TEditButton;
-    eCapture: TEditButton;
-    eTime: TEdit;
-    lblLocality: TLabel;
-    lblObserver: TLabel;
-    lblP1: TLabel;
-    lblP10: TLabel;
-    lblP2: TLabel;
-    lblP3: TLabel;
-    lblP4: TLabel;
-    lblP5: TLabel;
-    lblP6: TLabel;
-    lblP7: TLabel;
-    lblP8: TLabel;
-    lblP9: TLabel;
-    lblR1: TLabel;
-    lblR10: TLabel;
-    lblR2: TLabel;
-    lblR3: TLabel;
-    lblR4: TLabel;
-    lblR5: TLabel;
-    lblR6: TLabel;
-    lblR7: TLabel;
-    lblR8: TLabel;
-    lblR9: TLabel;
-    lblS1: TLabel;
-    lblS10: TLabel;
-    lblS2: TLabel;
-    lblS3: TLabel;
-    lblS4: TLabel;
-    lblS5: TLabel;
-    lblS6: TLabel;
-    lblS7: TLabel;
-    lblS8: TLabel;
-    lblS9: TLabel;
-    lblSampleDate: TLabel;
-    lblSampleTime: TLabel;
-    lblSource: TLabel;
-    lblSymmetry: TLabel;
-    lblTaxon: TLabel;
-    lblIndividual: TLabel;
-    lblSighting: TLabel;
-    lblCapture: TLabel;
-    lblTitlePrimaries: TLabel;
-    lblTitleRectrices: TLabel;
-    lblTitleSecondaries: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewCapture: TMenuItem;
-    pmnNewSighting: TMenuItem;
-    pmnNewIndividual: TMenuItem;
-    pmnNewLocality: TMenuItem;
-    pmnNewObserver: TMenuItem;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbSource: TModernComboBox;
+    cbSymmetry: TModernComboBox;
+    eCapture: TModernEditButton;
+    eDate: TModernDateEdit;
+    eIndividual: TModernEditButton;
+    eLocality: TModernEditButton;
+    eObserver: TModernEditButton;
+    eP1: TModernNumberBox;
+    eP10: TModernNumberBox;
+    eP2: TModernNumberBox;
+    eP3: TModernNumberBox;
+    eP4: TModernNumberBox;
+    eP5: TModernNumberBox;
+    eP6: TModernNumberBox;
+    eP7: TModernNumberBox;
+    eP8: TModernNumberBox;
+    eP9: TModernNumberBox;
+    eR1: TModernNumberBox;
+    eR2: TModernNumberBox;
+    eR3: TModernNumberBox;
+    eR4: TModernNumberBox;
+    eR5: TModernNumberBox;
+    eR6: TModernNumberBox;
+    eS1: TModernNumberBox;
+    eS2: TModernNumberBox;
+    eS3: TModernNumberBox;
+    eS4: TModernNumberBox;
+    eS5: TModernNumberBox;
+    eS6: TModernNumberBox;
+    eS7: TModernNumberBox;
+    eS8: TModernNumberBox;
+    eS9: TModernNumberBox;
+    eSighting: TModernEditButton;
+    eTaxon: TModernEditButton;
+    eTime: TModernTimeEdit;
+    lblCapture: TModernLabel;
+    lblIndividual: TModernLabel;
+    lblLocality: TModernLabel;
+    lblObserver: TModernLabel;
+    lblP1: TModernLabel;
+    lblP10: TModernLabel;
+    lblP2: TModernLabel;
+    lblP3: TModernLabel;
+    lblP4: TModernLabel;
+    lblP5: TModernLabel;
+    lblP6: TModernLabel;
+    lblP7: TModernLabel;
+    lblP8: TModernLabel;
+    lblP9: TModernLabel;
+    lblR1: TModernLabel;
+    lblR10: TModernLabel;
+    lblR2: TModernLabel;
+    lblR3: TModernLabel;
+    lblR4: TModernLabel;
+    lblR5: TModernLabel;
+    lblR6: TModernLabel;
+    lblR7: TModernLabel;
+    lblR8: TModernLabel;
+    lblR9: TModernLabel;
+    lblS1: TModernLabel;
+    lblS10: TModernLabel;
+    lblS2: TModernLabel;
+    lblS3: TModernLabel;
+    lblS4: TModernLabel;
+    lblS5: TModernLabel;
+    lblS6: TModernLabel;
+    lblS7: TModernLabel;
+    lblS8: TModernLabel;
+    lblS9: TModernLabel;
+    lblSampleDate: TModernLabel;
+    lblSampleTime: TModernLabel;
+    lblSighting: TModernLabel;
+    lblSource: TModernLabel;
+    lblSymmetry: TModernLabel;
+    lblTaxon: TModernLabel;
+    lblTitlePrimaries: TModernLabel;
+    lblTitleRectrices: TModernLabel;
+    lblTitleSecondaries: TModernLabel;
+    pBottom: TModernPanel;
     pClient: TPanel;
     pDateTime: TPanel;
     pLocality: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewCapture: TMenuItem;
+    pmnNewIndividual: TMenuItem;
+    pmnNewLocality: TMenuItem;
+    pmnNewObserver: TMenuItem;
+    pmnNewSighting: TMenuItem;
     pObserver: TPanel;
-    pmNew: TPopupMenu;
     pPrimaries: TPanel;
     pRectrices: TPanel;
     pSecondaries: TPanel;
@@ -132,14 +132,13 @@ type
     pTitlePrimaries: TPanel;
     pTitleRectrices: TPanel;
     pTitleSecondaries: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     ScrollBox1: TScrollBox;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eCaptureButtonClick(Sender: TObject);
     procedure eCaptureKeyPress(Sender: TObject; var Key: char);
-    procedure eDateButtonClick(Sender: TObject);
     procedure eDateChange(Sender: TObject);
     procedure eDateKeyPress(Sender: TObject; var Key: char);
     procedure eIndividualButtonClick(Sender: TObject);
@@ -478,8 +477,8 @@ end;
 
 procedure TbatchFeathers.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TbatchFeathers.eCaptureButtonClick(Sender: TObject);
@@ -542,13 +541,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TbatchFeathers.eDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDate.Text, eDate, Dt);
 end;
 
 procedure TbatchFeathers.eDateChange(Sender: TObject);

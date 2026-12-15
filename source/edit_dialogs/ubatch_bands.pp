@@ -21,45 +21,48 @@ unit ubatch_bands;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, DB, SqlDB, DBCtrls,
-  Spin, EditBtn, Buttons, Menus, atshapelinebgra, Character, DateUtils, Types;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, DB, SqlDB, DBCtrls, Spin, EditBtn, Buttons,
+  Menus, ModernPanel, ModernPopupMenu, ModernBitButton, ModernLabel, ModernComboBox, ModernNumberBox, ModernEditButton,
+  ModernEdit, ModernDateEdit, atshapelinebgra, Character, DateUtils, Types;
 
 type
 
   { TbatchBands }
 
   TbatchBands = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbBandSize: TComboBox;
-    cbBandType: TComboBox;
-    cbBandSource: TComboBox;
-    eOrderDate: TEditButton;
-    eReceiptDate: TEditButton;
-    eOrderNumber: TEdit;
-    eProject: TEditButton;
-    eSupplier: TEditButton;
-    eRequester: TEditButton;
-    eCarrier: TEditButton;
-    eSender: TEditButton;
-    lblBandSize: TLabel;
-    lblOrderNumber: TLabel;
-    lblOrderDate: TLabel;
-    lblReceiptDate: TLabel;
-    lblRequester: TLabel;
-    lblCarrier: TLabel;
-    lblSender: TLabel;
-    lblBandType: TLabel;
-    lblStartNumber: TLabel;
-    lblEndNumber: TLabel;
-    lblSupplier: TLabel;
-    lblProject: TLabel;
-    lblBandSource: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewProject: TMenuItem;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbBandSize: TModernComboBox;
+    cbBandSource: TModernComboBox;
+    cbBandType: TModernComboBox;
+    eCarrier: TModernEditButton;
+    eEndNumber: TModernNumberBox;
+    eOrderDate: TModernDateEdit;
+    eOrderNumber: TModernEdit;
+    eProject: TModernEditButton;
+    eReceiptDate: TModernDateEdit;
+    eRequester: TModernEditButton;
+    eSender: TModernEditButton;
+    eStartNumber: TModernNumberBox;
+    eSupplier: TModernEditButton;
+    lblBandSize: TModernLabel;
+    lblBandSource: TModernLabel;
+    lblBandType: TModernLabel;
+    lblCarrier: TModernLabel;
+    lblEndNumber: TModernLabel;
+    lblOrderDate: TModernLabel;
+    lblOrderNumber: TModernLabel;
+    lblProject: TModernLabel;
+    lblReceiptDate: TModernLabel;
+    lblRequester: TModernLabel;
+    lblSender: TModernLabel;
+    lblStartNumber: TModernLabel;
+    lblSupplier: TModernLabel;
+    pBottom: TModernPanel;
+    pmNew: TModernPopupMenu;
     pmnNewInstitution: TMenuItem;
     pmnNewPerson: TMenuItem;
-    pmNew: TPopupMenu;
+    pmnNewProject: TMenuItem;
     pSender: TPanel;
     pSizeType: TPanel;
     pFromToNumber: TPanel;
@@ -70,11 +73,8 @@ type
     pRequester: TPanel;
     pCarrier: TPanel;
     pEdit: TPanel;
-    pBottom: TPanel;
-    eStartNumber: TSpinEdit;
-    eEndNumber: TSpinEdit;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure cbBandSizeChange(Sender: TObject);
@@ -82,9 +82,7 @@ type
     procedure cbBandSizeKeyPress(Sender: TObject; var Key: char);
     procedure cbBandTypeDrawItem(Control: TWinControl; Index: Integer; ARect: TRect; State: TOwnerDrawState);
     procedure eCarrierButtonClick(Sender: TObject);
-    procedure eOrderDateButtonClick(Sender: TObject);
     procedure eProjectButtonClick(Sender: TObject);
-    procedure eReceiptDateButtonClick(Sender: TObject);
     procedure eRequesterButtonClick(Sender: TObject);
     procedure eSenderButtonClick(Sender: TObject);
     procedure eSupplierButtonClick(Sender: TObject);
@@ -142,15 +140,15 @@ begin
 
   dlgLoading.Show;
   dlgLoading.UpdateProgress(rsProgressNewBandsBatch, 0);
-  dlgLoading.Min := eStartNumber.Value;
-  dlgLoading.Max := eEndNumber.Value;
+  dlgLoading.Min := eStartNumber.ValueAsInteger;
+  dlgLoading.Max := eEndNumber.ValueAsInteger;
 
   FBandRepo := TBandRepository.Create(DMM.sqlCon);
   FHistoryRepo := TBandHistoryRepository.Create(DMM.sqlCon);
   FRecord := TBand.Create();
   FHistory := TBandHistory.Create();
-  Ini := eStartNumber.Value;
-  Fim := eEndNumber.Value;
+  Ini := eStartNumber.ValueAsInteger;
+  Fim := eEndNumber.ValueAsInteger;
 
   FBandType := StrToBandType(cbBandType.Text);
   FBandSource := StrToBandSource(cbBandSource.Text);
@@ -354,8 +352,8 @@ end;
 
 procedure TbatchBands.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TbatchBands.cbBandSizeChange(Sender: TObject);
@@ -475,23 +473,9 @@ begin
   FindDlg(tbPeople, eCarrier, FCarrierId);
 end;
 
-procedure TbatchBands.eOrderDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eOrderDate.Text, eOrderDate, Dt);
-end;
-
 procedure TbatchBands.eProjectButtonClick(Sender: TObject);
 begin
   FindDlg(tbProjects, eProject, FProjectId);
-end;
-
-procedure TbatchBands.eReceiptDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eReceiptDate.Text, eReceiptDate, Dt);
 end;
 
 procedure TbatchBands.eRequesterButtonClick(Sender: TObject);
@@ -593,8 +577,8 @@ procedure TbatchBands.sbSaveClick(Sender: TObject);
 var
   Ini, Fim: Integer;
 begin
-  Ini := eStartNumber.Value;
-  Fim := eEndNumber.Value;
+  Ini := eStartNumber.ValueAsInteger;
+  Fim := eEndNumber.ValueAsInteger;
 
   if not ValidateData(Ini, Fim) then
     Exit;

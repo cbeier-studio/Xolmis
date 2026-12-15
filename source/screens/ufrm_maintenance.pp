@@ -21,72 +21,71 @@ unit ufrm_maintenance;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, ComCtrls, DateUtils,
-  DB, SQLDB, attabs, atshapelinebgra, BCPanel;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, ComCtrls, ModernPanel,
+  ModernBitButton, ModernButton, ModernLabel, DateUtils, DB, SQLDB, attabs, atshapelinebgra, BCPanel;
 
 type
 
   { TfrmMaintenance }
 
   TfrmMaintenance = class(TForm)
-    btnHelp: TSpeedButton;
-    icoRecreateImageThumbnails: TImage;
+    btnHelp: TModernBitButton;
+    icoClearTemporaryFiles: TImage;
     icoDatabaseBackup: TImage;
     icoDatabaseIntegrity: TImage;
-    icoOptimizeDatabase: TImage;
-    icoSettingsBackup: TImage;
+    icoDiagnostic: TImage;
     icoFactoryReset: TImage;
     icoManageLogs: TImage;
-    icoClearTemporaryFiles: TImage;
-    icoDiagnostic: TImage;
+    icoOptimizeDatabase: TImage;
+    icoRecreateImageThumbnails: TImage;
+    icoSettingsBackup: TImage;
     iIcons: TImageList;
     iCheck: TImageList;
     iIconsDark: TImageList;
     iCheckDark: TImageList;
-    lblRecreateImageThumbnails: TLabel;
-    lblDatabaseBackup: TLabel;
-    lblDatabaseIntegrity: TLabel;
-    lblOptimizeDatabase: TLabel;
-    lblSettingsBackup: TLabel;
-    lblFactoryReset: TLabel;
-    lblManageLogs: TLabel;
-    lblClearTemporaryFiles: TLabel;
-    lblDiagnostic: TLabel;
+    lblClearTemporaryFiles: TModernLabel;
+    lblDatabaseBackup: TModernLabel;
+    lblDatabaseIntegrity: TModernLabel;
+    lblDiagnostic: TModernLabel;
+    lblFactoryReset: TModernLabel;
+    lblManageLogs: TModernLabel;
+    lblOptimizeDatabase: TModernLabel;
+    lblRecreateImageThumbnails: TModernLabel;
+    lblSettingsBackup: TModernLabel;
     OpenDlg: TOpenDialog;
-    pContent: TPanel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
-    pRecreateImageThumbnails: TBCPanel;
-    pDatabaseBackup: TBCPanel;
-    pDatabaseIntegrity: TBCPanel;
-    pOptimizeDatabase: TBCPanel;
-    pSettingsBackup: TBCPanel;
-    pFactoryReset: TBCPanel;
-    pManageLogs: TBCPanel;
-    pClearTemporaryFiles: TBCPanel;
-    pDiagnostic: TBCPanel;
-    sbClose: TButton;
-    sbDiagnostic: TSpeedButton;
-    sbOptimizeDatabase: TSpeedButton;
-    sbClearTemporaryFiles: TSpeedButton;
-    sbClearLogs: TSpeedButton;
-    sbFactoryReset: TSpeedButton;
-    sbRestoreSettings: TSpeedButton;
-    sbBackupSettings: TSpeedButton;
-    sbRestoreDatabase: TSpeedButton;
-    sbBackupDatabase: TSpeedButton;
-    sbCheckDatabaseIntegrity: TSpeedButton;
-    sbRecreateImageThumbnails: TSpeedButton;
+    pBottom: TModernPanel;
+    pClearTemporaryFiles: TModernPanel;
+    pContent: TModernPanel;
+    pDatabaseBackup: TModernPanel;
+    pDatabaseIntegrity: TModernPanel;
+    pDiagnostic: TModernPanel;
+    pFactoryReset: TModernPanel;
+    pManageLogs: TModernPanel;
+    pOptimizeDatabase: TModernPanel;
+    pRecreateImageThumbnails: TModernPanel;
+    pSettingsBackup: TModernPanel;
+    sbBackupDatabase: TModernButton;
+    sbBackupSettings: TModernButton;
+    sbCheckDatabaseIntegrity: TModernButton;
+    sbClearLogs: TModernButton;
+    sbClearTemporaryFiles: TModernButton;
+    sbClose: TModernBitButton;
+    sbDiagnostic: TModernButton;
+    sbFactoryReset: TModernButton;
+    sbOptimizeDatabase: TModernButton;
+    sbRecreateImageThumbnails: TModernButton;
+    sbRestoreDatabase: TModernButton;
+    sbRestoreSettings: TModernButton;
     TimerOpen: TTimer;
-    titleRecreateThumbnails: TLabel;
-    titleDatabaseBackup: TLabel;
-    titleDatabaseIntegrity: TLabel;
-    titleOptimizeDatabase: TLabel;
-    titleSettingsBackup: TLabel;
-    titleFactoryReset: TLabel;
-    titleManageLogs: TLabel;
-    titleClearTemporaryFiles: TLabel;
-    titleDiagnostic: TLabel;
+    titleClearTemporaryFiles: TModernLabel;
+    titleDatabaseBackup: TModernLabel;
+    titleDatabaseIntegrity: TModernLabel;
+    titleDiagnostic: TModernLabel;
+    titleFactoryReset: TModernLabel;
+    titleManageLogs: TModernLabel;
+    titleOptimizeDatabase: TModernLabel;
+    titleRecreateThumbnails: TModernLabel;
+    titleSettingsBackup: TModernLabel;
     procedure btnHelpClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnBackupDatabaseClick(Sender: TObject);
@@ -150,35 +149,6 @@ begin
   sbDiagnostic.Images := iIconsDark;
   sbRecreateImageThumbnails.Images := iIconsDark;
   btnHelp.Images := DMM.iEditsDark;
-
-  pDatabaseBackup.Background.Color := clSolidBGBaseDark;
-  pDatabaseBackup.Border.Color := clSystemSolidNeutralFGDark;
-  pDatabaseIntegrity.Background.Color := clSolidBGBaseDark;
-  pDatabaseIntegrity.Border.Color := clSystemSolidNeutralFGDark;
-  pOptimizeDatabase.Background.Color := clSolidBGBaseDark;
-  pOptimizeDatabase.Border.Color := clSystemSolidNeutralFGDark;
-  pSettingsBackup.Background.Color := clSolidBGBaseDark;
-  pSettingsBackup.Border.Color := clSystemSolidNeutralFGDark;
-  pFactoryReset.Background.Color := clSolidBGBaseDark;
-  pFactoryReset.Border.Color := clSystemSolidNeutralFGDark;
-  pManageLogs.Background.Color := clSolidBGBaseDark;
-  pManageLogs.Border.Color := clSystemSolidNeutralFGDark;
-  pClearTemporaryFiles.Background.Color := clSolidBGBaseDark;
-  pClearTemporaryFiles.Border.Color := clSystemSolidNeutralFGDark;
-  pDiagnostic.Background.Color := clSolidBGBaseDark;
-  pDiagnostic.Border.Color := clSystemSolidNeutralFGDark;
-  pRecreateImageThumbnails.Background.Color := clSolidBGBaseDark;
-  pRecreateImageThumbnails.Border.Color := clSystemSolidNeutralFGDark;
-
-  lblDatabaseBackup.Font.Color := $009F9F9F;
-  lblDatabaseIntegrity.Font.Color := $009F9F9F;
-  lblOptimizeDatabase.Font.Color := $009F9F9F;
-  lblSettingsBackup.Font.Color := $009F9F9F;
-  lblFactoryReset.Font.Color := $009F9F9F;
-  lblManageLogs.Font.Color := $009F9F9F;
-  lblClearTemporaryFiles.Font.Color := $009F9F9F;
-  lblDiagnostic.Font.Color := $009F9F9F;
-  lblRecreateImageThumbnails.Font.Color := $009F9F9F;
 end;
 
 procedure TfrmMaintenance.CheckDatabaseBackup;

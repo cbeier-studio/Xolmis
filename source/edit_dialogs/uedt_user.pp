@@ -22,29 +22,28 @@ interface
 
 uses
   Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBCtrls, atshapelinebgra,
-  StdCtrls, Buttons;
+  StdCtrls, Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernDBEdit, ModernComboBox;
 
 type
 
   { TedtUser }
 
   TedtUser = class(TForm)
-    btnHelp: TSpeedButton;
-    cbUserRank: TComboBox;
+    btnHelp: TModernBitButton;
+    cbUserRank: TModernComboBox;
     dsUser: TDataSource;
-    eFullName: TDBEdit;
-    eUsername: TDBEdit;
-    lblFullName: TLabel;
-    lblRank: TLabel;
-    lblUsername: TLabel;
-    lineBottom: TShapeLineBGRA;
+    eFullName: TModernDBEdit;
+    eUsername: TModernDBEdit;
+    lblFullName: TModernLabel;
+    lblRank: TModernLabel;
+    lblUsername: TModernLabel;
+    pBottom: TModernPanel;
     pClient: TPanel;
-    pBottom: TPanel;
     pFullName: TPanel;
     pRank: TPanel;
     pUsername: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure cbUserRankChange(Sender: TObject);
     procedure dsUserDataChange(Sender: TObject; Field: TField);

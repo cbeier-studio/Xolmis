@@ -9,12 +9,12 @@ object dlgPlantminer: TdlgPlantminer
   ClientHeight = 432
   ClientWidth = 612
   PopupMode = pmAuto
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnKeyPress = FormKeyPress
   OnShow = FormShow
   object VL: TValueListEditor
     Left = 0
-    Height = 353
+    Height = 345
     Top = 0
     Width = 612
     Align = alClient
@@ -31,98 +31,96 @@ object dlgPlantminer: TdlgPlantminer
       424
     )
   end
-  object pBottom: TPanel
+  object pBottom: TModernButtonPanel
+    AnchorSideBottom.Side = asrBottom
     Left = 0
-    Height = 41
-    Top = 391
-    Width = 612
-    Align = alBottom
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 41
-    ClientWidth = 612
-    TabOrder = 1
-    object sbSave: TBitBtn
-      Left = 348
-      Height = 25
-      Top = 8
-      Width = 120
-      Align = alRight
-      AutoSize = True
-      Caption = 'Apply'
-      Constraints.MinWidth = 120
-      TabOrder = 0
-      OnClick = sbSaveClick
-    end
-    object sbCancel: TBitBtn
-      Left = 476
-      Height = 25
-      Top = 8
-      Width = 120
-      Align = alRight
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      TabOrder = 1
-      OnClick = sbCancelClick
-    end
-  end
-  object pInfo: TPanel
-    Left = 0
-    Height = 36
-    Top = 353
-    Width = 612
-    Align = alBottom
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ClientHeight = 36
-    ClientWidth = 612
-    TabOrder = 2
-    object icoInfo: TImage
-      AnchorSideLeft.Control = pInfo
-      AnchorSideTop.Control = pInfo
-      Left = 16
-      Height = 20
-      Top = 8
-      Width = 20
-      AutoSize = True
-      ImageWidth = 20
-      Images = iIcons
-    end
-    object msgInfo: TLabel
-      AnchorSideLeft.Control = icoInfo
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pInfo
-      AnchorSideRight.Control = pInfo
-      AnchorSideRight.Side = asrBottom
-      Left = 44
-      Height = 15
-      Top = 10
-      Width = 552
-      Anchors = [akTop, akLeft, akRight]
-      BorderSpacing.Top = 10
-      Caption = 'When the verified taxon data is ready, to update the taxon being edited, click the Apply button.'
-      WordWrap = True
-    end
-  end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
+    Height = 43
     Top = 389
     Width = 612
+    TabOrder = 1
+    ThemeManager = DMM.ModernThemes
+    Border.Color = clDefault
+    CancelButton.Left = 504
+    CancelButton.Height = 26
+    CancelButton.Top = 9
+    CancelButton.Width = 100
+    CancelButton.Align = alCustom
+    CancelButton.Cancel = True
+    CancelButton.Caption = 'Cancel'
+    CancelButton.Images = DMM.iEdits
+    CancelButton.ModalResult = 2
+    CancelButton.TabOrder = 4
+    CancelButton.ThemeManager = DMM.ModernThemes
+    CloseButton.Left = 264
+    CloseButton.Height = 26
+    CloseButton.Top = 9
+    CloseButton.Width = 100
+    CloseButton.Align = alCustom
+    CloseButton.Caption = '&Close'
+    CloseButton.Images = DMM.iEdits
+    CloseButton.ModalResult = 11
+    CloseButton.TabOrder = 5
+    CloseButton.ThemeManager = DMM.ModernThemes
+    CloseButton.Visible = False
+    HelpButton.Left = 8
+    HelpButton.Height = 26
+    HelpButton.Top = 9
+    HelpButton.Width = 100
+    HelpButton.Align = alCustom
+    HelpButton.Caption = '&Help'
+    HelpButton.ImageIndex = 9
+    HelpButton.Images = DMM.iEdits
+    HelpButton.TabOrder = 0
+    HelpButton.ThemeManager = DMM.ModernThemes
+    HelpButton.Visible = False
+    OKButton.Left = 396
+    OKButton.Height = 26
+    OKButton.Top = 9
+    OKButton.Width = 100
+    OKButton.Align = alCustom
+    OKButton.Caption = '&Apply'
+    OKButton.Default = True
+    OKButton.Images = DMM.iEdits
+    OKButton.ModalResult = 1
+    OKButton.TabOrder = 3
+    OKButton.ThemeManager = DMM.ModernThemes
+    OKButton.OnClick = pBottomOKButtonClick
+    NextButton.Left = 0
+    NextButton.Height = 30
+    NextButton.Top = 0
+    NextButton.Width = 100
+    NextButton.Align = alCustom
+    NextButton.Caption = '&Next'
+    NextButton.Images = DMM.iEdits
+    NextButton.TabOrder = 2
+    NextButton.ThemeManager = DMM.ModernThemes
+    NextButton.Visible = False
+    PreviousButton.Left = 0
+    PreviousButton.Height = 30
+    PreviousButton.Top = 0
+    PreviousButton.Width = 100
+    PreviousButton.Align = alCustom
+    PreviousButton.Caption = '&Previous'
+    PreviousButton.Images = DMM.iEdits
+    PreviousButton.TabOrder = 1
+    PreviousButton.ThemeManager = DMM.ModernThemes
+    PreviousButton.Visible = False
+    ButtonOrder = mbpoOKCancelClose
+    ButtonWidth = 100
+    Images = DMM.iEdits
+  end
+  object pInfo: TModernAlert
+    Left = 0
+    Height = 44
+    Top = 345
+    Width = 612
     Align = alBottom
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
+    AutoSize = True
+    TabOrder = 2
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    Caption = 'When the verified taxon data is ready, to update the taxon being edited, click the Apply button.'
+    Kind = makInfo
   end
   object iIcons: TImageList
     Scaled = True

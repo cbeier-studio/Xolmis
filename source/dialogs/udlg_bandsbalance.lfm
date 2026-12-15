@@ -14,8 +14,8 @@ object dlgBandsBalance: TdlgBandsBalance
   OnShow = FormShow
   object dbgSaldo: TDBGrid
     Left = 0
-    Height = 471
-    Top = 48
+    Height = 473
+    Top = 46
     Width = 352
     Align = alClient
     AutoFillColumns = True
@@ -64,7 +64,7 @@ object dlgBandsBalance: TdlgBandsBalance
     AnchorSideTop.Side = asrCenter
     Left = 42
     Height = 24
-    Top = 271
+    Top = 270
     Width = 269
     ChildSizing.LeftRightSpacing = 4
     ChildSizing.TopBottomSpacing = 1
@@ -108,20 +108,41 @@ object dlgBandsBalance: TdlgBandsBalance
     TabOrder = 1
     Visible = False
   end
-  object pToolbar: TPanel
+  object pToolbar: TModernPanel
     Left = 0
     Height = 46
     Top = 0
     Width = 352
     Align = alTop
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 8
-    ClientHeight = 46
-    ClientWidth = 352
     TabOrder = 2
-    object sbShareRecords: TSpeedButton
+    EdgeBorders = [mpeBottom]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbClose: TModernButton
+      AnchorSideTop.Control = pToolbar
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pToolbar
+      AnchorSideRight.Side = asrBottom
+      Left = 273
+      Height = 30
+      Top = 8
+      Width = 63
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      BorderSpacing.Left = 16
+      Caption = 'Close'
+      DisabledImageIndex = 7
+      Flat = True
+      Images = iPopup
+      ImageIndex = 6
+      ImageWidth = 20
+      OnClick = sbCloseClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShareRecords: TModernButton
       AnchorSideLeft.Control = pToolbar
       AnchorSideTop.Control = pToolbar
       AnchorSideTop.Side = asrCenter
@@ -141,8 +162,9 @@ object dlgBandsBalance: TdlgBandsBalance
       ShowHint = True
       ParentShowHint = False
       OnClick = pmgSavesAsClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbPrint: TSpeedButton
+    object sbPrint: TModernButton
       AnchorSideLeft.Control = sbShareRecords
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pToolbar
@@ -163,8 +185,9 @@ object dlgBandsBalance: TdlgBandsBalance
       ShowHint = True
       ParentShowHint = False
       OnClick = pmgPrintClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbRefresh: TSpeedButton
+    object sbRefresh: TModernButton
       AnchorSideLeft.Control = sbPrint
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pToolbar
@@ -184,37 +207,8 @@ object dlgBandsBalance: TdlgBandsBalance
       ShowHint = True
       ParentShowHint = False
       OnClick = pmgRefreshClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbClose: TSpeedButton
-      AnchorSideTop.Control = pToolbar
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pToolbar
-      AnchorSideRight.Side = asrBottom
-      Left = 273
-      Height = 30
-      Top = 8
-      Width = 63
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      BorderSpacing.Left = 16
-      Caption = 'Close'
-      DisabledImageIndex = 7
-      Flat = True
-      Images = iPopup
-      ImageIndex = 6
-      ImageWidth = 20
-      OnClick = sbCloseClick
-    end
-  end
-  object lineTop: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 46
-    Width = 352
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
   end
   object TimerLoad: TTimer
     Enabled = False
@@ -222,33 +216,6 @@ object dlgBandsBalance: TdlgBandsBalance
     OnTimer = TimerLoadTimer
     Left = 172
     Top = 212
-  end
-  object pmGrid: TPopupMenu
-    Images = iPopup
-    Left = 175
-    Top = 264
-    object pmgRefresh: TMenuItem
-      Caption = 'Refresh'
-      ImageIndex = 0
-      ShortCut = 116
-      OnClick = pmgRefreshClick
-    end
-    object Separator1: TMenuItem
-      Caption = '-'
-    end
-    object pmgSavesAs: TMenuItem
-      Caption = 'Export CSV'
-      ImageIndex = 2
-      OnClick = pmgSavesAsClick
-    end
-    object Separator2: TMenuItem
-      Caption = '-'
-    end
-    object pmgPrint: TMenuItem
-      Caption = 'Print'
-      ImageIndex = 4
-      OnClick = pmgPrintClick
-    end
   end
   object SaveDlg: TSaveDialog
     DefaultExt = '.csv'
@@ -677,6 +644,35 @@ object dlgBandsBalance: TdlgBandsBalance
       ReadOnly = False
       Required = False
       DisplayFormat = '#,##0'
+    end
+  end
+  object pmGrid: TModernPopupMenu
+    Images = iPopup
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
+    Left = 175
+    Top = 264
+    object pmgRefresh: TMenuItem
+      Caption = 'Refresh'
+      ImageIndex = 0
+      ShortCut = 116
+      OnClick = pmgRefreshClick
+    end
+    object Separator1: TMenuItem
+      Caption = '-'
+    end
+    object pmgSavesAs: TMenuItem
+      Caption = 'Export CSV'
+      ImageIndex = 2
+      OnClick = pmgSavesAsClick
+    end
+    object Separator2: TMenuItem
+      Caption = '-'
+    end
+    object pmgPrint: TMenuItem
+      Caption = 'Print'
+      ImageIndex = 4
+      OnClick = pmgPrintClick
     end
   end
 end

@@ -21,36 +21,26 @@ unit uedt_site;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs,
-  ExtCtrls, StdCtrls, Buttons, Character, atshapelinebgra, models_geo;
+  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ModernPanel,
+  ModernBitButton, ModernEdit, ModernComboBox, ModernEditButton, Character, atshapelinebgra, models_geo;
 
 type
 
   { TedtSite }
 
   TedtSite = class(TForm)
-    btnHelp: TSpeedButton;
-    cbRank: TComboBox;
-    eAbbreviation: TEdit;
-    eAltitude: TEdit;
-    eFullname: TEdit;
-    eEbirdName: TEdit;
-    eParentSite: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    eName: TEdit;
+    btnHelp: TModernBitButton;
+    cbRank: TModernComboBox;
+    eAbbreviation: TModernEdit;
+    eAltitude: TModernEdit;
+    eEbirdName: TModernEdit;
+    eFullname: TModernEdit;
+    eLatitude: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eName: TModernEdit;
+    eParentSite: TModernEditButton;
     lblAltitude1: TLabel;
-    lblLatitude: TLabel;
-    lblLongitude: TLabel;
-    lblAcronym: TLabel;
-    lblAltitude: TLabel;
-    lblEbirdName: TLabel;
-    lblFullname: TLabel;
-    lblType: TLabel;
-    lblName: TLabel;
-    lblParentToponym: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
+    pBottom: TModernPanel;
     pClient: TPanel;
     pEbirdName: TPanel;
     pFullname: TPanel;
@@ -59,9 +49,9 @@ type
     pAcronymType: TPanel;
     pAltitude: TPanel;
     pParentToponym: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure eAltitudeKeyPress(Sender: TObject; var Key: char);
     procedure eLongitudeButtonClick(Sender: TObject);

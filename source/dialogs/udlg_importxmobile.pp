@@ -21,71 +21,69 @@ unit udlg_importxmobile;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, DBCtrls, Buttons, DateUtils,
-  StdCtrls, EditBtn, atshapelinebgra, BCPanel, DB, SQLDB, fpjson, jsonparser, LCLIntf, Grids, Menus, StrUtils,
-  Character,
-  io_core, models_sampling, models_breeding, models_xmobile, models_record_types;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, DBCtrls, Buttons, DateUtils, StdCtrls,
+  EditBtn, atshapelinebgra, BCPanel, DB, SQLDB, fpjson, jsonparser, LCLIntf, Grids, Menus, ModernPopupMenu, ModernPanel,
+  ModernBitButton, ModernLabel, ModernEditButton, ModernButton, ModernComboBox, ModernProgressBar, ModernMemo, StrUtils,
+  Character, io_core, models_sampling, models_breeding, models_xmobile, models_record_types;
 
 type
 
   { TdlgImportXMobile }
 
   TdlgImportXMobile = class(TForm)
-    btnHelp: TBitBtn;
-    btnNew: TBitBtn;
-    cbErrorHandling: TComboBox;
-    cbUnknownTaxa: TComboBox;
-    cbExistingRecordPolicy: TComboBox;
-    eExpedition: TEditButton;
-    eSourceFile: TEditButton;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbErrorHandling: TModernComboBox;
+    cbExistingRecordPolicy: TModernComboBox;
+    cbUnknownTaxa: TModernComboBox;
+    eExpedition: TModernEditButton;
+    eSourceFile: TModernEditButton;
     iButtons: TImageList;
     iButtonsDark: TImageList;
     icoFileStatus: TImage;
     icoImportFinished: TImage;
     imgFinished: TImageList;
     imgFinishedDark: TImageList;
-    lblExpedition: TLabel;
-    lblErrorHandling: TLabel;
-    lblUnknownTaxa: TLabel;
-    lblExistingRecordPolicy: TLabel;
-    lblTitleImportSettings: TLabel;
-    lblMapInstruction: TLabel;
-    lblTitleProgress: TLabel;
-    msgSourceFile: TLabel;
-    lblTitleMap: TLabel;
-    mProgress: TMemo;
+    lblErrorHandling: TModernLabel;
+    lblExistingRecordPolicy: TModernLabel;
+    lblExpedition: TModernLabel;
+    lblMapInstruction: TModernLabel;
+    lblProgressInstruction: TModernLabel;
+    lblSourceInstruction: TModernLabel;
+    lblTitleImportSettings: TModernLabel;
+    lblTitleMap: TModernLabel;
+    lblTitleProgress: TModernLabel;
+    lblTitleSource: TModernLabel;
+    lblUnknownTaxa: TModernLabel;
+    mProgress: TModernMemo;
+    msgSourceFile: TModernLabel;
+    PBar: TModernProgressBar;
+    pBottom: TModernPanel;
     pContentMap: TPanel;
-    pExpedition: TBCPanel;
-    pErrorHandling: TBCPanel;
-    pmNew: TPopupMenu;
+    pErrorHandling: TModernPanel;
+    pExistingRecordPolicy: TModernPanel;
+    pExpedition: TModernPanel;
+    pmNew: TModernPopupMenu;
     pmnNewLocality: TMenuItem;
     pmnNewPerson: TMenuItem;
-    pUnknownTaxa: TBCPanel;
-    pExistingRecordPolicy: TBCPanel;
     pgMap: TPage;
-    PBar: TProgressBar;
     pTitleMap: TPanel;
+    pUnknownTaxa: TModernPanel;
     SaveDlg: TSaveDialog;
-    sbPrevious: TButton;
     gridMap: TStringGrid;
-    lblProgressInstruction: TLabel;
-    lblSourceFile: TLabel;
-    lblSourceInstruction: TLabel;
-    lblTitleSource: TLabel;
-    lineBottom: TShapeLineBGRA;
     nbPages: TNotebook;
     OpenDlg: TOpenDialog;
-    pBottom: TPanel;
     pContentProgress: TPanel;
     pContentSource: TPanel;
     pgProgress: TPage;
     pgSource: TPage;
     pTitleSource: TPanel;
-    sbCancel: TButton;
-    sbNext: TButton;
-    sbRetry: TBitBtn;
-    sbSaveLog: TBitBtn;
-    sbAddExpedition: TSpeedButton;
+    sbAddExpedition: TModernButton;
+    sbCancel: TModernBitButton;
+    sbNext: TModernBitButton;
+    sbPrevious: TModernBitButton;
+    sbRetry: TModernBitButton;
+    sbSaveLog: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eExpeditionButtonClick(Sender: TObject);
@@ -225,15 +223,6 @@ begin
   lblTitleMap.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleProgress.Font.Color := ActiveTheme.Interactive.WindowTitle;
 
-  pExpedition.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pExpedition.Border.Color := ActiveTheme.Border.Default;
-  pExistingRecordPolicy.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pExistingRecordPolicy.Border.Color := ActiveTheme.Border.Default;
-  pUnknownTaxa.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pUnknownTaxa.Border.Color := ActiveTheme.Border.Default;
-  pErrorHandling.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pErrorHandling.Border.Color := ActiveTheme.Border.Default;
-
   icoFileStatus.Images := imgFinishedDark;
   icoImportFinished.Images := imgFinishedDark;
 end;
@@ -245,8 +234,8 @@ end;
 
 procedure TdlgImportXMobile.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 function TdlgImportXMobile.CountErrorsOnGrid: Integer;

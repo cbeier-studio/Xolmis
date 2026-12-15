@@ -93,10 +93,10 @@ type
   procedure FilterPeopleDates(aYear, aMonth, aDay: Integer; aSearchGroup: TSearchGroup);
 
   { Filter and sort records }
-  procedure AddBooleanFilter(aSearch: TCustomSearch; const FieldName, Caption: String; YesChecked, NoChecked: Boolean);
+  procedure AddBooleanFilter(aSearch: TCustomSearch; const FieldName, Caption: String; CheckedIndex: Integer);
   procedure AddExactTextFilter(aSearch: TCustomSearch; const FieldName, Caption: String; aText: String);
   procedure AddLookupFilter(aSearch: TCustomSearch; const FieldNames, Captions: array of String; LookupId: Integer);
-  procedure AddNonZeroIntegerFilter(aSearch: TCustomSearch; const FieldName, Caption: String; YesChecked, NoChecked: Boolean);
+  procedure AddNonZeroIntegerFilter(aSearch: TCustomSearch; const FieldName, Caption: String; CheckedIndex: Integer);
   procedure AddTimeFilter(aSearch: TCustomSearch; const FieldName, Caption: String; const TimeStart, TimeEnd: String);
   procedure AddTimeIntervalFilter(aSearch: TCustomSearch; const FieldStart, FieldEnd: String; const TimeStart, TimeEnd: String);
   procedure AddCharsAsLikeFilters(aSearch: TCustomSearch; const aFieldName, aDisplayName,
@@ -860,17 +860,16 @@ begin
   end;
 end;
 
-procedure AddBooleanFilter(aSearch: TCustomSearch; const FieldName, Caption: String; YesChecked, NoChecked: Boolean);
+procedure AddBooleanFilter(aSearch: TCustomSearch; const FieldName, Caption: String; CheckedIndex: Integer);
 var
   sf: Integer;
   Value: String;
 begin
-  if YesChecked then
-    Value := '1'
-  else if NoChecked then
-    Value := '0'
-  else
-    Exit; // no filter selected
+  case CheckedIndex of
+    0: Exit; // no filter selected
+    1: Value := '1';
+    2: Value := '0';
+  end;
 
   sf := aSearch.QuickFilters.Add(TSearchGroup.Create);
   aSearch.QuickFilters[sf].Fields.Add(TSearchField.Create(FieldName, Caption, sdtBoolean, crEqual, True, Value));
@@ -908,29 +907,29 @@ begin
         False, IntToStr(LookupId)));
 end;
 
-procedure AddNonZeroIntegerFilter(aSearch: TCustomSearch; const FieldName, Caption: String; YesChecked, NoChecked: Boolean);
+procedure AddNonZeroIntegerFilter(aSearch: TCustomSearch; const FieldName, Caption: String; CheckedIndex: Integer);
 var
   sf: Integer;
   Value: String;
   Crit: TCriteriaType;
 begin
-  if YesChecked then
-  begin
-    Value := '1';
-    Crit := crMoreThan;
-  end
-  else
-  if NoChecked then
-  begin
-    Value := '0';
-    Crit := crEqual;
-  end
-  else
-    Exit; // no filter selected
+  case CheckedIndex of
+    0: Exit; // no filter selected
+    1:
+    begin
+      Value := '1';
+      Crit := crMoreThan;
+    end;
+    2:
+    begin
+      Value := '0';
+      Crit := crEqual;
+    end;
+  end;
 
   sf := aSearch.QuickFilters.Add(TSearchGroup.Create);
   aSearch.QuickFilters[sf].Fields.Add(TSearchField.Create(FieldName, Caption, sdtInteger, Crit, True, Value));
-  if NoChecked then
+  if CheckedIndex = 2 then
   begin
     aSearch.QuickFilters[sf].Fields.Add(TSearchField.Create(FieldName, Caption, sdtInteger, crNull, True));
   end;

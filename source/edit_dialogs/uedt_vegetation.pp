@@ -21,48 +21,50 @@ unit uedt_vegetation;
 interface
 
 uses
-  atshapelinebgra, Classes, DB, EditBtn, ExtCtrls, Spin, SysUtils, Forms, DateUtils,
-  Controls, Graphics, StdCtrls, Dialogs, Buttons, models_sampling;
+  atshapelinebgra, Classes, DB, EditBtn, ExtCtrls, Spin, SysUtils, Forms, DateUtils, Controls, Graphics, StdCtrls,
+  Dialogs, Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernDateEdit, ModernTimeEdit,
+  ModernEditButton, ModernComboBox, ModernNumberBox, models_sampling;
 
 type
 
   { TedtVegetation }
 
   TedtVegetation = class(TForm)
-    btnHelp: TSpeedButton;
-    cbCoordinatePrecision: TComboBox;
-    cbShrubsDistribution: TComboBox;
-    cbTreesDistribution: TComboBox;
-    cbHerbsDistribution: TComboBox;
-    eShrubsAvgHeight: TSpinEdit;
-    eTreesAvgHeight: TSpinEdit;
-    eShrubsProportion: TSpinEdit;
-    eTreesProportion: TSpinEdit;
-    eSampleTime: TEdit;
-    eSampleDate: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    lblCloudCover: TLabel;
-    lblCloudCover1: TLabel;
-    lblCloudCover2: TLabel;
-    lblCoordinatesPrecision: TLabel;
-    lblLatitude: TLabel;
-    lblLongitude: TLabel;
-    lblNotes: TLabel;
-    lblSampleDate: TLabel;
-    lblSampleMoment: TLabel;
-    lblSampleMoment1: TLabel;
-    lblSampleMoment2: TLabel;
-    lblSampleTime: TLabel;
-    lblTemperature: TLabel;
-    lblTemperature1: TLabel;
-    lblTemperature2: TLabel;
-    lblTitleHerbs: TLabel;
-    lblTitleShrubs: TLabel;
-    lblTitleTrees: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mNotes: TMemo;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    cbHerbsDistribution: TModernComboBox;
+    cbShrubsDistribution: TModernComboBox;
+    cbTreesDistribution: TModernComboBox;
+    eHerbsAvgHeight: TModernNumberBox;
+    eHerbsProportion: TModernNumberBox;
+    eLatitude: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eSampleDate: TModernDateEdit;
+    eSampleTime: TModernTimeEdit;
+    eShrubsAvgHeight: TModernNumberBox;
+    eShrubsProportion: TModernNumberBox;
+    eTreesAvgHeight: TModernNumberBox;
+    eTreesProportion: TModernNumberBox;
+    lblCloudCover: TModernLabel;
+    lblCloudCover1: TModernLabel;
+    lblCloudCover2: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLongitude: TModernLabel;
+    lblNotes: TModernLabel;
+    lblSampleDate: TModernLabel;
+    lblSampleMoment: TModernLabel;
+    lblSampleMoment1: TModernLabel;
+    lblSampleMoment2: TModernLabel;
+    lblSampleTime: TModernLabel;
+    lblTemperature: TModernLabel;
+    lblTemperature1: TModernLabel;
+    lblTemperature2: TModernLabel;
+    lblTitleHerbs: TModernLabel;
+    lblTitleShrubs: TModernLabel;
+    lblTitleTrees: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pCoordinatesPrecision: TPanel;
     pHerbsProportionHeight: TPanel;
     pShrubsProportionHeight: TPanel;
@@ -77,15 +79,12 @@ type
     pTitleHerbs: TPanel;
     pTitleShrubs: TPanel;
     pTitleTrees: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     scrollContent: TScrollBox;
-    eHerbsProportion: TSpinEdit;
-    eHerbsAvgHeight: TSpinEdit;
     procedure btnHelpClick(Sender: TObject);
     procedure eLongitudeButtonClick(Sender: TObject);
     procedure eLongitudeKeyPress(Sender: TObject; var Key: char);
-    procedure eSampleDateButtonClick(Sender: TObject);
     procedure eSampleDateChange(Sender: TObject);
     procedure eSampleTimeKeyPress(Sender: TObject; var Key: char);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -125,6 +124,7 @@ uses
 procedure TedtVegetation.ApplyDarkMode;
 begin
   eSampleDate.Images := DMM.iEditsDark;
+  eSampleTime.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
@@ -223,13 +223,6 @@ begin
 
     Exit;
   end;
-end;
-
-procedure TedtVegetation.eSampleDateButtonClick(Sender: TObject);
-var
-  Dt: TDateTime;
-begin
-  CalendarDlg(eSampleDate.Text, eSampleDate, Dt);
 end;
 
 procedure TedtVegetation.eSampleDateChange(Sender: TObject);
@@ -389,14 +382,14 @@ begin
   FVegetation.Latitude           := StrToFloatDef(eLatitude.Text, 0);
   FVegetation.CoordinatePrecision := StrToCoordinatePrecision(cbCoordinatePrecision.Text);
   FVegetation.HerbsDistribution  := TStratumDistribution(cbHerbsDistribution.ItemIndex);
-  FVegetation.HerbsProportion    := eHerbsProportion.Value;
-  FVegetation.HerbsAvgHeight     := eHerbsAvgHeight.Value;
+  FVegetation.HerbsProportion    := eHerbsProportion.ValueAsInteger;
+  FVegetation.HerbsAvgHeight     := eHerbsAvgHeight.ValueAsInteger;
   FVegetation.ShrubsDistribution := TStratumDistribution(cbShrubsDistribution.ItemIndex);
-  FVegetation.ShrubsProportion   := eShrubsProportion.Value;
-  FVegetation.ShrubsAvgHeight    := eShrubsAvgHeight.Value;
+  FVegetation.ShrubsProportion   := eShrubsProportion.ValueAsInteger;
+  FVegetation.ShrubsAvgHeight    := eShrubsAvgHeight.ValueAsInteger;
   FVegetation.TreesDistribution  := TStratumDistribution(cbTreesDistribution.ItemIndex);
-  FVegetation.TreesProportion    := eTreesProportion.Value;
-  FVegetation.TreesAvgHeight     := eTreesAvgHeight.Value;
+  FVegetation.TreesProportion    := eTreesProportion.ValueAsInteger;
+  FVegetation.TreesAvgHeight     := eTreesAvgHeight.ValueAsInteger;
   FVegetation.Notes              := mNotes.Text;
 end;
 

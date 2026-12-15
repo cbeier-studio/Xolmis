@@ -23,8 +23,9 @@ unit ufrm_printpreview;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls, Buttons,
-  LCLIntf, Printers, Menus, BCFluentSlider, uCEFChromium, uCEFWindowParent, uCEFInterfaces, PrintersDlgs;
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls, Buttons, LCLIntf,
+  Printers, Menus, ModernLabel, ModernButton, ModernSlider, ModernProgressBar, ModernPanel, BCFluentSlider,
+  uCEFChromium, uCEFWindowParent, uCEFInterfaces, PrintersDlgs;
 
 type
 
@@ -33,6 +34,9 @@ type
   TfrmPrintPreview = class(TForm)
     cefPreview: TCEFWindowParent;
     Chromium: TChromium;
+    lblPage: TModernLabel;
+    lblZoom: TModernLabel;
+    PBar: TModernProgressBar;
     pmSavePdf: TMenuItem;
     pmZoomActualSize: TMenuItem;
     pmZoomIn: TMenuItem;
@@ -48,46 +52,30 @@ type
     pmReport: TPopupMenu;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    lblPage: TLabel;
-    lblZoom: TLabel;
     PrintDlg: TPrintDialog;
     PrinterSetupDlg: TPrinterSetupDialog;
-    PBar: TProgressBar;
-    pStatusBar: TPanel;
-    pToolbar: TPanel;
+    pStatusBar: TModernPanel;
+    pToolbar: TModernPanel;
     SaveDlg: TSaveDialog;
-    sbFirstPage: TSpeedButton;
-    sbLastPage: TSpeedButton;
-    sbNextPage: TSpeedButton;
-    sbPrintSettings: TSpeedButton;
-    sbPrint: TSpeedButton;
-    sbPriorPage: TSpeedButton;
-    sbSavePDF: TSpeedButton;
-    sbClose: TSpeedButton;
-    sbZoom100: TSpeedButton;
-    sbZoomAdjust: TSpeedButton;
-    sbZoomAdjustWidth: TSpeedButton;
-    sbZoomIn: TSpeedButton;
-    sbZoomOut: TSpeedButton;
+    sbClose: TModernButton;
+    sbFirstPage: TModernButton;
+    sbLastPage: TModernButton;
+    sbNextPage: TModernButton;
+    sbPrint: TModernButton;
+    sbPrintSettings: TModernButton;
+    sbPriorPage: TModernButton;
+    sbSavePDF: TModernButton;
+    sbZoom100: TModernButton;
+    sbZoomAdjust: TModernButton;
+    sbZoomAdjustWidth: TModernButton;
+    sbZoomIn: TModernButton;
+    sbZoomOut: TModernButton;
     Separator1: TMenuItem;
     Separator2: TMenuItem;
     Separator3: TMenuItem;
-    tbZoom: TBCFluentSlider;
+    tbZoom: TModernSlider;
     procedure FormShow(Sender: TObject);
     procedure sbCloseClick(Sender: TObject);
-    procedure sbFirstPageClick(Sender: TObject);
-    procedure sbLastPageClick(Sender: TObject);
-    procedure sbNextPageClick(Sender: TObject);
-    procedure sbPrintSettingsClick(Sender: TObject);
-    procedure sbPrintClick(Sender: TObject);
-    procedure sbPriorPageClick(Sender: TObject);
-    procedure sbSavePDFClick(Sender: TObject);
-    procedure sbZoom100Click(Sender: TObject);
-    procedure sbZoomAdjustClick(Sender: TObject);
-    procedure sbZoomAdjustWidthClick(Sender: TObject);
-    procedure sbZoomInClick(Sender: TObject);
-    procedure sbZoomOutClick(Sender: TObject);
-    procedure tbZoomChangeValue(Sender: TObject);
   private
     FDataSource, FDetailSource1, FDetailSource2, FDetailSource3, FDetailSource4, FDetailSource5: TDataSource;
     FDetailSource6, FDetailSource7: TDataSource;
@@ -178,54 +166,6 @@ begin
   Close;
 end;
 
-procedure TfrmPrintPreview.sbFirstPageClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbLastPageClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbNextPageClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbPrintSettingsClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbPriorPageClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbPrintClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbSavePDFClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbZoom100Click(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbZoomAdjustClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbZoomAdjustWidthClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbZoomInClick(Sender: TObject);
-begin
-end;
-
-procedure TfrmPrintPreview.sbZoomOutClick(Sender: TObject);
-begin
-end;
-
 procedure TfrmPrintPreview.SetDataSource(AValue: TDataSource);
 begin
   FDataSource := AValue;
@@ -271,10 +211,6 @@ begin
   FReportName := ConcatPaths([InstallDir, 'reports\', AValue]);
   // if not FileExists(FReportName) then
   //   MsgDlg(rsTitleError, Format(rsErrorReportNotFound, [AValue]), mtError);
-end;
-
-procedure TfrmPrintPreview.tbZoomChangeValue(Sender: TObject);
-begin
 end;
 
 end.

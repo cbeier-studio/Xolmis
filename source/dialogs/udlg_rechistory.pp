@@ -21,29 +21,29 @@ unit udlg_rechistory;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, Buttons,
-  StdCtrls, DBCtrls, data_types;
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, Buttons, StdCtrls, DBCtrls,
+  ModernButtonPanel, ModernPanel, ModernDBCheckBox, ModernLabel, ModernDBText, ModernDBMemo, data_types;
 
 type
 
   { TdlgRecHistory }
 
   TdlgRecHistory = class(TForm)
-    btnHelp: TSpeedButton;
-    ckAtivo: TDBCheckBox;
-    ckMarcado: TDBCheckBox;
-    ckExportado: TDBCheckBox;
-    mOldValue: TDBMemo;
-    mNewValue: TDBMemo;
-    mNotes: TDBMemo;
+    ckAtivo: TModernDBCheckBox;
+    ckExportado: TModernDBCheckBox;
+    ckMarcado: TModernDBCheckBox;
+    lblNewValue: TModernLabel;
+    lblNotes: TModernLabel;
+    lblOldValue: TModernLabel;
+    lblRecordId: TModernLabel;
+    lblUsername: TModernLabel;
+    mNewValue: TModernDBMemo;
     dsHistory: TDataSource;
-    lblOldValue: TLabel;
-    lblNewValue: TLabel;
-    lblNotes: TLabel;
-    lblUsername: TLabel;
-    txtRecordId: TDBText;
-    lblRecordId: TLabel;
-    txtUsername: TDBText;
+    mNotes: TModernDBMemo;
+    mOldValue: TModernDBMemo;
+    pBottom: TModernButtonPanel;
+    pTop: TModernPanel;
+    txtRecordId: TModernDBText;
     qHistoryevent_action: TStringField;
     qHistoryevent_date: TDateTimeField;
     qHistoryevent_field: TStringField;
@@ -52,16 +52,14 @@ type
     qHistoryold_value: TMemoField;
     qHistoryuser_id: TLongintField;
     qHistoryuser_name: TStringField;
-    sbClose: TBitBtn;
     dbgHistory: TDBGrid;
-    pBottom: TPanel;
-    pTop: TPanel;
     qHistory: TSQLQuery;
     SBox: TScrollBox;
-    procedure btnHelpClick(Sender: TObject);
+    txtUsername: TModernDBText;
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
+    procedure pBottomHelpButtonClick(Sender: TObject);
     procedure qHistoryevent_actionGetText(Sender: TField; var aText: string; DisplayText: Boolean);
   private
     FTableType, FChildType: TTableType;
@@ -92,11 +90,6 @@ begin
   SBox.Color := ActiveTheme.Background.CardDefault;
 
   txtRecordId.Font.Color := ActiveTheme.Interactive.WindowTitle;
-end;
-
-procedure TdlgRecHistory.btnHelpClick(Sender: TObject);
-begin
-  OpenHelp(HELP_RECORD_HISTORY);
 end;
 
 procedure TdlgRecHistory.FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -176,6 +169,11 @@ begin
     //DataSource := DS;
     Open;
   end;
+end;
+
+procedure TdlgRecHistory.pBottomHelpButtonClick(Sender: TObject);
+begin
+  OpenHelp(HELP_RECORD_HISTORY);
 end;
 
 end.

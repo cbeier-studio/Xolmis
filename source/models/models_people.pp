@@ -59,7 +59,10 @@ type
     FInstagramUri: String;
     FWebsiteUri: String;
     FProfileColor: String;
+    FProfileImage: RawByteString;
+    FProfileImageChanged: Boolean;
     FNotes: String;
+    procedure SetProfileImage(const AValue: RawByteString);
   public
     constructor Create(aValue: Integer = 0); reintroduce; virtual;
     procedure Clear; override;
@@ -71,6 +74,8 @@ type
     function ToJSON: String; virtual;
     function ToString: String; override;
     function Validate(out Msg: string): Boolean; virtual;
+    {** Encoded image data; assigning an empty value removes the stored image. }
+    property ProfileImage: RawByteString read FProfileImage write SetProfileImage;
   published
     property FullName: String read FFullName write FFullName;
     property Abbreviation: String read FAbbreviation write FAbbreviation;
@@ -107,6 +112,8 @@ type
   { TPersonRepository }
 
   TPersonRepository = class(TXolmisRepository)
+  private
+    procedure SaveProfileImage(APerson: TPerson);
   protected
     function TableName: string; override;
   public
@@ -171,6 +178,8 @@ begin
     FInstagramUri := TPerson(Source).InstagramUri;
     FWebsiteUri := TPerson(Source).WebsiteUri;
     FProfileColor := TPerson(Source).ProfileColor;
+    FProfileImage := TPerson(Source).FProfileImage;
+    FProfileImageChanged := TPerson(Source).FProfileImageChanged;
     FNotes := TPerson(Source).Notes;
   end;
 end;
@@ -207,7 +216,15 @@ begin
   FInstagramUri := EmptyStr;
   FWebsiteUri := EmptyStr;
   FProfileColor := EmptyStr;
+  FProfileImage := '';
+  FProfileImageChanged := False;
   FNotes := EmptyStr;
+end;
+
+procedure TPerson.SetProfileImage(const AValue: RawByteString);
+begin
+  FProfileImage := AValue;
+  FProfileImageChanged := True;
 end;
 
 function TPerson.Clone: TXolmisRecord;
@@ -579,6 +596,8 @@ end;
 procedure TPersonRepository.Hydrate(aDataSet: TDataSet; E: TXolmisRecord);
 var
   R: TPerson;
+  ImageField: TField;
+  ImageStream: TMemoryStream;
 begin
   if (aDataSet = nil) or (E = nil) or aDataSet.EOF then
     Exit;
@@ -624,6 +643,21 @@ begin
     R.InstagramUri := FieldByName('instagram_uri').AsString;
     R.WebsiteUri := FieldByName('website_uri').AsString;
     R.ProfileColor := FieldByName('profile_color').AsString;
+    ImageField := FindField(COL_PROFILE_IMAGE);
+    R.FProfileImage := '';
+    R.FProfileImageChanged := False;
+    if Assigned(ImageField) and not ImageField.IsNull then
+    begin
+      ImageStream := TMemoryStream.Create;
+      try
+        TBlobField(ImageField).SaveToStream(ImageStream);
+        SetLength(R.FProfileImage, ImageStream.Size);
+        if ImageStream.Size > 0 then
+          Move(ImageStream.Memory^, R.FProfileImage[1], ImageStream.Size);
+      finally
+        FreeAndNil(ImageStream);
+      end;
+    end;
     R.Notes := FieldByName('notes').AsString;
     R.UserInserted := FieldByName('user_inserted').AsInteger;
     R.UserUpdated := FieldByName('user_updated').AsInteger;
@@ -771,6 +805,8 @@ begin
     Open;
     R.Id := Fields[0].AsInteger;
     Close;
+    if R.FProfileImageChanged then
+      SaveProfileImage(R);
   finally
     FreeAndNil(Qry);
   end;
@@ -779,6 +815,37 @@ end;
 function TPersonRepository.TableName: string;
 begin
   Result := TBL_PEOPLE;
+end;
+
+procedure TPersonRepository.SaveProfileImage(APerson: TPerson);
+var
+  Qry: TSQLQuery;
+  ImageStream: TMemoryStream;
+begin
+  Qry := NewQuery;
+  try
+    Qry.SQL.Text := 'UPDATE people SET profile_image = :image WHERE person_id = :person_id';
+    Qry.ParamByName('person_id').AsInteger := APerson.Id;
+    if APerson.ProfileImage = '' then
+    begin
+      Qry.ParamByName('image').DataType := ftBlob;
+      Qry.ParamByName('image').Clear;
+    end
+    else
+    begin
+      ImageStream := TMemoryStream.Create;
+      try
+        ImageStream.WriteBuffer(APerson.FProfileImage[1], Length(APerson.FProfileImage));
+        ImageStream.Position := 0;
+        Qry.ParamByName('image').LoadFromStream(ImageStream, ftBlob);
+      finally
+        FreeAndNil(ImageStream);
+      end;
+    end;
+    Qry.ExecSQL;
+  finally
+    FreeAndNil(Qry);
+  end;
 end;
 
 procedure TPersonRepository.Update(E: TXolmisRecord);
@@ -832,6 +899,8 @@ begin
     ParamByName('person_id').AsInteger := R.Id;
 
     ExecSQL;
+    if R.FProfileImageChanged then
+      SaveProfileImage(R);
   finally
     FreeAndNil(Qry);
   end;

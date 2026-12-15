@@ -5,62 +5,63 @@ unit uedt_feather;
 interface
 
 uses
-  atshapelinebgra, Classes, DB, ExtCtrls, Spin, StdCtrls, SysUtils, Forms, EditBtn, Character,
-  Controls, Graphics, Dialogs, Buttons, Menus, models_birds;
+  atshapelinebgra, Classes, DB, ExtCtrls, Spin, StdCtrls, SysUtils, Forms, EditBtn, Character, Controls, Graphics,
+  Dialogs, Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
+  ModernEditButton, ModernComboBox, ModernNumberBox, ModernMemo, models_birds;
 
 type
 
   { TedtFeather }
 
   TedtFeather = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbSource: TComboBox;
-    cbSymmetry: TComboBox;
-    cbFeatherTrait: TComboBox;
-    cbBodySide: TComboBox;
-    cbFeatherAge: TComboBox;
-    eMass: TFloatSpinEdit;
-    eDate: TEditButton;
-    eRachisWidth: TFloatSpinEdit;
-    eLocality: TEditButton;
-    eObserver: TEditButton;
-    eTaxon: TEditButton;
-    eTime: TEdit;
-    ePercentGrown: TFloatSpinEdit;
-    eGrowthBarWidth: TFloatSpinEdit;
-    eBarbDensity: TFloatSpinEdit;
-    eLength: TFloatSpinEdit;
-    eArea: TFloatSpinEdit;
-    lblMass: TLabel;
-    lblRachisWidth: TLabel;
-    lblFeatherAge1: TLabel;
-    lblFeatherAge: TLabel;
-    lblObserver: TLabel;
-    lblSampleTime: TLabel;
-    lblPercentGrown: TLabel;
-    lblBodySide: TLabel;
-    lblSymmetry: TLabel;
-    lblLocality: TLabel;
-    lblTaxon: TLabel;
-    lblBarbDensity: TLabel;
-    lblGrowthBarWidth: TLabel;
-    lblNotes: TLabel;
-    lblLength: TLabel;
-    lblArea: TLabel;
-    lblFeatherNumber: TLabel;
-    lblFeatherTrait: TLabel;
-    lblSource: TLabel;
-    lblSampleDate: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewLocality: TMenuItem;
-    pmnNewPerson: TMenuItem;
-    mNotes: TMemo;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbBodySide: TModernComboBox;
+    cbFeatherAge: TModernComboBox;
+    cbFeatherTrait: TModernComboBox;
+    cbSource: TModernComboBox;
+    cbSymmetry: TModernComboBox;
+    eArea: TModernNumberBox;
+    eBarbDensity: TModernNumberBox;
+    eDate: TModernDateEdit;
+    eFeatherNumber: TModernNumberBox;
+    eGrowthBarWidth: TModernNumberBox;
+    eLength: TModernNumberBox;
+    eLocality: TModernEditButton;
+    eMass: TModernNumberBox;
+    eObserver: TModernEditButton;
+    ePercentGrown: TModernNumberBox;
+    eRachisWidth: TModernNumberBox;
+    eTaxon: TModernEditButton;
+    eTime: TModernTimeEdit;
+    lblArea: TModernLabel;
+    lblBarbDensity: TModernLabel;
+    lblBodySide: TModernLabel;
+    lblFeatherAge: TModernLabel;
+    lblFeatherAge1: TModernLabel;
+    lblFeatherNumber: TModernLabel;
+    lblFeatherTrait: TModernLabel;
+    lblGrowthBarWidth: TModernLabel;
+    lblLength: TModernLabel;
+    lblLocality: TModernLabel;
+    lblMass: TModernLabel;
+    lblNotes: TModernLabel;
+    lblObserver: TModernLabel;
+    lblPercentGrown: TModernLabel;
+    lblRachisWidth: TModernLabel;
+    lblSampleDate: TModernLabel;
+    lblSampleTime: TModernLabel;
+    lblSource: TModernLabel;
+    lblSymmetry: TModernLabel;
+    lblTaxon: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pMassRachisWidth: TPanel;
-    pBottom: TPanel;
     pClient: TPanel;
     pDateTime: TPanel;
-    pmNew: TPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewLocality: TMenuItem;
+    pmnNewPerson: TMenuItem;
     pSideGrown: TPanel;
     pLocality: TPanel;
     pAge: TPanel;
@@ -71,13 +72,11 @@ type
     pLengthArea: TPanel;
     pTraitNumber: TPanel;
     pSourceSymmetry: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
-    eFeatherNumber: TSpinEdit;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
-    procedure eDateButtonClick(Sender: TObject);
     procedure eDateChange(Sender: TObject);
     procedure eDateKeyPress(Sender: TObject; var Key: char);
     procedure eLocalityButtonClick(Sender: TObject);
@@ -128,6 +127,7 @@ uses
 procedure TedtFeather.ApplyDarkMode;
 begin
   eDate.Images := DMM.iEditsDark;
+  eTime.Images := DMM.iEditsDark;
   eTaxon.Images := DMM.iEditsDark;
   eLocality.Images := DMM.iEditsDark;
   eObserver.Images := DMM.iEditsDark;
@@ -142,15 +142,8 @@ end;
 
 procedure TedtFeather.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
-end;
-
-procedure TedtFeather.eDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDate.Text, eDate, Dt);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtFeather.eDateChange(Sender: TObject);
@@ -510,7 +503,7 @@ begin
   FFeather.SourceType     := StrToFeatherSource(cbSource.Text);
   FFeather.Symmetrical    := StrToSymmetry(cbSymmetry.Text);
   FFeather.FeatherTrait   := StrToFeatherTrait(cbFeatherTrait.Text);
-  FFeather.FeatherNumber  := eFeatherNumber.Value;
+  FFeather.FeatherNumber  := eFeatherNumber.ValueAsInteger;
   FFeather.BodySide       := StrToBodySide(cbBodySide.Text);
   FFeather.PercentGrown   := ePercentGrown.Value;
   FFeather.FeatherLength  := eLength.Value;

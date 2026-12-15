@@ -21,66 +21,66 @@ unit uedt_neteffort;
 interface
 
 uses
-  Classes, EditBtn, Spin, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils,
-  ExtCtrls, Character, StdCtrls, Buttons, Menus, atshapelinebgra,
-  BCPanel, models_sampling;
+  Classes, EditBtn, Spin, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, ExtCtrls, Character, StdCtrls,
+  Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernEditButton, ModernEdit,
+  ModernComboBox, ModernNumberBox, ModernDateEdit, ModernTimeEdit, atshapelinebgra, BCPanel, models_sampling;
 
 type
 
   { TedtNetEffort }
 
   TedtNetEffort = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbCoordinatePrecision: TComboBox;
-    eNetClose2: TEdit;
-    eNetClose3: TEdit;
-    eNetClose4: TEdit;
-    eNetOpen1: TEdit;
-    eNetClose1: TEdit;
-    eNetNumber: TEdit;
-    eNetOpen2: TEdit;
-    eNetOpen3: TEdit;
-    eNetOpen4: TEdit;
-    eSurvey: TEditButton;
-    ePermanentNet: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    eDate: TEditButton;
-    eNetLength: TFloatSpinEdit;
-    eNetHeight: TFloatSpinEdit;
-    lblCoordinatesPrecision: TLabel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    eDate: TModernDateEdit;
+    eLatitude: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eNetClose1: TModernTimeEdit;
+    eNetClose2: TModernTimeEdit;
+    eNetClose3: TModernTimeEdit;
+    eNetClose4: TModernTimeEdit;
+    eNetHeight: TModernNumberBox;
+    eNetLength: TModernNumberBox;
+    eNetMesh: TModernNumberBox;
+    eNetNumber: TModernEdit;
+    eNetOpen1: TModernTimeEdit;
+    eNetOpen2: TModernTimeEdit;
+    eNetOpen3: TModernTimeEdit;
+    eNetOpen4: TModernTimeEdit;
+    ePermanentNet: TModernEditButton;
+    eSurvey: TModernEditButton;
+    lblCoordinatesPrecision: TModernLabel;
+    lblDate: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLongitude: TModernLabel;
+    lblNetArea: TModernLabel;
+    lblNetClose1: TModernLabel;
+    lblNetClose2: TModernLabel;
+    lblNetClose3: TModernLabel;
+    lblNetClose4: TModernLabel;
+    lblNetHeight: TModernLabel;
+    lblNetLength: TModernLabel;
+    lblNetMesh: TModernLabel;
+    lblNetNumber: TModernLabel;
+    lblNetOpen1: TModernLabel;
+    lblNetOpen2: TModernLabel;
+    lblNetOpen3: TModernLabel;
+    lblNetOpen4: TModernLabel;
+    lblNotes: TModernLabel;
+    lblPermanentNet: TModernLabel;
+    lblSurvey: TModernLabel;
+    lblTotalOpenTime: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pCoordinatesPrecision: TPanel;
+    pmNew: TModernPopupMenu;
     pmnNewSurvey: TMenuItem;
-    pmNew: TPopupMenu;
-    eNetMesh: TSpinEdit;
-    txtTotalOpenTime: TLabel;
-    txtNetArea: TLabel;
-    lblNetClose4: TLabel;
-    lblNetOpen4: TLabel;
-    lblSurvey: TLabel;
-    mNotes: TMemo;
+    pSurvey: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
+    txtNetArea: TModernLabel;
     pNetOpenClose4: TPanel;
-    pSurvey: TBCPanel;
-    lblNetNumber: TLabel;
-    lblLatitude: TLabel;
-    lblNetHeight: TLabel;
-    lblNetMesh: TLabel;
-    lblTotalOpenTime: TLabel;
-    lblNetClose1: TLabel;
-    lblNetClose2: TLabel;
-    lblNetClose3: TLabel;
-    lblNotes: TLabel;
-    lblPermanentNet: TLabel;
-    lblLongitude: TLabel;
-    lblNetLength: TLabel;
-    lblNetArea: TLabel;
-    lblDate: TLabel;
-    lblNetOpen1: TLabel;
-    lblNetOpen2: TLabel;
-    lblNetOpen3: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
     pClient: TPanel;
     pPermanentNetNumber: TPanel;
     pLongLat: TPanel;
@@ -91,12 +91,10 @@ type
     pNetOpenClose2: TPanel;
     pNetOpenClose3: TPanel;
     pNotes: TPanel;
-    sbCancel: TButton;
     sBox: TScrollBox;
-    sbSave: TButton;
+    txtTotalOpenTime: TModernLabel;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
-    procedure eDateButtonClick(Sender: TObject);
     procedure eLongitudeButtonClick(Sender: TObject);
     procedure eLongitudeKeyPress(Sender: TObject; var Key: char);
     procedure eNetLengthEditingDone(Sender: TObject);
@@ -146,14 +144,19 @@ uses
 
 procedure TedtNetEffort.ApplyDarkMode;
 begin
-  pSurvey.Background.Color := clCardBGDefaultDark;
-  pSurvey.Border.Color := clCardBGSecondaryDark;
-
   eSurvey.Images := DMM.iEditsDark;
   ePermanentNet.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
   eDate.Images := DMM.iEditsDark;
+  eNetOpen1.Images := DMM.iEditsDark;
+  eNetOpen2.Images := DMM.iEditsDark;
+  eNetOpen3.Images := DMM.iEditsDark;
+  eNetOpen4.Images := DMM.iEditsDark;
+  eNetClose1.Images := DMM.iEditsDark;
+  eNetClose2.Images := DMM.iEditsDark;
+  eNetClose3.Images := DMM.iEditsDark;
+  eNetClose4.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
   btnNew.Images := DMM.iEditsDark;
 end;
@@ -197,13 +200,6 @@ procedure TedtNetEffort.btnNewClick(Sender: TObject);
 begin
   with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
     pmNew.Popup(X, Y);
-end;
-
-procedure TedtNetEffort.eDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDate.Text, eDate, Dt);
 end;
 
 procedure TedtNetEffort.eLongitudeButtonClick(Sender: TObject);
@@ -551,7 +547,7 @@ begin
   FNetEffort.CoordinatePrecision := StrToCoordinatePrecision(cbCoordinatePrecision.Text);
   FNetEffort.NetLength      := eNetLength.Value;
   FNetEffort.NetHeight      := eNetHeight.Value;
-  FNetEffort.NetMesh        := eNetMesh.Value;
+  FNetEffort.NetMesh        := eNetMesh.ValueAsInteger;
   FNetEffort.SampleDate     := StrToDate(eDate.Text);
   FNetEffort.NetOpen1       := StrToTime(eNetOpen1.Text);
   FNetEffort.NetClose1      := StrToTime(eNetClose1.Text);

@@ -21,8 +21,8 @@ unit ucfg_database;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, Menus,
-  atshapelinebgra, BCPanel, VirtualDBGrid, VirtualTrees, ColorSpeedButton;
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, Menus, ModernSearchBox,
+  ModernButton, ModernDivider, ModernButtonPanel, ModernPanel, ModernPopupMenu, VirtualDBGrid, VirtualTrees;
 
 type
 
@@ -30,48 +30,41 @@ type
 
   TcfgDatabase = class(TForm)
     dsConn: TDataSource;
-    eSearch: TEdit;
     iButtonsDark: TImageList;
     iconDB: TImageList;
     iButtons: TImageList;
-    iconSearch: TImage;
-    lineBottom: TShapeLineBGRA;
-    mmVacuumDB: TMenuItem;
+    eSearch: TModernSearchBox;
     mmOptimizeDB: TMenuItem;
-    pmNewDatabase: TMenuItem;
-    pmAddExistingDatabase: TMenuItem;
-    pmgNew: TMenuItem;
-    pmgEdit: TMenuItem;
-    pmgRefresh: TMenuItem;
-    pmgTest: TMenuItem;
-    pmgDelete: TMenuItem;
     mmTestConnection: TMenuItem;
-    pChildToolbar: TBCPanel;
+    mmVacuumDB: TMenuItem;
+    pBottom: TModernButtonPanel;
+    pChildToolbar: TModernPanel;
+    pmAddExistingDatabase: TMenuItem;
     pClient: TPanel;
-    pBottom: TPanel;
-    pmTools: TPopupMenu;
-    pmGrid: TPopupMenu;
-    pmNew: TPopupMenu;
-    pSearch: TBCPanel;
-    sbClearSearch: TColorSpeedButton;
-    sbClose: TButton;
-    sbDelete: TSpeedButton;
-    sbEdit: TSpeedButton;
-    sbMore: TSpeedButton;
-    sbNew: TSpeedButton;
-    sbRefreshRecords: TSpeedButton;
+    pmgDelete: TMenuItem;
+    pmgEdit: TMenuItem;
+    pmgNew: TMenuItem;
+    pmgRefresh: TMenuItem;
+    pmGrid: TModernPopupMenu;
+    pmgTest: TMenuItem;
+    pmNew: TModernPopupMenu;
+    pmNewDatabase: TMenuItem;
+    pmTools: TModernPopupMenu;
+    sbDelete: TModernButton;
+    sbEdit: TModernButton;
+    sbMore: TModernButton;
+    sbNew: TModernButton;
+    sbRefreshRecords: TModernButton;
     Separator1: TMenuItem;
     Separator2: TMenuItem;
     Separator3: TMenuItem;
     Separator4: TMenuItem;
-    Separator7: TShapeLineBGRA;
-    Separator8: TShapeLineBGRA;
+    Separator7: TModernDivider;
+    Separator8: TModernDivider;
     TimerFind: TTimer;
     vtConnections: TVirtualDBGrid;
     procedure dsConnStateChange(Sender: TObject);
     procedure eSearchChange(Sender: TObject);
-    procedure eSearchEnter(Sender: TObject);
-    procedure eSearchExit(Sender: TObject);
     procedure FormKeyPress(Sender: TObject; var Key: char);
     procedure FormShow(Sender: TObject);
     procedure mmOptimizeDBClick(Sender: TObject);
@@ -79,10 +72,6 @@ type
     procedure mmVacuumDBClick(Sender: TObject);
     procedure pmAddExistingDatabaseClick(Sender: TObject);
     procedure pmNewDatabaseClick(Sender: TObject);
-    procedure sbClearSearchClick(Sender: TObject);
-    procedure sbCloseClick(Sender: TObject);
-    procedure sbMoreClick(Sender: TObject);
-    procedure sbNewClick(Sender: TObject);
     procedure sbEditClick(Sender: TObject);
     procedure sbDeleteClick(Sender: TObject);
     procedure sbRefreshRecordsClick(Sender: TObject);
@@ -112,8 +101,6 @@ uses
 
 procedure TcfgDatabase.ApplyDarkMode;
 begin
-  pChildToolbar.Background.Color := ActiveTheme.Background.CardDefault;
-  pChildToolbar.Border.Color := ActiveTheme.Background.CardSecondary;
   pClient.Color := ActiveTheme.Background.SolidBase;
 
   sbNew.Images := iButtonsDark;
@@ -125,15 +112,7 @@ begin
   pmTools.Images := iButtonsDark;
   pmGrid.Images := iButtonsDark;
 
-  pSearch.Background.Color := ActiveTheme.Background.CardDefault;
-  pSearch.Border.Color := ActiveTheme.Background.SolidSecondary;
-  pSearch.ParentBackground := True;
-  eSearch.Color := pSearch.Background.Color;
-  iconSearch.Images := iButtonsDark;
-  sbClearSearch.Images := iButtonsDark;
-  sbClearSearch.StateHover.Color := ActiveTheme.Background.SolidSecondary;
-  sbClearSearch.StateActive.Color := ActiveTheme.Background.SolidTertiary;
-  sbClearSearch.StateNormal.Color := pSearch.Background.Color;
+  eSearch.Images := iButtonsDark;
 end;
 
 procedure TcfgDatabase.dsConnStateChange(Sender: TObject);
@@ -145,32 +124,6 @@ procedure TcfgDatabase.eSearchChange(Sender: TObject);
 begin
   TimerFind.Enabled := False;
   TimerFind.Enabled := True;
-
-  sbClearSearch.Visible := Length(eSearch.Text) > 0;
-end;
-
-procedure TcfgDatabase.eSearchEnter(Sender: TObject);
-begin
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Border.Color := ActiveTheme.AccentPalette.Dark1;
-  end
-  else
-  begin
-    pSearch.Border.Color := ActiveTheme.AccentFill.Tertiary;
-  end;
-end;
-
-procedure TcfgDatabase.eSearchExit(Sender: TObject);
-begin
-  if IsDarkModeEnabled then
-  begin
-    pSearch.Border.Color := ActiveTheme.Background.SolidSecondary;
-  end
-  else
-  begin
-    pSearch.Border.Color := ActiveTheme.Border.Default;
-  end;
 end;
 
 procedure TcfgDatabase.FormKeyPress(Sender: TObject; var Key: char);
@@ -287,26 +240,6 @@ begin
   dsConn.DataSet.Refresh;
 end;
 
-procedure TcfgDatabase.sbClearSearchClick(Sender: TObject);
-begin
-  LogDebug('Search cleared');
-
-  eSearch.Clear;
-  if eSearch.CanSetFocus then
-    eSearch.SetFocus;
-end;
-
-procedure TcfgDatabase.sbCloseClick(Sender: TObject);
-begin
-  GravaStat(Name, 'sbClose', 'click');
-end;
-
-procedure TcfgDatabase.sbNewClick(Sender: TObject);
-begin
-  with sbNew.ClientToScreen(point(0, sbNew.Height + 1)) do
-    pmNew.Popup(X, Y);
-end;
-
 procedure TcfgDatabase.sbRefreshRecordsClick(Sender: TObject);
 begin
   if not dsConn.DataSet.Active then
@@ -360,12 +293,6 @@ begin
   end;
 end;
 
-procedure TcfgDatabase.sbMoreClick(Sender: TObject);
-begin
-  with sbMore.ClientToScreen(point(0, sbMore.Height + 1)) do
-    pmTools.Popup(X, Y);
-end;
-
 procedure TcfgDatabase.sbDeleteClick(Sender: TObject);
 begin
   if not MsgDlg(rsDeleteConnectionTitle, rsDeleteConnectionPrompt, mtConfirmation) then
@@ -388,12 +315,11 @@ begin
         sbEdit.Enabled := False;
         sbDelete.Enabled := False;
         sbRefreshRecords.Enabled := True;
-        sbClose.Enabled := True;
+        pBottom.CloseButton.Enabled := True;
         mmTestConnection.Enabled := False;
         mmOptimizeDB.Enabled := False;
         mmVacuumDB.Enabled := False;
-        eSearch.Enabled := False;
-        sbClearSearch.Enabled := False;
+        //eSearch.Enabled := False;
       end;
     dsBrowse:
       begin
@@ -401,12 +327,11 @@ begin
         sbEdit.Enabled := not (dsConn.DataSet as TSQLQuery).ReadOnly and not (dsConn.DataSet.IsEmpty) and ActiveUser.HasPermission(PERM_DATABASE_EDIT);
         sbDelete.Enabled := not (dsConn.DataSet as TSQLQuery).ReadOnly and not (dsConn.DataSet.IsEmpty) and ActiveUser.HasPermission(PERM_DATABASE_DELETE);
         sbRefreshRecords.Enabled := True;
-        sbClose.Enabled := True;
+        pBottom.CloseButton.Enabled := True;
         mmTestConnection.Enabled := not (dsConn.DataSet.IsEmpty);
         mmOptimizeDB.Enabled := not (dsConn.DataSet.IsEmpty) and ActiveUser.HasPermission(PERM_DATABASE_MAINTENANCE);
         mmVacuumDB.Enabled := not (dsConn.DataSet.IsEmpty) and ActiveUser.HasPermission(PERM_DATABASE_MAINTENANCE);
-        eSearch.Enabled := True;
-        sbClearSearch.Enabled := True;
+        //eSearch.Enabled := True;
       end;
     dsEdit, dsInsert:
       begin
@@ -414,12 +339,11 @@ begin
         sbEdit.Enabled := False;
         sbDelete.Enabled := False;
         sbRefreshRecords.Enabled := False;
-        sbClose.Enabled := False;
+        pBottom.CloseButton.Enabled := False;
         mmTestConnection.Enabled := False;
         mmOptimizeDB.Enabled := False;
         mmVacuumDB.Enabled := False;
-        eSearch.Enabled := False;
-        sbClearSearch.Enabled := False;
+        //eSearch.Enabled := False;
       end;
   end;
   pmgRefresh.Enabled := sbRefreshRecords.Enabled;

@@ -22,36 +22,35 @@ interface
 
 uses
   atshapelinebgra, Classes, DB, EditBtn, StdCtrls, ExtCtrls, SysUtils, Forms, Controls, Spin, Character, DateUtils,
-  Graphics, Dialogs, Buttons, Menus, models_projects;
+  Graphics, Dialogs, Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton,
+  ModernEdit, ModernDateEdit, ModernNumberBox, models_projects;
 
 type
 
   { TedtProjectExpense }
 
   TedtProjectExpense = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    eRubric: TEditButton;
-    eDate: TEditButton;
-    eItem: TEdit;
-    eAmount: TFloatSpinEdit;
-    lblAmount: TLabel;
-    lblRubric: TLabel;
-    lblDate: TLabel;
-    lblItem: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewRubric: TMenuItem;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    eAmount: TModernNumberBox;
+    eDate: TModernDateEdit;
+    eItem: TModernEdit;
+    eRubric: TModernEditButton;
+    lblAmount: TModernLabel;
+    lblDate: TModernLabel;
+    lblItem: TModernLabel;
+    lblRubric: TModernLabel;
+    pBottom: TModernPanel;
     pClient: TPanel;
-    pmNew: TPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewRubric: TMenuItem;
     pRubric: TPanel;
     pDateAmount: TPanel;
     pItem: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
-    procedure eDateButtonClick(Sender: TObject);
     procedure eItemKeyPress(Sender: TObject; var Key: char);
     procedure eRubricButtonClick(Sender: TObject);
     procedure eRubricChange(Sender: TObject);
@@ -107,15 +106,8 @@ end;
 
 procedure TedtProjectExpense.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
-end;
-
-procedure TedtProjectExpense.eDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDate.Text, eDate, Dt);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtProjectExpense.eItemKeyPress(Sender: TObject; var Key: char);

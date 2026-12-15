@@ -21,62 +21,65 @@ unit uedt_videoinfo;
 interface
 
 uses
-  Classes, EditBtn, Spin, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, LazFileUtils,
-  StdCtrls, ExtCtrls, Buttons, Menus, Character, atshapelinebgra, models_media;
+  Classes, EditBtn, Spin, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, LazFileUtils, StdCtrls, ExtCtrls,
+  Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernEditButton,
+  ModernDateEdit, ModernTimeEdit, ModernComboBox, ModernEdit, ModernNumberBox, Character, atshapelinebgra, models_media;
 
 type
 
   { TedtVideoInfo }
 
   TedtVideoInfo = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbCoordinatePrecision: TComboBox;
-    cbVideoType: TComboBox;
-    cbLicenseType: TComboBox;
-    eAuthor: TEditButton;
-    eDistance: TFloatSpinEdit;
-    eHabitat: TEdit;
-    eLatitude: TEditButton;
-    eLicenseNotes: TEdit;
-    eLicenseOwner: TEdit;
-    eLicenseUri: TEdit;
-    eLicenseYear: TEdit;
-    eLocality: TEditButton;
-    eLongitude: TEditButton;
-    eCameraModel: TEdit;
-    eRecordingContext: TEdit;
-    eRecordingDate: TEditButton;
-    eRecordingTime: TEdit;
-    eTaxon: TEditButton;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    cbLicenseType: TModernComboBox;
+    cbVideoType: TModernComboBox;
+    eAuthor: TModernEditButton;
+    eCameraModel: TModernEdit;
+    eDistance: TModernNumberBox;
+    eHabitat: TModernEdit;
+    eLatitude: TModernEditButton;
+    eLicenseNotes: TModernEdit;
+    eLicenseOwner: TModernEdit;
+    eLicenseUri: TModernEdit;
+    eLicenseYear: TModernEdit;
+    eLocality: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eRecordingContext: TModernEdit;
+    eRecordingDate: TModernDateEdit;
+    eRecordingTime: TModernTimeEdit;
+    eTaxon: TModernEditButton;
     icoFileError: TImage;
-    lblCoordinatesPrecision: TLabel;
-    lblVideoType: TLabel;
-    lblAuthor: TLabel;
-    lblDistance1: TLabel;
-    lblHabitat: TLabel;
-    lblLatitude: TLabel;
-    lblLicenseNotes: TLabel;
-    lblLicenseOwner: TLabel;
-    lblLicenseType: TLabel;
-    lblLicenseUri: TLabel;
-    lblLicenseYear: TLabel;
-    lblLocality: TLabel;
-    lblLongitude: TLabel;
-    lblNotes1: TLabel;
-    lblCameraModel: TLabel;
-    lblRecordingContext: TLabel;
-    lblRecordingDate: TLabel;
-    lblRecordingTime: TLabel;
-    lblDistance: TLabel;
-    lblTaxon: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mSubtitle: TMemo;
+    lblAuthor: TModernLabel;
+    lblCameraModel: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblDistance: TModernLabel;
+    lblDistance1: TModernLabel;
+    lblHabitat: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLicenseNotes: TModernLabel;
+    lblLicenseOwner: TModernLabel;
+    lblLicenseType: TModernLabel;
+    lblLicenseUri: TModernLabel;
+    lblLicenseYear: TModernLabel;
+    lblLocality: TModernLabel;
+    lblLongitude: TModernLabel;
+    lblNotes1: TModernLabel;
+    lblRecordingContext: TModernLabel;
+    lblRecordingDate: TModernLabel;
+    lblRecordingTime: TModernLabel;
+    lblTaxon: TModernLabel;
+    lblVideoType: TModernLabel;
+    mSubtitle: TModernMemo;
+    pBottom: TModernPanel;
     pCoordinatesPrecision: TPanel;
     pHeader: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewLocality: TMenuItem;
+    pmnNewPerson: TMenuItem;
     pVideoType: TPanel;
     pAuthor: TPanel;
-    pBottom: TPanel;
     pClient: TPanel;
     pDateTime: TPanel;
     pHabitat: TPanel;
@@ -86,18 +89,15 @@ type
     pLicenseUri: TPanel;
     pLocality: TPanel;
     pLongitudeLatitude: TPanel;
-    pmNew: TPopupMenu;
-    pmnNewLocality: TMenuItem;
-    pmnNewPerson: TMenuItem;
     pCameraModel: TPanel;
     pRecordingContext: TPanel;
     pDistance: TPanel;
     pSubtitle: TPanel;
     pTaxon: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
-    txtOriginalFilename: TLabel;
+    sbSave: TModernBitButton;
+    txtOriginalFilename: TModernLabel;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eAuthorButtonClick(Sender: TObject);
@@ -106,7 +106,6 @@ type
     procedure eLocalityKeyPress(Sender: TObject; var Key: char);
     procedure eLongitudeButtonClick(Sender: TObject);
     procedure eLongitudeKeyPress(Sender: TObject; var Key: char);
-    procedure eRecordingDateButtonClick(Sender: TObject);
     procedure eRecordingDateChange(Sender: TObject);
     procedure eRecordingTimeKeyPress(Sender: TObject; var Key: char);
     procedure eTaxonButtonClick(Sender: TObject);
@@ -166,7 +165,7 @@ begin
   icoFileError.Images := DMM.iEditsDark;
   eAuthor.Images := DMM.iEditsDark;
   eRecordingDate.Images := DMM.iEditsDark;
-  //eFilePath.Images := DMM.iEditsDark;
+  eRecordingTime.Images := DMM.iEditsDark;
   eLocality.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
@@ -182,8 +181,8 @@ end;
 
 procedure TedtVideoInfo.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtVideoInfo.ControlEnter(Sender: TObject);
@@ -359,13 +358,6 @@ begin
 
     Exit;
   end;
-end;
-
-procedure TedtVideoInfo.eRecordingDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eRecordingDate.Text, eRecordingDate, Dt);
 end;
 
 procedure TedtVideoInfo.eRecordingDateChange(Sender: TObject);

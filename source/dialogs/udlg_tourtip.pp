@@ -21,7 +21,7 @@ unit udlg_tourtip;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, ImgList;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, ImgList, ModernLabel, ModernBitButton;
 
 type
   TOnboardingSide = (olTop, olBottom, olLeft, olRight);
@@ -36,10 +36,10 @@ type
   { TdlgTourTip }
 
   TdlgTourTip = class(TForm)
-    btnNext: TButton;
-    btnClose: TButton;
+    btnClose: TModernBitButton;
+    btnNext: TModernBitButton;
     icoTip: TImage;
-    lblText: TLabel;
+    lblText: TModernLabel;
     lineLeft: TShape;
     procedure btnCloseClick(Sender: TObject);
     procedure btnNextClick(Sender: TObject);

@@ -15,63 +15,127 @@ object dlgProgress: TdlgProgress
   FormStyle = fsStayOnTop
   PopupMode = pmAuto
   Position = poMainFormCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnClose = FormClose
   OnShow = FormShow
-  object pBottom: TPanel
+  object pBottom: TModernButtonPanel
+    AnchorSideBottom.Side = asrBottom
     Left = 0
-    Height = 42
-    Top = 123
-    Width = 400
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ClientHeight = 42
-    ClientWidth = 400
-    ParentBackground = False
-    TabOrder = 0
-    object sbCancel: TBitBtn
-      Left = 302
-      Height = 26
-      Top = 8
-      Width = 82
-      Align = alRight
-      AutoSize = True
-      Caption = 'Cancel'
-      Images = iButtons
-      ImageIndex = 0
-      TabOrder = 0
-      OnClick = sbCancelClick
-    end
-  end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
+    Height = 43
     Top = 121
     Width = 400
     Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
+    TabOrder = 0
+    ThemeManager = DMM.ModernThemes
+    Border.Color = clDefault
+    CancelButton.Left = 292
+    CancelButton.Height = 26
+    CancelButton.Top = 9
+    CancelButton.Width = 100
+    CancelButton.Align = alCustom
+    CancelButton.Cancel = True
+    CancelButton.Caption = 'Cancel'
+    CancelButton.ImageIndex = 0
+    CancelButton.Images = iButtons
+    CancelButton.ModalResult = 2
+    CancelButton.TabOrder = 4
+    CancelButton.ThemeManager = DMM.ModernThemes
+    CancelButton.OnClick = pBottomCancelButtonClick
+    CloseButton.Left = 184
+    CloseButton.Height = 26
+    CloseButton.Top = 9
+    CloseButton.Width = 100
+    CloseButton.Align = alCustom
+    CloseButton.Caption = '&Close'
+    CloseButton.Images = iButtons
+    CloseButton.ModalResult = 11
+    CloseButton.TabOrder = 3
+    CloseButton.ThemeManager = DMM.ModernThemes
+    CloseButton.Visible = False
+    HelpButton.Left = 8
+    HelpButton.Height = 26
+    HelpButton.Top = 9
+    HelpButton.Width = 100
+    HelpButton.Align = alCustom
+    HelpButton.Caption = '&Help'
+    HelpButton.ImageIndex = 9
+    HelpButton.Images = iButtons
+    HelpButton.TabOrder = 0
+    HelpButton.ThemeManager = DMM.ModernThemes
+    HelpButton.Visible = False
+    OKButton.Left = 813
+    OKButton.Height = 26
+    OKButton.Top = 9
+    OKButton.Width = 100
+    OKButton.Align = alCustom
+    OKButton.Caption = '&OK'
+    OKButton.Images = iButtons
+    OKButton.ModalResult = 1
+    OKButton.TabOrder = 5
+    OKButton.ThemeManager = DMM.ModernThemes
+    OKButton.Visible = False
+    NextButton.Left = 0
+    NextButton.Height = 30
+    NextButton.Top = 0
+    NextButton.Width = 100
+    NextButton.Align = alCustom
+    NextButton.Caption = '&Next'
+    NextButton.Images = iButtons
+    NextButton.TabOrder = 2
+    NextButton.ThemeManager = DMM.ModernThemes
+    NextButton.Visible = False
+    PreviousButton.Left = 0
+    PreviousButton.Height = 30
+    PreviousButton.Top = 0
+    PreviousButton.Width = 100
+    PreviousButton.Align = alCustom
+    PreviousButton.Caption = '&Previous'
+    PreviousButton.Images = iButtons
+    PreviousButton.TabOrder = 1
+    PreviousButton.ThemeManager = DMM.ModernThemes
+    PreviousButton.Visible = False
+    ShowButtons = [mpbCancel]
+    ButtonWidth = 100
+    Images = iButtons
   end
-  object pClient: TPanel
+  object pClient: TModernPanel
     Left = 0
     Height = 121
     Top = 0
     Width = 400
     Align = alTop
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 8
     ChildSizing.VerticalSpacing = 8
-    ClientHeight = 121
-    ClientWidth = 400
-    ParentBackground = False
     TabOrder = 1
-    object lStatus: TLabel
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object PBar: TModernProgressBar
+      Left = 16
+      Height = 20
+      Top = 77
+      Width = 368
+      Align = alTop
+      BorderSpacing.Bottom = 24
+      ThemeManager = DMM.ModernThemes
+    end
+    object lblTitle: TModernLabel
+      Left = 16
+      Height = 30
+      Top = 8
+      Width = 368
+      Align = alTop
+      BorderSpacing.Bottom = 16
+      Caption = 'Processing'
+      Font.Color = 9520964
+      Font.Height = -22
+      Layout = tlCenter
+      ParentColor = False
+      ParentFont = False
+    end
+    object lStatus: TModernLabel
       Left = 16
       Height = 15
       Top = 54
@@ -85,30 +149,6 @@ object dlgProgress: TdlgProgress
       ParentColor = False
       ShowAccelChar = False
       WordWrap = True
-    end
-    object PBar: TProgressBar
-      Left = 16
-      Height = 20
-      Top = 77
-      Width = 368
-      Align = alTop
-      BorderSpacing.Bottom = 24
-      Step = 1
-      TabOrder = 0
-    end
-    object lblTitle: TLabel
-      Left = 16
-      Height = 30
-      Top = 8
-      Width = 368
-      Align = alTop
-      BorderSpacing.Bottom = 16
-      Caption = 'Processing'
-      Font.Color = 9520964
-      Font.Height = -22
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
     end
   end
   object iButtons: TImageList

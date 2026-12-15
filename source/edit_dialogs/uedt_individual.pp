@@ -21,67 +21,68 @@ unit uedt_individual;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs,
-  StdCtrls, ExtCtrls, atshapelinebgra, Buttons, LCLType, Menus, models_birds;
+  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, atshapelinebgra,
+  Buttons, LCLType, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernDateEdit,
+  ModernEdit, ModernComboBox, ModernMemo, models_birds;
 
 type
 
   { TedtIndividual }
 
   TedtIndividual = class(TForm)
-    btnNew: TBitBtn;
-    cbSex: TComboBox;
-    cbAge: TComboBox;
-    eBand: TEditButton;
-    eBandingDate: TEditButton;
-    eDeathDay: TEdit;
-    eDeathMonth: TEdit;
-    eBirthYear: TEdit;
-    eBirthMonth: TEdit;
-    eBirthDay: TEdit;
-    eDeathYear: TEdit;
-    eRightTarsus: TEditButton;
-    eLeftTarsus: TEditButton;
-    eRightTibia: TEditButton;
-    eLeftTibia: TEditButton;
-    eRemovedBand: TEditButton;
-    eBandChangeDate: TEditButton;
-    eDoubleBand: TEditButton;
-    eTaxon: TEditButton;
-    eMother: TEditButton;
-    eFather: TEditButton;
-    eNest: TEditButton;
-    lblDoubleBand1: TLabel;
-    lblTaxon: TLabel;
-    lblRightTibia: TLabel;
-    lblLeftTibia: TLabel;
-    lblBirthDate: TLabel;
-    lblRightTarsus: TLabel;
-    lblDeathDate: TLabel;
-    lblLeftTarsus: TLabel;
-    lblNotes: TLabel;
-    lblRecognizableMarkings: TLabel;
-    lblBand: TLabel;
-    lblFather: TLabel;
-    lblRemovedBand: TLabel;
-    lblBandChangeDate: TLabel;
-    lblDoubleBand: TLabel;
-    lblSex: TLabel;
-    lblAge: TLabel;
-    lblBandingDate: TLabel;
-    lblMother: TLabel;
-    lblNest: TLabel;
-    lineBottom: TShapeLineBGRA;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbAge: TModernComboBox;
+    cbSex: TModernComboBox;
+    eBand: TModernEditButton;
+    eBandChangeDate: TModernDateEdit;
+    eBandingDate: TModernDateEdit;
+    eBirthDay: TModernEdit;
+    eBirthMonth: TModernEdit;
+    eBirthYear: TModernEdit;
+    eDeathDay: TModernEdit;
+    eDeathMonth: TModernEdit;
+    eDeathYear: TModernEdit;
+    eDoubleBand: TModernEditButton;
+    eFather: TModernEditButton;
+    eLeftTarsus: TModernEditButton;
+    eLeftTibia: TModernEditButton;
+    eMother: TModernEditButton;
+    eNest: TModernEditButton;
+    eRemovedBand: TModernEditButton;
+    eRightTarsus: TModernEditButton;
+    eRightTibia: TModernEditButton;
+    eTaxon: TModernEditButton;
+    lblAge: TModernLabel;
+    lblBand: TModernLabel;
+    lblBandChangeDate: TModernLabel;
+    lblBandingDate: TModernLabel;
+    lblBirthDate: TModernLabel;
+    lblDeathDate: TModernLabel;
+    lblDoubleBand: TModernLabel;
+    lblDoubleBand1: TModernLabel;
+    lblFather: TModernLabel;
+    lblLeftTarsus: TModernLabel;
+    lblLeftTibia: TModernLabel;
+    lblMother: TModernLabel;
+    lblNest: TModernLabel;
+    lblNotes: TModernLabel;
+    lblRecognizableMarkings: TModernLabel;
+    lblRemovedBand: TModernLabel;
+    lblRightTarsus: TModernLabel;
+    lblRightTibia: TModernLabel;
+    lblSex: TModernLabel;
+    lblTaxon: TModernLabel;
+    mNotes: TModernMemo;
+    mRecognizableMarkings: TModernMemo;
+    pBirthDate: TPanel;
+    pBottom: TModernPanel;
+    pDeathDate: TPanel;
+    pContent: TPanel;
+    pmNew: TModernPopupMenu;
     pmnNewBand: TMenuItem;
     pmnNewNest: TMenuItem;
-    mRecognizableMarkings: TMemo;
-    mNotes: TMemo;
-    pBirthDate: TPanel;
-    pDeathDate: TPanel;
-    pBottom: TPanel;
-    pContent: TPanel;
     pNotes: TPanel;
-    pmNew: TPopupMenu;
     pRecognizableMarkings: TPanel;
     pBand: TPanel;
     pFather: TPanel;
@@ -94,16 +95,13 @@ type
     pColorTarsi: TPanel;
     pMother: TPanel;
     pNest: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     scrollContent: TScrollBox;
-    sbSave: TButton;
-    btnHelp: TSpeedButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure cbSexKeyPress(Sender: TObject; var Key: char);
     procedure eBandButtonClick(Sender: TObject);
-    procedure eBandChangeDateButtonClick(Sender: TObject);
-    procedure eBandingDateButtonClick(Sender: TObject);
     procedure eBandKeyPress(Sender: TObject; var Key: char);
     procedure eDoubleBandButtonClick(Sender: TObject);
     procedure eDoubleBandKeyPress(Sender: TObject; var Key: char);
@@ -187,8 +185,8 @@ end;
 
 procedure TedtIndividual.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtIndividual.cbSexKeyPress(Sender: TObject; var Key: char);
@@ -230,20 +228,6 @@ end;
 procedure TedtIndividual.eBandButtonClick(Sender: TObject);
 begin
   FindDlg(tbBands, eBand, FBandId);
-end;
-
-procedure TedtIndividual.eBandChangeDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eBandChangeDate.Text, eBandChangeDate, Dt);
-end;
-
-procedure TedtIndividual.eBandingDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eBandingDate.Text, eBandingDate, Dt);
 end;
 
 procedure TedtIndividual.eBandKeyPress(Sender: TObject; var Key: char);

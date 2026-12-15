@@ -21,175 +21,171 @@ unit udlg_import;
 interface
 
 uses
-  BCPanel, Classes, SysUtils, fpjson, jsonparser, jsonscanner, LCLIntf, fgl, BGRABitmapTypes, Math,
-  dbf, DB, SQLDB, BufDataset, Forms, Controls, Graphics, Dialogs, ExtCtrls, ToggleSwitch,
-  StdCtrls, Grids, Buttons, EditBtn, ComCtrls, Menus, Spin, fpsTypes, fpSpreadsheet, xlsbiff8,
-  xlsxooxml, atshapelinebgra,
-  io_core, io_csv, io_dbf, io_json, io_ods, io_xlsx, io_xml, data_types, models_record_types;
+  BCPanel, Classes, SysUtils, fpjson, jsonparser, jsonscanner, LCLIntf, fgl, BGRABitmapTypes, Math, dbf, DB, SQLDB,
+  BufDataset, Forms, Controls, Graphics, Dialogs, ExtCtrls, ToggleSwitch, StdCtrls, Grids, Buttons, EditBtn, ComCtrls,
+  Menus, Spin, ModernAlert, ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernButton, ModernEditButton,
+  ModernProgressBar, ModernMemo, ModernSwitch, ModernPopupMenu, ModernNumberBox, ModernEdit, fpsTypes, fpSpreadsheet,
+  xlsbiff8, xlsxooxml, atshapelinebgra, io_core, io_csv, io_dbf, io_json, io_ods, io_xlsx, io_xml, data_types,
+  models_record_types;
 
 type
 
   { TdlgImport }
 
   TdlgImport = class(TForm)
-    btnHelp: TBitBtn;
-    cbCoordinateAxis: TComboBox;
-    cbDecimalSeparator: TComboBox;
-    cbDateFormat: TComboBox;
-    cbErrorHandling: TComboBox;
-    cbExistingRecordPolicy: TComboBox;
-    cbNullHandling: TComboBox;
-    cbEncoding: TComboBox;
-    cbDataType: TComboBox;
-    cbArrayHandling: TComboBox;
-    cbTextCase: TComboBox;
-    cbSheet: TComboBox;
-    cbDelimiter: TComboBox;
-    cbTarget: TComboBox;
-    cbImportProfile: TComboBox;
-    cbLookupTable: TComboBox;
-    cbLookupField: TComboBox;
-    cbScaleOperation: TComboBox;
-    cbExtractDatePart: TComboBox;
-    cbSourceCoordinatesFormat: TComboBox;
-    eReplaceCharFrom: TEdit;
-    eReplaceCharTo: TEdit;
-    eOther: TEdit;
-    eKeyPath: TEdit;
-    eDefaultValue: TEdit;
-    eRecordXPath: TEdit;
-    eSourceFile: TEditButton;
-    eScale: TFloatSpinEdit;
+    arrowReplaceChars: TImage;
+    btnHelp: TModernBitButton;
+    cbArrayHandling: TModernComboBox;
+    cbCoordinateAxis: TModernComboBox;
+    cbDataType: TModernComboBox;
+    cbDateFormat: TModernComboBox;
+    cbDecimalSeparator: TModernComboBox;
+    cbDelimiter: TModernComboBox;
+    cbEncoding: TModernComboBox;
+    cbErrorHandling: TModernComboBox;
+    cbExistingRecordPolicy: TModernComboBox;
+    cbExtractDatePart: TModernComboBox;
+    cbImportProfile: TModernComboBox;
+    cbLookupField: TModernComboBox;
+    cbLookupTable: TModernComboBox;
+    cbNullHandling: TModernComboBox;
+    cbScaleOperation: TModernComboBox;
+    cbSheet: TModernComboBox;
+    cbSourceCoordinatesFormat: TModernComboBox;
+    cbTarget: TModernComboBox;
+    cbTextCase: TModernComboBox;
+    eDefaultValue: TModernEdit;
+    eKeyPath: TModernEdit;
+    eOther: TModernEdit;
+    eRecordXPath: TModernEdit;
+    eReplaceCharFrom: TModernEdit;
+    eReplaceCharTo: TModernEdit;
+    eRoundPrecision: TModernNumberBox;
+    eScale: TModernNumberBox;
+    eSourceFile: TModernEditButton;
     gridPreview: TStringGrid;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    arrowReplaceChars: TImage;
     icoImportFinished: TImage;
-    icoBetaWarning: TImage;
     imgFinished: TImageList;
     imgFinishedDark: TImageList;
-    lblCoordinateAxis: TLabel;
-    lblDataType: TLabel;
-    lblArrayHandling: TLabel;
-    lblDateFormat: TLabel;
-    lblFieldsTargetTable: TLabel;
-    lblBetaWarning: TLabel;
-    lblRemoveAccents: TLabel;
-    lblNormalizeWhitespace: TLabel;
-    lblReplaceChars: TLabel;
-    lblRoundValue: TLabel;
-    lblScaleValue: TLabel;
-    lblConvertCoordinates: TLabel;
-    lblExtractDatePart: TLabel;
-    lblDecimalSeparator: TLabel;
-    lblNullHandling: TLabel;
-    lblEncoding: TLabel;
-    lblPrimaryKey: TLabel;
-    lblKeyPath: TLabel;
-    lblTitleProgress: TLabel;
-    lblTrimValue: TLabel;
-    lblSheet: TLabel;
-    lblRecordXPath: TLabel;
-    lblExistingRecordPolicy: TLabel;
-    lblErrorHandling: TLabel;
-    lblDelimiter: TLabel;
-    lblHaveHeader: TLabel;
-    lblImportProfiles: TLabel;
-    lblProgressInstruction: TLabel;
-    lblFieldsInstruction: TLabel;
-    lblConfirmInstruction: TLabel;
-    lblSourceFile: TLabel;
-    lblSourceInstruction: TLabel;
-    lblSettingsInstruction: TLabel;
-    lblTarget: TLabel;
-    lblLookupTable: TLabel;
-    lblLookupField: TLabel;
-    lblTitleFields: TLabel;
-    lblTitleConfirm: TLabel;
-    lblTitleSource: TLabel;
-    lblTitleSettings: TLabel;
-    lblBooleanValue: TLabel;
-    lblTextCase: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pCoordinateAxis: TBCPanel;
-    pDataType: TBCPanel;
-    pArrayHandling: TBCPanel;
-    pDateFormat: TBCPanel;
-    pBetaWarning: TBCPanel;
-    pRemoveAccents: TBCPanel;
-    pNormalizeWhitespace: TBCPanel;
-    pReplaceChars: TBCPanel;
-    pRoundValue: TBCPanel;
-    pScaleValue: TBCPanel;
-    pConvertCoordinates: TBCPanel;
-    pExtractDatePart: TBCPanel;
-    pDecimalSeparator: TBCPanel;
-    pNullHandling: TBCPanel;
-    pEncoding: TBCPanel;
-    pPrimaryKey: TBCPanel;
-    pKeyPath: TBCPanel;
-    pTrimValue: TBCPanel;
-    pSheet: TBCPanel;
-    pRecordXPath: TBCPanel;
-    pExistingRecordPolicy: TBCPanel;
-    pErrorHandling: TBCPanel;
-    pDelimiter: TBCPanel;
-    pgSettings: TPage;
-    pHaveHeader: TBCPanel;
-    pTarget: TBCPanel;
-    pImportProfiles: TBCPanel;
-    pSourceFile: TBCPanel;
-    pmfSelectAll: TMenuItem;
+    lblArrayHandling: TModernLabel;
+    lblBooleanValue: TModernLabel;
+    lblConfirmInstruction: TModernLabel;
+    lblConvertCoordinates: TModernLabel;
+    lblCoordinateAxis: TModernLabel;
+    lblDataType: TModernLabel;
+    lblDateFormat: TModernLabel;
+    lblDecimalSeparator: TModernLabel;
+    lblDelimiter: TModernLabel;
+    lblEncoding: TModernLabel;
+    lblErrorHandling: TModernLabel;
+    lblExistingRecordPolicy: TModernLabel;
+    lblExtractDatePart: TModernLabel;
+    lblFieldsInstruction: TModernLabel;
+    lblFieldsTargetTable: TModernLabel;
+    lblHaveHeader: TModernLabel;
+    lblImportProfiles: TModernLabel;
+    lblKeyPath: TModernLabel;
+    lblLookupField: TModernLabel;
+    lblLookupTable: TModernLabel;
+    lblNormalizeWhitespace: TModernLabel;
+    lblNullHandling: TModernLabel;
+    lblPrimaryKey: TModernLabel;
+    lblProgressInstruction: TModernLabel;
+    lblRecordXPath: TModernLabel;
+    lblRemoveAccents: TModernLabel;
+    lblReplaceChars: TModernLabel;
+    lblRoundValue: TModernLabel;
+    lblScaleValue: TModernLabel;
+    lblSettingsInstruction: TModernLabel;
+    lblSheet: TModernLabel;
+    lblSourceInstruction: TModernLabel;
+    lblTextCase: TModernLabel;
+    lblTitleConfirm: TModernLabel;
+    lblTitleFields: TModernLabel;
+    lblTitleProgress: TModernLabel;
+    lblTitleSettings: TModernLabel;
+    lblTitleSource: TModernLabel;
+    lblTrimValue: TModernLabel;
+    mProgress: TModernMemo;
+    pArrayHandling: TModernPanel;
+    PBar: TModernProgressBar;
+    pBetaWarning: TModernAlert;
+    pBooleanValue: TModernPanel;
+    pBottom: TModernPanel;
+    pConvertCoordinates: TModernPanel;
+    pCoordinateAxis: TModernPanel;
+    pDataType: TModernPanel;
+    pDateFormat: TModernPanel;
+    pDecimalSeparator: TModernPanel;
+    pDelimiter: TModernPanel;
+    pEncoding: TModernPanel;
+    pErrorHandling: TModernPanel;
+    pExistingRecordPolicy: TModernPanel;
+    pExtractDatePart: TModernPanel;
+    pHaveHeader: TModernPanel;
+    pImportProfiles: TModernPanel;
+    pKeyPath: TModernPanel;
+    pLookupField: TModernPanel;
+    pLookupTable: TModernPanel;
     pmfDeselectAll: TMenuItem;
-    mProgress: TMemo;
+    pmFields: TModernPopupMenu;
+    pmfSelectAll: TMenuItem;
+    pNormalizeWhitespace: TModernPanel;
+    pNullHandling: TModernPanel;
+    pPrimaryKey: TModernPanel;
+    pRecordXPath: TModernPanel;
+    pRemoveAccents: TModernPanel;
+    pReplaceChars: TModernPanel;
+    pRoundValue: TModernPanel;
+    pScaleValue: TModernPanel;
+    pSheet: TModernPanel;
+    pSourceFile: TModernPanel;
+    pTarget: TModernPanel;
+    pTextCase: TModernPanel;
+    pgSettings: TPage;
     nbPages: TNotebook;
     OpenDlg: TOpenDialog;
     pContentProgress: TPanel;
     pgProgress: TPage;
     pContentConfirm: TPanel;
     pgConfirm: TPage;
-    pBottom: TPanel;
     pContentFields: TPanel;
     pContentSource: TPanel;
     pgFields: TPage;
     pgSource: TPage;
-    PBar: TProgressBar;
-    pmFields: TPopupMenu;
     pSourceOptions: TPanel;
-    pLookupTable: TBCPanel;
-    pLookupField: TBCPanel;
     pTitleFields: TPanel;
     pTitleConfirm: TPanel;
     pTitleSource: TPanel;
     pTitleSource1: TPanel;
-    pBooleanValue: TBCPanel;
-    pTextCase: TBCPanel;
+    pTrimValue: TModernPanel;
     SaveDlg: TSaveDialog;
-    sbCancel: TButton;
-    sbOpenImportProfile: TSpeedButton;
-    sbNext: TButton;
-    sbExportImportProfile: TSpeedButton;
-    sbPrior: TButton;
+    sbCancel: TModernBitButton;
+    sbClearImportProfile: TModernButton;
+    sbExportImportProfile: TModernButton;
+    sbNext: TModernBitButton;
     gridFields: TStringGrid;
+    sbOpenImportProfile: TModernButton;
     sboxSettings: TScrollBox;
     sboxField: TScrollBox;
-    eRoundPrecision: TSpinEdit;
-    sbClearImportProfile: TSpeedButton;
-    sbRetry: TBitBtn;
-    sbSaveLog: TBitBtn;
-    sbSaveProfile: TBitBtn;
-    sbSaveProfile1: TBitBtn;
-    tsRemoveAccents: TToggleSwitch;
-    tsNormalizeWhitespace: TToggleSwitch;
-    tsReplaceChars: TToggleSwitch;
-    tsRoundValue: TToggleSwitch;
-    tsScaleValue: TToggleSwitch;
-    tsConvertCoordinates: TToggleSwitch;
-    tsExtractDatePart: TToggleSwitch;
-    tsHaveHeader: TToggleSwitch;
-    tsPrimaryKey: TToggleSwitch;
-    tsTrimValue: TToggleSwitch;
-    tsBooleanValue: TToggleSwitch;
+    sbPrior: TModernBitButton;
+    sbRetry: TModernBitButton;
+    sbSaveLog: TModernBitButton;
+    sbSaveProfile: TModernBitButton;
+    sbSaveProfile1: TModernBitButton;
+    tsBooleanValue: TModernSwitch;
+    tsConvertCoordinates: TModernSwitch;
+    tsExtractDatePart: TModernSwitch;
+    tsHaveHeader: TModernSwitch;
+    tsNormalizeWhitespace: TModernSwitch;
+    tsPrimaryKey: TModernSwitch;
+    tsRemoveAccents: TModernSwitch;
+    tsReplaceChars: TModernSwitch;
+    tsRoundValue: TModernSwitch;
+    tsScaleValue: TModernSwitch;
+    tsTrimValue: TModernSwitch;
     procedure btnHelpClick(Sender: TObject);
     procedure cbArrayHandlingSelect(Sender: TObject);
     procedure cbCoordinateAxisSelect(Sender: TObject);
@@ -598,7 +594,8 @@ begin
 
   //mProgress.SelStart := Length(mProgress.Text);
   //mProgress.SelLength := 0;
-  mProgress.CaretPos := Point(0, mProgress.Lines.Count - 1);
+  //mProgress.CaretPos := Point(0, mProgress.Lines.Count - 1);
+  mProgress.ScrollToEnd;
 end;
 
 procedure TdlgImport.ApplyDarkMode;
@@ -613,86 +610,12 @@ begin
   sbRetry.Images := iButtonsDark;
   sbSaveLog.Images := iButtonsDark;
   arrowReplaceChars.Images := iButtonsDark;
-  icoBetaWarning.Images := iButtonsDark;
-
-  pSourceFile.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pSourceFile.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTarget.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pTarget.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pImportProfiles.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pImportProfiles.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pExistingRecordPolicy.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pExistingRecordPolicy.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pErrorHandling.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pErrorHandling.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pEncoding.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pEncoding.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pHaveHeader.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pHaveHeader.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pDelimiter.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pDelimiter.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pDecimalSeparator.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pDecimalSeparator.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pDateFormat.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pDateFormat.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pKeyPath.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pKeyPath.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pSheet.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pSheet.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pRecordXPath.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pRecordXPath.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pPrimaryKey.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pPrimaryKey.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pDataType.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pDataType.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pLookupTable.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pLookupTable.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pLookupField.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pLookupField.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pNullHandling.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pNullHandling.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pArrayHandling.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pArrayHandling.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pCoordinateAxis.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pCoordinateAxis.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTrimValue.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pTrimValue.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pBooleanValue.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pBooleanValue.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pTextCase.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pTextCase.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pRemoveAccents.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pRemoveAccents.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pNormalizeWhitespace.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pNormalizeWhitespace.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pReplaceChars.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pReplaceChars.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pRoundValue.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pRoundValue.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pScaleValue.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pScaleValue.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pExtractDatePart.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pExtractDatePart.Border.Color := ActiveTheme.System.SolidNeutralFG;
-  pConvertCoordinates.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pConvertCoordinates.Border.Color := ActiveTheme.System.SolidNeutralFG;
 
   lblTitleSource.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleSettings.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleFields.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleConfirm.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleProgress.Font.Color := ActiveTheme.Interactive.WindowTitle;
-
-  tsHaveHeader.Color := pHaveHeader.Background.Color;
-  tsPrimaryKey.Color := pPrimaryKey.Background.Color;
-  tsTrimValue.Color := pTrimValue.Background.Color;
-  tsBooleanValue.Color := pBooleanValue.Background.Color;
-  tsRemoveAccents.Color := pBooleanValue.Background.Color;
-  tsNormalizeWhitespace.Color := pBooleanValue.Background.Color;
-  tsReplaceChars.Color := pBooleanValue.Background.Color;
-  tsRoundValue.Color := pBooleanValue.Background.Color;
-  tsScaleValue.Color := pBooleanValue.Background.Color;
-  tsExtractDatePart.Color := pBooleanValue.Background.Color;
-  tsConvertCoordinates.Color := pBooleanValue.Background.Color;
 
   icoImportFinished.Images := imgFinishedDark;
 end;
@@ -848,14 +771,14 @@ begin
   if cbLookupTable.ItemIndex >= 0 then
   begin
     pLookupField.Visible := True;
-    pLookupTable.Rounding.RoundOptions := [rrBottomRightSquare, rrBottomLeftSquare];
+    pLookupTable.Corners := [mcTopLeft, mcTopRight];
     LoadLookupFields;
   end
   else
   begin
     FFieldMap.Map[FFieldIndex].LookupField := EmptyStr;
     pLookupField.Visible := False;
-    pLookupTable.Rounding.RoundOptions := [];
+    pLookupTable.Corners := [mcBottomLeft, mcBottomRight, mcTopLeft, mcTopRight];
   end;
 end;
 
@@ -1153,17 +1076,20 @@ end;
 
 procedure TdlgImport.eReplaceCharToChange(Sender: TObject);
 begin
-  FFieldMap.Map[FFieldIndex].ReplaceCharTo := eReplaceCharTo.Text;
+  if nbPages.PageIndex = 2 then
+    FFieldMap.Map[FFieldIndex].ReplaceCharTo := eReplaceCharTo.Text;
 end;
 
 procedure TdlgImport.eRoundPrecisionChange(Sender: TObject);
 begin
-  FFieldMap.Map[FFieldIndex].RoundPrecision := eRoundPrecision.Value;
+  if nbPages.PageIndex = 2 then
+    FFieldMap.Map[FFieldIndex].RoundPrecision := Round(eRoundPrecision.Value);
 end;
 
 procedure TdlgImport.eScaleChange(Sender: TObject);
 begin
-  FFieldMap.Map[FFieldIndex].ScaleSize := eScale.Value;
+  if nbPages.PageIndex = 2 then
+    FFieldMap.Map[FFieldIndex].ScaleSize := eScale.Value;
 end;
 
 procedure TdlgImport.eSourceFileButtonClick(Sender: TObject);
@@ -1280,10 +1206,6 @@ procedure TdlgImport.FormShow(Sender: TObject);
 begin
   if IsDarkModeEnabled then
     ApplyDarkMode;
-
-  pBetaWarning.Background.Color := ActiveTheme.System.CautionBG;
-  pBetaWarning.Border.Color := ActiveTheme.System.CautionFG;
-  lblBetaWarning.Font.Color := ActiveTheme.System.CautionFG;
 
   LoadTargetTables;
   LoadProfilesList;

@@ -21,106 +21,107 @@ unit uedt_nest;
 interface
 
 uses
-  Classes, EditBtn, Spin, SysUtils, Character, DB, Forms, Controls, Graphics,
-  Dialogs, StdCtrls, ExtCtrls, Buttons, Menus, atshapelinebgra,
-  models_breeding;
+  Classes, EditBtn, Spin, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons,
+  Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernButton, ModernEditButton, ModernEdit,
+  ModernComboBox, ModernDateEdit, ModernMemo, ModernNumberBox, atshapelinebgra, models_breeding;
 
 type
 
   { TedtNest }
 
   TedtNest = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbCoordinatePrecision: TComboBox;
-    cbNestFate: TComboBox;
-    cbNestShape: TComboBox;
-    cbLossCause: TComboBox;
-    cbSupportType: TComboBox;
-    eOtherSupport: TEdit;
-    eSupportPlant1: TEditButton;
-    eSupportPlant2: TEditButton;
-    eFieldNumber: TEdit;
-    eTaxon: TEditButton;
-    eFoundDate: TEditButton;
-    eLastDate: TEditButton;
-    eProject: TEditButton;
-    eObserver: TEditButton;
-    eLocality: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    ePlantHeight: TFloatSpinEdit;
-    ePlantDbh: TFloatSpinEdit;
-    ePlantMaxDiameter: TFloatSpinEdit;
-    ePlantMinDiameter: TFloatSpinEdit;
-    eInternalMinDiameter: TFloatSpinEdit;
-    eInternalMaxDiameter: TFloatSpinEdit;
-    eExternalMinDiameter: TFloatSpinEdit;
-    eExternalMaxDiameter: TFloatSpinEdit;
-    eInternalHeight: TFloatSpinEdit;
-    eExternalHeight: TFloatSpinEdit;
-    eEdgeDistance: TFloatSpinEdit;
-    eCenterDistance: TFloatSpinEdit;
-    eBuildingDays: TFloatSpinEdit;
-    eHeightAboveGround: TFloatSpinEdit;
-    eIncubatingDays: TFloatSpinEdit;
-    eNestlingDays: TFloatSpinEdit;
-    eActiveDays: TFloatSpinEdit;
-    lblTaxon: TLabel;
-    lblCoordinatesPrecision: TLabel;
-    lblExternalMinDiameter: TLabel;
-    lblExternalMaxDiameter: TLabel;
-    lblHeightAboveGround: TLabel;
-    lblNestCover1: TLabel;
-    lblPlantDbh: TLabel;
-    lblPlantMinDiameter: TLabel;
-    lblConstructionDays: TLabel;
-    lblIncubationDays: TLabel;
-    lblNestlingDays: TLabel;
-    lblActiveDays: TLabel;
-    lblInternalMinDiameter: TLabel;
-    lblInternalMaxDiameter: TLabel;
-    lblEdgeDistance: TLabel;
-    lblCenterDistance: TLabel;
-    lblInternalHeight: TLabel;
-    lblExternalHeight: TLabel;
-    lblFoundDate: TLabel;
-    lblLongitude: TLabel;
-    lblLossCause: TLabel;
-    lblNestShape: TLabel;
-    lblSupportType: TLabel;
-    lblPlantHeight: TLabel;
-    lblPlantMaxDiameter: TLabel;
-    lblLastDate: TLabel;
-    lblLatitude: TLabel;
-    lblNotes: TLabel;
-    lblDescription: TLabel;
-    lblFieldNumber: TLabel;
-    lblObserver: TLabel;
-    lblSupportPlant1: TLabel;
-    lblOtherSupport: TLabel;
-    lblSupportPlant2: TLabel;
-    lblProductivity: TLabel;
-    lblNestFate: TLabel;
-    lblNestCover: TLabel;
-    lblLocality: TLabel;
-    lblProject: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mDescription: TMemo;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    cbLossCause: TModernComboBox;
+    cbNestFate: TModernComboBox;
+    cbNestShape: TModernComboBox;
+    cbSupportType: TModernComboBox;
+    eActiveDays: TModernNumberBox;
+    eBuildingDays: TModernNumberBox;
+    eCenterDistance: TModernNumberBox;
+    eEdgeDistance: TModernNumberBox;
+    eExternalHeight: TModernNumberBox;
+    eExternalMaxDiameter: TModernNumberBox;
+    eExternalMinDiameter: TModernNumberBox;
+    eFieldNumber: TModernEdit;
+    eFoundDate: TModernDateEdit;
+    eHeightAboveGround: TModernNumberBox;
+    eIncubatingDays: TModernNumberBox;
+    eInternalHeight: TModernNumberBox;
+    eInternalMaxDiameter: TModernNumberBox;
+    eInternalMinDiameter: TModernNumberBox;
+    eLastDate: TModernDateEdit;
+    eLatitude: TModernEditButton;
+    eLocality: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eNestCover: TModernNumberBox;
+    eNestlingDays: TModernNumberBox;
+    eObserver: TModernEditButton;
+    eOtherSupport: TModernEdit;
+    ePlantDbh: TModernNumberBox;
+    ePlantHeight: TModernNumberBox;
+    ePlantMaxDiameter: TModernNumberBox;
+    ePlantMinDiameter: TModernNumberBox;
+    eProductivity: TModernNumberBox;
+    eProject: TModernEditButton;
+    eSupportPlant1: TModernEditButton;
+    eSupportPlant2: TModernEditButton;
+    eTaxon: TModernEditButton;
+    lblActiveDays: TModernLabel;
+    lblCenterDistance: TModernLabel;
+    lblConstructionDays: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblDescription: TModernLabel;
+    lblEdgeDistance: TModernLabel;
+    lblExternalHeight: TModernLabel;
+    lblExternalMaxDiameter: TModernLabel;
+    lblExternalMinDiameter: TModernLabel;
+    lblFieldNumber: TModernLabel;
+    lblFoundDate: TModernLabel;
+    lblHeightAboveGround: TModernLabel;
+    lblIncubationDays: TModernLabel;
+    lblInternalHeight: TModernLabel;
+    lblInternalMaxDiameter: TModernLabel;
+    lblInternalMinDiameter: TModernLabel;
+    lblLastDate: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLocality: TModernLabel;
+    lblLongitude: TModernLabel;
+    lblLossCause: TModernLabel;
+    lblNestCover: TModernLabel;
+    lblNestCover1: TModernLabel;
+    lblNestFate: TModernLabel;
+    lblNestlingDays: TModernLabel;
+    lblNestShape: TModernLabel;
+    lblNotes: TModernLabel;
+    lblObserver: TModernLabel;
+    lblOtherSupport: TModernLabel;
+    lblPlantDbh: TModernLabel;
+    lblPlantHeight: TModernLabel;
+    lblPlantMaxDiameter: TModernLabel;
+    lblPlantMinDiameter: TModernLabel;
+    lblProductivity: TModernLabel;
+    lblProject: TModernLabel;
+    lblSupportPlant1: TModernLabel;
+    lblSupportPlant2: TModernLabel;
+    lblSupportType: TModernLabel;
+    lblTaxon: TModernLabel;
+    mDescription: TModernMemo;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pCoordinatesPrecision: TPanel;
-    pmnNewProject: TMenuItem;
-    pmnNewPerson: TMenuItem;
-    pmnNewLocality: TMenuItem;
-    pmnNewBotanicTaxon: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
     pClient: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewBotanicTaxon: TMenuItem;
+    pmnNewLocality: TMenuItem;
+    pmnNewPerson: TMenuItem;
+    pmnNewProject: TMenuItem;
     pNotes: TPanel;
     pDescription: TPanel;
     pFieldNumberFate: TPanel;
     pObserver: TPanel;
     pExternalDiameter: TPanel;
-    pmNew: TPopupMenu;
     pLossCause: TPanel;
     pSupportPlant2: TPanel;
     pNestCover: TPanel;
@@ -140,18 +141,14 @@ type
     pNestlingActiveDays: TPanel;
     pLocality: TPanel;
     pProject: TPanel;
-    sbAddCustomTaxon: TSpeedButton;
-    sbCancel: TButton;
+    sbAddCustomTaxon: TModernButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
-    eNestCover: TSpinEdit;
-    eProductivity: TSpinEdit;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure cbSupportTypeSelect(Sender: TObject);
     procedure eFieldNumberKeyPress(Sender: TObject; var Key: char);
-    procedure eFoundDateButtonClick(Sender: TObject);
-    procedure eLastDateButtonClick(Sender: TObject);
     procedure eLocalityButtonClick(Sender: TObject);
     procedure eLocalityKeyPress(Sender: TObject; var Key: char);
     procedure eLongitudeButtonClick(Sender: TObject);
@@ -235,8 +232,8 @@ end;
 
 procedure TedtNest.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtNest.cbSupportTypeSelect(Sender: TObject);
@@ -281,20 +278,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtNest.eFoundDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eFoundDate.Text, eFoundDate, Dt);
-end;
-
-procedure TedtNest.eLastDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eLastDate.Text, eLastDate, Dt);
 end;
 
 procedure TedtNest.eLocalityButtonClick(Sender: TObject);
@@ -894,7 +877,7 @@ begin
   FNest.Latitude          := StrToFloatDef(eLatitude.Text, 0);
   FNest.CoordinatePrecision := StrToCoordinatePrecision(cbCoordinatePrecision.Text);
   FNest.Description       := mDescription.Text;
-  FNest.NestProductivity  := eProductivity.Value;
+  FNest.NestProductivity  := eProductivity.ValueAsInteger;
   FNest.NestShape := StrToNestShape(cbNestShape.Text);
   FNest.LossCause := StrToLossCause(cbLossCause.Text);
   FNest.SupportType := StrToSupportType(cbSupportType.Text);
@@ -918,7 +901,7 @@ begin
   FNest.ExternalHeight      := eExternalHeight.Value;
   FNest.EdgeDistance        := eEdgeDistance.Value;
   FNest.CenterDistance      := eCenterDistance.Value;
-  FNest.NestCover           := eNestCover.Value;
+  FNest.NestCover           := eNestCover.ValueAsInteger;
   FNest.Notes               := mNotes.Text;
 end;
 

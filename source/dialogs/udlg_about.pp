@@ -21,8 +21,8 @@ unit udlg_about;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Clipbrd, lclintf,
-  atshapelinebgra, BCPanel, ATLinkLabel;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Clipbrd, lclintf, ModernDivider,
+  ModernHyperlink, ModernPanel, ModernBitButton;
 
 type
 
@@ -31,33 +31,31 @@ type
   TdlgAbout = class(TForm)
     imgMasterSponsor: TImage;
     imgMasterSponsor1: TImage;
+    lblAppVersion: TLabel;
     lblPlatinumSponsor: TLabel;
-    linkClementsVersion: TATLabelLink;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    pSponsors: TPanel;
-    pClementsVersion: TLabel;
+    linkClementsVersion: TModernHyperlink;
+    linkLicense: TModernHyperlink;
+    linkPrivacy: TModernHyperlink;
+    linkThirdParty: TModernHyperlink;
+    linkWebsite: TModernHyperlink;
     pAppVersion: TLabel;
-    pVersion: TBCPanel;
-    pClements: TBCPanel;
-    lblAppVersion: TLabel;
+    pBottom: TModernPanel;
+    pClements: TModernPanel;
+    pClementsVersion: TLabel;
+    pSponsors: TPanel;
     lblAppName: TLabel;
     lblAppDescription: TLabel;
     lblAppCopyright: TLabel;
-    linkPrivacy: TATLabelLink;
-    linkLicense: TATLabelLink;
-    linkThirdParty: TATLabelLink;
-    linkWebsite: TATLabelLink;
     pTitle: TPanel;
-    sbClose: TButton;
-    sbCopy: TBitBtn;
-    lineBottom: TShapeLineBGRA;
+    pVersion: TModernPanel;
     pContent: TPanel;
-    pBottom: TPanel;
+    sbClose: TModernBitButton;
+    sbCopy: TModernBitButton;
     procedure FormShow(Sender: TObject);
     procedure imgMasterSponsor1Click(Sender: TObject);
     procedure imgMasterSponsorClick(Sender: TObject);
-    procedure linkClementsVersionClick(Sender: TObject);
     procedure linkLicenseClick(Sender: TObject);
     procedure linkPrivacyClick(Sender: TObject);
     procedure linkThirdPartyClick(Sender: TObject);
@@ -85,27 +83,7 @@ begin
   pTitle.Color := ActiveTheme.Background.SolidBase;
   //pContent.Color := clVioletBG1Dark;
 
-  pVersion.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pVersion.Border.Color := ActiveTheme.Border.Default;
-  pClements.Background.Color := ActiveTheme.Background.SolidSecondary;
-  pClements.Border.Color := ActiveTheme.Border.Default;
-  //pIOC.Background.Color := clCardBGDefaultDark;
-  //pIOC.Border.Color := clCardBGSecondaryDark;
-  //pCBRO.Background.Color := clCardBGDefaultDark;
-  //pCBRO.Border.Color := clCardBGSecondaryDark;
-
   lblAppName.Font.Color := ActiveTheme.Interactive.WindowTitle;
-
-  linkClementsVersion.ColorLinkNormal := ActiveTheme.Interactive.Link;
-  linkClementsVersion.ColorLinkMouseover := ActiveTheme.Interactive.LinkHover;
-  linkWebsite.ColorLinkNormal := ActiveTheme.Interactive.Link;
-  linkWebsite.ColorLinkMouseover := ActiveTheme.Interactive.LinkHover;
-  linkPrivacy.ColorLinkNormal := ActiveTheme.Interactive.Link;
-  linkPrivacy.ColorLinkMouseover := ActiveTheme.Interactive.LinkHover;
-  linkLicense.ColorLinkNormal := ActiveTheme.Interactive.Link;
-  linkLicense.ColorLinkMouseover := ActiveTheme.Interactive.LinkHover;
-  linkThirdParty.ColorLinkNormal := ActiveTheme.Interactive.Link;
-  linkThirdParty.ColorLinkMouseover := ActiveTheme.Interactive.LinkHover;
 
   pAppVersion.Font.Color := ActiveTheme.Foreground.TextPrimary;
   pClementsVersion.Font.Color := ActiveTheme.Interactive.WindowTitle;
@@ -133,11 +111,6 @@ end;
 procedure TdlgAbout.imgMasterSponsorClick(Sender: TObject);
 begin
   OpenURL('https://www.alianzadelpastizal.org.br');
-end;
-
-procedure TdlgAbout.linkClementsVersionClick(Sender: TObject);
-begin
-  OpenURL('https://www.birds.cornell.edu/clementschecklist/download/');
 end;
 
 procedure TdlgAbout.linkLicenseClick(Sender: TObject);

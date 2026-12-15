@@ -15,7 +15,6 @@ object frmMain: TfrmMain
   OnClose = FormClose
   OnCreate = FormCreate
   OnDestroy = FormDestroy
-  OnKeyPress = FormKeyPress
   OnShow = FormShow
   object pNotifications: TPanel
     Left = 863
@@ -26,7 +25,7 @@ object frmMain: TfrmMain
     BevelOuter = bvNone
     ClientHeight = 825
     ClientWidth = 330
-    TabOrder = 4
+    TabOrder = 2
     Visible = False
     object pTitleNotifications: TPanel
       Left = 0
@@ -42,7 +41,7 @@ object frmMain: TfrmMain
       ClientHeight = 50
       ClientWidth = 330
       TabOrder = 0
-      object sbBackNotifications: TSpeedButton
+      object sbBackNotifications: TModernButton
         Left = 8
         Height = 34
         Top = 8
@@ -55,7 +54,7 @@ object frmMain: TfrmMain
         ImageWidth = 24
         OnClick = sbBackNotificationsClick
       end
-      object titleNotifications: TLabel
+      object titleNotifications: TModernLabel
         Left = 50
         Height = 34
         Top = 8
@@ -95,7 +94,7 @@ object frmMain: TfrmMain
         TabOrder = 0
       end
     end
-    object pEmptyNotifications: TBCPanel
+    object pEmptyNotifications: TModernPanel
       AnchorSideLeft.Control = pNotifications
       AnchorSideLeft.Side = asrCenter
       AnchorSideTop.Control = pNotifications
@@ -109,41 +108,9 @@ object frmMain: TfrmMain
       ChildSizing.TopBottomSpacing = 16
       ChildSizing.HorizontalSpacing = 8
       ChildSizing.VerticalSpacing = 8
-      Background.Color = 15987699
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvNone
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
       Color = clBtnFace
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      ParentBackground = False
-      Rounding.RoundX = 8
-      Rounding.RoundY = 8
       TabOrder = 2
+      ThemeManager = DMM.ModernThemes
       object icoEmptyNotifications: TImage
         Left = 16
         Height = 32
@@ -157,7 +124,7 @@ object frmMain: TfrmMain
         Images = iPopup
         Transparent = True
       end
-      object lblEmptyNotifications: TLabel
+      object lblEmptyNotifications: TModernLabel
         Left = 16
         Height = 15
         Top = 56
@@ -188,19 +155,107 @@ object frmMain: TfrmMain
       TabOrder = 0
     end
   end
-  object pMainMenu: TPanel
+  object pSplash: TPanel
+    Left = 440
+    Height = 336
+    Top = 24
+    Width = 376
+    BevelOuter = bvNone
+    ClientHeight = 336
+    ClientWidth = 376
+    Color = clBtnFace
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 1
+    Visible = False
+    object imgSplash: TImage
+      AnchorSideLeft.Control = pSplash
+      AnchorSideLeft.Side = asrCenter
+      AnchorSideTop.Control = pSplash
+      AnchorSideTop.Side = asrCenter
+      Left = 60
+      Height = 256
+      Top = 40
+      Width = 256
+      AutoSize = True
+      Images = DMM.iLogos
+    end
+    object lblLoading: TModernLabel
+      AnchorSideLeft.Control = imgSplash
+      AnchorSideLeft.Side = asrCenter
+      AnchorSideTop.Control = imgSplash
+      AnchorSideTop.Side = asrBottom
+      Left = 137
+      Height = 35
+      Top = 296
+      Width = 103
+      BorderSpacing.Bottom = 12
+      Caption = 'Welcome'
+      Font.Color = 13066075
+      Font.Height = -25
+      ParentColor = False
+      ParentFont = False
+      ShowAccelChar = False
+    end
+  end
+  object SBar: TModernStatusBar
+    Left = 0
+    Height = 28
+    Top = 870
+    Width = 1193
+    ParentShowHint = False
+    ShowHint = True
+    Panels = <    
+      item
+        AutoSize = True
+        HintPosition = mshpAbovePanel
+        ImageIndex = 0
+        Width = 150
+      end    
+      item
+        AutoSize = True
+        HintPosition = mshpAbovePanel
+        ImageIndex = 1
+        Width = 150
+      end    
+      item
+        Spring = True
+      end    
+      item
+        Text = 'Backup in 30 days'
+        AutoSize = True
+        Width = 130
+        Alignment = taCenter
+      end    
+      item
+        Text = 'Enter/Tab'
+        AutoSize = True
+        Alignment = taCenter
+      end    
+      item
+        Text = 'Logs OFF'
+        AutoSize = True
+        Alignment = taCenter
+      end    
+      item
+        Text = '0.1.0.555'
+        AutoSize = True
+        Alignment = taCenter
+      end>
+    Images = bStatusBar
+    ThemeManager = DMM.ModernThemes
+  end
+  object pMainMenu: TModernPanel
     Left = 0
     Height = 45
     Top = 0
     Width = 1193
     Align = alTop
-    BevelOuter = bvNone
-    ClientHeight = 45
-    ClientWidth = 1193
     Color = clBtnFace
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 1
+    TabOrder = 4
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
     object eSkip: TEdit
       Left = 469
       Height = 23
@@ -208,156 +263,7 @@ object frmMain: TfrmMain
       Width = 94
       TabOrder = 0
     end
-    object sbInsertRecord: TSpeedButton
-      AnchorSideLeft.Control = sbHome
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pMainMenu
-      AnchorSideTop.Side = asrCenter
-      Left = 66
-      Height = 42
-      Top = 1
-      Width = 42
-      Action = actInsertRecord
-      AutoSize = True
-      Flat = True
-      Images = iMenu
-      ImageIndex = 1
-      ImageWidth = 32
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = actInsertRecordExecute
-    end
-    object pSearch: TBCPanel
-      AnchorSideLeft.Side = asrCenter
-      AnchorSideTop.Control = pMainMenu
-      AnchorSideRight.Control = sbNotifications
-      AnchorSideBottom.Control = pMainMenu
-      AnchorSideBottom.Side = asrBottom
-      Left = 938
-      Height = 29
-      Top = 8
-      Width = 181
-      Anchors = [akTop, akRight, akBottom]
-      BorderSpacing.Left = 16
-      BorderSpacing.Top = 8
-      BorderSpacing.Right = 16
-      BorderSpacing.Bottom = 8
-      ChildSizing.LeftRightSpacing = 4
-      ChildSizing.TopBottomSpacing = 1
-      ChildSizing.HorizontalSpacing = 8
-      Background.Color = 16382457
-      Background.Gradient1.StartColor = clWhite
-      Background.Gradient1.EndColor = clBlack
-      Background.Gradient1.GradientType = gtLinear
-      Background.Gradient1.Point1XPercent = 0
-      Background.Gradient1.Point1YPercent = 0
-      Background.Gradient1.Point2XPercent = 0
-      Background.Gradient1.Point2YPercent = 100
-      Background.Gradient2.StartColor = clWhite
-      Background.Gradient2.EndColor = clBlack
-      Background.Gradient2.GradientType = gtLinear
-      Background.Gradient2.Point1XPercent = 0
-      Background.Gradient2.Point1YPercent = 0
-      Background.Gradient2.Point2XPercent = 0
-      Background.Gradient2.Point2YPercent = 100
-      Background.Gradient1EndPercent = 35
-      Background.Style = bbsColor
-      BevelInner = bvNone
-      BevelOuter = bvNone
-      BevelWidth = 1
-      Border.Color = 13750737
-      Border.Style = bboSolid
-      BorderBCStyle = bpsBorder
-      Color = 15987699
-      Constraints.MinWidth = 148
-      FontEx.Color = clDefault
-      FontEx.FontQuality = fqSystemClearType
-      FontEx.Shadow = False
-      FontEx.ShadowRadius = 5
-      FontEx.ShadowOffsetX = 5
-      FontEx.ShadowOffsetY = 5
-      FontEx.Style = []
-      FontEx.TextAlignment = bcaLeftCenter
-      FontEx.PaddingLeft = 42
-      ParentBackground = False
-      Rounding.RoundX = 4
-      Rounding.RoundY = 4
-      TabOrder = 1
-      Visible = False
-      object iconSearch: TImage
-        Left = 4
-        Height = 27
-        Top = 1
-        Width = 29
-        AntialiasingMode = amOn
-        Align = alLeft
-        Center = True
-        ImageWidth = 16
-        Images = iSearch
-        Proportional = True
-        Transparent = True
-      end
-      object eSearch: TEdit
-        AnchorSideTop.Side = asrCenter
-        Left = 41
-        Height = 24
-        Top = 3
-        Width = 108
-        Align = alClient
-        Anchors = [akLeft, akRight]
-        BorderSpacing.Top = 3
-        BorderSpacing.Bottom = 2
-        BorderStyle = bsNone
-        Color = 16382457
-        Font.Height = -15
-        ParentFont = False
-        TabOrder = 0
-        TextHint = 'Search'
-        OnChange = eSearchChange
-        OnEnter = eSearchEnter
-        OnExit = eSearchExit
-        OnKeyPress = FormKeyPress
-      end
-      object sbClearSearch: TColorSpeedButton
-        Left = 157
-        Height = 23
-        Hint = 'Clear search'
-        Top = 3
-        Width = 20
-        Align = alRight
-        BorderSpacing.Top = 3
-        BorderSpacing.Bottom = 3
-        Flat = True
-        Font.Color = clBlack
-        Images = iSearch
-        ImageIndex = 1
-        ImageWidth = 16
-        Visible = False
-        ShowCaption = False
-        ShowHint = True
-        ParentFont = False
-        ParentShowHint = False
-        OnClick = sbClearSearchClick
-        TextAutoSize = True
-        Toggle = False
-        Pressed = False
-        PopupMode = False
-        StateNormal.Color = 16382457
-        StateNormal.BorderColor = 11382189
-        StateNormal.BorderWidth = 0
-        StateHover.Color = 15987699
-        StateHover.BorderColor = 14120960
-        StateHover.BorderWidth = 0
-        StateActive.Color = 15658734
-        StateActive.BorderColor = 10048512
-        StateActive.BorderWidth = 0
-        StateDisabled.Color = 13158600
-        StateDisabled.BorderColor = 12566463
-        StateDisabled.BorderWidth = 0
-      end
-    end
-    object sbHome: TSpeedButton
+    object sbHome: TModernButton
       AnchorSideLeft.Control = pMainMenu
       AnchorSideTop.Control = pMainMenu
       AnchorSideTop.Side = asrCenter
@@ -378,84 +284,29 @@ object frmMain: TfrmMain
       ParentShowHint = False
       OnClick = sbHomeClick
     end
-    object navTabs: TATTabs
-      AnchorSideLeft.Control = sbInsertRecord
+    object sbInsertRecord: TModernButton
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pMainMenu
-      AnchorSideRight.Control = pSearch
-      AnchorSideBottom.Control = pMainMenu
-      AnchorSideBottom.Side = asrBottom
-      Left = 108
-      Height = 45
-      Top = 0
-      Width = 814
-      Anchors = [akTop, akLeft, akRight, akBottom]
-      ParentColor = False
-      PopupMenu = pmTabs
-      Tabs = <>
-      OnContextPopup = navTabsContextPopup
-      DoubleBuffered = True
-      TabIndex = -1
-      ColorBg = clBtnFace
-      ColorSeparator = 8945535
-      ColorTabActive = clBtnFace
-      ColorTabPassive = 16250871
-      ColorTabOver = clBtnFace
-      ColorActiveMark = 16226706
-      ColorFont = 9276813
-      ColorFontModified = 9787178
-      ColorFontActive = 1776411
-      ColorFontHot = 1776411
-      ColorCloseBgOver = clNone
-      ColorCloseBorderOver = clNone
-      ColorCloseXOver = 6316256
-      ColorArrow = 8945535
-      ColorArrowOver = 1776411
-      OptButtonLayout = ',|<>v_'
-      OptVarWidth = True
-      OptFillWidth = False
-      OptTruncateCaption = acsmRight
-      OptTabHeight = 41
-      OptSpaceBetweenTabs = 4
-      OptSpaceBetweenLines = 0
-      OptSpaceInitial = 8
-      OptSpaceBeforeText = 12
-      OptSpaceAfterText = 16
-      OptSpaceXRight = 12
-      OptSpaceXSize = 14
-      OptSpaceModifiedCircle = 6
-      OptColoredBandSize = 3
-      OptActiveMarkSize = 2
-      OptCaptionAlignment = taCenter
-      OptShowFlat = True
-      OptShowFlatSepar = False
-      OptShowXRounded = False
-      OptShowXButtons = atbxShowActiveAndMouseOver
-      OptShowPlusTab = False
-      OptShowPinnedText = ' '
-      OptShowEntireColor = True
-      OptActiveFontStyle = [fsBold]
-      OptActiveFontStyleUsed = True
-      OptHotFontStyle = []
-      OptHotFontStyleUsed = True
-      OptMouseMiddleClickClose = True
-      OptMouseDragEnabled = False
-      OptMouseDragOutEnabled = False
-      OptHintForX = 'Close tab'
-      OptHintForPlus = 'Add tab'
-      OptHintForArrowLeft = 'Scroll tabs left'
-      OptHintForArrowRight = 'Scroll tabs right'
-      OptHintForArrowMenu = 'Show tabs list'
-      OptHintForUser0 = '0'
-      OptHintForUser1 = '1'
-      OptHintForUser2 = '2'
-      OptHintForUser3 = '3'
-      OptHintForUser4 = '4'
-      OnTabClick = navTabsTabClick
-      OnTabClose = navTabsTabClose
-      OnTabEmpty = navTabsTabEmpty
+      AnchorSideTop.Side = asrCenter
+      Left = 66
+      Height = 42
+      Top = 1
+      Width = 42
+      Action = actInsertRecord
+      AutoSize = True
+      BorderSpacing.Right = 8
+      Flat = True
+      Images = iMenu
+      ImageIndex = 1
+      ImageWidth = 32
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = actInsertRecordExecute
+      DropDownMenu = pmAddMenu
+      ShowDropDownArrow = False
     end
-    object sbNotifications: TSpeedButton
+    object sbNotifications: TModernButton
       AnchorSideTop.Control = pMainMenu
       AnchorSideTop.Side = asrCenter
       AnchorSideRight.Control = pMainMenu
@@ -480,8 +331,31 @@ object frmMain: TfrmMain
       ParentShowHint = False
       OnClick = sbNotificationsClick
     end
+    object navTabs: TModernTabs
+      AnchorSideLeft.Control = sbInsertRecord
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pMainMenu
+      AnchorSideRight.Control = sbNotifications
+      AnchorSideBottom.Control = pMainMenu
+      AnchorSideBottom.Side = asrBottom
+      Left = 116
+      Height = 45
+      Top = 0
+      Width = 1011
+      ThemeManager = DMM.ModernThemes
+      Tabs = <>
+      TabSizing = mtsContent
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      ParentColor = False
+      TabOrder = 1
+      OnChange = navTabsChange
+      OnTabClosing = navTabsTabClosing
+      OnTabClosed = navTabsTabClosed
+      PopupMenu = pmTabs
+      OnContextPopup = navTabsContextPopup
+    end
   end
-  object pEmptyTabs: TBCPanel
+  object pEmptyTabs: TModernPanel
     AnchorSideLeft.Control = Owner
     AnchorSideLeft.Side = asrCenter
     AnchorSideTop.Control = Owner
@@ -498,42 +372,10 @@ object frmMain: TfrmMain
     ChildSizing.EnlargeHorizontal = crsSameSize
     ChildSizing.ShrinkHorizontal = crsSameSize
     ChildSizing.ControlsPerLine = 5
-    Background.Color = 15987699
-    Background.Gradient1.StartColor = clWhite
-    Background.Gradient1.EndColor = clBlack
-    Background.Gradient1.GradientType = gtLinear
-    Background.Gradient1.Point1XPercent = 0
-    Background.Gradient1.Point1YPercent = 0
-    Background.Gradient1.Point2XPercent = 0
-    Background.Gradient1.Point2YPercent = 100
-    Background.Gradient2.StartColor = clWhite
-    Background.Gradient2.EndColor = clBlack
-    Background.Gradient2.GradientType = gtLinear
-    Background.Gradient2.Point1XPercent = 0
-    Background.Gradient2.Point1YPercent = 0
-    Background.Gradient2.Point2XPercent = 0
-    Background.Gradient2.Point2YPercent = 100
-    Background.Gradient1EndPercent = 35
-    Background.Style = bbsColor
-    BevelInner = bvNone
-    BevelOuter = bvNone
-    BevelWidth = 1
-    Border.Color = 13750737
-    Border.Style = bboSolid
-    BorderBCStyle = bpsBorder
     Color = clBtnFace
-    FontEx.Color = clDefault
-    FontEx.FontQuality = fqSystemClearType
-    FontEx.Shadow = False
-    FontEx.ShadowRadius = 5
-    FontEx.ShadowOffsetX = 5
-    FontEx.ShadowOffsetY = 5
-    FontEx.Style = []
-    ParentBackground = False
-    Rounding.RoundX = 8
-    Rounding.RoundY = 8
-    TabOrder = 3
-    object sbEmptyOpenSurveys: TSpeedButton
+    TabOrder = 5
+    ThemeManager = DMM.ModernThemes
+    object sbEmptyOpenSurveys: TModernButton
       AnchorSideLeft.Control = pEmptyTabs
       AnchorSideTop.Control = pEmptyTabs
       Left = 16
@@ -548,8 +390,9 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actOpenSurveysExecute
+      ThemeManager = DMM.ModernThemes
     end
-    object sbEmptyOpenSpecimens: TSpeedButton
+    object sbEmptyOpenSpecimens: TModernButton
       AnchorSideLeft.Control = sbEmptyOpenSurveys
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pEmptyTabs
@@ -565,8 +408,9 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actOpenSpecimensExecute
+      ThemeManager = DMM.ModernThemes
     end
-    object sbEmptyOpenIndividuals: TSpeedButton
+    object sbEmptyOpenIndividuals: TModernButton
       AnchorSideLeft.Control = sbEmptyOpenSpecimens
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pEmptyTabs
@@ -582,8 +426,9 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actOpenIndividualsExecute
+      ThemeManager = DMM.ModernThemes
     end
-    object sbEmptyOpenNests: TSpeedButton
+    object sbEmptyOpenNests: TModernButton
       AnchorSideLeft.Control = sbEmptyOpenIndividuals
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pEmptyTabs
@@ -599,8 +444,9 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actOpenNestsExecute
+      ThemeManager = DMM.ModernThemes
     end
-    object sbEmptyOpenProjects: TSpeedButton
+    object sbEmptyOpenProjects: TModernButton
       AnchorSideLeft.Control = sbEmptyOpenNests
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pEmptyTabs
@@ -616,8 +462,9 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actOpenProjectsExecute
+      ThemeManager = DMM.ModernThemes
     end
-    object sbEmptyOpenBands: TSpeedButton
+    object sbEmptyOpenBands: TModernButton
       AnchorSideLeft.Control = pEmptyTabs
       AnchorSideTop.Control = sbEmptyOpenSurveys
       AnchorSideTop.Side = asrBottom
@@ -633,8 +480,9 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actOpenBandsExecute
+      ThemeManager = DMM.ModernThemes
     end
-    object sbEmptyOpenPeople: TSpeedButton
+    object sbEmptyOpenPeople: TModernButton
       AnchorSideLeft.Control = sbEmptyOpenBands
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = sbEmptyOpenSurveys
@@ -651,8 +499,9 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actOpenResearchersExecute
+      ThemeManager = DMM.ModernThemes
     end
-    object sbEmptyOpenPermits: TSpeedButton
+    object sbEmptyOpenPermits: TModernButton
       AnchorSideLeft.Control = sbEmptyOpenPeople
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = sbEmptyOpenSurveys
@@ -669,8 +518,9 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actOpenPermitsExecute
+      ThemeManager = DMM.ModernThemes
     end
-    object sbEmptyOpenGazetteer: TSpeedButton
+    object sbEmptyOpenGazetteer: TModernButton
       AnchorSideLeft.Control = sbEmptyOpenPermits
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = sbEmptyOpenSurveys
@@ -687,8 +537,9 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actOpenGazetteerExecute
+      ThemeManager = DMM.ModernThemes
     end
-    object sbEmptyOpenGeoConverter: TSpeedButton
+    object sbEmptyOpenGeoConverter: TModernButton
       AnchorSideLeft.Control = sbEmptyOpenGazetteer
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = sbEmptyOpenSurveys
@@ -705,93 +556,8 @@ object frmMain: TfrmMain
       ImageWidth = 32
       Layout = blGlyphTop
       OnClick = actCoordinatesConverterExecute
+      ThemeManager = DMM.ModernThemes
     end
-  end
-  object pSplash: TPanel
-    Left = 440
-    Height = 336
-    Top = 24
-    Width = 376
-    BevelOuter = bvNone
-    ClientHeight = 336
-    ClientWidth = 376
-    Color = clBtnFace
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 2
-    Visible = False
-    object lblLoading: TLabel
-      AnchorSideLeft.Control = imgSplash
-      AnchorSideLeft.Side = asrCenter
-      AnchorSideTop.Control = imgSplash
-      AnchorSideTop.Side = asrBottom
-      Left = 137
-      Height = 35
-      Top = 296
-      Width = 103
-      BorderSpacing.Bottom = 12
-      Caption = 'Welcome'
-      Font.Color = 13066075
-      Font.Height = -25
-      ParentColor = False
-      ParentFont = False
-      ShowAccelChar = False
-    end
-    object imgSplash: TImage
-      AnchorSideLeft.Control = pSplash
-      AnchorSideLeft.Side = asrCenter
-      AnchorSideTop.Control = pSplash
-      AnchorSideTop.Side = asrCenter
-      Left = 60
-      Height = 256
-      Top = 40
-      Width = 256
-      AutoSize = True
-      Images = DMM.iLogos
-    end
-  end
-  object SBar: TStatusBar
-    Left = 0
-    Height = 28
-    Top = 870
-    Width = 1193
-    Panels = <    
-      item
-        Style = psOwnerDraw
-        Width = 150
-      end    
-      item
-        Style = psOwnerDraw
-        Width = 150
-      end    
-      item
-        Width = 120
-      end    
-      item
-        Alignment = taCenter
-        Text = 'Backup scheduled'
-        Width = 120
-      end    
-      item
-        Alignment = taCenter
-        Text = 'Enter/Tab'
-        Width = 80
-      end    
-      item
-        Alignment = taCenter
-        Text = 'Logging'
-        Width = 80
-      end    
-      item
-        Alignment = taCenter
-        Width = 100
-      end>
-    ParentShowHint = False
-    SimplePanel = False
-    ShowHint = True
-    OnDrawPanel = SBarDrawPanel
-    OnMouseMove = SBarMouseMove
-    OnResize = SBarResize
   end
   object ActList: TActionList
     Images = iMenu
@@ -1229,38 +995,6 @@ object frmMain: TfrmMain
     Left = 144
     Top = 184
   end
-  object pmTabs: TPopupMenu
-    Images = iPopup
-    Left = 56
-    Top = 272
-    object pmtCloseTab: TMenuItem
-      Caption = '&Close tab'
-      ImageIndex = 11
-      OnClick = pmtCloseTabClick
-    end
-    object pmtCloseAllOtherTabs: TMenuItem
-      Caption = 'Close all &other tabs'
-      OnClick = pmtCloseAllOtherTabsClick
-    end
-    object pmtCloseAllTabs: TMenuItem
-      Caption = 'Close &all tabs'
-      ImageIndex = 10
-      OnClick = pmtCloseAllTabsClick
-    end
-    object Separator7: TMenuItem
-      Caption = '-'
-    end
-    object pmtNextTab: TMenuItem
-      Caption = '&Next tab'
-      ShortCut = 16574
-      OnClick = pmtNextTabClick
-    end
-    object pmtPriorTab: TMenuItem
-      Caption = '&Prior tab'
-      ShortCut = 16572
-      OnClick = pmtPriorTabClick
-    end
-  end
   object TimerFind: TTimer
     Enabled = False
     Interval = 300
@@ -1273,116 +1007,6 @@ object frmMain: TfrmMain
     Interval = 100
     Left = 2238
     Top = 73
-  end
-  object pmAddMenu: TPopupMenu
-    Images = DMM.iAddMenu
-    Left = 56
-    Top = 360
-    object pmaNewSurvey: TMenuItem
-      Caption = 'New survey'
-      ImageIndex = 6
-      OnClick = pmaNewSurveyClick
-    end
-    object pmaNewExpedition: TMenuItem
-      Caption = 'New expedition'
-      ImageIndex = 4
-      OnClick = pmaNewExpeditionClick
-    end
-    object pmaNewSighting: TMenuItem
-      Caption = 'New sighting'
-      ImageIndex = 5
-      OnClick = pmaNewSightingClick
-    end
-    object pmaNewSpecimen: TMenuItem
-      Caption = 'New specimen'
-      ImageIndex = 2
-      OnClick = pmaNewSpecimenClick
-    end
-    object Separator11: TMenuItem
-      Caption = '-'
-    end
-    object pmaNewBand: TMenuItem
-      Caption = 'New band'
-      ImageIndex = 1
-      OnClick = pmaNewBandClick
-    end
-    object pmaNewBandsBatch: TMenuItem
-      Caption = 'New batch of bands'
-      ImageIndex = 27
-      OnClick = actNewBandsExecute
-    end
-    object pmaNewIndividual: TMenuItem
-      Caption = 'New individual'
-      ImageIndex = 0
-      OnClick = pmaNewIndividualClick
-    end
-    object pmaNewCapture: TMenuItem
-      Caption = 'New capture'
-      ImageIndex = 9
-      OnClick = pmaNewCaptureClick
-    end
-    object pmaNewFeather: TMenuItem
-      Caption = 'New feather'
-      ImageIndex = 19
-      OnClick = pmaNewFeatherClick
-    end
-    object pmaNewFeathersBatch: TMenuItem
-      Caption = 'New batch of feathers'
-      ImageIndex = 28
-      OnClick = pmaNewFeathersBatchClick
-    end
-    object Separator12: TMenuItem
-      Caption = '-'
-    end
-    object pmaNewNest: TMenuItem
-      Caption = 'New nest'
-      ImageIndex = 16
-      OnClick = pmaNewNestClick
-    end
-    object pmaNewEgg: TMenuItem
-      Caption = 'New egg'
-      ImageIndex = 17
-      OnClick = pmaNewEggClick
-    end
-    object Separator13: TMenuItem
-      Caption = '-'
-    end
-    object pmaNewInstitution: TMenuItem
-      Caption = 'New institution'
-      ImageIndex = 12
-      OnClick = pmaNewInstitutionClick
-    end
-    object pmaNewResearcher: TMenuItem
-      Caption = 'New researcher'
-      ImageIndex = 13
-      OnClick = pmaNewResearcherClick
-    end
-    object Separator14: TMenuItem
-      Caption = '-'
-    end
-    object pmaNewProject: TMenuItem
-      Caption = 'New project'
-      ImageIndex = 14
-      OnClick = pmaNewProjectClick
-    end
-    object pmaNewPermit: TMenuItem
-      Caption = 'New permit'
-      ImageIndex = 15
-      OnClick = pmaNewPermitClick
-    end
-    object Separator15: TMenuItem
-      Caption = '-'
-    end
-    object pmaNewToponym: TMenuItem
-      Caption = 'New toponym'
-      ImageIndex = 11
-      OnClick = pmaNewToponymClick
-    end
-    object pmaNewNetStation: TMenuItem
-      Caption = 'New mistnet station'
-      ImageIndex = 10
-      OnClick = pmaNewNetStationClick
-    end
   end
   object TimerScreen: TTimer
     Enabled = False
@@ -9275,6 +8899,152 @@ object frmMain: TfrmMain
       object mmhAbout: TMenuItem
         Action = actAbout
       end
+    end
+  end
+  object pmTabs: TModernPopupMenu
+    Images = iPopup
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
+    Left = 56
+    Top = 272
+    object pmtCloseTab: TMenuItem
+      Caption = '&Close tab'
+      ImageIndex = 11
+      OnClick = pmtCloseTabClick
+    end
+    object pmtCloseAllOtherTabs: TMenuItem
+      Caption = 'Close all &other tabs'
+      OnClick = pmtCloseAllOtherTabsClick
+    end
+    object pmtCloseAllTabs: TMenuItem
+      Caption = 'Close &all tabs'
+      ImageIndex = 10
+      OnClick = pmtCloseAllTabsClick
+    end
+    object Separator7: TMenuItem
+      Caption = '-'
+    end
+    object pmtNextTab: TMenuItem
+      Caption = '&Next tab'
+      ShortCut = 16574
+      OnClick = pmtNextTabClick
+    end
+    object pmtPriorTab: TMenuItem
+      Caption = '&Prior tab'
+      ShortCut = 16572
+      OnClick = pmtPriorTabClick
+    end
+  end
+  object pmAddMenu: TModernPopupMenu
+    Images = DMM.iAddMenu
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
+    Left = 56
+    Top = 360
+    object pmaNewSurvey: TMenuItem
+      Caption = 'New survey'
+      ImageIndex = 6
+      OnClick = pmaNewSurveyClick
+    end
+    object pmaNewExpedition: TMenuItem
+      Caption = 'New expedition'
+      ImageIndex = 4
+      OnClick = pmaNewExpeditionClick
+    end
+    object pmaNewSighting: TMenuItem
+      Caption = 'New sighting'
+      ImageIndex = 5
+      OnClick = pmaNewSightingClick
+    end
+    object pmaNewSpecimen: TMenuItem
+      Caption = 'New specimen'
+      ImageIndex = 2
+      OnClick = pmaNewSpecimenClick
+    end
+    object Separator11: TMenuItem
+      Caption = '-'
+    end
+    object pmaNewBand: TMenuItem
+      Caption = 'New band'
+      ImageIndex = 1
+      OnClick = pmaNewBandClick
+    end
+    object pmaNewBandsBatch: TMenuItem
+      Caption = 'New batch of bands'
+      ImageIndex = 27
+      OnClick = actNewBandsExecute
+    end
+    object pmaNewIndividual: TMenuItem
+      Caption = 'New individual'
+      ImageIndex = 0
+      OnClick = pmaNewIndividualClick
+    end
+    object pmaNewCapture: TMenuItem
+      Caption = 'New capture'
+      ImageIndex = 9
+      OnClick = pmaNewCaptureClick
+    end
+    object pmaNewFeather: TMenuItem
+      Caption = 'New feather'
+      ImageIndex = 19
+      OnClick = pmaNewFeatherClick
+    end
+    object pmaNewFeathersBatch: TMenuItem
+      Caption = 'New batch of feathers'
+      ImageIndex = 28
+      OnClick = pmaNewFeathersBatchClick
+    end
+    object Separator12: TMenuItem
+      Caption = '-'
+    end
+    object pmaNewNest: TMenuItem
+      Caption = 'New nest'
+      ImageIndex = 16
+      OnClick = pmaNewNestClick
+    end
+    object pmaNewEgg: TMenuItem
+      Caption = 'New egg'
+      ImageIndex = 17
+      OnClick = pmaNewEggClick
+    end
+    object Separator13: TMenuItem
+      Caption = '-'
+    end
+    object pmaNewInstitution: TMenuItem
+      Caption = 'New institution'
+      ImageIndex = 12
+      OnClick = pmaNewInstitutionClick
+    end
+    object pmaNewResearcher: TMenuItem
+      Caption = 'New researcher'
+      ImageIndex = 13
+      OnClick = pmaNewResearcherClick
+    end
+    object Separator14: TMenuItem
+      Caption = '-'
+    end
+    object pmaNewProject: TMenuItem
+      Caption = 'New project'
+      ImageIndex = 14
+      OnClick = pmaNewProjectClick
+    end
+    object pmaNewPermit: TMenuItem
+      Caption = 'New permit'
+      ImageIndex = 15
+      OnClick = pmaNewPermitClick
+    end
+    object Separator15: TMenuItem
+      Caption = '-'
+    end
+    object pmaNewToponym: TMenuItem
+      Caption = 'New toponym'
+      ImageIndex = 11
+      OnClick = pmaNewToponymClick
+    end
+    object pmaNewNetStation: TMenuItem
+      Caption = 'New mistnet station'
+      ImageIndex = 10
+      OnClick = pmaNewNetStationClick
     end
   end
 end

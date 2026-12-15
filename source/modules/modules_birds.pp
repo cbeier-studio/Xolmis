@@ -140,15 +140,16 @@ begin
       AddExactTextFilter(SearchConfig, COL_INDIVIDUAL_AGE, rscAge, BirdAge[cbAgeFilter.ItemIndex - 1]);
     end;
     // Has color bands
-    if rbWithColorBandsYes.Checked then
+    if bgWithColorBandsFilter.ItemIndex = 1 then
     begin
       sf := SearchConfig.QuickFilters.Add(TSearchGroup.Create);
       SearchConfig.QuickFilters[sf].Fields.Add(TSearchField.Create(COL_RIGHT_TARSUS, rscRightTarsus, sdtText,
         crNotEqual, True, ''));
       SearchConfig.QuickFilters[sf].Fields.Add(TSearchField.Create(COL_LEFT_TARSUS, rscLeftTarsus, sdtText,
         crNotEqual, True, ''));
-    end;
-    if rbWithColorBandsNo.Checked then
+    end
+    else
+    if bgWithColorBandsFilter.ItemIndex = 2 then
     begin
       sf := SearchConfig.QuickFilters.Add(TSearchGroup.Create);
       SearchConfig.QuickFilters[sf].Fields.Add(TSearchField.Create(COL_RIGHT_TARSUS, rscRightTarsus, sdtText,
@@ -157,13 +158,14 @@ begin
         crEqual, True, ''));
     end;
     // Has recaptures
-    if rbWithRecapturesYes.Checked then
+    if bgWithRecapturesFilter.ItemIndex = 1 then
     begin
       sf := SearchConfig.QuickFilters.Add(TSearchGroup.Create);
       SearchConfig.QuickFilters[sf].Fields.Add(TSearchField.Create(COL_CAPTURES_TALLY, rscCaptures, sdtInteger,
         crMoreThan, False, '2'));
-    end;
-    if rbWithRecapturesNo.Checked then
+    end
+    else
+    if bgWithRecapturesFilter.ItemIndex = 2 then
     begin
       sf := SearchConfig.QuickFilters.Add(TSearchGroup.Create);
       SearchConfig.QuickFilters[sf].Fields.Add(TSearchField.Create(COL_CAPTURES_TALLY, rscCaptures, sdtInteger,
@@ -174,7 +176,7 @@ begin
     // Individual
     AddLookupFilter(SearchConfig, [COL_FATHER_ID, COL_MOTHER_ID], [rscFather, rscMother], IndividualIdFilter);
     // Band replaced
-    AddNonZeroIntegerFilter(SearchConfig, COL_REMOVED_BAND_ID, rscRemovedBand, rbReplacedBandYes.Checked, rbReplacedBandNo.Checked);
+    AddNonZeroIntegerFilter(SearchConfig, COL_REMOVED_BAND_ID, rscRemovedBand, bgReplacedBandFilter.ItemIndex);
   end;
 end;
 
@@ -197,10 +199,10 @@ begin
     cbSkullOssificationFilter.ItemIndex := 0;
     eHowAgedFilter.Clear;
 
-    rbWithColorBandsAll.Checked := True;
-    rbWithRecapturesAll.Checked := True;
+    bgWithColorBandsFilter.ItemIndex := 0;
+    bgWithRecapturesFilter.ItemIndex := 0;
 
-    rbReplacedBandAll.Checked := True;
+    bgReplacedBandFilter.ItemIndex := 0;
 
     eNestFilter.Clear;
     NestIdFilter := 0;
@@ -556,13 +558,13 @@ begin
     // Individual
     AddLookupFilter(SearchConfig, [COL_INDIVIDUAL_ID], [rscIndividual], IndividualIdFilter);
     // Needs review
-    AddBooleanFilter(SearchConfig, COL_NEEDS_REVIEW, rscNeedsReview, rbNeedsReviewYes.Checked, rbNeedsReviewNo.Checked);
+    AddBooleanFilter(SearchConfig, COL_NEEDS_REVIEW, rscNeedsReview, bgNeedsReviewFilter.ItemIndex);
     // Escaped
-    AddBooleanFilter(SearchConfig, COL_ESCAPED, rscEscaped, rbEscapedYes.Checked, rbEscapedNo.Checked);
+    AddBooleanFilter(SearchConfig, COL_ESCAPED, rscEscaped, bgEscapedFilter.ItemIndex);
     // Philornis presence
-    AddNonZeroIntegerFilter(SearchConfig, COL_PHILORNIS_LARVAE_TALLY, rscQuantPhilornisLarvae, rbPhilornisYes.Checked, rbPhilornisNo.Checked);
+    AddNonZeroIntegerFilter(SearchConfig, COL_PHILORNIS_LARVAE_TALLY, rscQuantPhilornisLarvae, bgPhilornisFilter.ItemIndex);
     // Band replaced
-    AddNonZeroIntegerFilter(SearchConfig, COL_REMOVED_BAND_ID, rscRemovedBand, rbReplacedBandYes.Checked, rbReplacedBandNo.Checked);
+    AddNonZeroIntegerFilter(SearchConfig, COL_REMOVED_BAND_ID, rscRemovedBand, bgReplacedBandFilter.ItemIndex);
   end;
 end;
 
@@ -613,11 +615,11 @@ begin
     eIndividualFilter.Clear;
     IndividualIdFilter := 0;
 
-    rbNeedsReviewAll.Checked := True;
-    rbEscapedAll.Checked := True;
+    bgNeedsReviewFilter.ItemIndex := 0;
+    bgEscapedFilter.ItemIndex := 0;
 
-    rbPhilornisAll.Checked := True;
-    rbReplacedBandAll.Checked := True;
+    bgPhilornisFilter.ItemIndex := 0;
+    bgReplacedBandFilter.ItemIndex := 0;
   end;
 end;
 

@@ -26,7 +26,7 @@ interface
 uses
   Classes, ExtCtrls, SysUtils, Forms, Controls, Graphics, StdCtrls, Buttons, Clipbrd,
   {$IFDEF WINDOWS} Win32Proc,{$ENDIF}{$IFDEF DARWIN} CocoaAll,{$ENDIF}
-  Dialogs, ValEdit, Grids;
+  Dialogs, ValEdit, Grids, ModernPanel, ModernBitButton, ModernLabel;
 
 type
 
@@ -35,11 +35,11 @@ type
   TdlgDiagnostic = class(TForm)
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    lblAppName: TLabel;
-    pBottom: TPanel;
-    pTitle: TPanel;
-    sbClose: TButton;
-    sbCopy: TBitBtn;
+    lblAppName: TModernLabel;
+    pBottom: TModernPanel;
+    pTitle: TModernPanel;
+    sbClose: TModernBitButton;
+    sbCopy: TModernBitButton;
     vlResult: TValueListEditor;
     procedure FormShow(Sender: TObject);
     procedure sbCopyClick(Sender: TObject);

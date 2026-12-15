@@ -121,6 +121,11 @@
         <UnitName Value="test_models_xmobile"/>
       </Unit>
       <Unit>
+        <Filename Value="test_models_people.pp"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="test_models_people"/>
+      </Unit>
+      <Unit>
         <Filename Value="test_providers_institutions.pp"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="test_providers_institutions"/>

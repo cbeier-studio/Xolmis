@@ -21,32 +21,32 @@ unit uedt_recverification;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, DateUtils, StdCtrls, ExtCtrls, atshapelinebgra,
-  EditBtn, Buttons, Menus, DB, SQLDB, Character, data_types;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, DateUtils, StdCtrls, ExtCtrls, atshapelinebgra, EditBtn,
+  Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernEditButton,
+  ModernMemo, DB, SQLDB, Character, data_types;
 
 type
 
   { TedtRecVerification }
 
   TedtRecVerification = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbStatus: TComboBox;
-    eResearcher: TEditButton;
-    lblNotes: TLabel;
-    lblResearcher: TLabel;
-    lblStatus: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewPerson: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbStatus: TModernComboBox;
+    eResearcher: TModernEditButton;
+    lblNotes: TModernLabel;
+    lblResearcher: TModernLabel;
+    lblStatus: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pContent: TPanel;
-    pmNew: TPopupMenu;
+    pmNew: TModernPopupMenu;
+    pmnNewPerson: TMenuItem;
     pResearcher: TPanel;
     pNotes: TPanel;
     pDate: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eDateKeyPress(Sender: TObject; var Key: char);
@@ -138,8 +138,8 @@ end;
 
 procedure TedtRecVerification.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtRecVerification.eDateKeyPress(Sender: TObject; var Key: char);

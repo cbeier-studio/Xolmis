@@ -10,7 +10,7 @@ object dlgAttachMedia: TdlgAttachMedia
   ClientWidth = 482
   PopupMode = pmAuto
   Position = poScreenCenter
-  LCLVersion = '4.6.0.0'
+  LCLVersion = '4.8.0.0'
   OnKeyDown = FormKeyDown
   OnKeyPress = FormKeyPress
   OnShow = FormShow
@@ -28,20 +28,20 @@ object dlgAttachMedia: TdlgAttachMedia
     TabOrder = 0
     object pContent: TPanel
       Left = 0
-      Height = 805
+      Height = 856
       Top = 0
       Width = 465
       Align = alTop
       AutoSize = True
       BevelOuter = bvNone
       ChildSizing.TopBottomSpacing = 8
-      ClientHeight = 805
+      ClientHeight = 856
       ClientWidth = 465
       Constraints.MinWidth = 460
       TabOrder = 0
       object pAuthor: TPanel
         Left = 0
-        Height = 45
+        Height = 48
         Top = 8
         Width = 465
         Align = alTop
@@ -54,45 +54,53 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 0
-        object lblAuthor: TLabel
+        object eAuthor: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Author:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eAuthor: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find author'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 40
+          EditLabel.Caption = 'Author:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eAuthorButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eAuthorKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eAuthorButtonClick
+          ButtonWidth = 23
         end
       end
       object pLocality: TPanel
         Left = 0
-        Height = 45
-        Top = 53
+        Height = 48
+        Top = 56
         Width = 465
         Align = alTop
         AutoSize = True
@@ -105,45 +113,53 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 1
-        object lblLocality: TLabel
+        object eLocality: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Locality:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eLocality: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find locality'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 44
+          EditLabel.Caption = 'Locality:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eLocalityButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eLocalityKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eLocalityButtonClick
+          ButtonWidth = 23
         end
       end
       object pTaxon: TPanel
         Left = 0
-        Height = 45
-        Top = 110
+        Height = 48
+        Top = 116
         Width = 465
         Align = alTop
         AutoSize = True
@@ -156,46 +172,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 2
         Visible = False
-        object lblTaxon: TLabel
+        object eTaxon: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Taxon:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eTaxon: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find taxon'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 34
+          EditLabel.Caption = 'Taxon:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eTaxonButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eTaxonKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eTaxonButtonClick
+          ButtonWidth = 23
         end
       end
       object pIndividual: TPanel
         Left = 0
-        Height = 45
-        Top = 167
+        Height = 48
+        Top = 176
         Width = 465
         Align = alTop
         AutoSize = True
@@ -207,46 +231,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 3
         Visible = False
-        object lblIndividual: TLabel
+        object eIndividual: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Individual:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eIndividual: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find individual'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 55
+          EditLabel.Caption = 'Individual:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eIndividualButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eIndividualKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eIndividualButtonClick
+          ButtonWidth = 23
         end
       end
       object pCapture: TPanel
         Left = 0
-        Height = 45
-        Top = 212
+        Height = 48
+        Top = 224
         Width = 465
         Align = alTop
         AutoSize = True
@@ -258,46 +290,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 4
         Visible = False
-        object lblCapture: TLabel
+        object eCapture: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Capture:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eCapture: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find capture'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 45
+          EditLabel.Caption = 'Capture:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eCaptureButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eCaptureKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eCaptureButtonClick
+          ButtonWidth = 23
         end
       end
       object pFeather: TPanel
         Left = 0
-        Height = 45
-        Top = 257
+        Height = 48
+        Top = 272
         Width = 465
         Align = alTop
         AutoSize = True
@@ -309,46 +349,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 5
         Visible = False
-        object lblFeather: TLabel
+        object eFeather: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Feather:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eFeather: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find feather'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 42
+          EditLabel.Caption = 'Feather:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eFeatherButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eFeatherKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eFeatherButtonClick
+          ButtonWidth = 23
         end
       end
       object pExpedition: TPanel
         Left = 0
-        Height = 45
-        Top = 302
+        Height = 48
+        Top = 320
         Width = 465
         Align = alTop
         AutoSize = True
@@ -360,46 +408,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 6
         Visible = False
-        object lblExpedition: TLabel
+        object eExpedition: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Expedition:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eExpedition: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find expedition'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 58
+          EditLabel.Caption = 'Expedition:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eExpeditionButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eExpeditionKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eExpeditionButtonClick
+          ButtonWidth = 23
         end
       end
       object pSurvey: TPanel
         Left = 0
-        Height = 45
-        Top = 347
+        Height = 48
+        Top = 368
         Width = 465
         Align = alTop
         AutoSize = True
@@ -411,46 +467,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 7
         Visible = False
-        object lbSurvey: TLabel
+        object eSurvey: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Survey:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eSurvey: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find survey'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 38
+          EditLabel.Caption = 'Survey:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eSurveyButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eSurveyKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eSurveyButtonClick
+          ButtonWidth = 23
         end
       end
       object pSighting: TPanel
         Left = 0
-        Height = 45
-        Top = 392
+        Height = 48
+        Top = 416
         Width = 465
         Align = alTop
         AutoSize = True
@@ -462,46 +526,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 8
         Visible = False
-        object lblSighting: TLabel
+        object eSighting: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Sighting:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eSighting: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find sighting'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 47
+          EditLabel.Caption = 'Sighting:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eSightingButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eSightingKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eSightingButtonClick
+          ButtonWidth = 23
         end
       end
       object pNest: TPanel
         Left = 0
-        Height = 45
-        Top = 437
+        Height = 48
+        Top = 464
         Width = 465
         Align = alTop
         AutoSize = True
@@ -513,46 +585,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 9
         Visible = False
-        object lblNest: TLabel
+        object eNest: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Nest:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eNest: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find nest'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 27
+          EditLabel.Caption = 'Nest:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eNestButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eNestKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eNestButtonClick
+          ButtonWidth = 23
         end
       end
       object pNestRevision: TPanel
         Left = 0
-        Height = 45
-        Top = 482
+        Height = 48
+        Top = 512
         Width = 465
         Align = alTop
         AutoSize = True
@@ -564,46 +644,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 10
         Visible = False
-        object lblNestRevision: TLabel
+        object eNestRevision: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Nest revision:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eNestRevision: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find nest revision'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 71
+          EditLabel.Caption = 'Nest revision:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eNestRevisionButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eNestRevisionKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eNestRevisionButtonClick
+          ButtonWidth = 23
         end
       end
       object pEgg: TPanel
         Left = 0
-        Height = 45
-        Top = 527
+        Height = 48
+        Top = 560
         Width = 465
         Align = alTop
         AutoSize = True
@@ -615,46 +703,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 11
         Visible = False
-        object lblEgg: TLabel
+        object eEgg: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Egg:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eEgg: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find egg'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 23
+          EditLabel.Caption = 'Egg:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eEggButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eEggKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eEggButtonClick
+          ButtonWidth = 23
         end
       end
       object pSpecimen: TPanel
         Left = 0
-        Height = 45
-        Top = 572
+        Height = 48
+        Top = 608
         Width = 465
         Align = alTop
         AutoSize = True
@@ -666,46 +762,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 12
         Visible = False
-        object lblSpecimen: TLabel
+        object eSpecimen: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Specimen:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eSpecimen: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find specimen'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 55
+          EditLabel.Caption = 'Specimen:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eSpecimenButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eSpecimenKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eSpecimenButtonClick
+          ButtonWidth = 23
         end
       end
       object pProject: TPanel
         Left = 0
-        Height = 45
-        Top = 617
+        Height = 48
+        Top = 656
         Width = 465
         Align = alTop
         AutoSize = True
@@ -717,46 +821,54 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 13
         Visible = False
-        object lblProject: TLabel
+        object eProject: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Project:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eProject: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find project'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 40
+          EditLabel.Caption = 'Project:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eProjectButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eProjectKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eProjectButtonClick
+          ButtonWidth = 23
         end
       end
       object pPermit: TPanel
         Left = 0
-        Height = 45
-        Top = 662
+        Height = 48
+        Top = 704
         Width = 465
         Align = alTop
         AutoSize = True
@@ -768,96 +880,53 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 14
         Visible = False
-        object lblPermit: TLabel
+        object ePermit: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Permit:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object ePermit: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find permit'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 38
+          EditLabel.Caption = 'Permit:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = ePermitButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = ePermitKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = ePermitButtonClick
+          ButtonWidth = 23
         end
       end
       object pSamplingPlot: TPanel
         Left = 0
-        Height = 45
-        Top = 707
-        Width = 465
-        Align = alTop
-        AutoSize = True
-        BevelOuter = bvNone
-        ChildSizing.LeftRightSpacing = 16
-        ChildSizing.HorizontalSpacing = 16
-        ChildSizing.VerticalSpacing = 4
-        ChildSizing.EnlargeHorizontal = crsSameSize
-        ChildSizing.ShrinkHorizontal = crsSameSize
-        ChildSizing.Layout = cclLeftToRightThenTopToBottom
-        ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
-        ClientWidth = 465
-        ParentBackground = False
-        TabOrder = 15
-        Visible = False
-        object lblSamplingPlot: TLabel
-          Left = 16
-          Height = 15
-          Top = 3
-          Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Sampling plot:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eSamplingPlot: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find sampling plot'
-          ButtonWidth = 23
-          Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
-          ShowHint = True
-          Spacing = 0
-          TabOrder = 0
-          OnButtonClick = eSamplingPlotButtonClick
-          OnKeyDown = FormKeyDown
-          OnKeyPress = eSamplingPlotKeyPress
-        end
-      end
-      object pMethod: TPanel
-        Left = 0
-        Height = 45
+        Height = 48
         Top = 752
         Width = 465
         Align = alTop
@@ -870,96 +939,170 @@ object dlgAttachMedia: TdlgAttachMedia
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 45
+        ClientHeight = 48
+        ClientWidth = 465
+        ParentBackground = False
+        TabOrder = 15
+        Visible = False
+        object eSamplingPlot: TModernEditButton
+          Left = 16
+          Height = 44
+          Top = 4
+          Width = 433
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 77
+          EditLabel.Caption = 'Sampling plot:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          Images = DMM.iEdits
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 0
+          OnKeyDown = FormKeyDown
+          OnKeyPress = eSamplingPlotKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eSamplingPlotButtonClick
+          ButtonWidth = 23
+        end
+      end
+      object pMethod: TPanel
+        Left = 0
+        Height = 48
+        Top = 800
+        Width = 465
+        Align = alTop
+        AutoSize = True
+        BevelOuter = bvNone
+        ChildSizing.LeftRightSpacing = 16
+        ChildSizing.HorizontalSpacing = 16
+        ChildSizing.VerticalSpacing = 4
+        ChildSizing.EnlargeHorizontal = crsSameSize
+        ChildSizing.ShrinkHorizontal = crsSameSize
+        ChildSizing.Layout = cclLeftToRightThenTopToBottom
+        ChildSizing.ControlsPerLine = 1
+        ClientHeight = 48
         ClientWidth = 465
         ParentBackground = False
         TabOrder = 16
         Visible = False
-        object lblMethod: TLabel
+        object eMethod: TModernEditButton
           Left = 16
-          Height = 15
-          Top = 3
+          Height = 44
+          Top = 4
           Width = 433
-          BorderSpacing.Top = 3
-          Caption = 'Method:'
-          ParentColor = False
-          ParentFont = False
-        end
-        object eMethod: TEditButton
-          Left = 16
-          Height = 23
-          Top = 22
-          Width = 433
-          ButtonHint = 'Find method'
-          ButtonWidth = 23
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 15
+          EditLabel.Top = 0
+          EditLabel.Width = 45
+          EditLabel.Caption = 'Method:'
+          ShowLabel = True
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
           Images = DMM.iEdits
-          ImageIndex = 0
-          MaxLength = 0
-          NumGlyphs = 1
-          ParentShowHint = False
-          PasswordChar = #0
+          BorderSpacing.Top = 4
+          AutoSize = True
+          Border.Color = clBtnShadow
           ShowHint = True
-          Spacing = 0
+          ParentShowHint = False
           TabOrder = 0
-          OnButtonClick = eMethodButtonClick
           OnKeyDown = FormKeyDown
           OnKeyPress = eMethodKeyPress
+          Button.Left = 408
+          Button.Height = 21
+          Button.Top = 21
+          Button.Width = 23
+          Button.Caption = ''
+          Button.Images = DMM.iEdits
+          Button.ImageIndex = 0
+          OnButtonClick = eMethodButtonClick
+          ButtonWidth = 23
         end
       end
     end
   end
-  object lineBottom: TShapeLineBGRA
+  object pBottom: TModernPanel
     Left = 0
-    Height = 2
+    Height = 42
     Top = 422
     Width = 482
     Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 424
-    Width = 482
-    Align = alTop
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 8
     ChildSizing.HorizontalSpacing = 8
     ChildSizing.EnlargeHorizontal = crsSameSize
     ChildSizing.ShrinkHorizontal = crsSameSize
     ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 482
     TabOrder = 1
-    object sbSave: TButton
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object btnHelp: TModernBitButton
+      AnchorSideLeft.Control = pBottom
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 218
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 36
       AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
+      ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+    end
+    object btnNew: TModernBitButton
+      AnchorSideLeft.Control = btnHelp
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pBottom
+      Left = 68
+      Height = 26
+      Top = 8
+      Width = 80
+      AutoSize = True
+      BorderSpacing.Left = 16
+      Caption = 'New'
+      DropDownMenu = pmNew
+      ImageIndex = 8
+      Images = DMM.iEdits
       TabOrder = 1
-      OnClick = sbSaveClick
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnNewClick
       OnKeyDown = FormKeyDown
       OnKeyPress = FormKeyPress
     end
-    object sbCancel: TButton
+    object sbCancel: TModernBitButton
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
       AnchorSideRight.Control = pBottom
       AnchorSideRight.Side = asrBottom
       Left = 346
-      Height = 25
-      Top = 9
+      Height = 26
+      Top = 8
       Width = 120
       Anchors = [akTop, akRight]
       AutoSize = True
@@ -967,41 +1110,30 @@ object dlgAttachMedia: TdlgAttachMedia
       Constraints.MinWidth = 120
       ModalResult = 2
       TabOrder = 2
+      ThemeManager = DMM.ModernThemes
       OnKeyDown = FormKeyDown
       OnKeyPress = FormKeyPress
     end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
+    object sbSave: TModernBitButton
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
-      Left = 16
+      AnchorSideRight.Control = sbCancel
+      Left = 218
       Height = 26
       Top = 8
-      Width = 26
+      Width = 120
+      Anchors = [akTop, akRight]
       AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-    end
-    object btnNew: TBitBtn
-      AnchorSideLeft.Control = btnHelp
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pBottom
-      Left = 58
-      Height = 26
-      Top = 8
-      Width = 70
-      AutoSize = True
-      BorderSpacing.Left = 16
-      Caption = 'New'
-      Images = DMM.iEdits
-      ImageIndex = 8
-      TabOrder = 0
-      OnClick = btnNewClick
+      Caption = 'Save'
+      Constraints.MinWidth = 120
+      TabOrder = 3
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveClick
       OnKeyDown = FormKeyDown
       OnKeyPress = FormKeyPress
     end
   end
-  object lblHint: TLabel
+  object lblHint: TModernLabel
     Left = 16
     Height = 15
     Top = 16
@@ -1013,8 +1145,10 @@ object dlgAttachMedia: TdlgAttachMedia
     BorderSpacing.Bottom = 8
     Caption = 'Attach the files being imported to the records below:'
     WordWrap = True
+    ThemeManager = DMM.ModernThemes
   end
-  object pmNew: TPopupMenu
+  object pmNew: TModernPopupMenu
+    Font.Color = clMenuText
     Left = 152
     Top = 384
     object pmnNewPerson: TMenuItem

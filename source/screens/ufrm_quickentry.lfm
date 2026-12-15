@@ -31,7 +31,7 @@ object frmQuickEntry: TfrmQuickEntry
     ClientHeight = 38
     ClientWidth = 1098
     TabOrder = 0
-    object sbClose: TSpeedButton
+    object sbClose: TModernButton
       AnchorSideTop.Control = pToolbar
       AnchorSideRight.Control = pToolbar
       AnchorSideRight.Side = asrBottom
@@ -49,8 +49,9 @@ object frmQuickEntry: TfrmQuickEntry
       ImageIndex = 0
       ImageWidth = 20
       OnClick = sbCloseClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbOpen: TSpeedButton
+    object sbOpen: TModernButton
       AnchorSideLeft.Control = pToolbar
       AnchorSideTop.Control = pToolbar
       Left = 8
@@ -66,8 +67,9 @@ object frmQuickEntry: TfrmQuickEntry
       ImageIndex = 2
       ImageWidth = 20
       OnClick = sbOpenClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbSaveAs: TSpeedButton
+    object sbSaveAs: TModernButton
       AnchorSideLeft.Control = sbOpen
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pToolbar
@@ -84,8 +86,9 @@ object frmQuickEntry: TfrmQuickEntry
       ImageIndex = 6
       ImageWidth = 20
       OnClick = sbSaveAsClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbAddRows: TSpeedButton
+    object sbAddRows: TModernButton
       AnchorSideLeft.Control = sbSaveAs
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pToolbar
@@ -102,8 +105,9 @@ object frmQuickEntry: TfrmQuickEntry
       ImageIndex = 12
       ImageWidth = 20
       OnClick = sbAddRowsClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbDelRows: TSpeedButton
+    object sbDelRows: TModernButton
       AnchorSideLeft.Control = sbAddRows
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pToolbar
@@ -121,27 +125,9 @@ object frmQuickEntry: TfrmQuickEntry
       ImageIndex = 14
       ImageWidth = 20
       OnClick = sbDelRowsClick
+      ThemeManager = DMM.ModernThemes
     end
-    object sbInsertRecords: TBitBtn
-      AnchorSideLeft.Control = sbOptions
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pToolbar
-      Left = 338
-      Height = 30
-      Top = 4
-      Width = 121
-      AutoSize = True
-      Caption = 'Insert records'
-      DisabledImageIndex = 5
-      Enabled = False
-      Images = iButtons
-      ImageIndex = 4
-      ImageWidth = 20
-      TabOrder = 0
-      OnClick = sbInsertRecordsClick
-      OnKeyDown = FormKeyDown
-    end
-    object sbOptions: TSpeedButton
+    object sbOptions: TModernButton
       AnchorSideLeft.Control = sbDelRows
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pToolbar
@@ -160,6 +146,27 @@ object frmQuickEntry: TfrmQuickEntry
       ImageIndex = 18
       ImageWidth = 20
       OnClick = sbOptionsClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbInsertRecords: TModernBitButton
+      AnchorSideLeft.Control = sbOptions
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pToolbar
+      Left = 338
+      Height = 30
+      Top = 4
+      Width = 115
+      AutoSize = True
+      Caption = 'Insert records'
+      DisabledImageIndex = 5
+      Enabled = False
+      ImageIndex = 4
+      Images = iButtons
+      ImageWidth = 20
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbInsertRecordsClick
+      OnKeyDown = FormKeyDown
     end
   end
   object qeGrid: TStringGrid
@@ -170,8 +177,8 @@ object frmQuickEntry: TfrmQuickEntry
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = pProgress
     Left = 0
-    Height = 233
-    Top = 98
+    Height = 231
+    Top = 100
     Width = 1098
     Anchors = [akTop, akLeft, akRight, akBottom]
     ColCount = 2
@@ -183,7 +190,7 @@ object frmQuickEntry: TfrmQuickEntry
     PopupMenu = PMGrid
     RowCount = 2
     ShowHint = True
-    TabOrder = 2
+    TabOrder = 1
     TitleStyle = tsNative
     OnColRowDeleted = qeGridColRowDeleted
     OnColRowInserted = qeGridColRowInserted
@@ -198,171 +205,7 @@ object frmQuickEntry: TfrmQuickEntry
     OnSetEditText = qeGridSetEditText
     OnValidateEntry = qeGridValidateEntry
   end
-  object SBar: TStatusBar
-    Left = 0
-    Height = 28
-    Top = 592
-    Width = 1098
-    Panels = <    
-      item
-        Alignment = taCenter
-        Width = 80
-      end    
-      item
-        Alignment = taCenter
-        Width = 120
-      end    
-      item
-        Width = 250
-      end    
-      item
-        Width = 50
-      end>
-    SimplePanel = False
-  end
-  object pOptions: TBCPanel
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = pToolbar
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    Left = 8
-    Height = 48
-    Top = 42
-    Width = 1082
-    Anchors = [akTop, akLeft, akRight]
-    AutoSize = True
-    BorderSpacing.Left = 8
-    BorderSpacing.Top = 4
-    BorderSpacing.Right = 8
-    BorderSpacing.Bottom = 8
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 12
-    ChildSizing.HorizontalSpacing = 8
-    Background.Color = 16448250
-    Background.Gradient1.StartColor = clWhite
-    Background.Gradient1.EndColor = clBlack
-    Background.Gradient1.GradientType = gtLinear
-    Background.Gradient1.Point1XPercent = 0
-    Background.Gradient1.Point1YPercent = 0
-    Background.Gradient1.Point2XPercent = 0
-    Background.Gradient1.Point2YPercent = 100
-    Background.Gradient2.StartColor = clWhite
-    Background.Gradient2.EndColor = clBlack
-    Background.Gradient2.GradientType = gtLinear
-    Background.Gradient2.Point1XPercent = 0
-    Background.Gradient2.Point1YPercent = 0
-    Background.Gradient2.Point2XPercent = 0
-    Background.Gradient2.Point2YPercent = 100
-    Background.Gradient1EndPercent = 35
-    Background.Style = bbsColor
-    BevelInner = bvNone
-    BevelOuter = bvNone
-    BevelWidth = 1
-    Border.Color = 13750737
-    Border.Style = bboSolid
-    BorderBCStyle = bpsBorder
-    FontEx.Color = clDefault
-    FontEx.FontQuality = fqSystemClearType
-    FontEx.Shadow = False
-    FontEx.ShadowRadius = 5
-    FontEx.ShadowOffsetX = 5
-    FontEx.ShadowOffsetY = 5
-    FontEx.Style = []
-    ParentBackground = True
-    Rounding.RoundX = 8
-    Rounding.RoundY = 8
-    TabOrder = 1
-    Visible = False
-    object lblExistingRecordPolicy: TLabel
-      AnchorSideLeft.Control = lblTitleImportSettings
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pOptions
-      AnchorSideTop.Side = asrCenter
-      Left = 95
-      Height = 15
-      Top = 17
-      Width = 120
-      Caption = 'Existing records policy:'
-      Layout = tlCenter
-      ParentColor = False
-    end
-    object cbExistingRecordPolicy: TComboBox
-      AnchorSideLeft.Control = lblExistingRecordPolicy
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pOptions
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Side = asrBottom
-      Left = 223
-      Height = 23
-      Top = 13
-      Width = 165
-      Color = clWhite
-      ItemHeight = 15
-      ItemIndex = 1
-      Items.Strings = (
-        'Ignore existing'
-        'Replace existing'
-      )
-      Style = csDropDownList
-      TabOrder = 0
-      Text = 'Replace existing'
-    end
-    object lblTitleImportSettings: TLabel
-      AnchorSideLeft.Control = pOptions
-      AnchorSideTop.Control = pOptions
-      AnchorSideRight.Side = asrBottom
-      Left = 16
-      Height = 21
-      Top = 12
-      Width = 55
-      BorderSpacing.Top = 8
-      BorderSpacing.Right = 24
-      BorderSpacing.Bottom = 4
-      Caption = 'Options'
-      Font.Color = 13066075
-      Font.Height = -16
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-    object lblErrorHandling: TLabel
-      AnchorSideLeft.Control = cbExistingRecordPolicy
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pOptions
-      AnchorSideTop.Side = asrCenter
-      Left = 404
-      Height = 15
-      Top = 17
-      Width = 162
-      BorderSpacing.Left = 16
-      Caption = 'If an error occurs during insert:'
-      Layout = tlCenter
-      ParentColor = False
-    end
-    object cbErrorHandling: TComboBox
-      AnchorSideLeft.Control = lblErrorHandling
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pOptions
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Side = asrBottom
-      Left = 574
-      Height = 23
-      Top = 13
-      Width = 165
-      Color = clWhite
-      ItemHeight = 15
-      ItemIndex = 0
-      Items.Strings = (
-        'Abort on first error'
-        'Ignore and log errors'
-      )
-      Style = csDropDownList
-      TabOrder = 1
-      Text = 'Abort on first error'
-    end
-  end
-  object pProgress: TBCPanel
+  object pProgress: TModernPanel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = pToolbar
     AnchorSideTop.Side = asrBottom
@@ -381,118 +224,9 @@ object frmQuickEntry: TfrmQuickEntry
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 12
     ChildSizing.HorizontalSpacing = 8
-    Background.Color = 16448250
-    Background.Gradient1.StartColor = clWhite
-    Background.Gradient1.EndColor = clBlack
-    Background.Gradient1.GradientType = gtLinear
-    Background.Gradient1.Point1XPercent = 0
-    Background.Gradient1.Point1YPercent = 0
-    Background.Gradient1.Point2XPercent = 0
-    Background.Gradient1.Point2YPercent = 100
-    Background.Gradient2.StartColor = clWhite
-    Background.Gradient2.EndColor = clBlack
-    Background.Gradient2.GradientType = gtLinear
-    Background.Gradient2.Point1XPercent = 0
-    Background.Gradient2.Point1YPercent = 0
-    Background.Gradient2.Point2XPercent = 0
-    Background.Gradient2.Point2YPercent = 100
-    Background.Gradient1EndPercent = 35
-    Background.Style = bbsColor
-    BevelInner = bvNone
-    BevelOuter = bvNone
-    BevelWidth = 1
-    Border.Color = 13750737
-    Border.Style = bboSolid
-    BorderBCStyle = bpsBorder
-    FontEx.Color = clDefault
-    FontEx.FontQuality = fqSystemClearType
-    FontEx.Shadow = False
-    FontEx.ShadowRadius = 5
-    FontEx.ShadowOffsetX = 5
-    FontEx.ShadowOffsetY = 5
-    FontEx.Style = []
-    ParentBackground = True
-    Rounding.RoundX = 8
-    Rounding.RoundY = 8
-    TabOrder = 3
+    TabOrder = 2
     Visible = False
-    object lblTitleProgress: TLabel
-      AnchorSideLeft.Control = pProgress
-      AnchorSideTop.Control = pProgress
-      AnchorSideRight.Side = asrBottom
-      Left = 16
-      Height = 21
-      Top = 12
-      Width = 61
-      BorderSpacing.Top = 8
-      BorderSpacing.Right = 24
-      BorderSpacing.Bottom = 4
-      Caption = 'Progress'
-      Font.Color = 13066075
-      Font.Height = -16
-      Layout = tlCenter
-      ParentColor = False
-      ParentFont = False
-    end
-    object sbSaveLog: TBitBtn
-      AnchorSideLeft.Control = pProgress
-      AnchorSideBottom.Control = pProgress
-      AnchorSideBottom.Side = asrBottom
-      Left = 16
-      Height = 26
-      Top = 207
-      Width = 123
-      Anchors = [akLeft, akBottom]
-      AutoSize = True
-      Caption = 'Save log'
-      Constraints.MinWidth = 123
-      DisabledImageIndex = 7
-      Images = iButtons
-      ImageIndex = 6
-      TabOrder = 1
-      OnClick = sbSaveLogClick
-      OnKeyDown = FormKeyDown
-    end
-    object PBar: TProgressBar
-      AnchorSideLeft.Control = sbSaveLog
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = pProgress
-      AnchorSideRight.Control = pProgress
-      AnchorSideRight.Side = asrBottom
-      Left = 147
-      Height = 13
-      Top = 12
-      Width = 919
-      Anchors = [akTop, akLeft, akRight]
-      TabOrder = 0
-    end
-    object mProgress: TMemo
-      AnchorSideLeft.Control = sbSaveLog
-      AnchorSideLeft.Side = asrBottom
-      AnchorSideTop.Control = PBar
-      AnchorSideTop.Side = asrBottom
-      AnchorSideRight.Control = pProgress
-      AnchorSideRight.Side = asrBottom
-      AnchorSideBottom.Control = pProgress
-      AnchorSideBottom.Side = asrBottom
-      Left = 147
-      Height = 200
-      Top = 33
-      Width = 919
-      Anchors = [akTop, akLeft, akRight, akBottom]
-      BorderSpacing.Top = 8
-      BorderSpacing.Bottom = 8
-      Font.Name = 'Fira Code'
-      Lines.Strings = (
-        'mProgress'
-      )
-      ParentFont = False
-      ReadOnly = True
-      ScrollBars = ssBoth
-      TabOrder = 2
-      WordWrap = False
-      OnKeyDown = FormKeyDown
-    end
+    ThemeManager = DMM.ModernThemes
     object imgProgress: TImage
       AnchorSideLeft.Control = pProgress
       AnchorSideTop.Control = lblTitleProgress
@@ -509,6 +243,269 @@ object frmQuickEntry: TfrmQuickEntry
       Center = True
       ImageIndex = 2
       Images = imgFinished
+    end
+    object mProgress: TModernMemo
+      AnchorSideLeft.Control = sbSaveLog
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = PBar
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = pProgress
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = pProgress
+      AnchorSideBottom.Side = asrBottom
+      Cursor = crIBeam
+      Left = 147
+      Height = 200
+      Top = 33
+      Width = 919
+      UseLocalThemeBackgroundColor = False
+      ThemeManager = DMM.ModernThemes
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      BorderSpacing.Top = 8
+      BorderSpacing.Bottom = 8
+      Font.Name = 'Fira Code'
+      ParentFont = False
+      TabOrder = 0
+      Lines.Strings = (
+        'mProgress'
+      )
+      ScrollBars = ssBoth
+      WordWrap = False
+      ReadOnly = True
+      OnKeyDown = FormKeyDown
+    end
+    object PBar: TModernProgressBar
+      AnchorSideLeft.Control = sbSaveLog
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pProgress
+      AnchorSideRight.Control = pProgress
+      AnchorSideRight.Side = asrBottom
+      Left = 147
+      Height = 13
+      Top = 12
+      Width = 919
+      Anchors = [akTop, akLeft, akRight]
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbSaveLog: TModernBitButton
+      AnchorSideLeft.Control = pProgress
+      AnchorSideBottom.Control = pProgress
+      AnchorSideBottom.Side = asrBottom
+      Left = 16
+      Height = 26
+      Top = 207
+      Width = 123
+      Anchors = [akLeft, akBottom]
+      AutoSize = True
+      Caption = 'Save log'
+      Constraints.MinWidth = 123
+      DisabledImageIndex = 7
+      ImageIndex = 6
+      Images = iButtons
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveLogClick
+      OnKeyDown = FormKeyDown
+    end
+    object lblTitleProgress: TModernLabel
+      AnchorSideLeft.Control = pProgress
+      AnchorSideTop.Control = pProgress
+      AnchorSideRight.Side = asrBottom
+      Left = 16
+      Height = 21
+      Top = 12
+      Width = 61
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 24
+      BorderSpacing.Bottom = 4
+      Caption = 'Progress'
+      Font.Color = 13066075
+      Font.Height = -16
+      Layout = tlCenter
+      ParentColor = False
+      ParentFont = False
+      Tone = mltCustom
+      ThemeManager = DMM.ModernThemes
+    end
+  end
+  object SBar: TModernStatusBar
+    Left = 0
+    Height = 28
+    Top = 592
+    Width = 1098
+    Panels = <    
+      item
+        Width = 80
+        Alignment = taCenter
+      end    
+      item
+        Width = 120
+        Alignment = taCenter
+      end    
+      item
+        Width = 250
+      end    
+      item
+        Spring = True
+      end>
+    ThemeManager = DMM.ModernThemes
+  end
+  object pOptions: TModernPanel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = pToolbar
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 8
+    Height = 50
+    Top = 42
+    Width = 1082
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = True
+    BorderSpacing.Left = 8
+    BorderSpacing.Top = 4
+    BorderSpacing.Right = 8
+    BorderSpacing.Bottom = 8
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 12
+    ChildSizing.HorizontalSpacing = 8
+    TabOrder = 4
+    Visible = False
+    ThemeManager = DMM.ModernThemes
+    object lblTitleImportSettings: TModernLabel
+      AnchorSideLeft.Control = pOptions
+      AnchorSideTop.Control = pOptions
+      AnchorSideRight.Side = asrBottom
+      Left = 16
+      Height = 21
+      Top = 12
+      Width = 55
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 24
+      BorderSpacing.Bottom = 4
+      Caption = 'Options'
+      Font.Color = 13066075
+      Font.Height = -16
+      Layout = tlCenter
+      ParentColor = False
+      ParentFont = False
+      Tone = mltCustom
+      ThemeManager = DMM.ModernThemes
+    end
+    object lblExistingRecordPolicy: TModernLabel
+      AnchorSideLeft.Control = lblTitleImportSettings
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pOptions
+      AnchorSideTop.Side = asrCenter
+      Left = 95
+      Height = 15
+      Top = 18
+      Width = 120
+      Caption = 'Existing records policy:'
+      Layout = tlCenter
+      ParentColor = False
+      ThemeManager = DMM.ModernThemes
+    end
+    object cbExistingRecordPolicy: TModernComboBox
+      AnchorSideLeft.Control = lblExistingRecordPolicy
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pOptions
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Side = asrBottom
+      Left = 223
+      Height = 25
+      Top = 13
+      Width = 165
+      Text = 'Replace existing'
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 1
+      EditLabel.Top = 0
+      EditLabel.Width = 1
+      EditLabel.Visible = False
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      AutoSize = True
+      Border.Color = clBtnShadow
+      ReadOnly = True
+      Color = clWhite
+      TabOrder = 0
+      Button.Left = 139
+      Button.Height = 21
+      Button.Top = 2
+      Button.Width = 24
+      Button.Caption = ''
+      Button.Flat = True
+      ButtonWidth = 24
+      Style = csDropDownList
+      Items.Strings = (
+        'Ignore existing'
+        'Replace existing'
+      )
+      ItemIndex = 1
+    end
+    object lblErrorHandling: TModernLabel
+      AnchorSideLeft.Control = cbExistingRecordPolicy
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pOptions
+      AnchorSideTop.Side = asrCenter
+      Left = 404
+      Height = 15
+      Top = 18
+      Width = 162
+      BorderSpacing.Left = 16
+      Caption = 'If an error occurs during insert:'
+      Layout = tlCenter
+      ParentColor = False
+      ThemeManager = DMM.ModernThemes
+    end
+    object cbErrorHandling: TModernComboBox
+      AnchorSideLeft.Control = lblErrorHandling
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pOptions
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Side = asrBottom
+      Left = 574
+      Height = 25
+      Top = 13
+      Width = 165
+      Text = 'Abort on first error'
+      ThemeManager = DMM.ModernThemes
+      EditLabel.Left = 0
+      EditLabel.Height = 1
+      EditLabel.Top = 0
+      EditLabel.Width = 1
+      EditLabel.Visible = False
+      MessageLabel.Left = 0
+      MessageLabel.Height = 1
+      MessageLabel.Top = 0
+      MessageLabel.Width = 1
+      MessageLabel.Font.Color = clRed
+      MessageLabel.ParentFont = False
+      MessageLabel.Visible = False
+      AutoSize = True
+      Border.Color = clBtnShadow
+      ReadOnly = True
+      Color = clWhite
+      TabOrder = 1
+      Button.Left = 139
+      Button.Height = 21
+      Button.Top = 2
+      Button.Width = 24
+      Button.Caption = ''
+      Button.Flat = True
+      ButtonWidth = 24
+      Style = csDropDownList
+      Items.Strings = (
+        'Abort on first error'
+        'Ignore and log errors'
+      )
+      ItemIndex = 0
     end
   end
   object iButtons: TImageList
@@ -1569,28 +1566,6 @@ object frmQuickEntry: TfrmQuickEntry
       200F5C693317C3F620E7DA0057756C53B3670F7FABE733D24955FA2F4610AD95
     }
   end
-  object PMGrid: TPopupMenu
-    Images = iButtons
-    Left = 202
-    Top = 144
-    object pmgInsertRow: TMenuItem
-      Caption = 'Insert row'
-      ImageIndex = 12
-      ShortCut = 45
-      OnClick = sbAddRowsClick
-    end
-    object pmgDeleteRow: TMenuItem
-      Caption = 'Delete row'
-      ImageIndex = 14
-      ShortCut = 8238
-      OnClick = sbDelRowsClick
-    end
-    object pmgClearAll: TMenuItem
-      Caption = 'Clear all'
-      ImageIndex = 16
-      OnClick = pmgClearAllClick
-    end
-  end
   object SaveDlg: TSaveDialog
     DefaultExt = '.json'
     Filter = 'Quick Entry JSON file|*.json'
@@ -1909,5 +1884,28 @@ object frmQuickEntry: TfrmQuickEntry
       191132F7EF8172118582ED69077619EEFD0498A8EAFB63C43101EA8976011865
       10BF07AD40D508C3300CC3300CC3300CC33009E7FF01F4C0FFC3
     }
+  end
+  object PMGrid: TModernPopupMenu
+    Images = iButtons
+    Font.Color = clMenuText
+    Left = 202
+    Top = 144
+    object pmgInsertRow: TMenuItem
+      Caption = 'Insert row'
+      ImageIndex = 12
+      ShortCut = 45
+      OnClick = sbAddRowsClick
+    end
+    object pmgDeleteRow: TMenuItem
+      Caption = 'Delete row'
+      ImageIndex = 14
+      ShortCut = 8238
+      OnClick = sbDelRowsClick
+    end
+    object pmgClearAll: TMenuItem
+      Caption = 'Clear all'
+      ImageIndex = 16
+      OnClick = pmgClearAllClick
+    end
   end
 end

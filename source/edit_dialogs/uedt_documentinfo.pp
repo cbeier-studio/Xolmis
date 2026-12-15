@@ -21,40 +21,40 @@ unit uedt_documentinfo;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, DateUtils, LazFileUtils,
-  ExtCtrls, Buttons, Character, atshapelinebgra, models_media;
+  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, DateUtils, LazFileUtils, ExtCtrls,
+  Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernEdit, ModernEditButton, ModernDateEdit,
+  ModernTimeEdit, Character, atshapelinebgra, models_media;
 
 type
 
   { TedtDocumentInfo }
 
   TedtDocumentInfo = class(TForm)
-    btnHelp: TSpeedButton;
-    cbDocumentType: TComboBox;
-    cbLicenseType: TComboBox;
-    eAuthor: TEditButton;
-    eLicenseYear: TEdit;
-    eLicenseUri: TEdit;
-    eLicenseOwner: TEdit;
-    eLicenseNotes: TEdit;
-    eDocumentTitle: TEdit;
-    eDocumentTime: TEdit;
-    eDocumentDate: TEditButton;
+    btnHelp: TModernBitButton;
+    cbDocumentType: TModernComboBox;
+    cbLicenseType: TModernComboBox;
+    eAuthor: TModernEditButton;
+    eDocumentDate: TModernDateEdit;
+    eDocumentTime: TModernTimeEdit;
+    eDocumentTitle: TModernEdit;
+    eLicenseNotes: TModernEdit;
+    eLicenseOwner: TModernEdit;
+    eLicenseUri: TModernEdit;
+    eLicenseYear: TModernEdit;
     icoFileError: TImage;
-    lblAuthor: TLabel;
-    lblDocumentType: TLabel;
-    lblLicenseYear: TLabel;
-    lblLicenseNotes: TLabel;
-    lblLicenseOwner: TLabel;
-    lblDocumentTitle: TLabel;
-    lblLicenseUri: TLabel;
-    lblDocumentDate: TLabel;
-    lblDocumentTime: TLabel;
-    lblLicenseType: TLabel;
-    lineBottom: TShapeLineBGRA;
+    lblAuthor: TModernLabel;
+    lblDocumentDate: TModernLabel;
+    lblDocumentTime: TModernLabel;
+    lblDocumentTitle: TModernLabel;
+    lblDocumentType: TModernLabel;
+    lblLicenseNotes: TModernLabel;
+    lblLicenseOwner: TModernLabel;
+    lblLicenseType: TModernLabel;
+    lblLicenseUri: TModernLabel;
+    lblLicenseYear: TModernLabel;
     pAuthor: TPanel;
+    pBottom: TModernPanel;
     pDocumentType: TPanel;
-    pBottom: TPanel;
     pClient: TPanel;
     pDateTime: TPanel;
     pHeader: TPanel;
@@ -63,15 +63,14 @@ type
     pDocumentTitle: TPanel;
     pLicenseUri: TPanel;
     pLicenseTypeYear: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     txtOriginalFilename: TLabel;
     procedure btnHelpClick(Sender: TObject);
     procedure cbDocumentTypeKeyPress(Sender: TObject; var Key: char);
     procedure eAuthorButtonClick(Sender: TObject);
     procedure eAuthorKeyPress(Sender: TObject; var Key: char);
-    procedure eDocumentDateButtonClick(Sender: TObject);
     procedure eDocumentDateChange(Sender: TObject);
     procedure eFilePathButtonClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -128,7 +127,7 @@ procedure TedtDocumentInfo.ApplyDarkMode;
 begin
   icoFileError.Images := DMM.iEditsDark;
   eDocumentDate.Images := DMM.iEditsDark;
-  //eFilePath.Images := DMM.iEditsDark;
+  eDocumentTime.Images := DMM.iEditsDark;
   eAuthor.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
 end;
@@ -184,13 +183,6 @@ begin
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
-end;
-
-procedure TedtDocumentInfo.eDocumentDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDocumentDate.Text, eDocumentDate, Dt);
 end;
 
 procedure TedtDocumentInfo.eDocumentDateChange(Sender: TObject);

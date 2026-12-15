@@ -21,8 +21,10 @@ unit ufrm_geoconverter;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ComCtrls,
-  Menus, SynEdit, BCPanel, SynEditTypes, SynEditMarks, StrUtils, LConvEncoding, utils_gis,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ComCtrls, Menus, ModernAlert,
+  ModernSplitter, ModernPanel, ModernCheckBox, ModernRadioButton, ModernEdit, ModernLabel, ModernButton, ModernComboBox,
+  ModernBitButton, ModernPopupMenu, ModernProgressBar, SynEdit, SynEditTypes, SynEditMarks, SynGutterBase, SynGutter,
+  SynGutterChanges, SynGutterCodeFolding, SynGutterLineNumber, SynGutterMarks, StrUtils, LConvEncoding, utils_gis,
   RegExpr;
 
 type
@@ -30,62 +32,59 @@ type
   { TfrmGeoConverter }
 
   TfrmGeoConverter = class(TForm)
-    cbConvertFrom: TComboBox;
-    cbConvertTo: TComboBox;
-    ckAddUnitsZone: TCheckBox;
-    eUTMZone: TEdit;
+    cbConvertFrom: TModernComboBox;
+    cbConvertTo: TModernComboBox;
+    ckAddUnitsZone: TModernCheckBox;
+    eUTMZone: TModernEdit;
     iButtonsDark: TImageList;
-    icoConverter: TImage;
     iButtons: TImageList;
+    icoConverter: TImage;
     imgSBarDark: TImageList;
-    lblUseFormat: TLabel;
-    lblFormatInfo: TLabel;
-    lblLineCol: TLabel;
-    lblUTMHemisphere: TLabel;
-    lblUTMZone: TLabel;
-    pmfSwapValues: TMenuItem;
-    pNorthSouth: TPanel;
-    pConvertFromToolbar: TBCPanel;
-    imgSBar: TImageList;
+    lblLineCol: TModernLabel;
     lblOptions: TLabel;
-    pConverted: TPanel;
-    pConvertFrom: TPanel;
-    pConvertedToolbar: TBCPanel;
-    pConvert: TBCPanel;
-    pUtmZone: TBCPanel;
-    pUtmHemisphere: TBCPanel;
-    pAddUnitsZone: TBCPanel;
-    pFormatInfo: TBCPanel;
-    pCaretPos: TBCPanel;
-    pLeft: TPanel;
-    pmtSaveFile: TMenuItem;
-    pmtCopy: TMenuItem;
-    pmtAddToGeoBank: TMenuItem;
-    pmtClear: TMenuItem;
+    lblUTMHemisphere: TModernLabel;
+    lblUTMZone: TModernLabel;
+    pAddUnitsZone: TModernPanel;
+    PBar: TModernProgressBar;
+    pCaretPos: TModernPanel;
+    pConvert: TModernPanel;
+    imgSBar: TImageList;
+    pConverted: TModernPanel;
+    pConvertedToolbar: TModernPanel;
+    pConvertFrom: TModernPanel;
+    pConvertFromToolbar: TModernPanel;
+    pFormatInfo: TModernAlert;
+    pLeft: TModernPanel;
+    pmConverted: TModernPopupMenu;
+    pmConvertFrom: TModernPopupMenu;
+    pmfClear: TMenuItem;
     pmfOpenFile: TMenuItem;
     pmfPaste: TMenuItem;
-    pmfClear: TMenuItem;
+    pmfSwapValues: TMenuItem;
     OpenDlg: TOpenDialog;
-    PBar: TProgressBar;
-    pmConvertFrom: TPopupMenu;
-    pmConverted: TPopupMenu;
-    rbNorth: TRadioButton;
-    rbSouth: TRadioButton;
+    pmtAddToGeoBank: TMenuItem;
+    pmtClear: TMenuItem;
+    pmtCopy: TMenuItem;
+    pmtSaveFile: TMenuItem;
+    pUtmHemisphere: TModernPanel;
+    pUtmZone: TModernPanel;
+    rbNorth: TModernRadioButton;
+    rbSouth: TModernRadioButton;
     SaveDlg: TSaveDialog;
-    sbAddToGeoEditor: TSpeedButton;
-    sbClear: TSpeedButton;
-    sbConvert: TSpeedButton;
-    sbCopy: TSpeedButton;
-    sbOpenFile: TSpeedButton;
-    sbPaste: TSpeedButton;
-    sbSwapValues: TSpeedButton;
-    sbSaveFile: TSpeedButton;
+    sbAddToGeoEditor: TModernButton;
+    sbClear: TModernButton;
+    sbConvert: TModernBitButton;
+    sbCopy: TModernButton;
+    sbOpenFile: TModernButton;
+    sbPaste: TModernButton;
+    sbSaveFile: TModernButton;
+    sbSwapValues: TModernButton;
     seConverted: TSynEdit;
     seConvertFrom: TSynEdit;
     Separator1: TMenuItem;
     Separator2: TMenuItem;
     Separator3: TMenuItem;
-    SplitSynEdit: TSplitter;
+    SplitSynEdit: TModernSplitter;
     procedure cbConvertToChange(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormResize(Sender: TObject);
@@ -139,44 +138,31 @@ begin
 end;
 
 procedure TfrmGeoConverter.ApplyDarkMode;
+var
+  i: Integer;
 begin
   pLeft.Color := clSolidBGBaseDark;
   pConvertFrom.Color := clSolidBGBaseDark;
   pConverted.Color := clSolidBGBaseDark;
 
-  pConvert.Background.Color := clCardBGDefaultDark;
-  pConvert.Border.Color := clCardBGSecondaryDark;
-  pUtmZone.Background.Color := clCardBGDefaultDark;
-  pUtmZone.Border.Color := clCardBGSecondaryDark;
-  pUtmHemisphere.Background.Color := clCardBGDefaultDark;
-  pUtmHemisphere.Border.Color := clCardBGSecondaryDark;
-  pNorthSouth.Color := clCardBGDefaultDark;
-  pAddUnitsZone.Background.Color := clCardBGDefaultDark;
-  pAddUnitsZone.Border.Color := clCardBGSecondaryDark;
-  pCaretPos.Background.Color := clCardBGDefaultDark;
-  pCaretPos.Border.Color := clCardBGSecondaryDark;
-  pConvertFromToolbar.Background.Color := clCardBGDefaultDark;
-  pConvertFromToolbar.Border.Color := clCardBGSecondaryDark;
-  pConvertedToolbar.Background.Color := clCardBGDefaultDark;
-  pConvertedToolbar.Border.Color := clCardBGSecondaryDark;
-
-  pFormatInfo.Background.Color := clVioletBG1Dark;
-  pFormatInfo.Border.Color := clCardBGSecondaryDark;
-  lblUseFormat.Font.Color := ActiveTheme.Interactive.WindowTitle;
-
   lblOptions.Font.Color := clVioletFG1Dark;
 
-  SplitSynEdit.ParentColor := True;
   seConvertFrom.Color := clSolidBGSecondaryDark;
   seConvertFrom.Gutter.Color := clSolidBGSecondaryDark;
-  seConvertFrom.Gutter.Parts[1].MarkupInfo.Background := clSolidBGSecondaryDark;
-  seConvertFrom.Gutter.Parts[1].MarkupInfo.Foreground := clTextTertiaryDark;
+  for i := 0 to seConvertFrom.Gutter.Parts.Count - 1 do
+  begin
+    seConvertFrom.Gutter.Parts[i].MarkupInfo.Background := clSolidBGSecondaryDark;
+    seConvertFrom.Gutter.Parts[i].MarkupInfo.Foreground := clTextTertiaryDark;
+  end;
   seConvertFrom.RightEdgeColor := clSolidBGTertiaryDark;
   seConvertFrom.Font.Color := clTextPrimaryDark;
   seConverted.Color := clSolidBGSecondaryDark;
   seConverted.Gutter.Color := clSolidBGSecondaryDark;
-  seConverted.Gutter.Parts[1].MarkupInfo.Background := clSolidBGSecondaryDark;
-  seConverted.Gutter.Parts[1].MarkupInfo.Foreground := clTextTertiaryDark;
+  for i := 0 to seConverted.Gutter.Parts.Count - 1 do
+  begin
+    seConverted.Gutter.Parts[i].MarkupInfo.Background := clSolidBGSecondaryDark;
+    seConverted.Gutter.Parts[i].MarkupInfo.Foreground := clTextTertiaryDark;
+  end;
   seConverted.RightEdgeColor := clSolidBGTertiaryDark;
   seConverted.Font.Color := clTextPrimaryDark;
 
@@ -216,12 +202,16 @@ begin
 end;
 
 procedure TfrmGeoConverter.FormShow(Sender: TObject);
+var
+  i: Integer;
 begin
   if IsDarkModeEnabled then
     ApplyDarkMode;
 
-  seConvertFrom.Gutter.Parts.Part[0].MarkupInfo.Background := seConvertFrom.Color;
-  seConverted.Gutter.Parts.Part[0].MarkupInfo.Background := seConverted.Color;
+  for i := 0 to seConvertFrom.Gutter.Parts.Count - 1 do
+    seConvertFrom.Gutter.Parts[i].MarkupInfo.Background := seConvertFrom.Color;
+  for i := 0 to seConverted.Gutter.Parts.Count - 1 do
+    seConverted.Gutter.Parts[i].MarkupInfo.Background := seConverted.Color;
 
   UpdateCurrentCaretPos;
 end;

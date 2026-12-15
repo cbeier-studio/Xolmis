@@ -22,64 +22,63 @@ interface
 
 uses
   Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus, EditBtn, DateUtils,
-  Character, Spin, ATShapeLineBGRA, models_geo;
+  Character, Spin, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
+  ModernEdit, ModernEditButton, ModernComboBox, ModernNumberBox, ModernMemo, ATShapeLineBGRA, models_geo;
 
 type
 
   { TedtPoi }
 
   TedtPoi = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbCoordinatePrecision: TComboBox;
-    eDate: TEditButton;
-    eSurvey: TEditButton;
-    eName: TEdit;
-    eAltitude: TFloatSpinEdit;
-    eIndividual: TEditButton;
-    eLatitude: TEditButton;
-    eLongitude: TEditButton;
-    eSighting: TEditButton;
-    eObserver: TEditButton;
-    eTaxon: TEditButton;
-    eTime: TEdit;
-    lblBandStatus4: TLabel;
-    lblBandStatus9: TLabel;
-    lblCoordinatesPrecision: TLabel;
-    lblDate: TLabel;
-    lblObserver: TLabel;
-    lblSurvey: TLabel;
-    lblName: TLabel;
-    lblAltitude: TLabel;
-    lblIndividual: TLabel;
-    lblSighting: TLabel;
-    lblNotes: TLabel;
-    lblTaxon: TLabel;
-    lblTime: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewObserver: TMenuItem;
-    pmnNewSighting: TMenuItem;
-    pmnNewSurvey: TMenuItem;
-    mNotes: TMemo;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    eAltitude: TModernNumberBox;
+    eDate: TModernDateEdit;
+    eIndividual: TModernEditButton;
+    eLatitude: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eName: TModernEdit;
+    eObserver: TModernEditButton;
+    eSighting: TModernEditButton;
+    eSurvey: TModernEditButton;
+    eTaxon: TModernEditButton;
+    eTime: TModernTimeEdit;
+    lblAltitude: TModernLabel;
+    lblBandStatus4: TModernLabel;
+    lblBandStatus9: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblDate: TModernLabel;
+    lblIndividual: TModernLabel;
+    lblName: TModernLabel;
+    lblNotes: TModernLabel;
+    lblObserver: TModernLabel;
+    lblSighting: TModernLabel;
+    lblSurvey: TModernLabel;
+    lblTaxon: TModernLabel;
+    lblTime: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pContent: TPanel;
     pCoordinatesPrecision: TPanel;
     pDateTime: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewIndividual: TMenuItem;
+    pmnNewObserver: TMenuItem;
+    pmnNewSighting: TMenuItem;
+    pmnNewSurvey: TMenuItem;
     pSurvey: TPanel;
     pName: TPanel;
     pAltitudeObserver: TPanel;
     pIndividual: TPanel;
-    pmNew: TPopupMenu;
-    pmnNewIndividual: TMenuItem;
     pSighting: TPanel;
     pNotes: TPanel;
     pStatus4: TPanel;
     pTaxon: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
-    procedure eDateButtonClick(Sender: TObject);
     procedure eDateChange(Sender: TObject);
     procedure eIndividualButtonClick(Sender: TObject);
     procedure eIndividualKeyPress(Sender: TObject; var Key: char);
@@ -137,6 +136,8 @@ uses
 
 procedure TedtPoi.ApplyDarkMode;
 begin
+  eDate.Images := DMM.iEditsDark;
+  eTime.Images := DMM.iEditsDark;
   eObserver.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
@@ -155,15 +156,8 @@ end;
 
 procedure TedtPoi.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
-end;
-
-procedure TedtPoi.eDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
-begin
-  CalendarDlg(eDate.Text, eDate, Dt);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtPoi.eDateChange(Sender: TObject);

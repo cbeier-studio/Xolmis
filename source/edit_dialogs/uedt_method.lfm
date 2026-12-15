@@ -15,112 +15,35 @@ object edtMethod: TedtMethod
   OnKeyDown = FormKeyDown
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 509
-    Width = 404
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    Left = 0
-    Height = 42
-    Top = 511
-    Width = 404
-    Align = alTop
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ChildSizing.EnlargeHorizontal = crsSameSize
-    ChildSizing.ShrinkHorizontal = crsSameSize
-    ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 404
-    TabOrder = 1
-    object sbSave: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 140
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
-      Enabled = False
-      TabOrder = 0
-      OnClick = sbSaveClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 268
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Cancel'
-      Constraints.MinWidth = 120
-      ModalResult = 2
-      TabOrder = 1
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object btnHelp: TSpeedButton
-      AnchorSideLeft.Control = pBottom
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      Left = 16
-      Height = 26
-      Top = 8
-      Width = 26
-      AutoSize = True
-      Images = DMM.iEdits
-      ImageIndex = 9
-      OnClick = btnHelpClick
-    end
-  end
   object scrollContent: TScrollBox
     Left = 0
-    Height = 509
+    Height = 515
     Top = 0
     Width = 404
     HorzScrollBar.Page = 404
-    VertScrollBar.Page = 509
+    VertScrollBar.Page = 515
     Align = alTop
     AutoSize = True
     BorderStyle = bsNone
-    ClientHeight = 509
+    ClientHeight = 515
     ClientWidth = 404
     Constraints.MinWidth = 220
     TabOrder = 0
     object pContent: TPanel
       Left = 0
-      Height = 509
+      Height = 515
       Top = 0
       Width = 404
       Align = alTop
       AutoSize = True
       BevelOuter = bvNone
       ChildSizing.TopBottomSpacing = 16
-      ClientHeight = 509
+      ClientHeight = 515
       ClientWidth = 404
       TabOrder = 0
       object pName: TPanel
         Left = 0
-        Height = 46
+        Height = 48
         Top = 16
         Width = 404
         Align = alTop
@@ -131,11 +54,11 @@ object edtMethod: TedtMethod
         ChildSizing.VerticalSpacing = 4
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 404
         ParentBackground = False
         TabOrder = 0
-        object lblName: TLabel
+        object lblName: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -144,14 +67,30 @@ object edtMethod: TedtMethod
           Caption = 'Name: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eName: TEdit
+        object eName: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 372
-          Constraints.MinWidth = 372
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           MaxLength = 100
+          Constraints.MinWidth = 372
           TabOrder = 0
           OnChange = eNameChange
           OnKeyDown = FormKeyDown
@@ -160,8 +99,8 @@ object edtMethod: TedtMethod
       end
       object pEbirdName: TPanel
         Left = 0
-        Height = 46
-        Top = 108
+        Height = 48
+        Top = 112
         Width = 404
         Align = alTop
         AutoSize = True
@@ -171,11 +110,11 @@ object edtMethod: TedtMethod
         ChildSizing.VerticalSpacing = 4
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 1
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 404
         ParentBackground = False
         TabOrder = 2
-        object lblEbirdName: TLabel
+        object lblEbirdName: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -184,14 +123,30 @@ object edtMethod: TedtMethod
           Caption = 'Method name on eBird:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eEbirdName: TEdit
+        object eEbirdName: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 372
-          Constraints.MinWidth = 372
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           MaxLength = 60
+          Constraints.MinWidth = 372
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = eNameKeyPress
@@ -199,8 +154,8 @@ object edtMethod: TedtMethod
       end
       object pAcronym: TPanel
         Left = 0
-        Height = 46
-        Top = 62
+        Height = 48
+        Top = 64
         Width = 404
         Align = alTop
         AutoSize = True
@@ -212,11 +167,11 @@ object edtMethod: TedtMethod
         ChildSizing.ShrinkHorizontal = crsSameSize
         ChildSizing.Layout = cclLeftToRightThenTopToBottom
         ChildSizing.ControlsPerLine = 2
-        ClientHeight = 46
+        ClientHeight = 48
         ClientWidth = 404
         ParentBackground = False
         TabOrder = 1
-        object lblAcronym: TLabel
+        object lblAcronym: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -225,8 +180,9 @@ object edtMethod: TedtMethod
           Caption = 'Abbreviation: *'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object lblCategory: TLabel
+        object lblCategory: TModernLabel
           Left = 210
           Height = 15
           Top = 4
@@ -235,34 +191,72 @@ object edtMethod: TedtMethod
           Caption = 'Category:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object eAbbreviation: TEdit
+        object eAbbreviation: TModernEdit
           Left = 16
-          Height = 23
+          Height = 25
           Top = 23
           Width = 178
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
           MaxLength = 20
           TabOrder = 0
           OnChange = eNameChange
           OnKeyDown = FormKeyDown
           OnKeyPress = eNameKeyPress
         end
-        object cbCategory: TComboBox
+        object cbCategory: TModernComboBox
           Left = 210
-          Height = 23
+          Height = 25
           Top = 23
           Width = 178
-          ItemHeight = 15
+          ThemeManager = DMM.ModernThemes
+          EditLabel.Left = 0
+          EditLabel.Height = 1
+          EditLabel.Top = 0
+          EditLabel.Width = 1
+          EditLabel.Visible = False
+          MessageLabel.Left = 0
+          MessageLabel.Height = 1
+          MessageLabel.Top = 0
+          MessageLabel.Width = 1
+          MessageLabel.Font.Color = clRed
+          MessageLabel.ParentFont = False
+          MessageLabel.Visible = False
+          AutoSize = True
+          Border.Color = clBtnShadow
+          ReadOnly = True
           MaxLength = 30
           TabOrder = 1
           OnKeyDown = FormKeyDown
           OnKeyPress = eNameKeyPress
+          Button.Left = 152
+          Button.Height = 21
+          Button.Top = 2
+          Button.Width = 24
+          Button.Caption = ''
+          Button.Flat = True
+          ButtonWidth = 24
         end
       end
       object pDescription: TPanel
         Left = 0
         Height = 113
-        Top = 154
+        Top = 160
         Width = 404
         Align = alTop
         AutoSize = True
@@ -275,7 +269,7 @@ object edtMethod: TedtMethod
         ClientWidth = 404
         ParentBackground = False
         TabOrder = 3
-        object lblDescription: TLabel
+        object lblDescription: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -285,14 +279,17 @@ object edtMethod: TedtMethod
           Caption = 'Description:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object mDescription: TMemo
+        object mDescription: TModernMemo
+          Cursor = crIBeam
           Left = 16
           Height = 90
           Top = 23
           Width = 372
+          UseLocalThemeBackgroundColor = False
+          ThemeManager = DMM.ModernThemes
           Align = alTop
-          ScrollBars = ssAutoVertical
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = FormKeyPress
@@ -301,7 +298,7 @@ object edtMethod: TedtMethod
       object pRecommendedUses: TPanel
         Left = 0
         Height = 113
-        Top = 267
+        Top = 273
         Width = 404
         Align = alTop
         AutoSize = True
@@ -314,7 +311,7 @@ object edtMethod: TedtMethod
         ClientWidth = 404
         ParentBackground = False
         TabOrder = 4
-        object lblRecommendedUses: TLabel
+        object lblRecommendedUses: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -324,14 +321,17 @@ object edtMethod: TedtMethod
           Caption = 'Recommended uses:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object mRecommendedUses: TMemo
+        object mRecommendedUses: TModernMemo
+          Cursor = crIBeam
           Left = 16
           Height = 90
           Top = 23
           Width = 372
+          UseLocalThemeBackgroundColor = False
+          ThemeManager = DMM.ModernThemes
           Align = alTop
-          ScrollBars = ssAutoVertical
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = FormKeyPress
@@ -340,7 +340,7 @@ object edtMethod: TedtMethod
       object pNotes: TPanel
         Left = 0
         Height = 113
-        Top = 380
+        Top = 386
         Width = 404
         Align = alTop
         AutoSize = True
@@ -353,7 +353,7 @@ object edtMethod: TedtMethod
         ClientWidth = 404
         ParentBackground = False
         TabOrder = 5
-        object lblNotes: TLabel
+        object lblNotes: TModernLabel
           Left = 16
           Height = 15
           Top = 4
@@ -363,19 +363,93 @@ object edtMethod: TedtMethod
           Caption = 'Notes:'
           ParentColor = False
           ParentFont = False
+          ThemeManager = DMM.ModernThemes
         end
-        object mNotes: TMemo
+        object mNotes: TModernMemo
+          Cursor = crIBeam
           Left = 16
           Height = 90
           Top = 23
           Width = 372
+          UseLocalThemeBackgroundColor = False
+          ThemeManager = DMM.ModernThemes
           Align = alTop
-          ScrollBars = ssAutoVertical
           TabOrder = 0
           OnKeyDown = FormKeyDown
           OnKeyPress = FormKeyPress
         end
       end
+    end
+  end
+  object pBottom: TModernPanel
+    Left = 0
+    Height = 42
+    Top = 515
+    Width = 404
+    Align = alTop
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 16
+    ChildSizing.TopBottomSpacing = 8
+    ChildSizing.HorizontalSpacing = 8
+    ChildSizing.EnlargeHorizontal = crsSameSize
+    ChildSizing.ShrinkHorizontal = crsSameSize
+    ChildSizing.ControlsPerLine = 2
+    TabOrder = 1
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = pBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 288
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Cancel'
+      Constraints.MinWidth = 100
+      ModalResult = 2
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object sbSave: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbCancel
+      Left = 180
+      Height = 26
+      Top = 8
+      Width = 100
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Save'
+      Constraints.MinWidth = 100
+      Enabled = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveClick
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object btnHelp: TModernBitButton
+      AnchorSideLeft.Control = pBottom
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 16
+      Height = 26
+      Top = 8
+      Width = 36
+      AutoSize = True
+      ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
+      OnClick = btnHelpClick
     end
   end
 end

@@ -21,30 +21,27 @@ unit udlg_connect;
 interface
 
 uses
-  Classes, SysUtils, Forms, DB, SQLDB, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, EditBtn,
-  ATLinkLabel, atshapelinebgra, LCLType;
+  Classes, SysUtils, Forms, DB, SQLDB, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, EditBtn, ATLinkLabel,
+  atshapelinebgra, LCLType, ModernPanel, ModernBitButton, ModernComboBox, ModernHyperlink, ModernEdit, ModernEditButton,
+  ModernLabel;
 
 type
 
   { TdlgConnect }
 
   TdlgConnect = class(TForm)
-    cbConnection: TComboBox;
-    ePassword: TEditButton;
-    eUsername: TEdit;
+    cbConnection: TModernComboBox;
+    ePassword: TModernEditButton;
+    eUsername: TModernEdit;
     iButtons: TImageList;
     iButtonsDark: TImageList;
     imgLogin: TImage;
-    lblConnection: TLabel;
-    lblLogin: TLabel;
-    lblPassword: TLabel;
-    lblUsername: TLabel;
-    lineBottom: TShapeLineBGRA;
-    linkManageConn: TATLabelLink;
-    pBottom: TPanel;
-    pClient: TPanel;
-    sbCancel: TButton;
-    sbOK: TButton;
+    lblLogin: TModernLabel;
+    linkManageConn: TModernHyperlink;
+    pBottom: TModernPanel;
+    pClient: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbOK: TModernBitButton;
     procedure cbConnectionChange(Sender: TObject);
     procedure ePasswordButtonClick(Sender: TObject);
     procedure eUsernameChange(Sender: TObject);

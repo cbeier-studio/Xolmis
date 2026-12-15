@@ -17,14 +17,14 @@ object batchBandsReceive: TbatchBandsReceive
   OnShow = FormShow
   object pEdit: TPanel
     Left = 0
-    Height = 114
+    Height = 116
     Top = 0
     Width = 424
     Align = alTop
     AutoSize = True
     BevelOuter = bvNone
     ChildSizing.TopBottomSpacing = 8
-    ClientHeight = 114
+    ClientHeight = 116
     ClientWidth = 424
     ParentBackground = False
     ParentColor = False
@@ -32,11 +32,12 @@ object batchBandsReceive: TbatchBandsReceive
     TabOrder = 0
     object pDateSize: TPanel
       Left = 0
-      Height = 45
+      Height = 44
       Top = 8
       Width = 424
       Align = alTop
       AutoSize = True
+      BorderSpacing.Bottom = 4
       BevelOuter = bvNone
       ChildSizing.LeftRightSpacing = 16
       ChildSizing.HorizontalSpacing = 16
@@ -45,58 +46,87 @@ object batchBandsReceive: TbatchBandsReceive
       ChildSizing.ShrinkHorizontal = crsSameSize
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 2
-      ClientHeight = 45
+      ClientHeight = 44
       ClientWidth = 424
       ParentBackground = False
       TabOrder = 0
-      object lblReceiptDate: TLabel
+      object eReceiptDate: TModernDateEdit
         Left = 16
-        Height = 15
-        Top = 3
+        Height = 44
+        Top = 0
         Width = 188
-        BorderSpacing.Top = 3
-        Caption = 'Receipt date: *'
-        ParentFont = False
-      end
-      object lblBandSize: TLabel
-        Left = 220
-        Height = 15
-        Top = 3
-        Width = 188
-        BorderSpacing.Top = 3
-        Caption = 'Size: *'
-        ParentFont = False
-      end
-      object eReceiptDate: TEditButton
-        Left = 16
-        Height = 23
-        Top = 22
-        Width = 188
-        ButtonHint = 'Open calendar'
-        ButtonWidth = 23
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 15
+        EditLabel.Top = 0
+        EditLabel.Width = 76
+        EditLabel.Caption = 'Receipt date: *'
+        ShowLabel = True
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
         Images = DMM.iEdits
-        ImageIndex = 1
-        MaxLength = 0
-        NumGlyphs = 1
-        ParentShowHint = False
-        PasswordChar = #0
-        ShowHint = True
-        Spacing = 0
-        TabOrder = 0
         TextHint = 'DD/MM/YYYY'
-        OnButtonClick = eReceiptDateButtonClick
-        OnEditingDone = eReceiptDateEditingDone
-        OnKeyPress = eReceiptDateKeyPress
+        AutoSize = True
+        Border.Color = clBtnShadow
+        ShowHint = True
+        ParentShowHint = False
+        TabOrder = 0
         OnKeyUp = FormKeyDown
+        OnKeyPress = eReceiptDateKeyPress
+        OnEditingDone = eReceiptDateEditingDone
+        Button.Left = 163
+        Button.Height = 21
+        Button.Hint = 'Open calendar'
+        Button.Top = 21
+        Button.Width = 23
+        Button.Caption = ''
+        Button.Images = DMM.iEdits
+        Button.ImageIndex = 1
+        Button.ShowHint = True
+        Button.ParentShowHint = False
+        OnButtonClick = eReceiptDateButtonClick
+        ButtonWidth = 23
       end
-      object cbBandSize: TComboBox
+      object cbBandSize: TModernComboBox
         Left = 220
-        Height = 23
-        Top = 22
+        Height = 44
+        Top = 0
         Width = 188
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 15
+        EditLabel.Top = 0
+        EditLabel.Width = 31
+        EditLabel.Caption = 'Size: *'
+        ShowLabel = True
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        AutoSize = True
+        Border.Color = clBtnShadow
+        ReadOnly = True
         Constraints.MinWidth = 176
+        TabOrder = 1
+        OnKeyUp = FormKeyDown
+        OnKeyPress = eReceiptDateKeyPress
+        Button.Left = 162
+        Button.Height = 21
+        Button.Top = 21
+        Button.Width = 24
+        Button.Caption = ''
+        Button.Flat = True
+        ButtonWidth = 24
         DropDownCount = 12
-        ItemHeight = 15
+        Style = csDropDownList
         Items.Strings = (
           'A'
           'C'
@@ -118,16 +148,12 @@ object batchBandsReceive: TbatchBandsReceive
           'X'
           'Z'
         )
-        Style = csDropDownList
-        TabOrder = 1
-        OnKeyPress = eReceiptDateKeyPress
-        OnKeyUp = FormKeyDown
       end
     end
     object pFromToNumber: TPanel
       Left = 0
-      Height = 45
-      Top = 53
+      Height = 44
+      Top = 56
       Width = 424
       Align = alTop
       AutoSize = True
@@ -140,130 +166,142 @@ object batchBandsReceive: TbatchBandsReceive
       ChildSizing.ShrinkHorizontal = crsSameSize
       ChildSizing.Layout = cclLeftToRightThenTopToBottom
       ChildSizing.ControlsPerLine = 2
-      ClientHeight = 45
+      ClientHeight = 44
       ClientWidth = 424
       ParentBackground = False
       TabOrder = 1
-      object lblStartNumber: TLabel
+      object eStartNumber: TModernNumberBox
         Left = 16
-        Height = 15
-        Top = 3
+        Height = 44
+        Top = 0
         Width = 188
-        BorderSpacing.Top = 3
-        Caption = 'Start number: *'
-        ParentFont = False
-      end
-      object lblEndNumber: TLabel
-        Left = 220
-        Height = 15
-        Top = 3
-        Width = 188
-        BorderSpacing.Top = 3
-        Caption = 'Final number: *'
-        ParentFont = False
-      end
-      object eStartNumber: TSpinEdit
-        Left = 16
-        Height = 23
-        Top = 22
-        Width = 188
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 15
+        EditLabel.Top = 0
+        EditLabel.Width = 80
+        EditLabel.Caption = 'Start number: *'
+        ShowLabel = True
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        AutoSize = True
+        Border.Color = clBtnShadow
         Constraints.MinWidth = 176
-        MaxValue = 999999
-        MinValue = 1
         TabOrder = 0
-        Value = 1
-        OnKeyPress = eReceiptDateKeyPress
         OnKeyUp = FormKeyDown
-      end
-      object eEndNumber: TSpinEdit
-        Left = 220
-        Height = 23
-        Top = 22
-        Width = 188
-        Constraints.MinWidth = 176
-        MaxValue = 999999
+        OnKeyPress = eReceiptDateKeyPress
+        ButtonLayout = mnblRight
+        ButtonWidth = 24
         MinValue = 1
-        TabOrder = 1
+        MaxValue = 999999
         Value = 1
-        OnKeyPress = eReceiptDateKeyPress
+      end
+      object eEndNumber: TModernNumberBox
+        Left = 220
+        Height = 44
+        Top = 0
+        Width = 188
+        ThemeManager = DMM.ModernThemes
+        EditLabel.Left = 0
+        EditLabel.Height = 15
+        EditLabel.Top = 0
+        EditLabel.Width = 81
+        EditLabel.Caption = 'Final number: *'
+        ShowLabel = True
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        AutoSize = True
+        Border.Color = clBtnShadow
+        Constraints.MinWidth = 176
+        TabOrder = 1
         OnKeyUp = FormKeyDown
+        OnKeyPress = eReceiptDateKeyPress
+        ButtonLayout = mnblRight
+        ButtonWidth = 24
+        MinValue = 1
+        MaxValue = 999999
+        Value = 1
       end
     end
   end
-  object lineBottom: TShapeLineBGRA
-    Left = 0
-    Height = 2
-    Top = 114
-    Width = 424
-    Align = alTop
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
+  object pBottom: TModernPanel
     Left = 0
     Height = 42
     Top = 116
     Width = 424
     Align = alTop
     AutoSize = True
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 16
     ChildSizing.TopBottomSpacing = 8
     ChildSizing.HorizontalSpacing = 8
     ChildSizing.EnlargeHorizontal = crsSameSize
     ChildSizing.ShrinkHorizontal = crsSameSize
     ChildSizing.ControlsPerLine = 2
-    ClientHeight = 42
-    ClientWidth = 424
     TabOrder = 1
-    object sbSave: TButton
-      AnchorSideTop.Control = pBottom
-      AnchorSideTop.Side = asrCenter
-      AnchorSideRight.Control = sbCancel
-      Left = 160
-      Height = 25
-      Top = 9
-      Width = 120
-      Anchors = [akTop, akRight]
-      AutoSize = True
-      Caption = 'Save'
-      Constraints.MinWidth = 120
-      Enabled = False
-      TabOrder = 0
-      OnClick = sbSaveClick
-      OnKeyDown = FormKeyDown
-      OnKeyPress = FormKeyPress
-    end
-    object sbCancel: TButton
+    EdgeBorders = [mpeTop]
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbCancel: TModernBitButton
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
       AnchorSideRight.Control = pBottom
       AnchorSideRight.Side = asrBottom
       Left = 288
-      Height = 25
-      Top = 9
+      Height = 26
+      Top = 8
       Width = 120
       Anchors = [akTop, akRight]
       AutoSize = True
       Caption = 'Cancel'
       Constraints.MinWidth = 120
       ModalResult = 2
-      TabOrder = 1
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
       OnKeyDown = FormKeyDown
       OnKeyPress = FormKeyPress
     end
-    object btnHelp: TSpeedButton
+    object sbSave: TModernBitButton
+      AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
+      AnchorSideRight.Control = sbCancel
+      Left = 160
+      Height = 26
+      Top = 8
+      Width = 120
+      Anchors = [akTop, akRight]
+      AutoSize = True
+      Caption = 'Save'
+      Constraints.MinWidth = 120
+      Enabled = False
+      TabOrder = 1
+      ThemeManager = DMM.ModernThemes
+      OnClick = sbSaveClick
+      OnKeyDown = FormKeyDown
+      OnKeyPress = FormKeyPress
+    end
+    object btnHelp: TModernBitButton
       AnchorSideLeft.Control = pBottom
       AnchorSideTop.Control = pBottom
       AnchorSideTop.Side = asrCenter
       Left = 16
       Height = 26
       Top = 8
-      Width = 26
+      Width = 36
       AutoSize = True
-      Images = DMM.iEdits
       ImageIndex = 9
+      Images = DMM.iEdits
+      TabOrder = 2
+      ThemeManager = DMM.ModernThemes
       OnClick = btnHelpClick
     end
   end

@@ -21,57 +21,57 @@ unit uedt_specimen;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, LResources, Forms, Controls, Graphics,
-  Dialogs, StdCtrls, ExtCtrls, Buttons, Menus, DB, DateUtils,
-  atshapelinebgra, models_specimens;
+  Classes, EditBtn, SysUtils, Character, LResources, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons,
+  Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernComboBox, ModernEditButton,
+  ModernButton, ModernMemo, DB, DateUtils, atshapelinebgra, models_specimens;
 
 type
 
   { TedtSpecimen }
 
   TedtSpecimen = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    cbCoordinatePrecision: TComboBox;
-    cbSampleType: TComboBox;
-    eCollectionYear: TEdit;
-    eCollectionMonth: TEdit;
-    eCollectionDay: TEdit;
-    eInstitution: TEditButton;
-    eLocality: TEditButton;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    eTaxon: TEditButton;
-    eIndividual: TEditButton;
-    eNest: TEditButton;
-    eEgg: TEditButton;
-    eFieldNumber: TEdit;
-    lblBandStatus4: TLabel;
-    lblBandStatus9: TLabel;
-    lblCollectionDate1: TLabel;
-    lblCoordinatesPrecision: TLabel;
-    lblInstitution: TLabel;
-    lblNotes: TLabel;
-    lblFieldNumber: TLabel;
-    lblCollectionDate: TLabel;
-    lblIndividual: TLabel;
-    lblNest: TLabel;
-    lblEgg: TLabel;
-    lblLocality: TLabel;
-    lblSampleType: TLabel;
-    lblTaxon: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pmnNewInstitution: TMenuItem;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    cbSampleType: TModernComboBox;
+    eCollectionDay: TModernEdit;
+    eCollectionMonth: TModernEdit;
+    eCollectionYear: TModernEdit;
+    eEgg: TModernEditButton;
+    eFieldNumber: TModernEdit;
+    eIndividual: TModernEditButton;
+    eInstitution: TModernEditButton;
+    eLatitude: TModernEditButton;
+    eLocality: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eNest: TModernEditButton;
+    eTaxon: TModernEditButton;
+    lblBandStatus4: TModernLabel;
+    lblBandStatus9: TModernLabel;
+    lblCollectionDate: TModernLabel;
+    lblCollectionDate1: TModernLabel;
+    lblCoordinatesPrecision: TModernLabel;
+    lblEgg: TModernLabel;
+    lblFieldNumber: TModernLabel;
+    lblIndividual: TModernLabel;
+    lblInstitution: TModernLabel;
+    lblLocality: TModernLabel;
+    lblNest: TModernLabel;
+    lblNotes: TModernLabel;
+    lblSampleType: TModernLabel;
+    lblTaxon: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pCoordinatesPrecision: TPanel;
     pInstitution: TPanel;
-    pmnNewLocality: TMenuItem;
-    pmnNewIndividual: TMenuItem;
-    pmnNewNest: TMenuItem;
-    pmnNewEgg: TMenuItem;
-    mNotes: TMemo;
     pBirthDate: TPanel;
-    pBottom: TPanel;
     pContent: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewEgg: TMenuItem;
+    pmnNewIndividual: TMenuItem;
+    pmnNewInstitution: TMenuItem;
+    pmnNewLocality: TMenuItem;
+    pmnNewNest: TMenuItem;
     pNotes: TPanel;
     pFieldNumber: TPanel;
     pCollectionDate: TPanel;
@@ -79,12 +79,11 @@ type
     pNest: TPanel;
     pEgg: TPanel;
     pLocality: TPanel;
-    pmNew: TPopupMenu;
     pStatus4: TPanel;
     pTaxon: TPanel;
-    sbAddCustomTaxon: TSpeedButton;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbAddCustomTaxon: TModernButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     scrollContent: TScrollBox;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
@@ -168,8 +167,8 @@ end;
 
 procedure TedtSpecimen.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtSpecimen.eEggButtonClick(Sender: TObject);

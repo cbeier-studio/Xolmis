@@ -21,7 +21,7 @@ unit utils_graphics;
 interface
 
 uses
-  Classes, SysUtils, Graphics, Controls, StdCtrls, ExtCtrls, ImgList, EditBtn, DateUtils,
+  Classes, SysUtils, Graphics, Controls, StdCtrls, ExtCtrls, ImgList, EditBtn, DateUtils, ModernEditButton,
   StrUtils, LCLIntf, LCLType;
 
   { Modify the graphic interface elements }
@@ -36,7 +36,8 @@ uses
   procedure LoadEditButton(aButtonedEdit: TEditButton; aIndex: Integer);
   //procedure UpdateHeaderCheck(aDataset: TDataset; aTabela: TTableType; aModifier: TRecordStatus;
   //  aWhere: TStrings; aColumn: TRxColumn);
-  procedure TogglePassView(aEdit: TEditButton);
+  procedure TogglePassView(aEdit: TEditButton); overload;
+  procedure TogglePassView(aEdit: TModernEditButton); overload;
 
   function TryExifStringToDateTime(const S: string; var aDateTime: TDateTime): Boolean;
 
@@ -174,6 +175,24 @@ end;
 //end;
 
 procedure TogglePassView(aEdit: TEditButton);
+begin
+  if aEdit.EchoMode = emNormal then
+  begin
+    { oculta senha }
+    //aEdit.PasswordChar := #$25CF;
+    aEdit.EchoMode := emPassword;
+    aEdit.ImageIndex := 0;
+  end
+  else
+  begin
+    { mostra senha }
+    //aEdit.PasswordChar := #0;
+    aEdit.EchoMode := emNormal;
+    aEdit.ImageIndex := 1;
+  end;
+end;
+
+procedure TogglePassView(aEdit: TModernEditButton);
 begin
   if aEdit.EchoMode = emNormal then
   begin

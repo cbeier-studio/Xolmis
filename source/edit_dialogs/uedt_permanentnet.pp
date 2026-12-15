@@ -21,35 +21,35 @@ unit uedt_permanentnet;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, Buttons, atshapelinebgra, models_sampling_plots;
+  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ModernPanel,
+  ModernBitButton, ModernLabel, ModernEdit, ModernEditButton, ModernComboBox, ModernMemo, atshapelinebgra,
+  models_sampling_plots;
 
 type
 
   { TedtPermanentNet }
 
   TedtPermanentNet = class(TForm)
-    btnHelp: TSpeedButton;
-    cbCoordinatePrecision: TComboBox;
-    eLongitude: TEditButton;
-    eLatitude: TEditButton;
-    eNetNumber: TEdit;
-    lblCoordinatesPrecision: TLabel;
-    lblNetNumber: TLabel;
-    lblLatitude: TLabel;
-    lblNetNumber1: TLabel;
-    lblNotes: TLabel;
-    lblLongitude: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mNotes: TMemo;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    cbCoordinatePrecision: TModernComboBox;
+    eLatitude: TModernEditButton;
+    eLongitude: TModernEditButton;
+    eNetNumber: TModernEdit;
+    lblCoordinatesPrecision: TModernLabel;
+    lblLatitude: TModernLabel;
+    lblLongitude: TModernLabel;
+    lblNetNumber: TModernLabel;
+    lblNetNumber1: TModernLabel;
+    lblNotes: TModernLabel;
+    mNotes: TModernMemo;
+    pBottom: TModernPanel;
     pClient: TPanel;
     pCoordinatesPrecision: TPanel;
     pNetNumber: TPanel;
     pLongitudeLatitude: TPanel;
     pNotes: TPanel;
-    sbCancel: TButton;
-    sbSave: TButton;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure eLongitudeButtonClick(Sender: TObject);
     procedure eLongitudeKeyPress(Sender: TObject; var Key: char);

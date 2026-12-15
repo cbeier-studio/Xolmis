@@ -1,19 +1,104 @@
 object dlgTaxonNotFound: TdlgTaxonNotFound
   Left = 350
-  Height = 276
+  Height = 323
   Top = 250
   Width = 498
   AutoSize = True
   BorderStyle = bsDialog
   Caption = 'Taxon not found'
-  ClientHeight = 276
+  ClientHeight = 323
   ClientWidth = 498
   Constraints.MinWidth = 498
   Position = poScreenCenter
   LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnShow = FormShow
-  object lblMessage: TLabel
+  object pBottom1: TModernButtonPanel
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = rbAbort
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 47
+    Top = 247
+    Width = 498
+    Align = alNone
+    Anchors = [akTop, akLeft, akRight]
+    TabOrder = 0
+    ThemeManager = DMM.ModernThemes
+    Border.Color = clDefault
+    CancelButton.Left = 370
+    CancelButton.Height = 30
+    CancelButton.Top = 9
+    CancelButton.Width = 120
+    CancelButton.Align = alCustom
+    CancelButton.Caption = 'Cancel'
+    CancelButton.Images = DMM.iEdits
+    CancelButton.ModalResult = 2
+    CancelButton.TabOrder = 4
+    CancelButton.ThemeManager = DMM.ModernThemes
+    CancelButton.Visible = False
+    CloseButton.Left = 0
+    CloseButton.Height = 30
+    CloseButton.Top = 0
+    CloseButton.Width = 120
+    CloseButton.Align = alCustom
+    CloseButton.Caption = '&Close'
+    CloseButton.Images = DMM.iEdits
+    CloseButton.ModalResult = 11
+    CloseButton.TabOrder = 5
+    CloseButton.ThemeManager = DMM.ModernThemes
+    CloseButton.Visible = False
+    HelpButton.Left = 8
+    HelpButton.Height = 30
+    HelpButton.Top = 9
+    HelpButton.Width = 120
+    HelpButton.Align = alCustom
+    HelpButton.Caption = '&Help'
+    HelpButton.ImageIndex = 9
+    HelpButton.Images = DMM.iEdits
+    HelpButton.TabOrder = 0
+    HelpButton.ThemeManager = DMM.ModernThemes
+    HelpButton.Visible = False
+    OKButton.Left = 370
+    OKButton.Height = 30
+    OKButton.Top = 9
+    OKButton.Width = 120
+    OKButton.Align = alCustom
+    OKButton.Caption = '&Apply'
+    OKButton.Default = True
+    OKButton.Images = DMM.iEdits
+    OKButton.ModalResult = 1
+    OKButton.TabOrder = 3
+    OKButton.ThemeManager = DMM.ModernThemes
+    OKButton.OnClick = pBottom1OKButtonClick
+    NextButton.Left = 0
+    NextButton.Height = 30
+    NextButton.Top = 0
+    NextButton.Width = 120
+    NextButton.Align = alCustom
+    NextButton.Caption = '&Next'
+    NextButton.Images = DMM.iEdits
+    NextButton.TabOrder = 2
+    NextButton.ThemeManager = DMM.ModernThemes
+    NextButton.Visible = False
+    PreviousButton.Left = 0
+    PreviousButton.Height = 30
+    PreviousButton.Top = 0
+    PreviousButton.Width = 120
+    PreviousButton.Align = alCustom
+    PreviousButton.Caption = '&Previous'
+    PreviousButton.Images = DMM.iEdits
+    PreviousButton.TabOrder = 1
+    PreviousButton.ThemeManager = DMM.ModernThemes
+    PreviousButton.Visible = False
+    ShowButtons = [mpbOK]
+    ButtonOrder = mbpoOKCancelClose
+    ButtonWidth = 120
+    Images = DMM.iEdits
+  end
+  object lblMessage: TModernLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     Left = 16
@@ -23,8 +108,9 @@ object dlgTaxonNotFound: TdlgTaxonNotFound
     BorderSpacing.Left = 16
     BorderSpacing.Top = 16
     Caption = 'The following taxon name was not found:'
+    ThemeManager = DMM.ModernThemes
   end
-  object txtTaxonName: TLabel
+  object txtTaxonName: TModernLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = lblMessage
     AnchorSideTop.Side = asrBottom
@@ -37,8 +123,9 @@ object dlgTaxonNotFound: TdlgTaxonNotFound
     Caption = 'txtTaxonName'
     Font.Height = -15
     ParentFont = False
+    ThemeManager = DMM.ModernThemes
   end
-  object lblChoose: TLabel
+  object lblChoose: TModernLabel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = txtTaxonName
     AnchorSideTop.Side = asrBottom
@@ -49,132 +136,103 @@ object dlgTaxonNotFound: TdlgTaxonNotFound
     BorderSpacing.Left = 16
     BorderSpacing.Top = 8
     Caption = 'Choose how to proceed:'
+    ThemeManager = DMM.ModernThemes
   end
-  object rbTemporaryTaxon: TRadioButton
+  object rbTemporaryTaxon: TModernRadioButton
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = lblChoose
     AnchorSideTop.Side = asrBottom
     Left = 32
-    Height = 19
+    Height = 32
     Top = 90
-    Width = 174
+    Width = 188
+    ThemeManager = DMM.ModernThemes
+    Checked = True
+    Caption = 'Use as temporary taxon name'
+    AutoSize = True
     BorderSpacing.Left = 32
     BorderSpacing.Top = 8
-    Caption = 'Use as temporary taxon name'
-    Checked = True
-    TabOrder = 4
-    TabStop = True
+    TabOrder = 1
   end
-  object rbValidTaxon: TRadioButton
+  object rbValidTaxon: TModernRadioButton
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = rbTemporaryTaxon
     AnchorSideTop.Side = asrBottom
     Left = 32
-    Height = 19
-    Top = 117
-    Width = 151
+    Height = 32
+    Top = 130
+    Width = 165
+    ThemeManager = DMM.ModernThemes
+    Caption = 'Select a valid taxon name'
+    AutoSize = True
     BorderSpacing.Left = 32
     BorderSpacing.Top = 8
-    Caption = 'Select a valid taxon name'
-    TabOrder = 0
+    TabOrder = 2
     OnChange = rbValidTaxonChange
   end
-  object rbAbort: TRadioButton
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = eTaxon
-    AnchorSideTop.Side = asrBottom
-    Left = 32
-    Height = 19
-    Top = 171
-    Width = 107
-    BorderSpacing.Left = 32
-    BorderSpacing.Top = 8
-    Caption = 'Abort the import'
-    TabOrder = 1
-  end
-  object eTaxon: TEditButton
+  object eTaxon: TModernEditButton
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = rbValidTaxon
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     Left = 48
-    Height = 23
-    Top = 140
+    Height = 25
+    Top = 166
     Width = 434
+    ThemeManager = DMM.ModernThemes
+    EditLabel.Left = 0
+    EditLabel.Height = 1
+    EditLabel.Top = 0
+    EditLabel.Width = 1
+    EditLabel.Visible = False
+    MessageLabel.Left = 0
+    MessageLabel.Height = 1
+    MessageLabel.Top = 0
+    MessageLabel.Width = 1
+    MessageLabel.Font.Color = clRed
+    MessageLabel.ParentFont = False
+    MessageLabel.Visible = False
+    Images = DMM.iEdits
+    TextHint = 'Select a taxon'
     Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Left = 48
     BorderSpacing.Top = 4
     BorderSpacing.Right = 16
-    ButtonHint = 'Find taxon'
-    ButtonWidth = 23
-    Images = DMM.iEdits
-    ImageIndex = 0
-    MaxLength = 0
-    NumGlyphs = 1
-    ParentShowHint = False
-    PasswordChar = #0
-    ShowHint = True
-    Spacing = 0
-    TabOrder = 2
-    TextHint = 'Select a taxon'
-    Visible = False
-    OnButtonClick = eTaxonButtonClick
-    OnKeyPress = eTaxonKeyPress
-  end
-  object lineBottom: TShapeLineBGRA
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = rbAbort
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    AnchorSideBottom.Control = pBottom
-    Left = 0
-    Height = 2
-    Top = 206
-    Width = 498
-    Anchors = [akTop, akLeft, akRight]
-    BorderSpacing.Top = 16
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
-  end
-  object pBottom: TPanel
-    AnchorSideLeft.Control = Owner
-    AnchorSideTop.Control = lineBottom
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = Owner
-    AnchorSideRight.Side = asrBottom
-    AnchorSideBottom.Control = Owner
-    AnchorSideBottom.Side = asrBottom
-    Left = 0
-    Height = 41
-    Top = 208
-    Width = 498
-    Anchors = [akTop, akLeft, akRight]
     AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 16
-    ChildSizing.TopBottomSpacing = 8
-    ChildSizing.HorizontalSpacing = 8
-    ClientHeight = 41
-    ClientWidth = 498
+    Border.Color = clBtnShadow
+    Visible = False
+    ShowHint = True
+    ParentShowHint = False
     TabOrder = 3
-    object sbOK: TBitBtn
-      AnchorSideTop.Control = pBottom
-      AnchorSideRight.Control = pBottom
-      AnchorSideRight.Side = asrBottom
-      Left = 352
-      Height = 25
-      Top = 8
-      Width = 130
-      Anchors = [akTop, akRight]
-      Caption = 'Apply'
-      Enabled = False
-      Font.Name = 'Segoe UI Semibold'
-      ParentFont = False
-      TabOrder = 0
-      OnClick = sbOKClick
-    end
+    OnKeyPress = eTaxonKeyPress
+    Button.Left = 409
+    Button.Height = 21
+    Button.Hint = 'Find taxon'
+    Button.Top = 2
+    Button.Width = 23
+    Button.Caption = ''
+    Button.Images = DMM.iEdits
+    Button.ImageIndex = 0
+    Button.ShowHint = True
+    Button.ParentShowHint = False
+    OnButtonClick = eTaxonButtonClick
+    ButtonWidth = 23
+  end
+  object rbAbort: TModernRadioButton
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = eTaxon
+    AnchorSideTop.Side = asrBottom
+    Left = 32
+    Height = 32
+    Top = 199
+    Width = 121
+    ThemeManager = DMM.ModernThemes
+    Caption = 'Abort the import'
+    AutoSize = True
+    BorderSpacing.Left = 32
+    BorderSpacing.Top = 8
+    BorderSpacing.Bottom = 16
+    TabOrder = 4
   end
 end

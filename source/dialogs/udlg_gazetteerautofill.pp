@@ -21,20 +21,20 @@ unit udlg_gazetteerautofill;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, CheckLst, VirtualTrees, LazUtils,
-  Buttons, Translations, fpjson, jsonparser, jsonscanner, utils_gis;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, CheckLst, VirtualTrees, LazUtils, Buttons,
+  ModernPanel, ModernBitButton, ModernLabel, ModernCheckList, Translations, fpjson, jsonparser, jsonscanner, utils_gis;
 
 type
 
   { TdlgGazetteerAutofill }
 
   TdlgGazetteerAutofill = class(TForm)
-    CKL: TCheckListBox;
-    lblHint: TLabel;
-    lblState: TLabel;
-    pBottom: TPanel;
-    sbCancel: TBitBtn;
-    sbSave: TBitBtn;
+    CKL: TModernCheckList;
+    lblHint: TModernLabel;
+    lblState: TModernLabel;
+    pBottom: TModernPanel;
+    sbCancel: TModernBitButton;
+    sbSave: TModernBitButton;
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure sbSaveClick(Sender: TObject);

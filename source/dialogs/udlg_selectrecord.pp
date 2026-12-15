@@ -22,19 +22,15 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, EditBtn, ExtCtrls, ATShapeLineBGRA, Buttons,
-  Character;
+  ModernButtonPanel, ModernEditButton, Character;
 
 type
 
   { TdlgSelectRecord }
 
   TdlgSelectRecord = class(TForm)
-    eSelected: TEditButton;
-    lblSelectInfo: TLabel;
-    lineBottom: TShapeLineBGRA;
-    pBottom: TPanel;
-    sbCancel: TBitBtn;
-    sbOK: TBitBtn;
+    eSelected: TModernEditButton;
+    pBottom: TModernButtonPanel;
     procedure eSelectedButtonClick(Sender: TObject);
     procedure eSelectedChange(Sender: TObject);
     procedure eSelectedKeyPress(Sender: TObject; var Key: char);
@@ -75,7 +71,7 @@ end;
 
 procedure TdlgSelectRecord.eSelectedChange(Sender: TObject);
 begin
-  sbOK.Enabled := eSelected.Text <> EmptyStr;
+  pBottom.OKButton.Enabled := eSelected.Text <> EmptyStr;
 end;
 
 procedure TdlgSelectRecord.eSelectedKeyPress(Sender: TObject; var Key: char);
@@ -131,7 +127,7 @@ end;
 procedure TdlgSelectRecord.SetPromptString(Value: String);
 begin
   FPromptStr := Value;
-  lblSelectInfo.Caption := FPromptStr;
+  eSelected.EditLabel.Caption := FPromptStr;
 end;
 
 end.

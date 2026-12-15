@@ -21,8 +21,8 @@ unit udlg_progress;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls, Buttons,
-  atshapelinebgra;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls, Buttons, ModernProgressBar,
+  ModernLabel, ModernButtonPanel, ModernPanel, atshapelinebgra;
 
 type
 
@@ -31,16 +31,14 @@ type
   TdlgProgress = class(TForm)
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    sbCancel: TBitBtn;
-    lineBottom: TShapeLineBGRA;
-    lStatus: TLabel;
-    lblTitle: TLabel;
-    pClient: TPanel;
-    PBar: TProgressBar;
-    pBottom: TPanel;
+    lblTitle: TModernLabel;
+    lStatus: TModernLabel;
+    PBar: TModernProgressBar;
+    pBottom: TModernButtonPanel;
+    pClient: TModernPanel;
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormShow(Sender: TObject);
-    procedure sbCancelClick(Sender: TObject);
+    procedure pBottomCancelButtonClick(Sender: TObject);
   private
     sTitle, sText: String;
     vMin, vMax, vPosition: Integer;
@@ -74,16 +72,11 @@ uses utils_global, utils_themes, uDarkStyleParams;
 
 { TdlgProgress }
 
-procedure TdlgProgress.sbCancelClick(Sender: TObject);
-begin
-  stopProcess := True;
-end;
-
 procedure TdlgProgress.ApplyDarkMode;
 begin
   lblTitle.Font.Color := ActiveTheme.Interactive.WindowTitle;
 
-  sbCancel.Images := iButtonsDark;
+  pBottom.Images := iButtonsDark;
 end;
 
 procedure TdlgProgress.FormClose(Sender: TObject; var CloseAction: TCloseAction);
@@ -95,6 +88,11 @@ procedure TdlgProgress.FormShow(Sender: TObject);
 begin
   if IsDarkModeEnabled then
     ApplyDarkMode;
+end;
+
+procedure TdlgProgress.pBottomCancelButtonClick(Sender: TObject);
+begin
+  stopProcess := True;
 end;
 
 procedure TdlgProgress.SetTitle(aTitle: String);
@@ -138,17 +136,13 @@ end;
 procedure TdlgProgress.SetAllowCancel(aValue: Boolean);
 begin
   bAllowCancel := aValue;
-  lineBottom.Visible := bAllowCancel;
   pBottom.Visible := bAllowCancel;
 end;
 
 procedure TdlgProgress.SetIndeterminate(aValue: Boolean);
 begin
   bIndeterminate := aValue;
-  if bIndeterminate then
-    PBar.Style := pbstMarquee
-  else
-    PBar.Style := pbstNormal;
+  PBar.Indeterminate := bIndeterminate;
 end;
 
 end.

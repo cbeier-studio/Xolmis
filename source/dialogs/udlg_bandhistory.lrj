@@ -1,7 +1,5 @@
 {"version":1,"strings":[
 {"hash":193130745,"name":"tdlgbandhistory.caption","sourcebytes":[66,97,110,100,32,104,105,115,116,111,114,121],"value":"Band history"},
-{"hash":4752506,"name":"tdlgbandhistory.lblbandnamecaption.caption","sourcebytes":[66,97,110,100,58],"value":"Band:"},
-{"hash":4863637,"name":"tdlgbandhistory.sbclose.caption","sourcebytes":[67,108,111,115,101],"value":"Close"},
 {"hash":87593396,"name":"tdlgbandhistory.dbg.columns[0].title.caption","sourcebytes":[77,97,114,107,101,100],"value":"Marked"},
 {"hash":73566185,"name":"tdlgbandhistory.dbg.columns[1].title.caption","sourcebytes":[66,97,110,100,32,40,73,100,41],"value":"Band (Id)"},
 {"hash":305317,"name":"tdlgbandhistory.dbg.columns[2].title.caption","sourcebytes":[68,97,116,101],"value":"Date"},
@@ -23,6 +21,13 @@
 {"hash":75149509,"name":"tdlgbandhistory.dbg.columns[18].title.caption","sourcebytes":[65,99,116,105,118,101],"value":"Active"},
 {"hash":124954266,"name":"tdlgbandhistory.label2.caption","sourcebytes":[83,117,112,112,108,105,101,114,58],"value":"Supplier:"},
 {"hash":198123738,"name":"tdlgbandhistory.label3.caption","sourcebytes":[82,101,113,117,101,115,116,101,114,58],"value":"Requester:"},
+{"hash":163884042,"name":"tdlgbandhistory.label6.caption","sourcebytes":[83,101,110,100,101,114,58],"value":"Sender:"},
 {"hash":89566314,"name":"tdlgbandhistory.label4.caption","sourcebytes":[78,111,116,101,115,58],"value":"Notes:"},
-{"hash":163884042,"name":"tdlgbandhistory.label6.caption","sourcebytes":[83,101,110,100,101,114,58],"value":"Sender:"}
+{"hash":4752506,"name":"tdlgbandhistory.lblbandnamecaption.caption","sourcebytes":[66,97,110,100,58],"value":"Band:"},
+{"hash":77089212,"name":"tdlgbandhistory.pbottom.cancelbutton.caption","sourcebytes":[67,97,110,99,101,108],"value":"Cancel"},
+{"hash":44709525,"name":"tdlgbandhistory.pbottom.closebutton.caption","sourcebytes":[38,67,108,111,115,101],"value":"&Close"},
+{"hash":2812976,"name":"tdlgbandhistory.pbottom.helpbutton.caption","sourcebytes":[38,72,101,108,112],"value":"&Help"},
+{"hash":11067,"name":"tdlgbandhistory.pbottom.okbutton.caption","sourcebytes":[38,79,75],"value":"&OK"},
+{"hash":2837748,"name":"tdlgbandhistory.pbottom.nextbutton.caption","sourcebytes":[38,78,101,120,116],"value":"&Next"},
+{"hash":147647923,"name":"tdlgbandhistory.pbottom.previousbutton.caption","sourcebytes":[38,80,114,101,118,105,111,117,115],"value":"&Previous"}
 ]}

@@ -21,39 +21,35 @@ unit uedt_expedition;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls,
-  ExtCtrls, Character, DateUtils, Buttons, Menus,
-  atshapelinebgra, models_sampling;
+  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Character, DateUtils, Buttons,
+  Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernEdit, ModernDateEdit, ModernLabel, ModernEditButton,
+  ModernMemo, atshapelinebgra, models_sampling;
 
 type
 
   { TedtExpedition }
 
   TedtExpedition = class(TForm)
-    btnHelp: TSpeedButton;
-    btnNew: TBitBtn;
-    eName: TEdit;
-    eStartDate: TEditButton;
-    eEndDate: TEditButton;
-    eProject: TEditButton;
-    lblStartDate: TLabel;
-    lblEndDate: TLabel;
-    lblDescription: TLabel;
-    lblName: TLabel;
-    lblProject: TLabel;
-    lineBottom: TShapeLineBGRA;
-    mDescription: TMemo;
-    pmnNewProject: TMenuItem;
-    pBottom: TPanel;
+    btnHelp: TModernBitButton;
+    btnNew: TModernBitButton;
+    eEndDate: TModernDateEdit;
+    eName: TModernEdit;
+    eProject: TModernEditButton;
+    eStartDate: TModernDateEdit;
+    lblDescription: TModernLabel;
+    lblProject: TModernLabel;
+    mDescription: TModernMemo;
+    pBottom: TModernPanel;
     pClient: TPanel;
     pDescription: TPanel;
+    pmNew: TModernPopupMenu;
+    pmnNewProject: TMenuItem;
     pName: TPanel;
-    pmNew: TPopupMenu;
     pProject: TPanel;
     pDate: TPanel;
-    sbCancel: TButton;
+    sbCancel: TModernBitButton;
     SBox: TScrollBox;
-    sbSave: TButton;
+    sbSave: TModernBitButton;
     procedure btnHelpClick(Sender: TObject);
     procedure btnNewClick(Sender: TObject);
     procedure eEndDateButtonClick(Sender: TObject);
@@ -113,15 +109,15 @@ end;
 
 procedure TedtExpedition.btnNewClick(Sender: TObject);
 begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
+  //with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
+  //  pmNew.Popup(X, Y);
 end;
 
 procedure TedtExpedition.eEndDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
+//var
+//  Dt: TDate;
 begin
-  CalendarDlg(eEndDate.Text, eEndDate, Dt);
+  //CalendarDlg(eEndDate.Text, eEndDate, Dt);
 end;
 
 procedure TedtExpedition.eNameChange(Sender: TObject);
@@ -178,10 +174,10 @@ begin
 end;
 
 procedure TedtExpedition.eStartDateButtonClick(Sender: TObject);
-var
-  Dt: TDate;
+//var
+//  Dt: TDate;
 begin
-  CalendarDlg(eStartDate.Text, eStartDate, Dt);
+  //CalendarDlg(eStartDate.Text, eStartDate, Dt);
 end;
 
 procedure TedtExpedition.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
