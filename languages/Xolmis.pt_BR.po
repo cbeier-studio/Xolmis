@@ -2653,13 +2653,11 @@ msgid "New batch of bands"
 msgstr "Novo lote de anilhas"
 
 #: tbatchbands.ecarrier.button.hint
-#, fuzzy
 msgctxt "tbatchbands.ecarrier.button.hint"
 msgid "Find carrier"
 msgstr "Procurar portador"
 
 #: tbatchbands.eorderdate.button.hint
-#, fuzzy
 msgctxt "tbatchbands.eorderdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -2670,13 +2668,11 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tbatchbands.eproject.button.hint
-#, fuzzy
 msgctxt "tbatchbands.eproject.button.hint"
 msgid "Find project"
 msgstr "Procurar projeto"
 
 #: tbatchbands.ereceiptdate.button.hint
-#, fuzzy
 msgctxt "tbatchbands.ereceiptdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -2687,19 +2683,16 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tbatchbands.erequester.button.hint
-#, fuzzy
 msgctxt "tbatchbands.erequester.button.hint"
 msgid "Find requester"
 msgstr "Procurar solicitante"
 
 #: tbatchbands.esender.button.hint
-#, fuzzy
 msgctxt "tbatchbands.esender.button.hint"
 msgid "Find sender"
 msgstr "Procurar remetente"
 
 #: tbatchbands.esupplier.button.hint
-#, fuzzy
 msgctxt "tbatchbands.esupplier.button.hint"
 msgid "Find institution"
 msgstr "Procurar instituição"
@@ -2797,25 +2790,21 @@ msgid "Receive ordered bands"
 msgstr "Receber pedido de anilhas"
 
 #: tbatchbandsreceive.cbbandsize.editlabel.caption
-#, fuzzy
 msgctxt "tbatchbandsreceive.cbbandsize.editlabel.caption"
 msgid "Size: *"
 msgstr "Tamanho: *"
 
 #: tbatchbandsreceive.eendnumber.editlabel.caption
-#, fuzzy
 msgctxt "tbatchbandsreceive.eendnumber.editlabel.caption"
 msgid "Final number: *"
 msgstr "Número final: *"
 
 #: tbatchbandsreceive.ereceiptdate.button.hint
-#, fuzzy
 msgctxt "tbatchbandsreceive.ereceiptdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
 
 #: tbatchbandsreceive.ereceiptdate.editlabel.caption
-#, fuzzy
 msgctxt "tbatchbandsreceive.ereceiptdate.editlabel.caption"
 msgid "Receipt date: *"
 msgstr "Data recebida: *"
@@ -2826,7 +2815,6 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tbatchbandsreceive.estartnumber.editlabel.caption
-#, fuzzy
 msgctxt "tbatchbandsreceive.estartnumber.editlabel.caption"
 msgid "Start number: *"
 msgstr "Número inicial: *"
@@ -2851,37 +2839,31 @@ msgid "Transfer bands to"
 msgstr "Transferir anilhas para"
 
 #: tbatchbandstransfer.cbbandsize.editlabel.caption
-#, fuzzy
 msgctxt "tbatchbandstransfer.cbbandsize.editlabel.caption"
 msgid "Size: *"
 msgstr "Tamanho: *"
 
 #: tbatchbandstransfer.eendnumber.editlabel.caption
-#, fuzzy
 msgctxt "tbatchbandstransfer.eendnumber.editlabel.caption"
 msgid "Final number: *"
 msgstr "Número final: *"
 
 #: tbatchbandstransfer.erequester.button.hint
-#, fuzzy
 msgctxt "tbatchbandstransfer.erequester.button.hint"
 msgid "Find requester"
 msgstr "Procurar solicitante"
 
 #: tbatchbandstransfer.estartnumber.editlabel.caption
-#, fuzzy
 msgctxt "tbatchbandstransfer.estartnumber.editlabel.caption"
 msgid "Start number: *"
 msgstr "Número inicial: *"
 
 #: tbatchbandstransfer.etransferdate.button.hint
-#, fuzzy
 msgctxt "tbatchbandstransfer.etransferdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
 
 #: tbatchbandstransfer.etransferdate.editlabel.caption
-#, fuzzy
 msgctxt "tbatchbandstransfer.etransferdate.editlabel.caption"
 msgid "Transfer date: *"
 msgstr "Data da transferência: *"
@@ -2892,7 +2874,6 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tbatchbandstransfer.lblrequester.caption
-#, fuzzy
 msgctxt "tbatchbandstransfer.lblrequester.caption"
 msgid "Requester: *"
 msgstr "Solicitante: *"
@@ -2923,13 +2904,11 @@ msgid "New batch of feathers"
 msgstr "Novo lote de penas"
 
 #: tbatchfeathers.ecapture.button.hint
-#, fuzzy
 msgctxt "tbatchfeathers.ecapture.button.hint"
 msgid "Find capture"
 msgstr "Buscar captura"
 
 #: tbatchfeathers.edate.button.hint
-#, fuzzy
 msgctxt "tbatchfeathers.edate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -2940,31 +2919,26 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tbatchfeathers.eindividual.button.hint
-#, fuzzy
 msgctxt "tbatchfeathers.eindividual.button.hint"
 msgid "Find individual"
 msgstr "Buscar indivíduo"
 
 #: tbatchfeathers.elocality.button.hint
-#, fuzzy
 msgctxt "tbatchfeathers.elocality.button.hint"
 msgid "Find locality"
 msgstr "Buscar localidade"
 
 #: tbatchfeathers.eobserver.button.hint
-#, fuzzy
 msgctxt "tbatchfeathers.eobserver.button.hint"
 msgid "Find observer"
 msgstr "Buscar observador"
 
 #: tbatchfeathers.esighting.button.hint
-#, fuzzy
 msgctxt "tbatchfeathers.esighting.button.hint"
 msgid "Find sighting"
 msgstr "Buscar observação"
 
 #: tbatchfeathers.etaxon.button.hint
-#, fuzzy
 msgctxt "tbatchfeathers.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -3179,7 +3153,6 @@ msgid "New series of mistnets"
 msgstr "Nova série de redes"
 
 #: tbatchneteffort.eclosetime1.button.hint
-#, fuzzy
 msgctxt "tbatchneteffort.eclosetime1.button.hint"
 msgid "Select time"
 msgstr "Selecionar hora"
@@ -3190,7 +3163,6 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tbatchneteffort.eclosetime2.button.hint
-#, fuzzy
 msgctxt "tbatchneteffort.eclosetime2.button.hint"
 msgid "Select time"
 msgstr "Selecionar hora"
@@ -3201,7 +3173,6 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tbatchneteffort.eclosetime3.button.hint
-#, fuzzy
 msgctxt "tbatchneteffort.eclosetime3.button.hint"
 msgid "Select time"
 msgstr "Selecionar hora"
@@ -3212,7 +3183,6 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tbatchneteffort.eclosetime4.button.hint
-#, fuzzy
 msgctxt "tbatchneteffort.eclosetime4.button.hint"
 msgid "Select time"
 msgstr "Selecionar hora"
@@ -3222,23 +3192,7 @@ msgctxt "tbatchneteffort.eclosetime4.texthint"
 msgid "HH:MM"
 msgstr "HH:MM"
 
-#: tbatchneteffort.enetheight.suffixcaption
-msgctxt "tbatchneteffort.enetheight.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tbatchneteffort.enetlength.suffixcaption
-msgctxt "tbatchneteffort.enetlength.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tbatchneteffort.enetmesh.suffixcaption
-msgctxt "tbatchneteffort.enetmesh.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tbatchneteffort.eopentime1.button.hint
-#, fuzzy
 msgctxt "tbatchneteffort.eopentime1.button.hint"
 msgid "Select time"
 msgstr "Selecionar hora"
@@ -3249,7 +3203,6 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tbatchneteffort.eopentime2.button.hint
-#, fuzzy
 msgctxt "tbatchneteffort.eopentime2.button.hint"
 msgid "Select time"
 msgstr "Selecionar hora"
@@ -3260,7 +3213,6 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tbatchneteffort.eopentime3.button.hint
-#, fuzzy
 msgctxt "tbatchneteffort.eopentime3.button.hint"
 msgid "Select time"
 msgstr "Selecionar hora"
@@ -3271,7 +3223,6 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tbatchneteffort.eopentime4.button.hint
-#, fuzzy
 msgctxt "tbatchneteffort.eopentime4.button.hint"
 msgid "Select time"
 msgstr "Selecionar hora"
@@ -3282,7 +3233,6 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tbatchneteffort.esurvey.button.hint
-#, fuzzy
 msgctxt "tbatchneteffort.esurvey.button.hint"
 msgid "Select survey to copy mistnets from"
 msgstr "Selecionar amostragem para copiar redes"
@@ -3372,11 +3322,6 @@ msgstr "Salvar"
 msgid "Xolmis - Manage connections"
 msgstr "Gerenciar conexões"
 
-#: tcfgdatabase.esearch.button.caption
-msgctxt "tcfgdatabase.esearch.button.caption"
-msgid "⋯"
-msgstr ""
-
 #: tcfgdatabase.esearch.texthint
 msgctxt "tcfgdatabase.esearch.texthint"
 msgid "Search"
@@ -3397,7 +3342,6 @@ msgid "Vacuum database"
 msgstr "Limpeza do banco de dados"
 
 #: tcfgdatabase.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tcfgdatabase.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -3405,16 +3349,14 @@ msgstr "Cancelar"
 #: tcfgdatabase.pbottom.closebutton.caption
 msgctxt "tcfgdatabase.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tcfgdatabase.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tcfgdatabase.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tcfgdatabase.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tcfgdatabase.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -3422,10 +3364,9 @@ msgstr "&Seguinte"
 #: tcfgdatabase.pbottom.okbutton.caption
 msgctxt "tcfgdatabase.pbottom.okbutton.caption"
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: tcfgdatabase.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tcfgdatabase.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -3742,7 +3683,6 @@ msgid "Enable detailed commands logging"
 msgstr "Habilitar log de comandos detalhados"
 
 #: tcfgoptions.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tcfgoptions.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -3750,16 +3690,14 @@ msgstr "Cancelar"
 #: tcfgoptions.pbottom.closebutton.caption
 msgctxt "tcfgoptions.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tcfgoptions.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tcfgoptions.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tcfgoptions.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tcfgoptions.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -3767,10 +3705,9 @@ msgstr "&Seguinte"
 #: tcfgoptions.pbottom.okbutton.caption
 msgctxt "tcfgoptions.pbottom.okbutton.caption"
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: tcfgoptions.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tcfgoptions.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -3800,11 +3737,6 @@ msgstr "Restaurar"
 msgid "Roles and permissions"
 msgstr "Níveis de acesso e permissões"
 
-#: tcfgpermissions.esearch.button.caption
-msgctxt "tcfgpermissions.esearch.button.caption"
-msgid "⋯"
-msgstr ""
-
 #: tcfgpermissions.esearch.texthint
 msgid "Search permission"
 msgstr "Pesquisar permissão"
@@ -3820,7 +3752,6 @@ msgid "Description"
 msgstr "Descrição"
 
 #: tcfgpermissions.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tcfgpermissions.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -3828,16 +3759,14 @@ msgstr "Cancelar"
 #: tcfgpermissions.pbottom.closebutton.caption
 msgctxt "tcfgpermissions.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tcfgpermissions.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tcfgpermissions.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tcfgpermissions.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tcfgpermissions.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -3845,10 +3774,9 @@ msgstr "&Seguinte"
 #: tcfgpermissions.pbottom.okbutton.caption
 msgctxt "tcfgpermissions.pbottom.okbutton.caption"
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: tcfgpermissions.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tcfgpermissions.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -3912,11 +3840,6 @@ msgctxt "tcfgusers.caption"
 msgid "Manage users"
 msgstr "Gerenciar usuários"
 
-#: tcfgusers.esearch.button.caption
-msgctxt "tcfgusers.esearch.button.caption"
-msgid "⋯"
-msgstr ""
-
 #: tcfgusers.esearch.texthint
 msgctxt "tcfgusers.esearch.texthint"
 msgid "Search"
@@ -3933,7 +3856,6 @@ msgid "Access level"
 msgstr "Nível de acesso"
 
 #: tcfgusers.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tcfgusers.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -3941,16 +3863,14 @@ msgstr "Cancelar"
 #: tcfgusers.pbottom.closebutton.caption
 msgctxt "tcfgusers.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tcfgusers.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tcfgusers.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tcfgusers.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tcfgusers.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -3958,10 +3878,9 @@ msgstr "&Seguinte"
 #: tcfgusers.pbottom.okbutton.caption
 msgctxt "tcfgusers.pbottom.okbutton.caption"
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: tcfgusers.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tcfgusers.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -4093,103 +4012,86 @@ msgid "Attach media"
 msgstr "Anexar mídia"
 
 #: tdlgattachmedia.eauthor.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.eauthor.editlabel.caption"
 msgid "Author:"
 msgstr "Autor:"
 
 #: tdlgattachmedia.ecapture.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.ecapture.editlabel.caption"
 msgid "Capture:"
 msgstr "Captura:"
 
 #: tdlgattachmedia.eegg.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.eegg.editlabel.caption"
 msgid "Egg:"
 msgstr "Ovo:"
 
 #: tdlgattachmedia.eexpedition.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.eexpedition.editlabel.caption"
 msgid "Expedition:"
 msgstr "Expedição:"
 
 #: tdlgattachmedia.efeather.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.efeather.editlabel.caption"
 msgid "Feather:"
 msgstr "Pena:"
 
 #: tdlgattachmedia.eindividual.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.eindividual.editlabel.caption"
 msgid "Individual:"
 msgstr "Indivíduo:"
 
 #: tdlgattachmedia.elocality.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.elocality.editlabel.caption"
 msgid "Locality:"
 msgstr "Localidade:"
 
 #: tdlgattachmedia.emethod.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.emethod.editlabel.caption"
 msgid "Method:"
 msgstr "Método:"
 
 #: tdlgattachmedia.enest.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.enest.editlabel.caption"
 msgid "Nest:"
 msgstr "Ninho:"
 
 #: tdlgattachmedia.enestrevision.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.enestrevision.editlabel.caption"
 msgid "Nest revision:"
 msgstr "Revisão de ninho:"
 
 #: tdlgattachmedia.epermit.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.epermit.editlabel.caption"
 msgid "Permit:"
 msgstr "Licença:"
 
 #: tdlgattachmedia.eproject.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.eproject.editlabel.caption"
 msgid "Project:"
 msgstr "Projeto:"
 
 #: tdlgattachmedia.esamplingplot.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.esamplingplot.editlabel.caption"
 msgid "Sampling plot:"
 msgstr "Parcela amostral:"
 
 #: tdlgattachmedia.esighting.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.esighting.editlabel.caption"
 msgid "Sighting:"
 msgstr "Observação:"
 
 #: tdlgattachmedia.especimen.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.especimen.editlabel.caption"
 msgid "Specimen:"
 msgstr "Espécime:"
 
 #: tdlgattachmedia.esurvey.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.esurvey.editlabel.caption"
 msgid "Survey:"
 msgstr "Amostragem:"
 
 #: tdlgattachmedia.etaxon.editlabel.caption
-#, fuzzy
 msgctxt "tdlgattachmedia.etaxon.editlabel.caption"
 msgid "Taxon:"
 msgstr "Táxon:"
@@ -4442,7 +4344,6 @@ msgid "Band:"
 msgstr "Anilha:"
 
 #: tdlgbandhistory.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgbandhistory.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -4450,16 +4351,14 @@ msgstr "Cancelar"
 #: tdlgbandhistory.pbottom.closebutton.caption
 msgctxt "tdlgbandhistory.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgbandhistory.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgbandhistory.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgbandhistory.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgbandhistory.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -4467,10 +4366,9 @@ msgstr "&Seguinte"
 #: tdlgbandhistory.pbottom.okbutton.caption
 msgctxt "tdlgbandhistory.pbottom.okbutton.caption"
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: tdlgbandhistory.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgbandhistory.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -4587,13 +4485,11 @@ msgid "Change password"
 msgstr "Trocar senha"
 
 #: tdlgchangepassword.econfirmpassword.editlabel.caption
-#, fuzzy
 msgctxt "tdlgchangepassword.econfirmpassword.editlabel.caption"
 msgid "Confirm password:"
 msgstr "Confirmar senha:"
 
 #: tdlgchangepassword.enewpassword.editlabel.caption
-#, fuzzy
 msgctxt "tdlgchangepassword.enewpassword.editlabel.caption"
 msgid "New password:"
 msgstr "Nova senha:"
@@ -4655,19 +4551,16 @@ msgid "Move band up"
 msgstr "Mover anilha abaixo"
 
 #: tdlgconnect.cbconnection.editlabel.caption
-#, fuzzy
 msgctxt "tdlgconnect.cbconnection.editlabel.caption"
 msgid "Select a connection:"
 msgstr "Selecione uma conexão:"
 
 #: tdlgconnect.epassword.editlabel.caption
-#, fuzzy
 msgctxt "tdlgconnect.epassword.editlabel.caption"
 msgid "Password:"
 msgstr "Senha:"
 
 #: tdlgconnect.eusername.editlabel.caption
-#, fuzzy
 msgctxt "tdlgconnect.eusername.editlabel.caption"
 msgid "Username:"
 msgstr "Nome de usuário:"
@@ -4721,7 +4614,6 @@ msgid "Decimal"
 msgstr "Decimal"
 
 #: tdlgexport.cbencoding.editlabel.caption
-#, fuzzy
 msgctxt "tdlgexport.cbencoding.editlabel.caption"
 msgid "File encoding"
 msgstr "Codificação do arquivo"
@@ -4732,7 +4624,6 @@ msgid "System encoding"
 msgstr "Codificação do sistema"
 
 #: tdlgexport.cbfiletype.editlabel.caption
-#, fuzzy
 msgctxt "tdlgexport.cbfiletype.editlabel.caption"
 msgid "Select the file format to export:"
 msgstr "Selecione o formato de arquivo a exportar:"
@@ -4758,26 +4649,17 @@ msgstr "XLSX"
 msgid "XML"
 msgstr "XML"
 
-#: tdlgexport.cbfiletype.text
-#, fuzzy
-msgctxt "tdlgexport.cbfiletype.text"
-msgid "CSV"
-msgstr "CSV"
-
 #: tdlgexport.ekeypath.editlabel.caption
-#, fuzzy
 msgctxt "tdlgexport.ekeypath.editlabel.caption"
 msgid "Record key name"
 msgstr "Nome da chave do registro"
 
 #: tdlgexport.erecordxpath.editlabel.caption
-#, fuzzy
 msgctxt "tdlgexport.erecordxpath.editlabel.caption"
 msgid "Root key name"
 msgstr "Nome da chave raiz"
 
 #: tdlgexport.esheet.editlabel.caption
-#, fuzzy
 msgctxt "tdlgexport.esheet.editlabel.caption"
 msgid "Sheet or tab"
 msgstr "Planilha ou aba"
@@ -4847,7 +4729,6 @@ msgid "Trim values"
 msgstr "Remover espaços"
 
 #: tdlgexport.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgexport.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -4855,28 +4736,24 @@ msgstr "Cancelar"
 #: tdlgexport.pbottom.closebutton.caption
 msgctxt "tdlgexport.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgexport.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgexport.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgexport.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgexport.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
 
 #: tdlgexport.pbottom.okbutton.caption
-#, fuzzy
 msgctxt "tdlgexport.pbottom.okbutton.caption"
 msgid "&Export"
 msgstr "E&xportar"
 
 #: tdlgexport.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgexport.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -4921,7 +4798,6 @@ msgid "Find"
 msgstr "Buscar"
 
 #: tdlgfind.ep.button.hint
-#, fuzzy
 msgctxt "tdlgfind.ep.button.hint"
 msgid "Options"
 msgstr "Opções"
@@ -4951,7 +4827,6 @@ msgid "Find taxon"
 msgstr "Buscar táxon"
 
 #: tdlgfindtaxon.ep.button.hint
-#, fuzzy
 msgctxt "tdlgfindtaxon.ep.button.hint"
 msgid "Options"
 msgstr "Opções"
@@ -5020,7 +4895,6 @@ msgid "Map data from [https://www.openstreetmap.org/copyright OpenStreetMap and 
 msgstr "Dados de mapa de [https://www.openstreetmap.org/copyright OpenStreetMap e colaboradores]"
 
 #: tdlggeoassist.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlggeoassist.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -5028,16 +4902,14 @@ msgstr "Cancelar"
 #: tdlggeoassist.pbottom.closebutton.caption
 msgctxt "tdlggeoassist.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlggeoassist.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlggeoassist.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlggeoassist.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlggeoassist.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -5045,22 +4917,19 @@ msgstr "&Seguinte"
 #: tdlggeoassist.pbottom.okbutton.caption
 msgctxt "tdlggeoassist.pbottom.okbutton.caption"
 msgid "&Apply"
-msgstr ""
+msgstr "&Aplicar"
 
 #: tdlggeoassist.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlggeoassist.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
 
 #: tdlggeoassist.pgconvert.caption
-#, fuzzy
 msgctxt "tdlggeoassist.pgconvert.caption"
 msgid "Convert"
 msgstr "Converter"
 
 #: tdlggeoassist.pgimported.caption
-#, fuzzy
 msgctxt "tdlggeoassist.pgimported.caption"
 msgid "Imported"
 msgstr "Importadas"
@@ -5114,7 +4983,6 @@ msgid "Decimal Degrees"
 msgstr "Graus decimais"
 
 #: tdlgimport.cbtarget.editlabel.caption
-#, fuzzy
 msgctxt "tdlgimport.cbtarget.editlabel.caption"
 msgid "Target table: *"
 msgstr "Tabela destino: *"
@@ -5143,13 +5011,11 @@ msgid "To"
 msgstr "Para"
 
 #: tdlgimport.esourcefile.button.hint
-#, fuzzy
 msgctxt "tdlgimport.esourcefile.button.hint"
 msgid "Select file"
 msgstr "Selecionar arquivo"
 
 #: tdlgimport.esourcefile.editlabel.caption
-#, fuzzy
 msgctxt "tdlgimport.esourcefile.editlabel.caption"
 msgid "Source file: *"
 msgstr "Arquivo de origem: *"
@@ -5344,11 +5210,11 @@ msgstr "Selecionar arquivo de origem"
 
 #: tdlgimport.pbetawarning.caption
 msgid "Changes made via data file import are permanent. Be sure to create a backup beforehand and carefully check all settings, column mapping, and the data preview before confirming the operation."
-msgstr ""
+msgstr "Alterações feitas via importação de arquivo de dados são permanentes. Certifique-se de criar um backup com antecedência e verifique cuidadosamente todas configurações, mapeamento de colunas, e a pré-visualização dos dados antes de confirmar a operação."
 
 #: tdlgimport.pbetawarning.title
 msgid "The import wizard is currently under development."
-msgstr ""
+msgstr "O assistente de importação atualmente está em desenvolvimento."
 
 #: tdlgimport.pmfdeselectall.caption
 msgid "Deselect all fields"
@@ -5426,19 +5292,16 @@ msgid "Import from Xolmis Mobile"
 msgstr "Importar do Xolmis Mobile"
 
 #: tdlgimportxmobile.eexpedition.button.hint
-#, fuzzy
 msgctxt "tdlgimportxmobile.eexpedition.button.hint"
 msgid "Find expedition"
 msgstr "Buscar expedição"
 
 #: tdlgimportxmobile.esourcefile.button.hint
-#, fuzzy
 msgctxt "tdlgimportxmobile.esourcefile.button.hint"
 msgid "Select file"
 msgstr "Selecionar arquivo"
 
 #: tdlgimportxmobile.esourcefile.editlabel.caption
-#, fuzzy
 msgctxt "tdlgimportxmobile.esourcefile.editlabel.caption"
 msgid "Source file: *"
 msgstr "Arquivo de origem: *"
@@ -5579,13 +5442,11 @@ msgid "Save log"
 msgstr "Salvar log"
 
 #: tdlglogin.epassword.editlabel.caption
-#, fuzzy
 msgctxt "tdlglogin.epassword.editlabel.caption"
 msgid "Password:"
 msgstr "Senha:"
 
 #: tdlglogin.eusername.editlabel.caption
-#, fuzzy
 msgctxt "tdlglogin.eusername.editlabel.caption"
 msgid "Username:"
 msgstr "Nome de usuário:"
@@ -5610,91 +5471,76 @@ msgid "New database"
 msgstr "Novo banco de dados"
 
 #: tdlgnewdatabase.eauthor.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.eauthor.editlabel.caption"
 msgid "Author name:"
 msgstr "Nome do autor:"
 
 #: tdlgnewdatabase.econfirmpass.button.hint
-#, fuzzy
 msgctxt "tdlgnewdatabase.econfirmpass.button.hint"
 msgid "Show/hide password"
 msgstr "Mostrar/ocultar senha"
 
 #: tdlgnewdatabase.econfirmpass.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.econfirmpass.editlabel.caption"
 msgid "Confirm password:"
 msgstr "Confirmar senha:"
 
 #: tdlgnewdatabase.edbfile.button.hint
-#, fuzzy
 msgctxt "tdlgnewdatabase.edbfile.button.hint"
 msgid "Select file"
 msgstr "Selecionar arquivo"
 
 #: tdlgnewdatabase.edbfile.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.edbfile.editlabel.caption"
 msgid "Database file: *"
 msgstr "Arquivo do banco de dados: *"
 
 #: tdlgnewdatabase.edescription.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.edescription.editlabel.caption"
 msgid "Database description:"
 msgstr "Descrição do banco de dados:"
 
 #: tdlgnewdatabase.ename.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.ename.editlabel.caption"
 msgid "Connection name: *"
 msgstr "Nome da conexão: *"
 
 #: tdlgnewdatabase.enewpass.button.hint
-#, fuzzy
 msgctxt "tdlgnewdatabase.enewpass.button.hint"
 msgid "Show/hide password"
 msgstr "Mostrar/ocultar senha"
 
 #: tdlgnewdatabase.enewpass.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.enewpass.editlabel.caption"
 msgid "New password:"
 msgstr "Nova senha:"
 
 #: tdlgnewdatabase.euserconfirmpass.button.hint
-#, fuzzy
 msgctxt "tdlgnewdatabase.euserconfirmpass.button.hint"
 msgid "Show/hide password"
 msgstr "Mostrar/ocultar senha"
 
 #: tdlgnewdatabase.euserconfirmpass.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.euserconfirmpass.editlabel.caption"
 msgid "Confirm password: *"
 msgstr "Confirmar senha: *"
 
 #: tdlgnewdatabase.euserfullname.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.euserfullname.editlabel.caption"
 msgid "Full name:"
 msgstr "Nome completo:"
 
 #: tdlgnewdatabase.eusername.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.eusername.editlabel.caption"
 msgid "User name: *"
 msgstr "Nome de usuário: *"
 
 #: tdlgnewdatabase.eusernewpass.button.hint
-#, fuzzy
 msgctxt "tdlgnewdatabase.eusernewpass.button.hint"
 msgid "Show/hide password"
 msgstr "Mostrar/ocultar senha"
 
 #: tdlgnewdatabase.eusernewpass.editlabel.caption
-#, fuzzy
 msgctxt "tdlgnewdatabase.eusernewpass.editlabel.caption"
 msgid "New password: *"
 msgstr "Nova senha: *"
@@ -5772,13 +5618,11 @@ msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgonboarding.btnnewdatabase.caption
-#, fuzzy
 msgctxt "tdlgonboarding.btnnewdatabase.caption"
 msgid "New database"
 msgstr "Novo banco de dados"
 
 #: tdlgonboarding.btnnewdatabase.description
-#, fuzzy
 msgctxt "tdlgonboarding.btnnewdatabase.description"
 msgid "Create a new database file. Recommended if you never used Xolmis or want a fresh start."
 msgstr "Criar um novo arquivo de banco de dados. Recomendado se você nunca usou o Xolmis ou quer começar do zero."
@@ -5789,13 +5633,11 @@ msgid "Next"
 msgstr "Próximo"
 
 #: tdlgonboarding.btnopendatabase.caption
-#, fuzzy
 msgctxt "tdlgonboarding.btnopendatabase.caption"
 msgid "Open an existing database"
 msgstr "Abrir um banco de dados existente"
 
 #: tdlgonboarding.btnopendatabase.description
-#, fuzzy
 msgctxt "tdlgonboarding.btnopendatabase.description"
 msgid "Add a connection to an existing Xolmis database. Recommended if you are just reinstalling Xolmis."
 msgstr "Adiciona a conexão para um banco de dados do Xolmis existente. Recomendado se você está apenas reinstalando o Xolmis."
@@ -5920,7 +5762,6 @@ msgid "Checking botanic taxon"
 msgstr "Verificando táxon botânico"
 
 #: tdlgplantminer.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgplantminer.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -5928,16 +5769,14 @@ msgstr "Cancelar"
 #: tdlgplantminer.pbottom.closebutton.caption
 msgctxt "tdlgplantminer.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgplantminer.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgplantminer.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgplantminer.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgplantminer.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -5945,22 +5784,19 @@ msgstr "&Seguinte"
 #: tdlgplantminer.pbottom.okbutton.caption
 msgctxt "tdlgplantminer.pbottom.okbutton.caption"
 msgid "&Apply"
-msgstr ""
+msgstr "&Aplicar"
 
 #: tdlgplantminer.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgplantminer.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
 
 #: tdlgplantminer.pinfo.caption
-#, fuzzy
 msgctxt "tdlgplantminer.pinfo.caption"
 msgid "When the verified taxon data is ready, to update the taxon being edited, click the Apply button."
 msgstr "Quando os dados do táxon verificado estiverem prontos, para atualizar o táxon sendo editado, clique no botão Aplicar."
 
 #: tdlgprogress.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgprogress.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -5968,16 +5804,14 @@ msgstr "Cancelar"
 #: tdlgprogress.pbottom.closebutton.caption
 msgctxt "tdlgprogress.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgprogress.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgprogress.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgprogress.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgprogress.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -5985,10 +5819,9 @@ msgstr "&Seguinte"
 #: tdlgprogress.pbottom.okbutton.caption
 msgctxt "tdlgprogress.pbottom.okbutton.caption"
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: tdlgprogress.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgprogress.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -6054,7 +5887,6 @@ msgid "User name:"
 msgstr "Nome de usuário:"
 
 #: tdlgrechistory.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgrechistory.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -6062,16 +5894,14 @@ msgstr "Cancelar"
 #: tdlgrechistory.pbottom.closebutton.caption
 msgctxt "tdlgrechistory.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgrechistory.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgrechistory.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgrechistory.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgrechistory.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -6079,10 +5909,9 @@ msgstr "&Seguinte"
 #: tdlgrechistory.pbottom.okbutton.caption
 msgctxt "tdlgrechistory.pbottom.okbutton.caption"
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: tdlgrechistory.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgrechistory.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -6133,7 +5962,6 @@ msgid "Record id:"
 msgstr "ID do registro:"
 
 #: tdlgrecverifications.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgrecverifications.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -6141,16 +5969,14 @@ msgstr "Cancelar"
 #: tdlgrecverifications.pbottom.closebutton.caption
 msgctxt "tdlgrecverifications.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgrecverifications.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgrecverifications.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgrecverifications.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgrecverifications.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -6158,10 +5984,9 @@ msgstr "&Seguinte"
 #: tdlgrecverifications.pbottom.okbutton.caption
 msgctxt "tdlgrecverifications.pbottom.okbutton.caption"
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: tdlgrecverifications.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgrecverifications.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -6209,7 +6034,6 @@ msgid "Report profile"
 msgstr "Perfil de relatório"
 
 #: tdlgreportsettings.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgreportsettings.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -6217,16 +6041,14 @@ msgstr "Cancelar"
 #: tdlgreportsettings.pbottom.closebutton.caption
 msgctxt "tdlgreportsettings.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgreportsettings.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgreportsettings.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgreportsettings.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgreportsettings.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -6234,10 +6056,9 @@ msgstr "&Seguinte"
 #: tdlgreportsettings.pbottom.okbutton.caption
 msgctxt "tdlgreportsettings.pbottom.okbutton.caption"
 msgid "&Apply"
-msgstr ""
+msgstr "&Aplicar"
 
 #: tdlgreportsettings.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgreportsettings.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -6247,19 +6068,16 @@ msgid "Select record"
 msgstr "Selecionar registro"
 
 #: tdlgselectrecord.eselected.button.hint
-#, fuzzy
 msgctxt "tdlgselectrecord.eselected.button.hint"
 msgid "Find record"
 msgstr "Buscar registro"
 
 #: tdlgselectrecord.eselected.editlabel.caption
-#, fuzzy
 msgctxt "tdlgselectrecord.eselected.editlabel.caption"
 msgid "Select the survey to generate the report:"
 msgstr "Selecione a amostragem para gerar o relatório:"
 
 #: tdlgselectrecord.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgselectrecord.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -6267,16 +6085,14 @@ msgstr "Cancelar"
 #: tdlgselectrecord.pbottom.closebutton.caption
 msgctxt "tdlgselectrecord.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgselectrecord.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgselectrecord.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgselectrecord.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgselectrecord.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -6284,10 +6100,9 @@ msgstr "&Seguinte"
 #: tdlgselectrecord.pbottom.okbutton.caption
 msgctxt "tdlgselectrecord.pbottom.okbutton.caption"
 msgid "&Apply"
-msgstr ""
+msgstr "&Aplicar"
 
 #: tdlgselectrecord.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgselectrecord.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -6301,7 +6116,6 @@ msgid "Taxon not found"
 msgstr "Táxon não encontrado"
 
 #: tdlgtaxonnotfound.etaxon.button.hint
-#, fuzzy
 msgctxt "tdlgtaxonnotfound.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -6319,7 +6133,6 @@ msgid "The following taxon name was not found:"
 msgstr "O seguinte nome de táxon não foi encontrado:"
 
 #: tdlgtaxonnotfound.pbottom1.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgtaxonnotfound.pbottom1.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -6327,16 +6140,14 @@ msgstr "Cancelar"
 #: tdlgtaxonnotfound.pbottom1.closebutton.caption
 msgctxt "tdlgtaxonnotfound.pbottom1.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgtaxonnotfound.pbottom1.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgtaxonnotfound.pbottom1.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgtaxonnotfound.pbottom1.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgtaxonnotfound.pbottom1.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -6344,10 +6155,9 @@ msgstr "&Seguinte"
 #: tdlgtaxonnotfound.pbottom1.okbutton.caption
 msgctxt "tdlgtaxonnotfound.pbottom1.okbutton.caption"
 msgid "&Apply"
-msgstr ""
+msgstr "&Aplicar"
 
 #: tdlgtaxonnotfound.pbottom1.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgtaxonnotfound.pbottom1.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -6375,7 +6185,6 @@ msgid "Next"
 msgstr "Próximo"
 
 #: tdlgvalidate.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tdlgvalidate.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -6383,16 +6192,14 @@ msgstr "Cancelar"
 #: tdlgvalidate.pbottom.closebutton.caption
 msgctxt "tdlgvalidate.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tdlgvalidate.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tdlgvalidate.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tdlgvalidate.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tdlgvalidate.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
@@ -6400,10 +6207,9 @@ msgstr "&Seguinte"
 #: tdlgvalidate.pbottom.okbutton.caption
 msgctxt "tdlgvalidate.pbottom.okbutton.caption"
 msgid "&OK"
-msgstr ""
+msgstr "&OK"
 
 #: tdlgvalidate.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tdlgvalidate.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -6438,42 +6244,26 @@ msgid "Playback was used"
 msgstr "Playback foi usado"
 
 #: tedtaudioinfo.eauthor.button.hint
-#, fuzzy
 msgctxt "tedtaudioinfo.eauthor.button.hint"
 msgid "Find author"
 msgstr "Buscar autor"
 
-#: tedtaudioinfo.ecloudcover.suffixcaption
-#, fuzzy
-msgctxt "tedtaudioinfo.ecloudcover.suffixcaption"
-msgid "%"
-msgstr "%"
-
-#: tedtaudioinfo.edistance.suffixcaption
-msgctxt "tedtaudioinfo.edistance.suffixcaption"
-msgid "m"
-msgstr ""
-
 #: tedtaudioinfo.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtaudioinfo.elatitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtaudioinfo.elocality.button.hint
-#, fuzzy
 msgctxt "tedtaudioinfo.elocality.button.hint"
 msgid "Find locality"
 msgstr "Procurar localidade"
 
 #: tedtaudioinfo.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtaudioinfo.elongitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtaudioinfo.erecordingdate.button.hint
-#, fuzzy
 msgctxt "tedtaudioinfo.erecordingdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -6488,27 +6278,10 @@ msgctxt "tedtaudioinfo.erecordingtime.texthint"
 msgid "HH:MM"
 msgstr "HH:MM"
 
-#: tedtaudioinfo.erelativehumidity.suffixcaption
-#, fuzzy
-msgctxt "tedtaudioinfo.erelativehumidity.suffixcaption"
-msgid "%"
-msgstr "%"
-
 #: tedtaudioinfo.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtaudioinfo.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
-
-#: tedtaudioinfo.etemperature.suffixcaption
-msgctxt "tedtaudioinfo.etemperature.suffixcaption"
-msgid "°C"
-msgstr ""
-
-#: tedtaudioinfo.ewindspeed.suffixcaption
-msgctxt "tedtaudioinfo.ewindspeed.suffixcaption"
-msgid "bft"
-msgstr ""
 
 #: tedtaudioinfo.lblaudiotype.caption
 msgctxt "tedtaudioinfo.lblaudiotype.caption"
@@ -6756,19 +6529,16 @@ msgid "Save"
 msgstr "Salvar"
 
 #: tedtbotanictaxon.ename.button.hint
-#, fuzzy
 msgctxt "tedtbotanictaxon.ename.button.hint"
 msgid "Check name on Plantminer"
 msgstr "Verificar nome no Plantminer"
 
 #: tedtbotanictaxon.eparenttaxon.button.hint
-#, fuzzy
 msgctxt "tedtbotanictaxon.eparenttaxon.button.hint"
 msgid "Find parent taxon"
 msgstr "Buscar táxon superior"
 
 #: tedtbotanictaxon.evalidname.button.hint
-#, fuzzy
 msgctxt "tedtbotanictaxon.evalidname.button.hint"
 msgid "Find valid name"
 msgstr "Buscar nome válido"
@@ -6857,35 +6627,21 @@ msgid "Specimen (whole)"
 msgstr "Espécime (inteiro)"
 
 #: tedtcapture.eannotator.button.hint
-#, fuzzy
 msgctxt "tedtcapture.eannotator.button.hint"
 msgid "Find annotator"
 msgstr "Procurar anotador"
 
 #: tedtcapture.eband.button.hint
-#, fuzzy
 msgctxt "tedtcapture.eband.button.hint"
 msgid "Find band"
 msgstr "Procurar anilha"
 
 #: tedtcapture.ebander.button.hint
-#, fuzzy
 msgctxt "tedtcapture.ebander.button.hint"
 msgid "Find bander"
 msgstr "Procurar anilhador"
 
-#: tedtcapture.ebillheight.suffixcaption
-msgctxt "tedtcapture.ebillheight.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.ebillwidth.suffixcaption
-msgctxt "tedtcapture.ebillwidth.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtcapture.ecapturedate.button.hint
-#, fuzzy
 msgctxt "tedtcapture.ecapturedate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -6901,167 +6657,84 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tedtcapture.ecyclecode.button.hint
-#, fuzzy
 msgctxt "tedtcapture.ecyclecode.button.hint"
 msgid "Select molt cycle code"
 msgstr "Selecionar código do ciclo de muda"
 
-#: tedtcapture.eexposedculmen.suffixcaption
-msgctxt "tedtcapture.eexposedculmen.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.efirstsecondarychord.suffixcaption
-msgctxt "tedtcapture.efirstsecondarychord.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.eglucose.suffixcaption
-msgid "mg/dL"
-msgstr ""
-
-#: tedtcapture.ehematocrit.suffixcaption
-msgid "mm³"
-msgstr ""
-
-#: tedtcapture.ehemoglobin.suffixcaption
-msgid "g/dL"
-msgstr ""
-
 #: tedtcapture.ehowaged.button.hint
-#, fuzzy
 msgctxt "tedtcapture.ehowaged.button.hint"
 msgid "Select how individual was aged"
 msgstr "Selecionar como foi etariado"
 
 #: tedtcapture.ehowsexed.button.hint
-#, fuzzy
 msgctxt "tedtcapture.ehowsexed.button.hint"
 msgid "Select how individual was sexed"
 msgstr "Selecionar como foi sexado"
 
 #: tedtcapture.eindividual.button.hint
-#, fuzzy
 msgctxt "tedtcapture.eindividual.button.hint"
 msgid "Find individual"
 msgstr "Buscar indivíduo"
 
 #: tedtcapture.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtcapture.elatitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtcapture.elefttarsus.button.hint
-#, fuzzy
 msgctxt "tedtcapture.elefttarsus.button.hint"
 msgid "Select colors of bands"
 msgstr "Selecionar cores de anilhas"
 
 #: tedtcapture.elocality.button.hint
-#, fuzzy
 msgctxt "tedtcapture.elocality.button.hint"
 msgid "Find locality"
 msgstr "Buscar localidade"
 
 #: tedtcapture.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtcapture.elongitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtcapture.emoltlimits.button.hint
-#, fuzzy
 msgctxt "tedtcapture.emoltlimits.button.hint"
 msgid "Select molt limits"
 msgstr "Selecionar limites de muda"
 
 #: tedtcapture.enet.button.hint
-#, fuzzy
 msgctxt "tedtcapture.enet.button.hint"
 msgid "Find mistnet"
 msgstr "Procurar rede"
 
-#: tedtcapture.enostrilbilltip.suffixcaption
-msgctxt "tedtcapture.enostrilbilltip.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtcapture.ephotographer1.button.hint
-#, fuzzy
 msgctxt "tedtcapture.ephotographer1.button.hint"
 msgid "Find photographer"
 msgstr "Procurar fotógrafo"
 
 #: tedtcapture.ephotographer2.button.hint
-#, fuzzy
 msgctxt "tedtcapture.ephotographer2.button.hint"
 msgid "Find photographer"
 msgstr "Procurar fotógrafo"
 
 #: tedtcapture.eremovedband.button.hint
-#, fuzzy
 msgctxt "tedtcapture.eremovedband.button.hint"
 msgid "Find removed band"
 msgstr "Procurar anilha removida"
 
 #: tedtcapture.erighttarsus.button.hint
-#, fuzzy
 msgctxt "tedtcapture.erighttarsus.button.hint"
 msgid "Select colors of bands"
 msgstr "Selecionar cores de anilhas"
 
-#: tedtcapture.erightwingchord.suffixcaption
-msgctxt "tedtcapture.erightwingchord.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.eskulllength.suffixcaption
-msgctxt "tedtcapture.eskulllength.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtcapture.esurvey.button.hint
-#, fuzzy
 msgctxt "tedtcapture.esurvey.button.hint"
 msgid "Find survey"
 msgstr "Procurar amostragem"
 
-#: tedtcapture.etaillength.suffixcaption
-msgctxt "tedtcapture.etaillength.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.etarsusdiameter.suffixcaption
-msgctxt "tedtcapture.etarsusdiameter.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.etarsuslength.suffixcaption
-msgctxt "tedtcapture.etarsuslength.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtcapture.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtcapture.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
-
-#: tedtcapture.etotalculmen.suffixcaption
-msgctxt "tedtcapture.etotalculmen.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.etotallength.suffixcaption
-msgctxt "tedtcapture.etotallength.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.eweight.suffixcaption
-msgctxt "tedtcapture.eweight.suffixcaption"
-msgid "g"
-msgstr ""
 
 #: tedtcapture.label10.caption
 msgctxt "tedtcapture.label10.caption"
@@ -7358,7 +7031,6 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtcollector.ecollector.button.hint
-#, fuzzy
 msgctxt "tedtcollector.ecollector.button.hint"
 msgid "Find collector"
 msgstr "Buscar coletor"
@@ -7382,7 +7054,6 @@ msgid "Save"
 msgstr "Salvar"
 
 #: tedtdatabase.cbdbmanager.editlabel.caption
-#, fuzzy
 msgctxt "tedtdatabase.cbdbmanager.editlabel.caption"
 msgid "Database type: *"
 msgstr "Tipo de banco de dados: *"
@@ -7392,37 +7063,31 @@ msgid "Remote database"
 msgstr "Banco de dados remoto"
 
 #: tedtdatabase.edbfile.editlabel.caption
-#, fuzzy
 msgctxt "tedtdatabase.edbfile.editlabel.caption"
 msgid "Database file: *"
 msgstr "Arquivo do banco de dados: *"
 
 #: tedtdatabase.edbpass.editlabel.caption
-#, fuzzy
 msgctxt "tedtdatabase.edbpass.editlabel.caption"
 msgid "Password:"
 msgstr "Senha:"
 
 #: tedtdatabase.edbport.editlabel.caption
-#, fuzzy
 msgctxt "tedtdatabase.edbport.editlabel.caption"
 msgid "Port:"
 msgstr "Porta:"
 
 #: tedtdatabase.edbserver.editlabel.caption
-#, fuzzy
 msgctxt "tedtdatabase.edbserver.editlabel.caption"
 msgid "Server:"
 msgstr "Servidor:"
 
 #: tedtdatabase.edbuser.editlabel.caption
-#, fuzzy
 msgctxt "tedtdatabase.edbuser.editlabel.caption"
 msgid "Username:"
 msgstr "Nome de usuário:"
 
 #: tedtdatabase.ename.editlabel.caption
-#, fuzzy
 msgctxt "tedtdatabase.ename.editlabel.caption"
 msgid "Connection name: *"
 msgstr "Nome da conexão: *"
@@ -7438,7 +7103,6 @@ msgid "Select database file"
 msgstr "Selecione o arquivo de banco de dados"
 
 #: tedtdatabase.pbottom.cancelbutton.caption
-#, fuzzy
 msgctxt "tedtdatabase.pbottom.cancelbutton.caption"
 msgid "Cancel"
 msgstr "Cancelar"
@@ -7446,26 +7110,23 @@ msgstr "Cancelar"
 #: tedtdatabase.pbottom.closebutton.caption
 msgctxt "tedtdatabase.pbottom.closebutton.caption"
 msgid "&Close"
-msgstr ""
+msgstr "&Fechar"
 
 #: tedtdatabase.pbottom.helpbutton.caption
-#, fuzzy
 msgctxt "tedtdatabase.pbottom.helpbutton.caption"
 msgid "&Help"
 msgstr "A&juda"
 
 #: tedtdatabase.pbottom.nextbutton.caption
-#, fuzzy
 msgctxt "tedtdatabase.pbottom.nextbutton.caption"
 msgid "&Next"
 msgstr "&Seguinte"
 
 #: tedtdatabase.pbottom.okbutton.caption
 msgid "&Save"
-msgstr ""
+msgstr "&Salvar"
 
 #: tedtdatabase.pbottom.previousbutton.caption
-#, fuzzy
 msgctxt "tedtdatabase.pbottom.previousbutton.caption"
 msgid "&Previous"
 msgstr "&Anterior"
@@ -7475,13 +7136,11 @@ msgid "Document info"
 msgstr "Info do documento"
 
 #: tedtdocumentinfo.eauthor.button.hint
-#, fuzzy
 msgctxt "tedtdocumentinfo.eauthor.button.hint"
 msgid "Find author"
 msgstr "Buscar autor"
 
 #: tedtdocumentinfo.edocumentdate.button.hint
-#, fuzzy
 msgctxt "tedtdocumentinfo.edocumentdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -7563,13 +7222,11 @@ msgid "Hatched"
 msgstr "Eclodiu"
 
 #: tedtegg.eindividual.button.hint
-#, fuzzy
 msgctxt "tedtegg.eindividual.button.hint"
 msgid "Find individual"
 msgstr "Buscar indivíduo"
 
 #: tedtegg.emeasuredate.button.hint
-#, fuzzy
 msgctxt "tedtegg.emeasuredate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -7580,19 +7237,16 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtegg.enest.button.hint
-#, fuzzy
 msgctxt "tedtegg.enest.button.hint"
 msgid "Find nest"
 msgstr "Procurar ninho"
 
 #: tedtegg.eobserver.button.hint
-#, fuzzy
 msgctxt "tedtegg.eobserver.button.hint"
 msgid "Find observer"
 msgstr "Buscar observador"
 
 #: tedtegg.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtegg.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -7660,8 +7314,8 @@ msgid "Taxon: *"
 msgstr "Táxon: *"
 
 #: tedtegg.lblvolume.caption
-msgid "Volume:"
-msgstr "Volume:"
+msgid "Volume (mm³):"
+msgstr "Volume (mm³):"
 
 #: tedtegg.lblweight.caption
 msgctxt "tedtegg.lblweight.caption"
@@ -7708,13 +7362,11 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtexpedition.eenddate.button.hint
-#, fuzzy
 msgctxt "tedtexpedition.eenddate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
 
 #: tedtexpedition.eenddate.editlabel.caption
-#, fuzzy
 msgctxt "tedtexpedition.eenddate.editlabel.caption"
 msgid "End date: *"
 msgstr "Data final: *"
@@ -7725,25 +7377,21 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtexpedition.ename.editlabel.caption
-#, fuzzy
 msgctxt "tedtexpedition.ename.editlabel.caption"
 msgid "Name: *"
 msgstr "Nome: *"
 
 #: tedtexpedition.eproject.button.hint
-#, fuzzy
 msgctxt "tedtexpedition.eproject.button.hint"
 msgid "Find project"
 msgstr "Procurar projeto"
 
 #: tedtexpedition.estartdate.button.hint
-#, fuzzy
 msgctxt "tedtexpedition.estartdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
 
 #: tedtexpedition.estartdate.editlabel.caption
-#, fuzzy
 msgctxt "tedtexpedition.estartdate.editlabel.caption"
 msgid "Start date: *"
 msgstr "Data inicial: *"
@@ -7783,12 +7431,7 @@ msgctxt "tedtfeather.btnnew.caption"
 msgid "New"
 msgstr "Novo"
 
-#: tedtfeather.earea.suffixcaption
-msgid "mm²"
-msgstr ""
-
 #: tedtfeather.edate.button.hint
-#, fuzzy
 msgctxt "tedtfeather.edate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -7798,46 +7441,17 @@ msgctxt "tedtfeather.edate.texthint"
 msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
-#: tedtfeather.egrowthbarwidth.suffixcaption
-msgctxt "tedtfeather.egrowthbarwidth.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtfeather.elength.suffixcaption
-msgctxt "tedtfeather.elength.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtfeather.elocality.button.hint
-#, fuzzy
 msgctxt "tedtfeather.elocality.button.hint"
 msgid "Find locality"
 msgstr "Procurar localidade"
 
-#: tedtfeather.emass.suffixcaption
-msgctxt "tedtfeather.emass.suffixcaption"
-msgid "g"
-msgstr ""
-
 #: tedtfeather.eobserver.button.hint
-#, fuzzy
 msgctxt "tedtfeather.eobserver.button.hint"
 msgid "Find observer"
 msgstr "Buscar observador"
 
-#: tedtfeather.epercentgrown.suffixcaption
-#, fuzzy
-msgctxt "tedtfeather.epercentgrown.suffixcaption"
-msgid "%"
-msgstr "%"
-
-#: tedtfeather.erachiswidth.suffixcaption
-msgctxt "tedtfeather.erachiswidth.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtfeather.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtfeather.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -7960,13 +7574,11 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtimageinfo.eauthor.button.hint
-#, fuzzy
 msgctxt "tedtimageinfo.eauthor.button.hint"
 msgid "Find author"
 msgstr "Buscar autor"
 
 #: tedtimageinfo.eimagedate.button.hint
-#, fuzzy
 msgctxt "tedtimageinfo.eimagedate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -7982,25 +7594,21 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tedtimageinfo.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtimageinfo.elatitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtimageinfo.elocality.button.hint
-#, fuzzy
 msgctxt "tedtimageinfo.elocality.button.hint"
 msgid "Find locality"
 msgstr "Procurar localidade"
 
 #: tedtimageinfo.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtimageinfo.elongitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtimageinfo.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtimageinfo.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -8106,13 +7714,11 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtindividual.eband.button.hint
-#, fuzzy
 msgctxt "tedtindividual.eband.button.hint"
 msgid "Find band"
 msgstr "Procurar anilha"
 
 #: tedtindividual.ebandchangedate.button.hint
-#, fuzzy
 msgctxt "tedtindividual.ebandchangedate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -8123,7 +7729,6 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtindividual.ebandingdate.button.hint
-#, fuzzy
 msgctxt "tedtindividual.ebandingdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -8164,61 +7769,51 @@ msgid "YYYY"
 msgstr "AAAA"
 
 #: tedtindividual.edoubleband.button.hint
-#, fuzzy
 msgctxt "tedtindividual.edoubleband.button.hint"
 msgid "Find double band"
 msgstr "Procurar anilha dupla"
 
 #: tedtindividual.efather.button.hint
-#, fuzzy
 msgctxt "tedtindividual.efather.button.hint"
 msgid "Find father individual"
 msgstr "Procurar indivíduo pai"
 
 #: tedtindividual.elefttarsus.button.hint
-#, fuzzy
 msgctxt "tedtindividual.elefttarsus.button.hint"
 msgid "Select colored bands"
 msgstr "Selecionar cores de anilhas"
 
 #: tedtindividual.elefttibia.button.hint
-#, fuzzy
 msgctxt "tedtindividual.elefttibia.button.hint"
 msgid "Select colored bands"
 msgstr "Selecionar cores de anilhas"
 
 #: tedtindividual.emother.button.hint
-#, fuzzy
 msgctxt "tedtindividual.emother.button.hint"
 msgid "Find mother individual"
 msgstr "Procurar indivíduo mãe"
 
 #: tedtindividual.enest.button.hint
-#, fuzzy
 msgctxt "tedtindividual.enest.button.hint"
 msgid "Find nest"
 msgstr "Procurar ninho"
 
 #: tedtindividual.eremovedband.button.hint
-#, fuzzy
 msgctxt "tedtindividual.eremovedband.button.hint"
 msgid "Find removed band"
 msgstr "Procurar anilha removida"
 
 #: tedtindividual.erighttarsus.button.hint
-#, fuzzy
 msgctxt "tedtindividual.erighttarsus.button.hint"
 msgid "Select colored bands"
 msgstr "Selecionar cores de anilhas"
 
 #: tedtindividual.erighttibia.button.hint
-#, fuzzy
 msgctxt "tedtindividual.erighttibia.button.hint"
 msgid "Select colored bands"
 msgstr "Selecionar cores de anilhas"
 
 #: tedtindividual.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtindividual.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -8344,19 +7939,16 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtinstitution.ecountry.button.hint
-#, fuzzy
 msgctxt "tedtinstitution.ecountry.button.hint"
 msgid "Find country"
 msgstr "Procurar país"
 
 #: tedtinstitution.emunicipality.button.hint
-#, fuzzy
 msgctxt "tedtinstitution.emunicipality.button.hint"
 msgid "Find municipality"
 msgstr "Procurar município"
 
 #: tedtinstitution.estate.button.hint
-#, fuzzy
 msgctxt "tedtinstitution.estate.button.hint"
 msgid "Find state"
 msgstr "Procurar estado"
@@ -8488,43 +8080,7 @@ msgctxt "tedtnest.btnnew.caption"
 msgid "New"
 msgstr "Novo"
 
-#: tedtnest.eactivedays.suffixcaption
-msgctxt "tedtnest.eactivedays.suffixcaption"
-msgid "d"
-msgstr ""
-
-#: tedtnest.ebuildingdays.suffixcaption
-msgctxt "tedtnest.ebuildingdays.suffixcaption"
-msgid "d"
-msgstr ""
-
-#: tedtnest.ecenterdistance.suffixcaption
-msgctxt "tedtnest.ecenterdistance.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eedgedistance.suffixcaption
-msgctxt "tedtnest.eedgedistance.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eexternalheight.suffixcaption
-msgctxt "tedtnest.eexternalheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eexternalmaxdiameter.suffixcaption
-msgctxt "tedtnest.eexternalmaxdiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eexternalmindiameter.suffixcaption
-msgctxt "tedtnest.eexternalmindiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
 #: tedtnest.efounddate.button.hint
-#, fuzzy
 msgctxt "tedtnest.efounddate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -8534,33 +8090,7 @@ msgctxt "tedtnest.efounddate.texthint"
 msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
-#: tedtnest.eheightaboveground.suffixcaption
-msgctxt "tedtnest.eheightaboveground.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tedtnest.eincubatingdays.suffixcaption
-msgctxt "tedtnest.eincubatingdays.suffixcaption"
-msgid "d"
-msgstr ""
-
-#: tedtnest.einternalheight.suffixcaption
-msgctxt "tedtnest.einternalheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.einternalmaxdiameter.suffixcaption
-msgctxt "tedtnest.einternalmaxdiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.einternalmindiameter.suffixcaption
-msgctxt "tedtnest.einternalmindiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
 #: tedtnest.elastdate.button.hint
-#, fuzzy
 msgctxt "tedtnest.elastdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -8571,80 +8101,41 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtnest.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtnest.elatitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtnest.elocality.button.hint
-#, fuzzy
 msgctxt "tedtnest.elocality.button.hint"
 msgid "Find locality"
 msgstr "Procurar localidade"
 
 #: tedtnest.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtnest.elongitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
-#: tedtnest.enestcover.suffixcaption
-#, fuzzy
-msgctxt "tedtnest.enestcover.suffixcaption"
-msgid "%"
-msgstr "%"
-
-#: tedtnest.enestlingdays.suffixcaption
-msgctxt "tedtnest.enestlingdays.suffixcaption"
-msgid "d"
-msgstr ""
-
 #: tedtnest.eobserver.button.hint
-#, fuzzy
 msgctxt "tedtnest.eobserver.button.hint"
 msgid "Find observer"
 msgstr "Procurar observador"
 
-#: tedtnest.eplantdbh.suffixcaption
-msgctxt "tedtnest.eplantdbh.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eplantheight.suffixcaption
-msgctxt "tedtnest.eplantheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eplantmaxdiameter.suffixcaption
-msgctxt "tedtnest.eplantmaxdiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eplantmindiameter.suffixcaption
-msgctxt "tedtnest.eplantmindiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
 #: tedtnest.eproject.button.hint
-#, fuzzy
 msgctxt "tedtnest.eproject.button.hint"
 msgid "Find project"
 msgstr "Procurar projeto"
 
 #: tedtnest.esupportplant1.button.hint
-#, fuzzy
 msgctxt "tedtnest.esupportplant1.button.hint"
 msgid "Find support plant taxon"
 msgstr "Buscar táxon da planta-suporte"
 
 #: tedtnest.esupportplant2.button.hint
-#, fuzzy
 msgctxt "tedtnest.esupportplant2.button.hint"
 msgid "Find support plant taxon"
 msgstr "Buscar táxon da planta-suporte"
 
 #: tedtnest.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtnest.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -8879,7 +8370,6 @@ msgid "New nest owner"
 msgstr "Novo dono do ninho"
 
 #: tedtnestowner.eindividual.button.hint
-#, fuzzy
 msgctxt "tedtnestowner.eindividual.button.hint"
 msgid "Find individual"
 msgstr "Buscar indivíduo"
@@ -8920,31 +8410,26 @@ msgid "Parasitized by Philornis sp. larvae"
 msgstr "Parasitado por larvas de Philornis sp."
 
 #: tedtnestrevision.enest.button.hint
-#, fuzzy
 msgctxt "tedtnestrevision.enest.button.hint"
 msgid "Find nest"
 msgstr "Procurar ninho"
 
 #: tedtnestrevision.enidoparasite.button.hint
-#, fuzzy
 msgctxt "tedtnestrevision.enidoparasite.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
 
 #: tedtnestrevision.eobserver1.button.hint
-#, fuzzy
 msgctxt "tedtnestrevision.eobserver1.button.hint"
 msgid "Find observer"
 msgstr "Procurar observador"
 
 #: tedtnestrevision.eobserver2.button.hint
-#, fuzzy
 msgctxt "tedtnestrevision.eobserver2.button.hint"
 msgid "Find observer"
 msgstr "Procurar observador"
 
 #: tedtnestrevision.erevisiondate.button.hint
-#, fuzzy
 msgctxt "tedtnestrevision.erevisiondate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9047,7 +8532,6 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtneteffort.edate.button.hint
-#, fuzzy
 msgctxt "tedtneteffort.edate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9058,13 +8542,11 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtneteffort.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtneteffort.elatitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtneteffort.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtneteffort.elongitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
@@ -9089,21 +8571,6 @@ msgctxt "tedtneteffort.enetclose4.texthint"
 msgid "HH:MM"
 msgstr "HH:MM"
 
-#: tedtneteffort.enetheight.suffixcaption
-msgctxt "tedtneteffort.enetheight.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tedtneteffort.enetlength.suffixcaption
-msgctxt "tedtneteffort.enetlength.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tedtneteffort.enetmesh.suffixcaption
-msgctxt "tedtneteffort.enetmesh.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtneteffort.enetopen1.texthint
 msgctxt "tedtneteffort.enetopen1.texthint"
 msgid "HH:MM"
@@ -9125,13 +8592,11 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tedtneteffort.epermanentnet.button.hint
-#, fuzzy
 msgctxt "tedtneteffort.epermanentnet.button.hint"
 msgid "Find permanent mistnet"
 msgstr "Buscar rede permanente"
 
 #: tedtneteffort.esurvey.button.hint
-#, fuzzy
 msgctxt "tedtneteffort.esurvey.button.hint"
 msgid "Find survey"
 msgstr "Procurar amostragem"
@@ -9257,13 +8722,11 @@ msgid "Save"
 msgstr "Salvar"
 
 #: tedtpermanentnet.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtpermanentnet.elatitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtpermanentnet.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtpermanentnet.elongitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
@@ -9319,7 +8782,6 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtpermit.eproject.button.hint
-#, fuzzy
 msgctxt "tedtpermit.eproject.button.hint"
 msgid "Find project"
 msgstr "Procurar projeto"
@@ -9381,7 +8843,6 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtperson.ebirthdate.button.hint
-#, fuzzy
 msgctxt "tedtperson.ebirthdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9392,13 +8853,11 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtperson.ecountry.button.hint
-#, fuzzy
 msgctxt "tedtperson.ecountry.button.hint"
 msgid "Find country"
 msgstr "Procurar país"
 
 #: tedtperson.edeathdate.button.hint
-#, fuzzy
 msgctxt "tedtperson.edeathdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9409,19 +8868,16 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtperson.einstitution.button.hint
-#, fuzzy
 msgctxt "tedtperson.einstitution.button.hint"
 msgid "Find institution"
 msgstr "Procurar instituição"
 
 #: tedtperson.emunicipality.button.hint
-#, fuzzy
 msgctxt "tedtperson.emunicipality.button.hint"
 msgid "Find municipality"
 msgstr "Procurar município"
 
 #: tedtperson.estate.button.hint
-#, fuzzy
 msgctxt "tedtperson.estate.button.hint"
 msgid "Find state"
 msgstr "Procurar estado"
@@ -9588,7 +9044,7 @@ msgstr "Novo topônimo"
 
 #: tedtperson.savepicdlg.title
 msgid "Save profile image as"
-msgstr ""
+msgstr "Salvar imagem de perfil como"
 
 #: tedtperson.sbaddimage.hint
 msgid "Add/change profile picture"
@@ -9614,13 +9070,7 @@ msgctxt "tedtpoi.btnnew.caption"
 msgid "New"
 msgstr "Novo"
 
-#: tedtpoi.ealtitude.suffixcaption
-msgctxt "tedtpoi.ealtitude.suffixcaption"
-msgid "m"
-msgstr ""
-
 #: tedtpoi.edate.button.hint
-#, fuzzy
 msgctxt "tedtpoi.edate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9631,43 +9081,36 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtpoi.eindividual.button.hint
-#, fuzzy
 msgctxt "tedtpoi.eindividual.button.hint"
 msgid "Find individual"
 msgstr "Buscar indivíduo"
 
 #: tedtpoi.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtpoi.elatitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtpoi.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtpoi.elongitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtpoi.eobserver.button.hint
-#, fuzzy
 msgctxt "tedtpoi.eobserver.button.hint"
 msgid "Find observer"
 msgstr "Procurar observador"
 
 #: tedtpoi.esighting.button.hint
-#, fuzzy
 msgctxt "tedtpoi.esighting.button.hint"
 msgid "Find sighting"
 msgstr "Buscar observação"
 
 #: tedtpoi.esurvey.button.hint
-#, fuzzy
 msgctxt "tedtpoi.esurvey.button.hint"
 msgid "Find survey"
 msgstr "Procurar amostragem"
 
 #: tedtpoi.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtpoi.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -9773,7 +9216,6 @@ msgid "Save"
 msgstr "Salvar"
 
 #: tedtproject.eenddate.button.hint
-#, fuzzy
 msgctxt "tedtproject.eenddate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9784,7 +9226,6 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtproject.estartdate.button.hint
-#, fuzzy
 msgctxt "tedtproject.estartdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9868,7 +9309,6 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtprojectactivity.eenddate.button.hint
-#, fuzzy
 msgctxt "tedtprojectactivity.eenddate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9879,13 +9319,11 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtprojectactivity.egoal.button.hint
-#, fuzzy
 msgctxt "tedtprojectactivity.egoal.button.hint"
 msgid "Find goal"
 msgstr "Buscar objetivo"
 
 #: tedtprojectactivity.estartdate.button.hint
-#, fuzzy
 msgctxt "tedtprojectactivity.estartdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9896,7 +9334,6 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtprojectactivity.etargetdate.button.hint
-#, fuzzy
 msgctxt "tedtprojectactivity.etargetdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9956,7 +9393,6 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtprojectexpense.edate.button.hint
-#, fuzzy
 msgctxt "tedtprojectexpense.edate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -9967,7 +9403,6 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtprojectexpense.erubric.button.hint
-#, fuzzy
 msgctxt "tedtprojectexpense.erubric.button.hint"
 msgid "Find rubric"
 msgstr "Buscar rubrica"
@@ -10036,13 +9471,11 @@ msgid "Project manager"
 msgstr "Gerente do projeto"
 
 #: tedtprojectmember.einstitution.button.hint
-#, fuzzy
 msgctxt "tedtprojectmember.einstitution.button.hint"
 msgid "Find institution"
 msgstr "Procurar instituição"
 
 #: tedtprojectmember.eperson.button.hint
-#, fuzzy
 msgctxt "tedtprojectmember.eperson.button.hint"
 msgid "Find researcher"
 msgstr "Buscar pesquisador"
@@ -10117,7 +9550,6 @@ msgid "New record verification"
 msgstr "Nova verificação do registro"
 
 #: tedtrecverification.eresearcher.button.hint
-#, fuzzy
 msgctxt "tedtrecverification.eresearcher.button.hint"
 msgid "Find researcher"
 msgstr "Buscar pesquisador"
@@ -10182,13 +9614,11 @@ msgid "New"
 msgstr "Novo"
 
 #: tedtsampleprep.einstitution.button.hint
-#, fuzzy
 msgctxt "tedtsampleprep.einstitution.button.hint"
 msgid "Find institution"
 msgstr "Procurar instituição"
 
 #: tedtsampleprep.epreparationdate.button.hint
-#, fuzzy
 msgctxt "tedtsampleprep.epreparationdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -10199,7 +9629,6 @@ msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
 #: tedtsampleprep.epreparer.button.hint
-#, fuzzy
 msgctxt "tedtsampleprep.epreparer.button.hint"
 msgid "Find preparer"
 msgstr "Buscar preparador"
@@ -10267,19 +9696,16 @@ msgid "New sampling plot"
 msgstr "Nova parcela amostral"
 
 #: tedtsamplingplot.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtsamplingplot.elatitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtsamplingplot.elocality.button.hint
-#, fuzzy
 msgctxt "tedtsamplingplot.elocality.button.hint"
 msgid "Find locality"
 msgstr "Procurar localidade"
 
 #: tedtsamplingplot.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtsamplingplot.elongitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
@@ -10363,7 +9789,6 @@ msgid "Outside the sampling"
 msgstr "Fora da amostra"
 
 #: tedtsighting.edate.button.hint
-#, fuzzy
 msgctxt "tedtsighting.edate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -10373,42 +9798,27 @@ msgctxt "tedtsighting.edate.texthint"
 msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
-#: tedtsighting.edistance.suffixcaption
-msgctxt "tedtsighting.edistance.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tedtsighting.eflightheight.suffixcaption
-msgctxt "tedtsighting.eflightheight.suffixcaption"
-msgid "m"
-msgstr ""
-
 #: tedtsighting.eindividual.button.hint
-#, fuzzy
 msgctxt "tedtsighting.eindividual.button.hint"
 msgid "Find individual"
 msgstr "Buscar indivíduo"
 
 #: tedtsighting.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtsighting.elatitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtsighting.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtsighting.elongitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtsighting.esurvey.button.hint
-#, fuzzy
 msgctxt "tedtsighting.esurvey.button.hint"
 msgid "Find survey"
 msgstr "Procurar amostragem"
 
 #: tedtsighting.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtsighting.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -10608,76 +10018,60 @@ msgid "Save"
 msgstr "Salvar"
 
 #: tedtsite.cbrank.editlabel.caption
-#, fuzzy
 msgctxt "tedtsite.cbrank.editlabel.caption"
 msgid "Type: *"
 msgstr "Tipo: *"
 
 #: tedtsite.eabbreviation.editlabel.caption
-#, fuzzy
 msgctxt "tedtsite.eabbreviation.editlabel.caption"
 msgid "Abbreviation:"
 msgstr "Abreviatura:"
 
 #: tedtsite.ealtitude.editlabel.caption
 msgid "Altitude:"
-msgstr ""
-
-#: tedtsite.ealtitude.suffixcaption
-msgctxt "tedtsite.ealtitude.suffixcaption"
-msgid "m"
-msgstr ""
+msgstr "Altitude:"
 
 #: tedtsite.eebirdname.editlabel.caption
-#, fuzzy
 msgctxt "tedtsite.eebirdname.editlabel.caption"
 msgid "Site name on eBird:"
 msgstr "Nome do local no eBird:"
 
 #: tedtsite.efullname.editlabel.caption
-#, fuzzy
 msgctxt "tedtsite.efullname.editlabel.caption"
 msgid "Full name: *"
 msgstr "Nome completo: *"
 
 #: tedtsite.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtsite.elatitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtsite.elatitude.editlabel.caption
-#, fuzzy
 msgctxt "tedtsite.elatitude.editlabel.caption"
 msgid "Latitude:"
 msgstr "Latitude:"
 
 #: tedtsite.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtsite.elongitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtsite.elongitude.editlabel.caption
-#, fuzzy
 msgctxt "tedtsite.elongitude.editlabel.caption"
 msgid "Longitude:"
 msgstr "Longitude:"
 
 #: tedtsite.ename.editlabel.caption
-#, fuzzy
 msgctxt "tedtsite.ename.editlabel.caption"
 msgid "Name: *"
 msgstr "Nome: *"
 
 #: tedtsite.eparentsite.button.hint
-#, fuzzy
 msgctxt "tedtsite.eparentsite.button.hint"
 msgid "Find parent toponym"
 msgstr "Buscar topônimo-pai"
 
 #: tedtsite.eparentsite.editlabel.caption
-#, fuzzy
 msgctxt "tedtsite.eparentsite.editlabel.caption"
 msgid "Parent toponym:"
 msgstr "Topônimo pai:"
@@ -10713,49 +10107,41 @@ msgid "YYYY"
 msgstr "AAAA"
 
 #: tedtspecimen.eegg.button.hint
-#, fuzzy
 msgctxt "tedtspecimen.eegg.button.hint"
 msgid "Find egg"
 msgstr "Buscar ovo"
 
 #: tedtspecimen.eindividual.button.hint
-#, fuzzy
 msgctxt "tedtspecimen.eindividual.button.hint"
 msgid "Find individual"
 msgstr "Buscar indivíduo"
 
 #: tedtspecimen.einstitution.button.hint
-#, fuzzy
 msgctxt "tedtspecimen.einstitution.button.hint"
 msgid "Find institution"
 msgstr "Procurar instituição"
 
 #: tedtspecimen.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtspecimen.elatitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtspecimen.elocality.button.hint
-#, fuzzy
 msgctxt "tedtspecimen.elocality.button.hint"
 msgid "Find locality"
 msgstr "Procurar localidade"
 
 #: tedtspecimen.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtspecimen.elongitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtspecimen.enest.button.hint
-#, fuzzy
 msgctxt "tedtspecimen.enest.button.hint"
 msgid "Find nest"
 msgstr "Procurar ninho"
 
 #: tedtspecimen.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtspecimen.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -10870,12 +10256,7 @@ msgctxt "tedtsurvey.btnnew.caption"
 msgid "New"
 msgstr "Novo"
 
-#: tedtsurvey.earea.suffixcaption
-msgid "ha"
-msgstr ""
-
 #: tedtsurvey.edate.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.edate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -10885,22 +10266,12 @@ msgctxt "tedtsurvey.edate.texthint"
 msgid "DD/MM/YYYY"
 msgstr "DD/MM/AAAA"
 
-#: tedtsurvey.edistance.suffixcaption
-msgid "km"
-msgstr ""
-
-#: tedtsurvey.eduration.suffixcaption
-msgid "min"
-msgstr ""
-
 #: tedtsurvey.eendlatitude.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.eendlatitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtsurvey.eendlongitude.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.eendlongitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
@@ -10911,43 +10282,36 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tedtsurvey.eexpedition.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.eexpedition.button.hint"
 msgid "Find expedition"
 msgstr "Buscar expedição"
 
 #: tedtsurvey.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.elatitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtsurvey.elocality.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.elocality.button.hint"
 msgid "Find locality"
 msgstr "Procurar localidade"
 
 #: tedtsurvey.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.elongitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtsurvey.emethod.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.emethod.button.hint"
 msgid "Find method"
 msgstr "Procurar método"
 
 #: tedtsurvey.enetstation.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.enetstation.button.hint"
 msgid "Find mistnet station"
 msgstr "Buscar estação de redes"
 
 #: tedtsurvey.eproject.button.hint
-#, fuzzy
 msgctxt "tedtsurvey.eproject.button.hint"
 msgid "Find project"
 msgstr "Procurar projeto"
@@ -11113,7 +10477,6 @@ msgid "Visitor"
 msgstr "Visitante"
 
 #: tedtsurveymember.eperson.button.hint
-#, fuzzy
 msgctxt "tedtsurveymember.eperson.button.hint"
 msgid "Find researcher"
 msgstr "Buscar pesquisador"
@@ -11161,36 +10524,17 @@ msgctxt "tedtuser.sbsave.caption"
 msgid "Save"
 msgstr "Salvar"
 
-#: tedtvegetation.caption
-msgctxt "tedtvegetation.caption"
-msgid "New vegetation sample"
-msgstr "Nova amostra de vegetação"
-
-#: tedtvegetation.eherbsavgheight.suffixcaption
-msgctxt "tedtvegetation.eherbsavgheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtvegetation.eherbsproportion.suffixcaption
-#, fuzzy
-msgctxt "tedtvegetation.eherbsproportion.suffixcaption"
-msgid "%"
-msgstr "%"
-
 #: tedtvegetation.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtvegetation.elatitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtvegetation.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtvegetation.elongitude.button.hint"
 msgid "Open coordinates editor"
 msgstr "Abrir editor de coordenadas"
 
 #: tedtvegetation.esampledate.button.hint
-#, fuzzy
 msgctxt "tedtvegetation.esampledate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -11204,28 +10548,6 @@ msgstr "DD/MM/AAAA"
 msgctxt "tedtvegetation.esampletime.texthint"
 msgid "HH:MM"
 msgstr "HH:MM"
-
-#: tedtvegetation.eshrubsavgheight.suffixcaption
-msgctxt "tedtvegetation.eshrubsavgheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtvegetation.eshrubsproportion.suffixcaption
-#, fuzzy
-msgctxt "tedtvegetation.eshrubsproportion.suffixcaption"
-msgid "%"
-msgstr "%"
-
-#: tedtvegetation.etreesavgheight.suffixcaption
-msgctxt "tedtvegetation.etreesavgheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtvegetation.etreesproportion.suffixcaption
-#, fuzzy
-msgctxt "tedtvegetation.etreesproportion.suffixcaption"
-msgid "%"
-msgstr "%"
 
 #: tedtvegetation.lblcloudcover.caption
 msgctxt "tedtvegetation.lblcloudcover.caption"
@@ -11335,36 +10657,26 @@ msgid "Video info"
 msgstr "Info do vídeo"
 
 #: tedtvideoinfo.eauthor.button.hint
-#, fuzzy
 msgctxt "tedtvideoinfo.eauthor.button.hint"
 msgid "Find author"
 msgstr "Buscar autor"
 
-#: tedtvideoinfo.edistance.suffixcaption
-msgctxt "tedtvideoinfo.edistance.suffixcaption"
-msgid "m"
-msgstr ""
-
 #: tedtvideoinfo.elatitude.button.hint
-#, fuzzy
 msgctxt "tedtvideoinfo.elatitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtvideoinfo.elocality.button.hint
-#, fuzzy
 msgctxt "tedtvideoinfo.elocality.button.hint"
 msgid "Find locality"
 msgstr "Procurar localidade"
 
 #: tedtvideoinfo.elongitude.button.hint
-#, fuzzy
 msgctxt "tedtvideoinfo.elongitude.button.hint"
 msgid "Edit/import coordinate"
 msgstr "Editar/importar coordenada"
 
 #: tedtvideoinfo.erecordingdate.button.hint
-#, fuzzy
 msgctxt "tedtvideoinfo.erecordingdate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -11380,7 +10692,6 @@ msgid "HH:MM"
 msgstr "HH:MM"
 
 #: tedtvideoinfo.etaxon.button.hint
-#, fuzzy
 msgctxt "tedtvideoinfo.etaxon.button.hint"
 msgid "Find taxon"
 msgstr "Buscar táxon"
@@ -11499,35 +10810,12 @@ msgctxt "tedtvideoinfo.sbsave.caption"
 msgid "Save"
 msgstr "Salvar"
 
-#: tedtweatherlog.eatmosphericpressure.suffixcaption
-msgid "mPa"
-msgstr ""
-
-#: tedtweatherlog.ecloudcover.suffixcaption
-#, fuzzy
-msgctxt "tedtweatherlog.ecloudcover.suffixcaption"
-msgid "%"
-msgstr "%"
-
 #: tedtweatherlog.eobserver.button.hint
-#, fuzzy
 msgctxt "tedtweatherlog.eobserver.button.hint"
 msgid "Find observer"
 msgstr "Procurar observador"
 
-#: tedtweatherlog.erainfall.suffixcaption
-msgctxt "tedtweatherlog.erainfall.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtweatherlog.erelativehumidity.suffixcaption
-#, fuzzy
-msgctxt "tedtweatherlog.erelativehumidity.suffixcaption"
-msgid "%"
-msgstr "%"
-
 #: tedtweatherlog.esampledate.button.hint
-#, fuzzy
 msgctxt "tedtweatherlog.esampledate.button.hint"
 msgid "Open calendar"
 msgstr "Abrir calendário"
@@ -11541,20 +10829,6 @@ msgstr "DD/MM/AAAA"
 msgctxt "tedtweatherlog.esampletime.texthint"
 msgid "HH:MM"
 msgstr "HH:MM"
-
-#: tedtweatherlog.etemperature.suffixcaption
-msgctxt "tedtweatherlog.etemperature.suffixcaption"
-msgid "°C"
-msgstr ""
-
-#: tedtweatherlog.ewindspeedbft.suffixcaption
-msgctxt "tedtweatherlog.ewindspeedbft.suffixcaption"
-msgid "bft"
-msgstr ""
-
-#: tedtweatherlog.ewindspeedkmh.suffixcaption
-msgid "km/h"
-msgstr ""
 
 #: tedtweatherlog.lblatmosphericpressure.caption
 msgid "Atmospheric pressure (mPa):"
@@ -11903,11 +11177,6 @@ msgstr "Título"
 #: tfrmcustomgrid.eaddchild.texthint
 msgid "Quick add"
 msgstr "Adição rápida"
-
-#: tfrmcustomgrid.esearch.button.caption
-msgctxt "tfrmcustomgrid.esearch.button.caption"
-msgid "⋯"
-msgstr ""
 
 #: tfrmcustomgrid.esearch.texthint
 msgctxt "tfrmcustomgrid.esearch.texthint"
@@ -12764,10 +12033,6 @@ msgctxt "tfrmcustomgrid.pmvvideoinfo.caption"
 msgid "View/&edit info"
 msgstr "Ver/&editar info"
 
-#: tfrmcustomgrid.precyclewarning.caption
-msgid "The records that stayed more than XX days in the recycle bin will be deleted automatically."
-msgstr ""
-
 #: tfrmcustomgrid.sbaddaudio.hint
 msgctxt "tfrmcustomgrid.sbaddaudio.hint"
 msgid "Add audio recording"
@@ -13228,13 +12493,11 @@ msgid "Open file"
 msgstr "Abrir arquivo"
 
 #: tfrmgeoconverter.pformatinfo.caption
-#, fuzzy
 msgctxt "tfrmgeoconverter.pformatinfo.caption"
 msgid "longitude (X axis); latitude (Y axis)"
 msgstr "longitude (eixo X); latitude (eixo Y)"
 
 #: tfrmgeoconverter.pformatinfo.title
-#, fuzzy
 msgctxt "tfrmgeoconverter.pformatinfo.title"
 msgid "Use this format:"
 msgstr "Use este formato:"
@@ -13361,10 +12624,6 @@ msgstr "Girar imagem para direita"
 #: tfrmimageviewer.pmsaveas.caption
 msgid "Save image as..."
 msgstr "Salvar imagem como..."
-
-#: tfrmimageviewer.psnackbar.caption
-msgid "pSnackBar"
-msgstr ""
 
 #: tfrmimageviewer.sbclose.caption
 msgctxt "tfrmimageviewer.sbclose.caption"
@@ -14244,10 +13503,6 @@ msgctxt "tfrmquickentry.sbsavelog.caption"
 msgid "Save log"
 msgstr "Salvar log"
 
-#: tfrmtaxa.badgeconservationstatus.caption
-msgid "NE - Not Evaluated"
-msgstr ""
-
 #: tfrmtaxa.caption
 msgctxt "tfrmtaxa.caption"
 msgid "Taxa"
@@ -14274,19 +13529,16 @@ msgid "Year"
 msgstr "Ano"
 
 #: tfrmtaxa.chipgoogleimages.caption
-#, fuzzy
 msgctxt "tfrmtaxa.chipgoogleimages.caption"
 msgid "Google Images"
 msgstr "Google Imagens"
 
 #: tfrmtaxa.chipgooglescholar.caption
-#, fuzzy
 msgctxt "tfrmtaxa.chipgooglescholar.caption"
 msgid "Google Scholar"
 msgstr "Google Acadêmico"
 
 #: tfrmtaxa.chipgooglesearch.caption
-#, fuzzy
 msgctxt "tfrmtaxa.chipgooglesearch.caption"
 msgid "Google Search"
 msgstr "Google Busca"
@@ -22057,4 +21309,3 @@ msgstr "Valor errado"
 msgctxt "utils_locale.rsyear"
 msgid "Year"
 msgstr "Ano"
-

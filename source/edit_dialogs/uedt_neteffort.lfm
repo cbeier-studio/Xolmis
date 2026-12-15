@@ -1267,7 +1267,6 @@ object edtNetEffort: TedtNetEffort
       Images = DMM.iEdits
       TabOrder = 3
       ThemeManager = DMM.ModernThemes
-      OnClick = btnNewClick
     end
   end
   object pmNew: TModernPopupMenu

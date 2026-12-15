@@ -24,11 +24,11 @@ interface
 
 uses
   Classes, SysUtils, Contnrs, Forms, Controls, Graphics, Dialogs, StrUtils, RegExpr, DB, SQLDB, DateUtils, Grids, fgl,
-  fpjson, jsonparser, DBGrids, ExtCtrls, StdCtrls, ComCtrls, Menus, LCLIntf, LCLType, Character, Buttons, CheckLst,
-  DBCtrls, laz.VirtualTrees, TAGraph, TASeries, TADbSource, atshapelinebgra, BCPanel, bctypes, Types, ImgList,
-  XolmisDBGrid, chipspanel, ModernSearchBox, ModernPanel, ModernLabel, ModernButton, ModernDivider, ModernBitButton,
-  ModernAlert, ModernComboBox, ModernTabs, ModernEdit, ModernChips, ModernEditButton, ModernSwitch, ModernButtonGroup,
-  ModernTimeEdit, ModernBadge, ModernPopupMenu, ModernScrollBox, mvMapViewer, mvDE_BGRA, LazFileUtils, mvTypes,
+  fpjson, jsonparser, DBGrids, ExtCtrls, StdCtrls, ComCtrls, Menus, LCLIntf, LCLType, Character, DBCtrls,
+  laz.VirtualTrees, TAGraph, TASeries, TADbSource, BCPanel, bctypes, Types, ImgList, XolmisDBGrid, chipspanel,
+  ModernSearchBox, ModernPanel, ModernLabel, ModernButton, ModernDivider, ModernBitButton, ModernAlert, ModernComboBox,
+  ModernTabs, ModernEdit, ModernChips, ModernEditButton, ModernSwitch, ModernButtonGroup, ModernTimeEdit, ModernBadge,
+  ModernPopupMenu, ModernScrollBox, ModernCheckList, ModernSplitter, mvMapViewer, mvDE_BGRA, LazFileUtils, mvTypes,
   mvGpsObj, mvDrawingEngine, mvPluginCommon, mvMapScalePlugin, mvPlugins, mvMarkerPlugins, BGRABitmap, Math, data_types,
   data_filters, models_media, modules_core, utils_media, xrs_core;
 
@@ -66,6 +66,16 @@ type
     bgReportedFilter: TModernButtonGroup;
     bgWithColorBandsFilter: TModernButtonGroup;
     bgWithRecapturesFilter: TModernButtonGroup;
+    cardAudio: TPage;
+    cardColumns: TPage;
+    cardDocs: TPage;
+    cardImages: TPage;
+    cardMap: TPage;
+    cardQuickFilters: TPage;
+    cardRecycle: TPage;
+    cardSummary: TPage;
+    cardVideos: TPage;
+    cardViewRecord: TPage;
     cbAgeFilter: TModernComboBox;
     cbBandSizeFilter: TModernComboBox;
     cbBandSourceFilter: TModernComboBox;
@@ -93,8 +103,11 @@ type
     cbSexFilter: TModernComboBox;
     cbSiteRankFilter: TModernComboBox;
     cbSkullOssificationFilter: TModernComboBox;
-    clbTaxonRanksFilter: TCheckListBox;
+    childTabs: TModernTabs;
+    clbTaxonRanksFilter: TModernCheckList;
+    cpSide: TNotebook;
     DBG: TXolmisDBGrid;
+    dbgRecycle: TDrawGrid;
     eAddChild: TModernEdit;
     eCycleCodeFilter: TModernEditButton;
     eEggFilter: TModernEditButton;
@@ -114,6 +127,20 @@ type
     eSearch: TModernSearchBox;
     eStartTimeFilter: TModernTimeEdit;
     eSurveyFilter: TModernEditButton;
+    gridAudios: TDBGrid;
+    gridChild1: TXolmisDBGrid;
+    gridChild2: TXolmisDBGrid;
+    gridChild3: TXolmisDBGrid;
+    gridChild4: TXolmisDBGrid;
+    gridChild5: TXolmisDBGrid;
+    gridChild6: TXolmisDBGrid;
+    gridChild7: TXolmisDBGrid;
+    gridColumns: TStringGrid;
+    gridDocs: TDBGrid;
+    gridImages: TDrawGrid;
+    gridRecord: TStringGrid;
+    gridSummary: TDBGrid;
+    gridVideos: TDBGrid;
     icoActivityFilter: TImage;
     icoAgingFilter: TImage;
     icoBandSizeFilter: TImage;
@@ -269,10 +296,14 @@ type
     lblTaxonRanksFilter: TModernLabel;
     lblWithColorBandsFilter: TModernLabel;
     lblWithRecapturesFilter: TModernLabel;
+    mapGeo: TMapView;
+    SplitChild: TModernSplitter;
+    nbChilds: TNotebook;
     pActivityChips: TChipsPanel;
     pActivityFilters: TModernPanel;
     pAgeFilter: TModernPanel;
     pAgingFilters: TModernPanel;
+    pAudiosToolbar: TModernPanel;
     pBandSizeFilter: TModernPanel;
     pBandSourceFilter: TModernPanel;
     pBandStatusFilter: TModernPanel;
@@ -282,16 +313,24 @@ type
     pCaptureStatusFilter: TModernPanel;
     pCaptureTypeFilter: TModernPanel;
     pCategoryFilter: TModernPanel;
+    pChild: TModernPanel;
+    pChildRightPanel: TModernPanel;
+    pChildStatus: TModernPanel;
+    pChildToolbar: TModernPanel;
+    pClient: TModernPanel;
     pCloacalProtuberanceFilter: TModernPanel;
+    pColumnsToolbar: TModernPanel;
     pDateFilter: TModernPanel;
     pDatesFilters: TModernPanel;
     pDetectionChips: TChipsPanel;
     pDetectionFilters: TModernPanel;
+    pDocsToolbar: TModernPanel;
     pEggFilter: TModernPanel;
     pEggPatternFilter: TModernPanel;
     pEggShapeFilter: TModernPanel;
     pEggTextureFilter: TModernPanel;
     pEggTraitsFilters: TModernPanel;
+    pEmptyQuery: TBCPanel;
     pEndTimeFilter: TModernPanel;
     pEscapedFilter: TModernPanel;
     pEvidenceChips: TChipsPanel;
@@ -301,12 +340,22 @@ type
     pFatFilter: TModernPanel;
     pFFMoltFilter: TModernPanel;
     pFFWearFilter: TModernPanel;
+    pFiltersToolbar: TModernPanel;
+    pgChild1: TPage;
+    pgChild2: TPage;
+    pgChild3: TPage;
+    pgChild4: TPage;
+    pgChild5: TPage;
+    pgChild6: TPage;
+    pgChild7: TPage;
+    pGrid: TModernPanel;
     pHabitatChips: TChipsPanel;
     pHabitatFilters: TModernPanel;
     pHasSynonymsFilter: TModernPanel;
     pHatchedFilter: TModernPanel;
     pHowAgedFilter: TModernPanel;
     pHowSexedFilter: TModernPanel;
+    pImagesToolbar: TModernPanel;
     pIndividualFilter: TModernPanel;
     pInstitutionFilter: TModernPanel;
     pIsDoubtfulFilter: TModernPanel;
@@ -319,6 +368,8 @@ type
     pmAddLink: TMenuItem;
     pmaDelAudio: TMenuItem;
     pmaPlayAudio: TMenuItem;
+    pMapStatus: TModernPanel;
+    pMapToolbar: TModernPanel;
     pmaRefreshAudios: TMenuItem;
     pMarkedFilter: TModernPanel;
     pMaterialFilter: TModernPanel;
@@ -412,6 +463,7 @@ type
     pmRecycle: TModernPopupMenu;
     pmrRefresh: TMenuItem;
     pmrRestoreRecord: TMenuItem;
+    pMsgSummary: TBCPanel;
     pmtClearSelection: TMenuItem;
     pmtColapseAll: TMenuItem;
     pmtExpandAll: TMenuItem;
@@ -423,6 +475,14 @@ type
     pmvPlayVideo: TMenuItem;
     pmvRefreshVideos: TMenuItem;
     pmvVideoInfo: TMenuItem;
+    mvMarkerHintPlugin: TMarkerHintPlugin;
+    dsLink7: TDataSource;
+    dsVideos: TDataSource;
+    iSearch: TImageList;
+    iSearchDark: TImageList;
+    MvPluginManager: TMvPluginManager;
+    mvLegalNoticePlugin: TLegalNoticePlugin;
+    mvMapScalePlugin: TMapScalePlugin;
     pNeedsReviewFilter: TModernPanel;
     pNestFateFilter: TModernPanel;
     pNestFilter: TModernPanel;
@@ -437,49 +497,18 @@ type
     pPlantFilter: TModernPanel;
     pProjectFilter: TModernPanel;
     pRecordInEbirdFilter: TModernPanel;
-    pRecycleWarning: TModernAlert;
-    childTabs: TModernTabs;
-    mvMarkerHintPlugin: TMarkerHintPlugin;
-    pAudiosToolbar: TModernPanel;
-    pChildRightPanel: TModernPanel;
-    pChildStatus: TModernPanel;
-    pChildToolbar: TModernPanel;
-    pColumnsToolbar: TModernPanel;
-    dbgRecycle: TDrawGrid;
-    gridChild1: TXolmisDBGrid;
-    gridChild2: TXolmisDBGrid;
-    gridChild3: TXolmisDBGrid;
-    gridChild4: TXolmisDBGrid;
-    gridChild5: TXolmisDBGrid;
-    gridChild6: TXolmisDBGrid;
-    gridChild7: TXolmisDBGrid;
-    gridImages: TDrawGrid;
-    dsLink7: TDataSource;
-    dsVideos: TDataSource;
-    gridVideos: TDBGrid;
-    iSearch: TImageList;
-    iSearchDark: TImageList;
-    pDocsToolbar: TModernPanel;
-    pEmptyQuery: TBCPanel;
-    pFiltersToolbar: TModernPanel;
-    pGrid: TModernPanel;
-    pImagesToolbar: TModernPanel;
-    pMapStatus: TModernPanel;
-    pMapToolbar: TModernPanel;
-    pgChild7: TPage;
-    MvPluginManager: TMvPluginManager;
-    mvLegalNoticePlugin: TLegalNoticePlugin;
-    mvMapScalePlugin: TMapScalePlugin;
-    cardVideos: TPage;
     pRecordStatus: TModernPanel;
     pRecordToolbar: TModernPanel;
     pRecycleStatus: TModernPanel;
     pRecycleToolbar: TModernPanel;
+    pRecycleWarning: TModernAlert;
     pReplacedBandFilter: TModernPanel;
     pReportedFilter: TModernPanel;
     pSamplingPlotFilter: TModernPanel;
     pSexFilter: TModernPanel;
     pSexingFilters: TModernPanel;
+    pSide: TModernPanel;
+    pSideToolbar: TModernPanel;
     pSiteFilters: TModernPanel;
     pSiteRankFilter: TModernPanel;
     pSkullOssificationFilter: TModernPanel;
@@ -680,11 +709,8 @@ type
     TimerUpdate: TTimer;
     TimerOpen: TTimer;
     TimerChildUpdate: TTimer;
-    titleVideos: TLabel;
     dsDocs: TDataSource;
     dsLink6: TDataSource;
-    gridDocs: TDBGrid;
-    pgChild6: TPage;
     qDocsactive_status: TBooleanField;
     qDocscapture_id: TLongintField;
     qDocsdocument_date: TDateField;
@@ -716,10 +742,8 @@ type
     qDocsuser_updated: TLongintField;
     qImagesfeather_id: TLongintField;
     dsAudios: TDataSource;
-    gridAudios: TDBGrid;
     dsChart: TDataSource;
     dsImages: TDataSource;
-    gridSummary: TDBGrid;
     dsRecycle: TDataSource;
     iButtons: TImageList;
     iButtonsDark: TImageList;
@@ -733,20 +757,7 @@ type
     dsLink4: TDataSource;
     dsLink5: TDataSource;
     iHeaders: TImageList;
-    cardMap: TPage;
-    mapGeo: TMapView;
     MvBGRADraw: TMvBGRADrawingEngine;
-    pMsgSummary: TBCPanel;
-    nbChilds: TNotebook;
-    pgChild1: TPage;
-    pgChild2: TPage;
-    pgChild4: TPage;
-    pgChild3: TPage;
-    pgChild5: TPage;
-    lineRight: TShapeLineBGRA;
-    pSideToolbar: TPanel;
-    pChild: TPanel;
-    pClient: TPanel;
     qAudiosactive_status: TBooleanField;
     qAudiosaudio_id: TLongintField;
     qAudiosaudio_type: TStringField;
@@ -833,34 +844,22 @@ type
     qImagesupdate_date: TDateTimeField;
     qImagesuser_inserted: TLongintField;
     qImagesuser_updated: TLongintField;
-    SplitChild: TSplitter;
-    cardImages: TPage;
-    cardAudio: TPage;
-    cardDocs: TPage;
-    cardSummary: TPage;
-    cardColumns: TPage;
-    cardRecycle: TPage;
-    cpSide: TNotebook;
-    pSide: TPanel;
-    cardQuickFilters: TPage;
-    cardViewRecord: TPage;
-    gridColumns: TStringGrid;
-    gridRecord: TStringGrid;
     qRecycle: TSQLQuery;
     qChart: TSQLQuery;
     qImages: TSQLQuery;
     qAudios: TSQLQuery;
     qDocs: TSQLQuery;
     TimerRecordUpdate: TTimer;
-    titleViewRecord: TLabel;
-    titleRecycle: TLabel;
-    titleColumns: TLabel;
-    titleSummary: TLabel;
-    titleDocs: TLabel;
     titleAudios: TLabel;
+    titleColumns: TLabel;
+    titleDocs: TLabel;
     titleImages: TLabel;
-    titleQuickFilters: TLabel;
     titleMap: TLabel;
+    titleQuickFilters: TLabel;
+    titleRecycle: TLabel;
+    titleSummary: TLabel;
+    titleVideos: TLabel;
+    titleViewRecord: TLabel;
     tsTaxonomyCbro: TModernSwitch;
     tsTaxonomyClements: TModernSwitch;
     tsTaxonomyIoc: TModernSwitch;
@@ -9051,12 +9050,12 @@ end;
 
 procedure TfrmCustomGrid.sbShowRecordClick(Sender: TObject);
 begin
-  pSide.Visible := (Sender as TSpeedButton).Down;
+  pSide.Visible := (Sender as TModernButton).Down;
   //SplitRight.Visible := pSide.Visible;
 
-  if (Sender as TSpeedButton).Down then
+  if (Sender as TModernButton).Down then
   begin
-    cpSide.PageIndex := (Sender as TSpeedButton).Tag;
+    cpSide.PageIndex := (Sender as TModernButton).Tag;
     EnsureSidePanelLoaded;
 
     if (cpSide.ActivePageComponent = cardMap) then

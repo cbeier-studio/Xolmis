@@ -21,9 +21,9 @@ unit ubatch_neteffort;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, StdCtrls, Graphics, Dialogs, DB, SQLDB, ExtCtrls, EditBtn, Spin, Buttons,
-  ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernNumberBox, ModernTimeEdit, atshapelinebgra,
-  BCPanel, Character, models_sampling;
+  Classes, SysUtils, Forms, Controls, StdCtrls, Graphics, Dialogs, DB, SQLDB, ExtCtrls,
+  ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernNumberBox, ModernTimeEdit,
+  Character, models_sampling;
 
 type
 
@@ -220,9 +220,9 @@ begin
   { <ENTER/RETURN> key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -258,9 +258,9 @@ begin
   { <ENTER/RETURN> key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;

@@ -21,8 +21,8 @@ unit ufrm_imageviewer;
 interface
 
 uses
-  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, ComCtrls, StdCtrls, BCButton,
-  BCFluentSlider, BCPanel, LCLIntf, ExtDlgs, Menus, ModernSlider, ModernLabel, ModernButton, ModernPanel, ModernAlert,
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, StdCtrls, BCButton,
+  LCLIntf, ExtDlgs, Menus, ModernSlider, ModernLabel, ModernButton, ModernPanel, ModernAlert,
   ModernPopupMenu, LazFileUtils, BGRABitmap, BGRABitmapTypes, Types, Math;
 
 type

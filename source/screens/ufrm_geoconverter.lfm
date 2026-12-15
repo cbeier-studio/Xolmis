@@ -193,13 +193,15 @@ object frmGeoConverter: TfrmGeoConverter
       end
       object sbConvert: TModernBitButton
         AnchorSideLeft.Control = pConvert
-        AnchorSideLeft.Side = asrCenter
         AnchorSideTop.Control = cbConvertTo
         AnchorSideTop.Side = asrBottom
-        Left = 89
+        AnchorSideRight.Control = pConvert
+        AnchorSideRight.Side = asrBottom
+        Left = 16
         Height = 42
         Top = 82
-        Width = 98
+        Width = 245
+        Anchors = [akTop, akLeft, akRight]
         AutoSize = True
         BorderSpacing.Top = 16
         Caption = 'Convert'
@@ -855,7 +857,7 @@ object frmGeoConverter: TfrmGeoConverter
       Options2 = [eoEnhanceEndKey, eoFoldedCopyPaste, eoOverwriteBlock, eoAcceptDragDropEditing]
       MouseOptions = [emDoubleClickSelectsLine]
       VisibleSpecialChars = [vscSpace, vscTabAtLast]
-      RightEdge = 40
+      RightEdge = 50
       ScrollBars = ssAutoBoth
       SelectedColor.BackPriority = 50
       SelectedColor.ForePriority = 50
@@ -1498,7 +1500,7 @@ object frmGeoConverter: TfrmGeoConverter
       MouseOptions = [emDoubleClickSelectsLine]
       VisibleSpecialChars = [vscSpace, vscTabAtLast]
       ReadOnly = True
-      RightEdge = 40
+      RightEdge = 50
       ScrollBars = ssAutoBoth
       SelectedColor.BackPriority = 50
       SelectedColor.ForePriority = 50

@@ -21,10 +21,10 @@ unit udlg_geoassist;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, MaskEdit, Spin, DBGrids, ComCtrls,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, DBGrids, ComCtrls, Types, DB,
   ModernCheckBox, ModernPanel, ModernLabel, ModernNumberBox, ModernButtonGroup, ModernButtonPanel, ModernPageControl,
-  mvMapViewer, mvTypes, mvGpsObj, mvDE_BGRA, atshapelinebgra, BCPanel, SpinEx, Types, utils_gis, DB, mvDrawingEngine,
-  mvPluginCommon, mvMapScalePlugin, mvPlugins;
+  mvMapViewer, mvTypes, mvGpsObj, mvDE_BGRA, mvDrawingEngine,
+  mvPluginCommon, mvMapScalePlugin, mvPlugins, utils_gis;
 
 type
 
@@ -114,7 +114,7 @@ begin
   begin
     if ((Key = ',') or (Key = '.')) then
     begin
-      s := TFloatSpinEditEx(Sender).Text;
+      s := TModernNumberBox(Sender).Text;
       d := DefaultFormatSettings.DecimalSeparator;
       if (Pos(d, s) = 0) then
         Key := DefaultFormatSettings.DecimalSeparator
@@ -170,10 +170,10 @@ begin
   //end;
 
   // Draw the caption of the GPS point
-  ext := ADrawer.TextExtent(APoint.Name);
-  ADrawer.BrushColor := clWhite;
-  ADrawer.BrushStyle := bsClear;
-  ADrawer.TextOut(P.X - ext.CX div 2, P.Y + 5, APoint.Name);
+  //ext := ADrawer.TextExtent(APoint.Name);
+  //ADrawer.BrushColor := clWhite;
+  //ADrawer.BrushStyle := bsClear;
+  //ADrawer.TextOut(P.X - ext.CX div 2, P.Y + 5, APoint.Name);
 end;
 
 procedure TdlgGeoAssist.pBottomHelpButtonClick(Sender: TObject);
@@ -227,7 +227,7 @@ begin
       //DMM.iMaps.GetBitmap(1, mapGeo.POIImage);
       rpsel.Lon := FDecPoint.X;
       rpsel.Lat := FDecPoint.Y;
-      poi := TGpsPoint.CreateFrom(rpsel);
+      poi := TGPSPointOfInterest.CreateFrom(rpsel);
       //poi.Name := FieldByName('coordinate_name').AsString;
       mapGeo.GPSItems.Add(poi, 1);
     end;
@@ -249,7 +249,7 @@ begin
         rpsel.Lat := FieldByName('latitude').AsFloat;
         if not (rpsel.Lon = 0) and not (rpsel.Lat = 0) then
         begin
-          poi := TGpsPoint.CreateFrom(rpsel);
+          poi := TGPSPointOfInterest.CreateFrom(rpsel);
           poi.Name := FieldByName('coordinate_name').AsString;
             //+ #10 + FieldByName('locality_name').AsString + #10 +
             //FieldByName('method_name').AsString;
@@ -265,7 +265,7 @@ begin
           if (not (rp.Lon = 0) and not (rp.Lat = 0)) and
             (not (rp.Lon = rpsel.Lon) and not (rp.Lat = rpsel.Lat)) then
           begin
-            poi := TGpsPoint.CreateFrom(rp);
+            poi := TGPSPointOfInterest.CreateFrom(rp);
             //poi.Name := FieldByName('coordinate_name').AsString;
               //+ #10 + FieldByName('locality_name').AsString + #10 +
               //FieldByName('method_name').AsString;

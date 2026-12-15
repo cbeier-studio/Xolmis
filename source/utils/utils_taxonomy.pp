@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, StrUtils, ComCtrls, DB, SQLDB, RegExpr, laz.VirtualTrees, CheckLst, fpjson,
-  fgl, models_record_types;
+  fgl, ModernCheckList, models_record_types;
 
 type
   TTaxonomyAction = (taNew, taSplit, taLump, taMove, taUpdate);
@@ -68,7 +68,8 @@ const
   function FormatSpuh(const aName: String): String;
   function FormattedBirdName(aName: String; aRank: Integer; aAuthor: String = ''): String;
 
-  procedure LoadTaxaRanks(aConnection: TSQLConnection; aList: TCheckListBox);
+  procedure LoadTaxaRanks(aConnection: TSQLConnection; aList: TCheckListBox); overload;
+  procedure LoadTaxaRanks(aConnection: TSQLConnection; aList: TModernCheckList); overload;
 
   { Taxonomies management }
   procedure RewriteTaxonHierarchy;
@@ -252,6 +253,49 @@ begin
 end;
 
 procedure LoadTaxaRanks(aConnection: TSQLConnection; aList: TCheckListBox);
+var
+  Qry: TSQLQuery;
+  Lista: TStrings;
+begin
+  Lista := TStringList.Create;
+  Qry := TSQLQuery.Create(aConnection);
+  Qry.Database := aConnection;
+  with Qry do
+  try
+    SQL.Clear;
+
+    SQL.Add('SELECT DISTINCT z.rank_id,');
+    SQL.Add('   r.rank_name AS rank_name,');
+    SQL.Add('   r.rank_seq AS sort_num');
+    SQL.Add('FROM zoo_taxa AS z');
+    SQL.Add('LEFT JOIN taxon_ranks AS r ON z.rank_id = r.rank_id');
+    SQL.Add('WHERE (z.rank_id > 0) AND (z.active_status = 1)');
+    SQL.Add('GROUP BY z.rank_id');
+    SQL.Add('ORDER BY sort_num ASC');
+
+    Open;
+    if RecordCount > 0 then
+    begin
+      aList.Items.BeginUpdate;
+      aList.Items.Clear;
+
+      First;
+      repeat
+        Lista.Add(FieldByName('rank_name').AsString);
+
+        Next;
+      until EOF;
+      aList.Items.Assign(Lista);
+      aList.Items.EndUpdate;
+    end;
+    Close;
+  finally
+    FreeAndNil(Qry);
+    Lista.Free;
+  end;
+end;
+
+procedure LoadTaxaRanks(aConnection: TSQLConnection; aList: TModernCheckList);
 var
   Qry: TSQLQuery;
   Lista: TStrings;

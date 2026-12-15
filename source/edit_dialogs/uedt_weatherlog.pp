@@ -21,9 +21,9 @@ unit uedt_weatherlog;
 interface
 
 uses
-  Classes, EditBtn, MaskEdit, Spin, SysUtils, DB, LResources, Forms, Controls, DateUtils, Character, Graphics, Dialogs,
-  ExtCtrls, StdCtrls, Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
-  ModernComboBox, ModernEditButton, ModernNumberBox, ModernMemo, atshapelinebgra, models_sampling;
+  Classes, SysUtils, DB, LResources, Forms, Controls, DateUtils, Character, Graphics, Dialogs,
+  ExtCtrls, StdCtrls, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
+  ModernComboBox, ModernEditButton, ModernNumberBox, ModernMemo, models_sampling;
 
 type
 
@@ -148,9 +148,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -168,9 +168,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;

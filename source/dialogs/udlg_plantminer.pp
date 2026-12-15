@@ -23,7 +23,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ValEdit, ExtCtrls, Buttons, Types, Grids,
-  fphttpclient, openssl, opensslsockets, LCLIntf, StdCtrls, ModernButtonPanel, ModernAlert, ATShapeLineBGRA, fpjson;
+  fphttpclient, openssl, opensslsockets, LCLIntf, StdCtrls, ModernButtonPanel, ModernAlert, fpjson;
 
 type
 
@@ -75,8 +75,6 @@ type
   { TdlgPlantminer }
 
   TdlgPlantminer = class(TForm)
-    iIcons: TImageList;
-    iIconsDark: TImageList;
     pInfo: TModernAlert;
     pBottom: TModernButtonPanel;
     VL: TValueListEditor;
@@ -110,7 +108,8 @@ var
 
 implementation
 
-uses utils_locale, utils_global, utils_system, utils_dialogs, utils_themes, uDarkStyleParams;
+uses
+  utils_locale, utils_global, utils_system, utils_dialogs, utils_themes, uDarkStyleParams;
 
 {$R *.lfm}
 
@@ -342,14 +341,14 @@ begin
     Self.Width := ControlWidth;
 
   if (X + Self.Width) > Screen.WorkAreaWidth then
-    Self.Left := X - Self.Width
+    Self.Left := (X + ControlWidth) - Self.Width
   else
     Self.Left := X;
 
   if (Y + ControlHeight + Self.Height) > (Screen.WorkAreaHeight) then
     Self.Top := Y - Self.Height
   else
-    Self.Top := Y;
+    Self.Top := Y + ControlHeight;
 end;
 
 end.

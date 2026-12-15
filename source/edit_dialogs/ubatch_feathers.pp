@@ -21,8 +21,8 @@ unit ubatch_feathers;
 interface
 
 uses
-  atshapelinebgra, Classes, ExtCtrls, Spin, SysUtils, Forms, Controls, StdCtrls, EditBtn, Character, Graphics, Dialogs,
-  Buttons, Menus, ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernNumberBox, ModernEditButton,
+  Classes, SysUtils, Forms, Controls, StdCtrls, Character, Graphics, Dialogs, ExtCtrls, Menus,
+  ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernNumberBox, ModernEditButton,
   ModernDateEdit, ModernTimeEdit, ModernComboBox, DateUtils;
 
 type
@@ -535,9 +535,9 @@ begin
   // <ENTER> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -555,9 +555,9 @@ begin
   // <ENTER/RETURN> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -597,9 +597,9 @@ begin
   // <ENTER> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -631,9 +631,9 @@ begin
   // <ENTER> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -665,9 +665,9 @@ begin
   // <ENTER> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -727,9 +727,9 @@ begin
   // <ENTER> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -761,9 +761,9 @@ begin
   // <ENTER> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;

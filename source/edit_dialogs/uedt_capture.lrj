@@ -114,6 +114,7 @@
 {"hash":11255274,"name":"tedtcapture.lblkippsindex.caption","sourcebytes":[75,105,112,112,39,115,32,68,105,115,116,97,110,99,101,32,40,109,109,41,58],"value":"Kipp's Distance (mm):"},
 {"hash":130432282,"name":"tedtcapture.lblmoltlimits.caption","sourcebytes":[77,111,108,116,32,108,105,109,105,116,115,58],"value":"Molt limits:"},
 {"hash":84883626,"name":"tedtcapture.lblskullossification.caption","sourcebytes":[83,107,117,108,108,32,111,115,115,105,102,105,99,97,116,105,111,110,58],"value":"Skull ossification:"},
+{"hash":1853,"name":"tedtcapture.ekippsindex.suffixcaption","sourcebytes":[109,109],"value":"mm"},
 {"hash":54577267,"name":"tedtcapture.emoltlimits.button.hint","sourcebytes":[83,101,108,101,99,116,32,109,111,108,116,32,108,105,109,105,116,115],"value":"Select molt limits"},
 {"hash":4294967295,"name":"tedtcapture.emoltlimits.button.caption","sourcebytes":[],"value":""},
 {"hash":4294967295,"name":"tedtcapture.cbskullossification.button.caption","sourcebytes":[],"value":""},

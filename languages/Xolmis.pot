@@ -3215,21 +3215,6 @@ msgctxt "tbatchneteffort.eclosetime4.texthint"
 msgid "HH:MM"
 msgstr ""
 
-#: tbatchneteffort.enetheight.suffixcaption
-msgctxt "tbatchneteffort.enetheight.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tbatchneteffort.enetlength.suffixcaption
-msgctxt "tbatchneteffort.enetlength.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tbatchneteffort.enetmesh.suffixcaption
-msgctxt "tbatchneteffort.enetmesh.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tbatchneteffort.eopentime1.button.hint
 msgctxt "tbatchneteffort.eopentime1.button.hint"
 msgid "Select time"
@@ -3358,11 +3343,6 @@ msgstr ""
 
 #: tcfgdatabase.caption
 msgid "Xolmis - Manage connections"
-msgstr ""
-
-#: tcfgdatabase.esearch.button.caption
-msgctxt "tcfgdatabase.esearch.button.caption"
-msgid "⋯"
 msgstr ""
 
 #: tcfgdatabase.esearch.texthint
@@ -3780,11 +3760,6 @@ msgstr ""
 msgid "Roles and permissions"
 msgstr ""
 
-#: tcfgpermissions.esearch.button.caption
-msgctxt "tcfgpermissions.esearch.button.caption"
-msgid "⋯"
-msgstr ""
-
 #: tcfgpermissions.esearch.texthint
 msgid "Search permission"
 msgstr ""
@@ -3886,11 +3861,6 @@ msgstr ""
 #: tcfgusers.caption
 msgctxt "tcfgusers.caption"
 msgid "Manage users"
-msgstr ""
-
-#: tcfgusers.esearch.button.caption
-msgctxt "tcfgusers.esearch.button.caption"
-msgid "⋯"
 msgstr ""
 
 #: tcfgusers.esearch.texthint
@@ -4698,11 +4668,6 @@ msgstr ""
 
 #: tdlgexport.cbfiletype.itemsex[4].caption
 msgid "XML"
-msgstr ""
-
-#: tdlgexport.cbfiletype.text
-msgctxt "tdlgexport.cbfiletype.text"
-msgid "CSV"
 msgstr ""
 
 #: tdlgexport.ekeypath.editlabel.caption
@@ -6294,16 +6259,6 @@ msgctxt "tedtaudioinfo.eauthor.button.hint"
 msgid "Find author"
 msgstr ""
 
-#: tedtaudioinfo.ecloudcover.suffixcaption
-msgctxt "tedtaudioinfo.ecloudcover.suffixcaption"
-msgid "%"
-msgstr ""
-
-#: tedtaudioinfo.edistance.suffixcaption
-msgctxt "tedtaudioinfo.edistance.suffixcaption"
-msgid "m"
-msgstr ""
-
 #: tedtaudioinfo.elatitude.button.hint
 msgctxt "tedtaudioinfo.elatitude.button.hint"
 msgid "Edit/import coordinate"
@@ -6334,24 +6289,9 @@ msgctxt "tedtaudioinfo.erecordingtime.texthint"
 msgid "HH:MM"
 msgstr ""
 
-#: tedtaudioinfo.erelativehumidity.suffixcaption
-msgctxt "tedtaudioinfo.erelativehumidity.suffixcaption"
-msgid "%"
-msgstr ""
-
 #: tedtaudioinfo.etaxon.button.hint
 msgctxt "tedtaudioinfo.etaxon.button.hint"
 msgid "Find taxon"
-msgstr ""
-
-#: tedtaudioinfo.etemperature.suffixcaption
-msgctxt "tedtaudioinfo.etemperature.suffixcaption"
-msgid "°C"
-msgstr ""
-
-#: tedtaudioinfo.ewindspeed.suffixcaption
-msgctxt "tedtaudioinfo.ewindspeed.suffixcaption"
-msgid "bft"
 msgstr ""
 
 #: tedtaudioinfo.lblaudiotype.caption
@@ -6712,16 +6652,6 @@ msgctxt "tedtcapture.ebander.button.hint"
 msgid "Find bander"
 msgstr ""
 
-#: tedtcapture.ebillheight.suffixcaption
-msgctxt "tedtcapture.ebillheight.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.ebillwidth.suffixcaption
-msgctxt "tedtcapture.ebillwidth.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtcapture.ecapturedate.button.hint
 msgctxt "tedtcapture.ecapturedate.button.hint"
 msgid "Open calendar"
@@ -6740,28 +6670,6 @@ msgstr ""
 #: tedtcapture.ecyclecode.button.hint
 msgctxt "tedtcapture.ecyclecode.button.hint"
 msgid "Select molt cycle code"
-msgstr ""
-
-#: tedtcapture.eexposedculmen.suffixcaption
-msgctxt "tedtcapture.eexposedculmen.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.efirstsecondarychord.suffixcaption
-msgctxt "tedtcapture.efirstsecondarychord.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.eglucose.suffixcaption
-msgid "mg/dL"
-msgstr ""
-
-#: tedtcapture.ehematocrit.suffixcaption
-msgid "mm³"
-msgstr ""
-
-#: tedtcapture.ehemoglobin.suffixcaption
-msgid "g/dL"
 msgstr ""
 
 #: tedtcapture.ehowaged.button.hint
@@ -6809,11 +6717,6 @@ msgctxt "tedtcapture.enet.button.hint"
 msgid "Find mistnet"
 msgstr ""
 
-#: tedtcapture.enostrilbilltip.suffixcaption
-msgctxt "tedtcapture.enostrilbilltip.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtcapture.ephotographer1.button.hint
 msgctxt "tedtcapture.ephotographer1.button.hint"
 msgid "Find photographer"
@@ -6834,54 +6737,14 @@ msgctxt "tedtcapture.erighttarsus.button.hint"
 msgid "Select colors of bands"
 msgstr ""
 
-#: tedtcapture.erightwingchord.suffixcaption
-msgctxt "tedtcapture.erightwingchord.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.eskulllength.suffixcaption
-msgctxt "tedtcapture.eskulllength.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtcapture.esurvey.button.hint
 msgctxt "tedtcapture.esurvey.button.hint"
 msgid "Find survey"
 msgstr ""
 
-#: tedtcapture.etaillength.suffixcaption
-msgctxt "tedtcapture.etaillength.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.etarsusdiameter.suffixcaption
-msgctxt "tedtcapture.etarsusdiameter.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.etarsuslength.suffixcaption
-msgctxt "tedtcapture.etarsuslength.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtcapture.etaxon.button.hint
 msgctxt "tedtcapture.etaxon.button.hint"
 msgid "Find taxon"
-msgstr ""
-
-#: tedtcapture.etotalculmen.suffixcaption
-msgctxt "tedtcapture.etotalculmen.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.etotallength.suffixcaption
-msgctxt "tedtcapture.etotallength.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtcapture.eweight.suffixcaption
-msgctxt "tedtcapture.eweight.suffixcaption"
-msgid "g"
 msgstr ""
 
 #: tedtcapture.label10.caption
@@ -7462,7 +7325,7 @@ msgid "Taxon: *"
 msgstr ""
 
 #: tedtegg.lblvolume.caption
-msgid "Volume:"
+msgid "Volume (mm³):"
 msgstr ""
 
 #: tedtegg.lblweight.caption
@@ -7579,10 +7442,6 @@ msgctxt "tedtfeather.btnnew.caption"
 msgid "New"
 msgstr ""
 
-#: tedtfeather.earea.suffixcaption
-msgid "mm²"
-msgstr ""
-
 #: tedtfeather.edate.button.hint
 msgctxt "tedtfeather.edate.button.hint"
 msgid "Open calendar"
@@ -7593,39 +7452,14 @@ msgctxt "tedtfeather.edate.texthint"
 msgid "DD/MM/YYYY"
 msgstr ""
 
-#: tedtfeather.egrowthbarwidth.suffixcaption
-msgctxt "tedtfeather.egrowthbarwidth.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtfeather.elength.suffixcaption
-msgctxt "tedtfeather.elength.suffixcaption"
-msgid "mm"
-msgstr ""
-
 #: tedtfeather.elocality.button.hint
 msgctxt "tedtfeather.elocality.button.hint"
 msgid "Find locality"
 msgstr ""
 
-#: tedtfeather.emass.suffixcaption
-msgctxt "tedtfeather.emass.suffixcaption"
-msgid "g"
-msgstr ""
-
 #: tedtfeather.eobserver.button.hint
 msgctxt "tedtfeather.eobserver.button.hint"
 msgid "Find observer"
-msgstr ""
-
-#: tedtfeather.epercentgrown.suffixcaption
-msgctxt "tedtfeather.epercentgrown.suffixcaption"
-msgid "%"
-msgstr ""
-
-#: tedtfeather.erachiswidth.suffixcaption
-msgctxt "tedtfeather.erachiswidth.suffixcaption"
-msgid "mm"
 msgstr ""
 
 #: tedtfeather.etaxon.button.hint
@@ -8257,41 +8091,6 @@ msgctxt "tedtnest.btnnew.caption"
 msgid "New"
 msgstr ""
 
-#: tedtnest.eactivedays.suffixcaption
-msgctxt "tedtnest.eactivedays.suffixcaption"
-msgid "d"
-msgstr ""
-
-#: tedtnest.ebuildingdays.suffixcaption
-msgctxt "tedtnest.ebuildingdays.suffixcaption"
-msgid "d"
-msgstr ""
-
-#: tedtnest.ecenterdistance.suffixcaption
-msgctxt "tedtnest.ecenterdistance.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eedgedistance.suffixcaption
-msgctxt "tedtnest.eedgedistance.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eexternalheight.suffixcaption
-msgctxt "tedtnest.eexternalheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eexternalmaxdiameter.suffixcaption
-msgctxt "tedtnest.eexternalmaxdiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eexternalmindiameter.suffixcaption
-msgctxt "tedtnest.eexternalmindiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
 #: tedtnest.efounddate.button.hint
 msgctxt "tedtnest.efounddate.button.hint"
 msgid "Open calendar"
@@ -8300,31 +8099,6 @@ msgstr ""
 #: tedtnest.efounddate.texthint
 msgctxt "tedtnest.efounddate.texthint"
 msgid "DD/MM/YYYY"
-msgstr ""
-
-#: tedtnest.eheightaboveground.suffixcaption
-msgctxt "tedtnest.eheightaboveground.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tedtnest.eincubatingdays.suffixcaption
-msgctxt "tedtnest.eincubatingdays.suffixcaption"
-msgid "d"
-msgstr ""
-
-#: tedtnest.einternalheight.suffixcaption
-msgctxt "tedtnest.einternalheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.einternalmaxdiameter.suffixcaption
-msgctxt "tedtnest.einternalmaxdiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.einternalmindiameter.suffixcaption
-msgctxt "tedtnest.einternalmindiameter.suffixcaption"
-msgid "cm"
 msgstr ""
 
 #: tedtnest.elastdate.button.hint
@@ -8352,39 +8126,9 @@ msgctxt "tedtnest.elongitude.button.hint"
 msgid "Open coordinates editor"
 msgstr ""
 
-#: tedtnest.enestcover.suffixcaption
-msgctxt "tedtnest.enestcover.suffixcaption"
-msgid "%"
-msgstr ""
-
-#: tedtnest.enestlingdays.suffixcaption
-msgctxt "tedtnest.enestlingdays.suffixcaption"
-msgid "d"
-msgstr ""
-
 #: tedtnest.eobserver.button.hint
 msgctxt "tedtnest.eobserver.button.hint"
 msgid "Find observer"
-msgstr ""
-
-#: tedtnest.eplantdbh.suffixcaption
-msgctxt "tedtnest.eplantdbh.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eplantheight.suffixcaption
-msgctxt "tedtnest.eplantheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eplantmaxdiameter.suffixcaption
-msgctxt "tedtnest.eplantmaxdiameter.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtnest.eplantmindiameter.suffixcaption
-msgctxt "tedtnest.eplantmindiameter.suffixcaption"
-msgid "cm"
 msgstr ""
 
 #: tedtnest.eproject.button.hint
@@ -8836,21 +8580,6 @@ msgstr ""
 #: tedtneteffort.enetclose4.texthint
 msgctxt "tedtneteffort.enetclose4.texthint"
 msgid "HH:MM"
-msgstr ""
-
-#: tedtneteffort.enetheight.suffixcaption
-msgctxt "tedtneteffort.enetheight.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tedtneteffort.enetlength.suffixcaption
-msgctxt "tedtneteffort.enetlength.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tedtneteffort.enetmesh.suffixcaption
-msgctxt "tedtneteffort.enetmesh.suffixcaption"
-msgid "mm"
 msgstr ""
 
 #: tedtneteffort.enetopen1.texthint
@@ -9350,11 +9079,6 @@ msgstr ""
 #: tedtpoi.btnnew.caption
 msgctxt "tedtpoi.btnnew.caption"
 msgid "New"
-msgstr ""
-
-#: tedtpoi.ealtitude.suffixcaption
-msgctxt "tedtpoi.ealtitude.suffixcaption"
-msgid "m"
 msgstr ""
 
 #: tedtpoi.edate.button.hint
@@ -10086,16 +9810,6 @@ msgctxt "tedtsighting.edate.texthint"
 msgid "DD/MM/YYYY"
 msgstr ""
 
-#: tedtsighting.edistance.suffixcaption
-msgctxt "tedtsighting.edistance.suffixcaption"
-msgid "m"
-msgstr ""
-
-#: tedtsighting.eflightheight.suffixcaption
-msgctxt "tedtsighting.eflightheight.suffixcaption"
-msgid "m"
-msgstr ""
-
 #: tedtsighting.eindividual.button.hint
 msgctxt "tedtsighting.eindividual.button.hint"
 msgid "Find individual"
@@ -10329,11 +10043,6 @@ msgstr ""
 msgid "Altitude:"
 msgstr ""
 
-#: tedtsite.ealtitude.suffixcaption
-msgctxt "tedtsite.ealtitude.suffixcaption"
-msgid "m"
-msgstr ""
-
 #: tedtsite.eebirdname.editlabel.caption
 msgctxt "tedtsite.eebirdname.editlabel.caption"
 msgid "Site name on eBird:"
@@ -10559,10 +10268,6 @@ msgctxt "tedtsurvey.btnnew.caption"
 msgid "New"
 msgstr ""
 
-#: tedtsurvey.earea.suffixcaption
-msgid "ha"
-msgstr ""
-
 #: tedtsurvey.edate.button.hint
 msgctxt "tedtsurvey.edate.button.hint"
 msgid "Open calendar"
@@ -10571,14 +10276,6 @@ msgstr ""
 #: tedtsurvey.edate.texthint
 msgctxt "tedtsurvey.edate.texthint"
 msgid "DD/MM/YYYY"
-msgstr ""
-
-#: tedtsurvey.edistance.suffixcaption
-msgid "km"
-msgstr ""
-
-#: tedtsurvey.eduration.suffixcaption
-msgid "min"
 msgstr ""
 
 #: tedtsurvey.eendlatitude.button.hint
@@ -10839,21 +10536,6 @@ msgctxt "tedtuser.sbsave.caption"
 msgid "Save"
 msgstr ""
 
-#: tedtvegetation.caption
-msgctxt "tedtvegetation.caption"
-msgid "New vegetation sample"
-msgstr ""
-
-#: tedtvegetation.eherbsavgheight.suffixcaption
-msgctxt "tedtvegetation.eherbsavgheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtvegetation.eherbsproportion.suffixcaption
-msgctxt "tedtvegetation.eherbsproportion.suffixcaption"
-msgid "%"
-msgstr ""
-
 #: tedtvegetation.elatitude.button.hint
 msgctxt "tedtvegetation.elatitude.button.hint"
 msgid "Open coordinates editor"
@@ -10877,26 +10559,6 @@ msgstr ""
 #: tedtvegetation.esampletime.texthint
 msgctxt "tedtvegetation.esampletime.texthint"
 msgid "HH:MM"
-msgstr ""
-
-#: tedtvegetation.eshrubsavgheight.suffixcaption
-msgctxt "tedtvegetation.eshrubsavgheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtvegetation.eshrubsproportion.suffixcaption
-msgctxt "tedtvegetation.eshrubsproportion.suffixcaption"
-msgid "%"
-msgstr ""
-
-#: tedtvegetation.etreesavgheight.suffixcaption
-msgctxt "tedtvegetation.etreesavgheight.suffixcaption"
-msgid "cm"
-msgstr ""
-
-#: tedtvegetation.etreesproportion.suffixcaption
-msgctxt "tedtvegetation.etreesproportion.suffixcaption"
-msgid "%"
 msgstr ""
 
 #: tedtvegetation.lblcloudcover.caption
@@ -11009,11 +10671,6 @@ msgstr ""
 #: tedtvideoinfo.eauthor.button.hint
 msgctxt "tedtvideoinfo.eauthor.button.hint"
 msgid "Find author"
-msgstr ""
-
-#: tedtvideoinfo.edistance.suffixcaption
-msgctxt "tedtvideoinfo.edistance.suffixcaption"
-msgid "m"
 msgstr ""
 
 #: tedtvideoinfo.elatitude.button.hint
@@ -11165,28 +10822,9 @@ msgctxt "tedtvideoinfo.sbsave.caption"
 msgid "Save"
 msgstr ""
 
-#: tedtweatherlog.eatmosphericpressure.suffixcaption
-msgid "mPa"
-msgstr ""
-
-#: tedtweatherlog.ecloudcover.suffixcaption
-msgctxt "tedtweatherlog.ecloudcover.suffixcaption"
-msgid "%"
-msgstr ""
-
 #: tedtweatherlog.eobserver.button.hint
 msgctxt "tedtweatherlog.eobserver.button.hint"
 msgid "Find observer"
-msgstr ""
-
-#: tedtweatherlog.erainfall.suffixcaption
-msgctxt "tedtweatherlog.erainfall.suffixcaption"
-msgid "mm"
-msgstr ""
-
-#: tedtweatherlog.erelativehumidity.suffixcaption
-msgctxt "tedtweatherlog.erelativehumidity.suffixcaption"
-msgid "%"
 msgstr ""
 
 #: tedtweatherlog.esampledate.button.hint
@@ -11202,20 +10840,6 @@ msgstr ""
 #: tedtweatherlog.esampletime.texthint
 msgctxt "tedtweatherlog.esampletime.texthint"
 msgid "HH:MM"
-msgstr ""
-
-#: tedtweatherlog.etemperature.suffixcaption
-msgctxt "tedtweatherlog.etemperature.suffixcaption"
-msgid "°C"
-msgstr ""
-
-#: tedtweatherlog.ewindspeedbft.suffixcaption
-msgctxt "tedtweatherlog.ewindspeedbft.suffixcaption"
-msgid "bft"
-msgstr ""
-
-#: tedtweatherlog.ewindspeedkmh.suffixcaption
-msgid "km/h"
 msgstr ""
 
 #: tedtweatherlog.lblatmosphericpressure.caption
@@ -11564,11 +11188,6 @@ msgstr ""
 
 #: tfrmcustomgrid.eaddchild.texthint
 msgid "Quick add"
-msgstr ""
-
-#: tfrmcustomgrid.esearch.button.caption
-msgctxt "tfrmcustomgrid.esearch.button.caption"
-msgid "⋯"
 msgstr ""
 
 #: tfrmcustomgrid.esearch.texthint
@@ -12428,10 +12047,6 @@ msgctxt "tfrmcustomgrid.pmvvideoinfo.caption"
 msgid "View/&edit info"
 msgstr ""
 
-#: tfrmcustomgrid.precyclewarning.caption
-msgid "The records that stayed more than XX days in the recycle bin will be deleted automatically."
-msgstr ""
-
 #: tfrmcustomgrid.sbaddaudio.hint
 msgctxt "tfrmcustomgrid.sbaddaudio.hint"
 msgid "Add audio recording"
@@ -13022,10 +12637,6 @@ msgstr ""
 
 #: tfrmimageviewer.pmsaveas.caption
 msgid "Save image as..."
-msgstr ""
-
-#: tfrmimageviewer.psnackbar.caption
-msgid "pSnackBar"
 msgstr ""
 
 #: tfrmimageviewer.sbclose.caption
@@ -13905,10 +13516,6 @@ msgstr ""
 #: tfrmquickentry.sbsavelog.caption
 msgctxt "tfrmquickentry.sbsavelog.caption"
 msgid "Save log"
-msgstr ""
-
-#: tfrmtaxa.badgeconservationstatus.caption
-msgid "NE - Not Evaluated"
 msgstr ""
 
 #: tfrmtaxa.caption

@@ -2074,7 +2074,6 @@ object edtCapture: TedtCapture
           OnEditingDone = eRightWingChordEditingDone
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2107,7 +2106,6 @@ object edtCapture: TedtCapture
           OnEditingDone = eRightWingChordEditingDone
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2203,7 +2201,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2235,7 +2232,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2267,7 +2263,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2299,7 +2294,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2395,7 +2389,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2427,7 +2420,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2459,7 +2451,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2490,7 +2481,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
         end
       end
@@ -2584,7 +2574,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2616,7 +2605,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2648,7 +2636,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2680,7 +2667,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -2766,6 +2752,7 @@ object edtCapture: TedtCapture
           MessageLabel.Font.Color = clRed
           MessageLabel.ParentFont = False
           MessageLabel.Visible = False
+          SuffixCaption = 'mm'
           AutoSize = True
           Border.Color = clBtnShadow
           ReadOnly = True
@@ -2775,7 +2762,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           DirectInput = False
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 2
@@ -3326,7 +3312,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -3358,7 +3343,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -3390,7 +3374,6 @@ object edtCapture: TedtCapture
           OnKeyPress = eCaptureTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 1

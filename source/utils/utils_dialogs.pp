@@ -21,7 +21,7 @@ unit utils_dialogs;
 interface
 
 uses
-  Classes, SysUtils, Controls, StdCtrls, Dialogs, DB, RegExpr, Grids, EditBtn, ModernEditButton;
+  Classes, SysUtils, Controls, StdCtrls, Dialogs, DB, RegExpr, Grids, EditBtn, ModernEditButton, ModernEdit;
 
 type
   TBigTipType = (obtDeleteRecord, obtAddMedia, obtSummary, obtGridSettings, obtQuickExport, obtMap, obtNewBatchBands,
@@ -241,13 +241,22 @@ begin
   dlgPlantminer := TdlgPlantminer.Create(nil);
   with dlgPlantminer do
   try
-    PControl := aControl.ClientToScreen(Point(aControl.Left, aControl.Top));
+    PControl := aControl.ClientOrigin;
     SetDialogPosition(PControl.X, PControl.Y, aControl.Width, aControl.Height);
     ExtNome := aPlantName;
     if ShowModal = mrOK then
     begin
-      (aNameEdit as TCustomEditButton).Text := Especie;
-      (aAuthorEdit as TCustomEdit).Text := Autor;
+      if aNameEdit is TModernEditButton then
+        (aNameEdit as TModernEditButton).Text := Especie
+      else
+      if aNameEdit is TCustomEditButton then
+        (aNameEdit as TCustomEditButton).Text := Especie;
+
+      if aAuthorEdit is TModernEdit then
+        (aAuthorEdit as TModernEdit).Text := Autor
+      else
+      if aAuthorEdit is TCustomEdit then
+        (aAuthorEdit as TCustomEdit).Text := Autor;
     end;
   finally
     FreeAndNil(dlgPlantminer);

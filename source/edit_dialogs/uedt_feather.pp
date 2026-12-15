@@ -5,8 +5,8 @@ unit uedt_feather;
 interface
 
 uses
-  atshapelinebgra, Classes, DB, ExtCtrls, Spin, StdCtrls, SysUtils, Forms, EditBtn, Character, Controls, Graphics,
-  Dialogs, Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
+  Classes, DB, StdCtrls, SysUtils, Forms, Character, Controls, Graphics, ExtCtrls, Menus,
+  Dialogs, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
   ModernEditButton, ModernComboBox, ModernNumberBox, ModernMemo, models_birds;
 
 type
@@ -158,9 +158,9 @@ begin
   // <ENTER/RETURN> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -196,9 +196,9 @@ begin
   // <ENTER> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -234,9 +234,9 @@ begin
   // <ENTER> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -268,9 +268,9 @@ begin
   // <ENTER> Key
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;

@@ -116,6 +116,7 @@ object dlgGazetteerAutofill: TdlgGazetteerAutofill
     Border.Color = clBtnShadow
     RoundedCorners = False
     Columns = 3
+    IntegralHeight = True
     Padding.Top = 4
   end
 end

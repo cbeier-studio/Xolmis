@@ -21,7 +21,7 @@ unit ufrm_geoconverter;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ComCtrls, Menus, ModernAlert,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ComCtrls, Menus, ModernAlert,
   ModernSplitter, ModernPanel, ModernCheckBox, ModernRadioButton, ModernEdit, ModernLabel, ModernButton, ModernComboBox,
   ModernBitButton, ModernPopupMenu, ModernProgressBar, SynEdit, SynEditTypes, SynEditMarks, SynGutterBase, SynGutter,
   SynGutterChanges, SynGutterCodeFolding, SynGutterLineNumber, SynGutterMarks, StrUtils, LConvEncoding, utils_gis,

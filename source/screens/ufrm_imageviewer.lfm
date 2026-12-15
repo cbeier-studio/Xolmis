@@ -2462,6 +2462,7 @@ object frmImageViewer: TfrmImageViewer
   end
   object pmImage: TModernPopupMenu
     Images = iButtons
+    ThemeManager = DMM.ModernThemes
     Font.Color = clMenuText
     Left = 408
     Top = 114

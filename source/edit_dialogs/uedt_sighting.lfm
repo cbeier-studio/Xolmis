@@ -402,6 +402,7 @@ object edtSighting: TedtSighting
           OnKeyPress = eDateKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
+          MinValue = -1.79769313486232E308
           MaxValue = 999999999
         end
         object eDistance: TModernNumberBox
@@ -431,6 +432,7 @@ object edtSighting: TedtSighting
           OnKeyPress = eDateKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
+          MinValue = -1.79769313486232E308
           MaxValue = 999999999
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -621,6 +623,7 @@ object edtSighting: TedtSighting
           OnEditingDone = eNewCapturesTallyEditingDone
           ButtonLayout = mnblRight
           ButtonWidth = 23
+          MinValue = -1.79769313486232E308
           MaxValue = 999999999
         end
         object eRecapturesTally: TModernNumberBox
@@ -650,6 +653,7 @@ object edtSighting: TedtSighting
           OnEditingDone = eNewCapturesTallyEditingDone
           ButtonLayout = mnblRight
           ButtonWidth = 23
+          MinValue = -1.79769313486232E308
           MaxValue = 999999999
         end
         object eUnbandedTally: TModernNumberBox
@@ -679,6 +683,7 @@ object edtSighting: TedtSighting
           OnEditingDone = eNewCapturesTallyEditingDone
           ButtonLayout = mnblRight
           ButtonWidth = 23
+          MinValue = -1.79769313486232E308
           MaxValue = 999999999
         end
       end
@@ -1443,6 +1448,7 @@ object edtSighting: TedtSighting
           OnKeyPress = eDateKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
+          MinValue = -1.79769313486232E308
           MaxValue = 999999999
           ValueType = mntFloat
           DecimalPlaces = 1

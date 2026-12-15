@@ -21,9 +21,9 @@ unit uedt_documentinfo;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, DateUtils, LazFileUtils, ExtCtrls,
-  Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernEdit, ModernEditButton, ModernDateEdit,
-  ModernTimeEdit, Character, atshapelinebgra, models_media;
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, DateUtils, LazFileUtils, ExtCtrls,
+  ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernEdit, ModernEditButton, ModernDateEdit,
+  ModernTimeEdit, Character, models_media;
 
 type
 
@@ -144,9 +144,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -177,9 +177,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;

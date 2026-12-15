@@ -18,7 +18,243 @@ object frmCustomGrid: TfrmCustomGrid
   OnKeyPress = FormKeyPress
   OnResize = FormResize
   OnShow = FormShow
-  object pSide: TPanel
+  object pSideToolbar: TModernPanel
+    Left = 1384
+    Height = 614
+    Top = 0
+    Width = 50
+    Align = alRight
+    AutoSize = True
+    ChildSizing.LeftRightSpacing = 8
+    ChildSizing.TopBottomSpacing = 16
+    ChildSizing.VerticalSpacing = 8
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 1
+    Color = clBtnFace
+    TabOrder = 0
+    EdgeBorders = [mpeLeft]
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object sbShowRecord: TModernButton
+      Left = 8
+      Height = 34
+      Hint = 'Record details'
+      Top = 16
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      DisabledImageIndex = 31
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 30
+      ImageWidth = 24
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShowQuickFilters: TModernButton
+      Tag = 1
+      Left = 8
+      Height = 34
+      Hint = 'Quick filters'
+      Top = 58
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      DisabledImageIndex = 41
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 40
+      ImageWidth = 24
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShowImages: TModernButton
+      Tag = 2
+      Left = 8
+      Height = 34
+      Hint = 'Images'
+      Top = 100
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      DisabledImageIndex = 47
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 46
+      ImageWidth = 24
+      Visible = False
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShowAudio: TModernButton
+      Tag = 3
+      Left = 8
+      Height = 34
+      Hint = 'Audio recordings'
+      Top = 142
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      DisabledImageIndex = 57
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 56
+      ImageWidth = 24
+      Visible = False
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShowVideos: TModernButton
+      Tag = 9
+      Left = 8
+      Height = 34
+      Hint = 'Videos'
+      Top = 184
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      DisabledImageIndex = 117
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 116
+      ImageWidth = 24
+      Visible = False
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShowDocs: TModernButton
+      Tag = 4
+      Left = 8
+      Height = 34
+      Hint = 'Documents and links'
+      Top = 226
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      DisabledImageIndex = 39
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 38
+      ImageWidth = 24
+      Visible = False
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShowMap: TModernButton
+      Tag = 8
+      Left = 8
+      Height = 34
+      Hint = 'Map'
+      Top = 268
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      DisabledImageIndex = 90
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 89
+      ImageWidth = 24
+      Visible = False
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShowSummary: TModernButton
+      Tag = 5
+      Left = 8
+      Height = 34
+      Hint = 'Summary'
+      Top = 310
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      DisabledImageIndex = 59
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 58
+      ImageWidth = 24
+      Visible = False
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShowColumns: TModernButton
+      Tag = 6
+      Left = 8
+      Height = 34
+      Hint = 'Columns'
+      Top = 374
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      BorderSpacing.Top = 30
+      DisabledImageIndex = 61
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 60
+      ImageWidth = 24
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+    object sbShowRecycle: TModernButton
+      Tag = 7
+      Left = 8
+      Height = 34
+      Hint = 'Recycle bin'
+      Top = 438
+      Width = 34
+      AllowAllUp = True
+      AutoSize = True
+      BorderSpacing.Top = 30
+      DisabledImageIndex = 33
+      Flat = True
+      GroupIndex = 10
+      Images = iButtons
+      ImageIndex = 32
+      ImageWidth = 24
+      ShowCaption = False
+      ShowHint = True
+      ParentShowHint = False
+      OnClick = sbShowRecordClick
+      ThemeManager = DMM.ModernThemes
+    end
+  end
+  object pSide: TModernPanel
     AnchorSideLeft.Side = asrBottom
     AnchorSideTop.Control = Owner
     AnchorSideRight.Control = pSideToolbar
@@ -29,21 +265,19 @@ object frmCustomGrid: TfrmCustomGrid
     Top = 0
     Width = 464
     Anchors = [akTop, akRight, akBottom]
-    BevelOuter = bvNone
-    ClientHeight = 614
-    ClientWidth = 464
-    Color = 15658734
     Constraints.MinWidth = 464
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 0
+    Color = 15658734
+    TabOrder = 1
     Visible = False
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
     object cpSide: TNotebook
       Left = 0
       Height = 614
       Top = 0
       Width = 464
-      PageIndex = 5
+      PageIndex = 0
       Align = alClient
       TabOrder = 0
       object cardViewRecord: TPage
@@ -159,7 +393,7 @@ object frmCustomGrid: TfrmCustomGrid
           ChildSizing.LeftRightSpacing = 8
           ChildSizing.TopBottomSpacing = 8
           ClientHeight = 515
-          ClientWidth = 447
+          ClientWidth = 464
           ParentBackground = False
           TabOrder = 1
           object pMarkedFilter: TModernPanel
@@ -3333,18 +3567,6 @@ object frmCustomGrid: TfrmCustomGrid
             TabOrder = 43
             Visible = False
             ThemeManager = DMM.ModernThemes
-            object clbTaxonRanksFilter: TCheckListBox
-              Left = 16
-              Height = 323
-              Top = 37
-              Width = 399
-              Align = alClient
-              BorderSpacing.Bottom = 15
-              ItemHeight = 0
-              TabOrder = 0
-              OnKeyPress = FormKeyPress
-              OnKeyDown = FormKeyDown
-            end
             object pTitleTaxonRanksFilter: TModernPanel
               Left = 16
               Height = 36
@@ -3356,7 +3578,7 @@ object frmCustomGrid: TfrmCustomGrid
               ChildSizing.TopBottomSpacing = 8
               ChildSizing.HorizontalSpacing = 8
               Color = 16448250
-              TabOrder = 1
+              TabOrder = 0
               ShowBorder = False
               RoundedCorners = False
               ThemeManager = DMM.ModernThemes
@@ -3395,6 +3617,20 @@ object frmCustomGrid: TfrmCustomGrid
                 Tone = mltMuted
                 ThemeManager = DMM.ModernThemes
               end
+            end
+            object clbTaxonRanksFilter: TModernCheckList
+              Left = 16
+              Height = 323
+              Top = 37
+              Width = 399
+              ThemeManager = DMM.ModernThemes
+              Align = alClient
+              BorderSpacing.Bottom = 15
+              TabOrder = 1
+              OnKeyDown = FormKeyDown
+              OnKeyPress = FormKeyPress
+              Border.Color = clBtnShadow
+              IntegralHeight = True
             end
           end
           object pTaxonFilters: TModernPanel
@@ -6803,7 +7039,7 @@ object frmCustomGrid: TfrmCustomGrid
       end
     end
   end
-  object pClient: TPanel
+  object pClient: TModernPanel
     AnchorSideLeft.Control = Owner
     AnchorSideTop.Control = Owner
     AnchorSideRight.Control = pSide
@@ -6814,41 +7050,787 @@ object frmCustomGrid: TfrmCustomGrid
     Top = 0
     Width = 920
     Anchors = [akTop, akLeft, akRight, akBottom]
-    BevelOuter = bvNone
     ChildSizing.LeftRightSpacing = 8
     ChildSizing.TopBottomSpacing = 8
-    ClientHeight = 614
-    ClientWidth = 920
     Color = 16250871
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 1
+    TabOrder = 2
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
     OnResize = pClientResize
-    object SplitChild: TSplitter
-      AnchorSideBottom.Control = pChild
-      Cursor = crVSplit
+    object pRecordToolbar: TModernPanel
       Left = 8
-      Height = 4
-      Top = 366
+      Height = 41
+      Top = 8
       Width = 904
-      Align = alBottom
-      ResizeAnchor = akBottom
-      Visible = False
-      OnMoved = SplitChildMoved
+      Align = alTop
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 4
+      Constraints.MinWidth = 650
+      TabOrder = 0
+      Corners = [mcTopLeft, mcTopRight]
+      ThemeManager = DMM.ModernThemes
+      object eSearch: TModernSearchBox
+        AnchorSideLeft.Control = pRecordToolbar
+        AnchorSideLeft.Side = asrCenter
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 377
+        Height = 30
+        Top = 5
+        Width = 150
+        ThemeManager = DMM.ModernThemes
+        ImageWidth = 20
+        EditLabel.Left = 0
+        EditLabel.Height = 1
+        EditLabel.Top = 0
+        EditLabel.Width = 1
+        EditLabel.Visible = False
+        MessageLabel.Left = 0
+        MessageLabel.Height = 1
+        MessageLabel.Top = 0
+        MessageLabel.Width = 1
+        MessageLabel.Font.Color = clRed
+        MessageLabel.ParentFont = False
+        MessageLabel.Visible = False
+        Images = iSearch
+        ImageIndex = 0
+        TextHint = 'Search'
+        AutoSize = True
+        Border.Color = clBtnShadow
+        TabOrder = 0
+        OnChange = eSearchChange
+        OnEnter = eSearchEnter
+        OnExit = eSearchExit
+        OnKeyDown = FormKeyDown
+        OnKeyPress = FormKeyPress
+        Button.Left = 0
+        Button.Height = 0
+        Button.Top = 0
+        Button.Width = 0
+        Button.Caption = '⋯'
+        Button.Flat = True
+        Button.Images = iSearch
+        Button.ImageWidth = 20
+        Button.Visible = False
+        ButtonWidth = 23
+        ClearOnlyWhenNotEmpty = True
+        ClearImageIndex = 1
+      end
+      object sbDelRecord: TModernButton
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = pRecordToolbar
+        AnchorSideRight.Side = asrBottom
+        Left = 854
+        Height = 34
+        Hint = 'Delete selected record'
+        Top = 3
+        Width = 34
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        BorderSpacing.Left = 8
+        DisabledImageIndex = 5
+        Enabled = False
+        Flat = True
+        Images = iButtons
+        ImageIndex = 4
+        ImageWidth = 24
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbDelRecordClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object Separator8: TModernDivider
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = sbDelRecord
+        Left = 845
+        Height = 32
+        Top = 4
+        Width = 1
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        Orientation = mdoVertical
+        LineColor = 12829635
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbClearAllFilters: TModernButton
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = Separator8
+        Left = 803
+        Height = 34
+        Hint = 'Clear all filters'
+        Top = 3
+        Width = 34
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        BorderSpacing.Left = 16
+        BorderSpacing.Right = 8
+        DisabledImageIndex = 45
+        Enabled = False
+        Flat = True
+        Images = iButtons
+        ImageIndex = 44
+        ImageWidth = 24
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbClearFiltersClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbCancelRecord: TModernBitButton
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = sbClearAllFilters
+        Left = 703
+        Height = 34
+        Hint = 'Cancel editing'
+        Top = 3
+        Width = 84
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        BorderSpacing.Left = 5
+        BorderSpacing.Right = 16
+        Caption = 'Cancel'
+        DisabledImageIndex = 9
+        ImageIndex = 8
+        Images = iButtons
+        ImageWidth = 24
+        TabOrder = 1
+        ThemeManager = DMM.ModernThemes
+        Visible = False
+        OnClick = sbCancelRecordClick
+      end
+      object sbSaveRecord: TModernBitButton
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        AnchorSideRight.Control = sbCancelRecord
+        Left = 626
+        Height = 34
+        Hint = 'Save changes'
+        Top = 3
+        Width = 72
+        Anchors = [akTop, akRight]
+        AutoSize = True
+        BorderSpacing.Left = 20
+        BorderSpacing.Right = 5
+        Caption = 'Save'
+        DisabledImageIndex = 7
+        ImageIndex = 6
+        Images = iButtons
+        ImageWidth = 24
+        TabOrder = 2
+        ThemeManager = DMM.ModernThemes
+        Visible = False
+        OnClick = sbSaveRecordClick
+      end
+      object sbInsertRecord: TModernButton
+        AnchorSideLeft.Control = pRecordToolbar
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 34
+        Hint = 'New record'
+        Top = 3
+        Width = 34
+        AutoSize = True
+        BorderSpacing.Right = 4
+        DisabledImageIndex = 1
+        Flat = True
+        Images = iButtons
+        ImageIndex = 0
+        ImageWidth = 24
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbInsertRecordClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbQuickEntry: TModernButton
+        AnchorSideLeft.Control = sbInsertRecord
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 54
+        Height = 34
+        Hint = 'Quick Entry'
+        Top = 3
+        Width = 34
+        AutoSize = True
+        BorderSpacing.Right = 4
+        DisabledImageIndex = 107
+        Flat = True
+        Images = iButtons
+        ImageIndex = 106
+        ImageWidth = 24
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbQuickEntryClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbInsertBatch: TModernButton
+        AnchorSideLeft.Control = sbQuickEntry
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 92
+        Height = 34
+        Hint = 'Add new batch'
+        Top = 3
+        Width = 34
+        AutoSize = True
+        BorderSpacing.Right = 4
+        DisabledImageIndex = 109
+        Flat = True
+        Images = iButtons
+        ImageIndex = 108
+        ImageWidth = 24
+        Visible = False
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbInsertBatchClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbEditRecord: TModernButton
+        AnchorSideLeft.Control = sbInsertBatch
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 130
+        Height = 34
+        Hint = 'Edit selected record'
+        Top = 3
+        Width = 34
+        AutoSize = True
+        BorderSpacing.Right = 8
+        DisabledImageIndex = 3
+        Enabled = False
+        Flat = True
+        Images = iButtons
+        ImageIndex = 2
+        ImageWidth = 24
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbEditRecordClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object Separator7: TModernDivider
+        AnchorSideLeft.Control = sbEditRecord
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 172
+        Height = 32
+        Top = 4
+        Width = 4
+        Orientation = mdoVertical
+        LineColor = 12829635
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbMarkRecords: TModernButton
+        AnchorSideLeft.Control = Separator7
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 184
+        Height = 34
+        Hint = 'Mark/unmark all records in the query'
+        Top = 3
+        Width = 50
+        AutoSize = True
+        BorderSpacing.Left = 8
+        BorderSpacing.Right = 16
+        DisabledImageIndex = 84
+        Enabled = False
+        Flat = True
+        Images = iButtons
+        ImageIndex = 83
+        ImageWidth = 24
+        ShowHint = True
+        ParentFont = False
+        ParentShowHint = False
+        OnClick = sbMarkRecordsClick
+        ThemeManager = DMM.ModernThemes
+        DropDownMenu = pmMark
+      end
+      object sbShareRecords: TModernButton
+        AnchorSideLeft.Control = sbMarkRecords
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 250
+        Height = 34
+        Hint = 'Export records'
+        Top = 3
+        Width = 34
+        AutoSize = True
+        BorderSpacing.Right = 8
+        DisabledImageIndex = 13
+        Enabled = False
+        Flat = True
+        Images = iButtons
+        ImageIndex = 12
+        ImageWidth = 24
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbShareRecordsClick
+        ThemeManager = DMM.ModernThemes
+      end
+      object sbPrint: TModernButton
+        AnchorSideLeft.Control = sbShareRecords
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 292
+        Height = 34
+        Hint = 'Print records'
+        Top = 3
+        Width = 50
+        AutoSize = True
+        BorderSpacing.Right = 16
+        DisabledImageIndex = 94
+        Enabled = False
+        Flat = True
+        Images = iButtons
+        ImageIndex = 93
+        ImageWidth = 24
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbPrintClick
+        ThemeManager = DMM.ModernThemes
+        DropDownMenu = pmPrint
+      end
+      object sbMoreOptions: TModernButton
+        AnchorSideLeft.Control = sbPrint
+        AnchorSideLeft.Side = asrBottom
+        AnchorSideTop.Control = pRecordToolbar
+        AnchorSideTop.Side = asrCenter
+        Left = 358
+        Height = 34
+        Hint = 'More options'
+        Top = 3
+        Width = 50
+        AutoSize = True
+        BorderSpacing.Right = 8
+        DisabledImageIndex = 29
+        Flat = True
+        Images = iButtons
+        ImageIndex = 28
+        ImageWidth = 24
+        Visible = False
+        ShowHint = True
+        ParentShowHint = False
+        OnClick = sbMoreOptionsClick
+        ThemeManager = DMM.ModernThemes
+        DropDownMenu = pmMore
+      end
     end
-    object pChild: TPanel
+    object pGrid: TModernPanel
+      Left = 8
+      Height = 265
+      Top = 49
+      Width = 904
+      Align = alClient
+      Constraints.MinWidth = 650
+      TabOrder = 1
+      ShowBorder = False
+      RoundedCorners = False
+      ThemeManager = DMM.ModernThemes
+      object DBG: TXolmisDBGrid
+        Left = 0
+        Height = 233
+        Top = 0
+        Width = 904
+        Align = alClient
+        Color = clWindow
+        Columns = <>
+        DataSource = dsLink
+        FixedColor = 15987699
+        FixedHotColor = 16448250
+        Options = [dgEditing, dgTitles, dgIndicator, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgAlwaysShowSelection, dgCancelOnExit, dgHeaderHotTracking, dgHeaderPushedLook, dgAnyButtonCanSelect, dgDisableDelete, dgCellEllipsis, dgRowHighlight, dgThumbTracking, dgDisplayMemoText]
+        OptionsExtra = [dgeCheckboxColumn]
+        PopupMenu = pmGrid
+        TabOrder = 1
+        TitleImageList = iHeaders
+        TitleStyle = tsNative
+        OnColEnter = DBGColEnter
+        OnContextPopup = DBGContextPopup
+        OnDrawColumnCell = DBGDrawColumnCell
+        OnDblClick = DBGDblClick
+        OnEditButtonClick = DBGEditButtonClick
+        OnEditingDone = DBGEditingDone
+        OnKeyDown = FormKeyDown
+        OnKeyPress = DBGKeyPress
+        OnMouseDown = DBGMouseDown
+        OnMouseMove = DBGMouseMove
+        OnMouseUp = DBGMouseUp
+        OnMouseWheel = DBGMouseWheel
+        OnPrepareCanvas = DBGPrepareCanvas
+        OnSelectEditor = DBGSelectEditor
+      end
+      object pEmptyQuery: TBCPanel
+        AnchorSideLeft.Control = DBG
+        AnchorSideLeft.Side = asrCenter
+        AnchorSideTop.Control = DBG
+        AnchorSideTop.Side = asrCenter
+        Left = 331
+        Height = 239
+        Top = -3
+        Width = 242
+        AutoSize = True
+        ChildSizing.LeftRightSpacing = 16
+        ChildSizing.TopBottomSpacing = 16
+        ChildSizing.HorizontalSpacing = 8
+        ChildSizing.VerticalSpacing = 4
+        Background.Color = 15987699
+        Background.Gradient1.StartColor = clWhite
+        Background.Gradient1.EndColor = clBlack
+        Background.Gradient1.GradientType = gtLinear
+        Background.Gradient1.Point1XPercent = 0
+        Background.Gradient1.Point1YPercent = 0
+        Background.Gradient1.Point2XPercent = 0
+        Background.Gradient1.Point2YPercent = 100
+        Background.Gradient2.StartColor = clWhite
+        Background.Gradient2.EndColor = clBlack
+        Background.Gradient2.GradientType = gtLinear
+        Background.Gradient2.Point1XPercent = 0
+        Background.Gradient2.Point1YPercent = 0
+        Background.Gradient2.Point2XPercent = 0
+        Background.Gradient2.Point2YPercent = 100
+        Background.Gradient1EndPercent = 35
+        Background.Style = bbsColor
+        BevelInner = bvNone
+        BevelOuter = bvNone
+        BevelWidth = 1
+        Border.Color = 13750737
+        Border.Style = bboSolid
+        BorderBCStyle = bpsBorder
+        Color = clWhite
+        FontEx.Color = clDefault
+        FontEx.FontQuality = fqSystemClearType
+        FontEx.Shadow = False
+        FontEx.ShadowRadius = 5
+        FontEx.ShadowOffsetX = 5
+        FontEx.ShadowOffsetY = 5
+        FontEx.Style = []
+        ParentBackground = False
+        Rounding.RoundX = 8
+        Rounding.RoundY = 8
+        TabOrder = 0
+        object lblEmptyQuery: TLabel
+          Left = 16
+          Height = 15
+          Top = 16
+          Width = 210
+          Align = alTop
+          Alignment = taCenter
+          BorderSpacing.Bottom = 16
+          Caption = 'Result query is empty'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object sbEmptyNewRecord: TModernChip
+          Left = 16
+          Height = 32
+          Top = 47
+          Width = 210
+          CornerRadius = 4
+          Kind = mckSuggestion
+          ImageWidth = 20
+          Images = iButtons
+          ImageIndex = 0
+          ThemeManager = DMM.ModernThemes
+          Align = alTop
+          Caption = 'Create new record'
+          TabOrder = 0
+          OnClick = sbInsertRecordClick
+        end
+        object sbEmptyQuickEntry: TModernChip
+          Left = 16
+          Height = 32
+          Top = 83
+          Width = 210
+          CornerRadius = 4
+          Kind = mckSuggestion
+          ImageWidth = 20
+          Images = iButtons
+          ImageIndex = 106
+          ThemeManager = DMM.ModernThemes
+          Align = alTop
+          Caption = 'Add records using Quick Entry'
+          TabOrder = 1
+          OnClick = sbQuickEntryClick
+        end
+        object sbEmptyAddCountries: TModernChip
+          Left = 16
+          Height = 32
+          Top = 119
+          Width = 210
+          CornerRadius = 4
+          Kind = mckSuggestion
+          ImageWidth = 20
+          Images = iButtons
+          ImageIndex = 118
+          ThemeManager = DMM.ModernThemes
+          Align = alTop
+          Caption = 'Add countries and states'
+          TabOrder = 2
+          OnClick = pmpAddCountriesAndStatesClick
+        end
+        object sbEmptyImport: TModernChip
+          Left = 16
+          Height = 32
+          Top = 155
+          Width = 210
+          CornerRadius = 4
+          Kind = mckSuggestion
+          ImageWidth = 20
+          Images = iButtons
+          ImageIndex = 114
+          ThemeManager = DMM.ModernThemes
+          Align = alTop
+          Caption = 'Import records from file'
+          TabOrder = 3
+          Visible = False
+        end
+        object sbEmptyClearAll: TModernChip
+          Left = 16
+          Height = 32
+          Top = 191
+          Width = 210
+          CornerRadius = 4
+          Kind = mckSuggestion
+          ImageWidth = 20
+          Images = iButtons
+          ImageIndex = 44
+          ThemeManager = DMM.ModernThemes
+          Align = alTop
+          Caption = 'Clear all filters'
+          TabOrder = 4
+          OnClick = sbEmptyClearAllClick
+        end
+      end
+      object pRecordStatus: TModernPanel
+        AnchorSideTop.Side = asrBottom
+        Left = 0
+        Height = 32
+        Top = 233
+        Width = 904
+        Align = alBottom
+        ChildSizing.LeftRightSpacing = 16
+        ChildSizing.TopBottomSpacing = 4
+        Color = 16250871
+        TabOrder = 2
+        Corners = [mcBottomLeft, mcBottomRight]
+        ThemeManager = DMM.ModernThemes
+        object lblRecordStatus: TModernLabel
+          AnchorSideLeft.Control = pRecordStatus
+          AnchorSideTop.Control = pRecordStatus
+          AnchorSideTop.Side = asrCenter
+          Left = 16
+          Height = 15
+          Top = 9
+          Width = 94
+          Caption = 'Loading records...'
+          Layout = tlCenter
+          ParentFont = False
+          ThemeManager = DMM.ModernThemes
+        end
+        object sbRecordVerifications: TModernButton
+          AnchorSideTop.Control = pRecordStatus
+          AnchorSideTop.Side = asrCenter
+          AnchorSideRight.Control = sbRecordHistory
+          Left = 650
+          Height = 26
+          Hint = 'Record verifications'
+          Top = 3
+          Width = 26
+          Anchors = [akTop, akRight]
+          AutoSize = True
+          BorderSpacing.Left = 20
+          BorderSpacing.Right = 8
+          DisabledImageIndex = 86
+          Enabled = False
+          Flat = True
+          Images = iButtons
+          ImageIndex = 85
+          Visible = False
+          ShowHint = True
+          ParentShowHint = False
+          OnClick = sbRecordVerificationsClick
+          ThemeManager = DMM.ModernThemes
+        end
+        object sbLastRecord: TModernButton
+          AnchorSideTop.Control = pRecordStatus
+          AnchorSideTop.Side = asrCenter
+          AnchorSideRight.Control = pRecordStatus
+          AnchorSideRight.Side = asrBottom
+          Left = 858
+          Height = 26
+          Hint = 'Last record'
+          Top = 3
+          Width = 26
+          Anchors = [akTop, akRight]
+          AutoSize = True
+          BorderSpacing.Right = 20
+          DisabledImageIndex = 27
+          Enabled = False
+          Flat = True
+          Images = iButtons
+          ImageIndex = 26
+          ShowCaption = False
+          ShowHint = True
+          ParentShowHint = False
+          OnClick = sbLastRecordClick
+          ThemeManager = DMM.ModernThemes
+        end
+        object sbNextRecord: TModernButton
+          AnchorSideTop.Control = pRecordStatus
+          AnchorSideTop.Side = asrCenter
+          AnchorSideRight.Control = sbLastRecord
+          Left = 832
+          Height = 26
+          Hint = 'Next record'
+          Top = 3
+          Width = 26
+          Anchors = [akTop, akRight]
+          AutoSize = True
+          DisabledImageIndex = 25
+          Enabled = False
+          Flat = True
+          Images = iButtons
+          ImageIndex = 24
+          ShowCaption = False
+          ShowHint = True
+          ParentShowHint = False
+          OnClick = sbNextRecordClick
+          ThemeManager = DMM.ModernThemes
+        end
+        object sbPriorRecord: TModernButton
+          AnchorSideTop.Control = pRecordStatus
+          AnchorSideTop.Side = asrCenter
+          AnchorSideRight.Control = sbNextRecord
+          Left = 806
+          Height = 26
+          Hint = 'Previous record'
+          Top = 3
+          Width = 26
+          Anchors = [akTop, akRight]
+          AutoSize = True
+          DisabledImageIndex = 23
+          Enabled = False
+          Flat = True
+          Images = iButtons
+          ImageIndex = 22
+          ShowCaption = False
+          ShowHint = True
+          ParentShowHint = False
+          OnClick = sbPriorRecordClick
+          ThemeManager = DMM.ModernThemes
+        end
+        object sbFirstRecord: TModernButton
+          AnchorSideTop.Control = pRecordStatus
+          AnchorSideTop.Side = asrCenter
+          AnchorSideRight.Control = sbPriorRecord
+          Left = 780
+          Height = 26
+          Hint = 'First record'
+          Top = 3
+          Width = 26
+          Anchors = [akTop, akRight]
+          AutoSize = True
+          BorderSpacing.Left = 20
+          DisabledImageIndex = 21
+          Enabled = False
+          Flat = True
+          Images = iButtons
+          ImageIndex = 20
+          ShowCaption = False
+          ShowHint = True
+          ParentShowHint = False
+          OnClick = sbFirstRecordClick
+          ThemeManager = DMM.ModernThemes
+        end
+        object sbRefreshRecords: TModernButton
+          AnchorSideTop.Control = pRecordStatus
+          AnchorSideTop.Side = asrCenter
+          AnchorSideRight.Control = sbFirstRecord
+          Left = 734
+          Height = 26
+          Hint = 'Refresh records'
+          Top = 3
+          Width = 26
+          Anchors = [akTop, akRight]
+          AutoSize = True
+          BorderSpacing.Left = 20
+          BorderSpacing.Right = 20
+          DisabledImageIndex = 19
+          Flat = True
+          Images = iButtons
+          ImageIndex = 18
+          ShowCaption = False
+          ShowHint = True
+          ParentShowHint = False
+          OnClick = sbRefreshRecordsClick
+          ThemeManager = DMM.ModernThemes
+        end
+        object sbRecordHistory: TModernButton
+          AnchorSideTop.Control = pRecordStatus
+          AnchorSideTop.Side = asrCenter
+          AnchorSideRight.Control = sbRefreshRecords
+          Left = 684
+          Height = 30
+          Hint = 'View record history'
+          Top = 1
+          Width = 30
+          Anchors = [akTop, akRight]
+          AutoSize = True
+          BorderSpacing.Right = 20
+          DisabledImageIndex = 11
+          Enabled = False
+          Flat = True
+          Images = iButtons
+          ImageIndex = 10
+          ImageWidth = 20
+          ShowHint = True
+          ParentFont = False
+          ParentShowHint = False
+          OnClick = sbRecordHistoryClick
+          ThemeManager = DMM.ModernThemes
+        end
+      end
+    end
+    object childTabs: TModernTabs
+      Left = 8
+      Height = 39
+      Top = 322
+      Width = 904
+      ThemeManager = DMM.ModernThemes
+      Options = []
+      Tabs = <>
+      Style = mtsBox
+      Border.Style = psSolid
+      TabSizing = mtsContent
+      Align = alBottom
+      BorderSpacing.Left = 8
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 8
+      BorderSpacing.Bottom = 4
+      TabOrder = 2
+      OnTabClick = childTabsTabClick
+    end
+    object pChild: TModernPanel
       Left = 8
       Height = 236
       Top = 370
       Width = 904
       Align = alBottom
-      BevelOuter = bvNone
-      ClientHeight = 236
-      ClientWidth = 904
       Constraints.MinWidth = 650
-      ParentBackground = False
-      TabOrder = 1
+      TabOrder = 3
       Visible = False
+      ShowBorder = False
+      RoundedCorners = False
+      ThemeManager = DMM.ModernThemes
       object nbChilds: TNotebook
         Left = 0
         Height = 164
@@ -7588,1016 +8570,17 @@ object frmCustomGrid: TfrmCustomGrid
         end
       end
     end
-    object pRecordToolbar: TModernPanel
+    object SplitChild: TModernSplitter
+      Cursor = crVSplit
       Left = 8
-      Height = 41
-      Top = 8
+      Height = 5
+      Top = 365
       Width = 904
-      Align = alTop
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 4
-      Constraints.MinWidth = 650
-      TabOrder = 2
-      Corners = [mcTopLeft, mcTopRight]
-      ThemeManager = DMM.ModernThemes
-      object eSearch: TModernSearchBox
-        AnchorSideLeft.Control = pRecordToolbar
-        AnchorSideLeft.Side = asrCenter
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 377
-        Height = 30
-        Top = 5
-        Width = 150
-        ThemeManager = DMM.ModernThemes
-        ImageWidth = 20
-        EditLabel.Left = 0
-        EditLabel.Height = 1
-        EditLabel.Top = 0
-        EditLabel.Width = 1
-        EditLabel.Visible = False
-        MessageLabel.Left = 0
-        MessageLabel.Height = 1
-        MessageLabel.Top = 0
-        MessageLabel.Width = 1
-        MessageLabel.Font.Color = clRed
-        MessageLabel.ParentFont = False
-        MessageLabel.Visible = False
-        Images = iSearch
-        ImageIndex = 0
-        TextHint = 'Search'
-        AutoSize = True
-        Border.Color = clBtnShadow
-        TabOrder = 0
-        OnChange = eSearchChange
-        OnEnter = eSearchEnter
-        OnExit = eSearchExit
-        OnKeyDown = FormKeyDown
-        OnKeyPress = FormKeyPress
-        Button.Left = 0
-        Button.Height = 0
-        Button.Top = 0
-        Button.Width = 0
-        Button.Caption = '⋯'
-        Button.Flat = True
-        Button.Images = iSearch
-        Button.ImageWidth = 20
-        Button.Visible = False
-        ButtonWidth = 23
-        ClearOnlyWhenNotEmpty = True
-        ClearImageIndex = 1
-      end
-      object sbDelRecord: TModernButton
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = pRecordToolbar
-        AnchorSideRight.Side = asrBottom
-        Left = 854
-        Height = 34
-        Hint = 'Delete selected record'
-        Top = 3
-        Width = 34
-        Anchors = [akTop, akRight]
-        AutoSize = True
-        BorderSpacing.Left = 8
-        DisabledImageIndex = 5
-        Enabled = False
-        Flat = True
-        Images = iButtons
-        ImageIndex = 4
-        ImageWidth = 24
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbDelRecordClick
-        ThemeManager = DMM.ModernThemes
-      end
-      object Separator8: TModernDivider
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = sbDelRecord
-        Left = 845
-        Height = 32
-        Top = 4
-        Width = 1
-        Anchors = [akTop, akRight]
-        AutoSize = True
-        Orientation = mdoVertical
-        LineColor = 12829635
-        ThemeManager = DMM.ModernThemes
-      end
-      object sbClearAllFilters: TModernButton
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = Separator8
-        Left = 803
-        Height = 34
-        Hint = 'Clear all filters'
-        Top = 3
-        Width = 34
-        Anchors = [akTop, akRight]
-        AutoSize = True
-        BorderSpacing.Left = 16
-        BorderSpacing.Right = 8
-        DisabledImageIndex = 45
-        Enabled = False
-        Flat = True
-        Images = iButtons
-        ImageIndex = 44
-        ImageWidth = 24
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbClearFiltersClick
-        ThemeManager = DMM.ModernThemes
-      end
-      object sbCancelRecord: TModernBitButton
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = sbClearAllFilters
-        Left = 703
-        Height = 34
-        Hint = 'Cancel editing'
-        Top = 3
-        Width = 84
-        Anchors = [akTop, akRight]
-        AutoSize = True
-        BorderSpacing.Left = 5
-        BorderSpacing.Right = 16
-        Caption = 'Cancel'
-        DisabledImageIndex = 9
-        ImageIndex = 8
-        Images = iButtons
-        ImageWidth = 24
-        TabOrder = 1
-        ThemeManager = DMM.ModernThemes
-        Visible = False
-        OnClick = sbCancelRecordClick
-      end
-      object sbSaveRecord: TModernBitButton
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = sbCancelRecord
-        Left = 626
-        Height = 34
-        Hint = 'Save changes'
-        Top = 3
-        Width = 72
-        Anchors = [akTop, akRight]
-        AutoSize = True
-        BorderSpacing.Left = 20
-        BorderSpacing.Right = 5
-        Caption = 'Save'
-        DisabledImageIndex = 7
-        ImageIndex = 6
-        Images = iButtons
-        ImageWidth = 24
-        TabOrder = 2
-        ThemeManager = DMM.ModernThemes
-        Visible = False
-        OnClick = sbSaveRecordClick
-      end
-      object sbInsertRecord: TModernButton
-        AnchorSideLeft.Control = pRecordToolbar
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 16
-        Height = 34
-        Hint = 'New record'
-        Top = 3
-        Width = 34
-        AutoSize = True
-        BorderSpacing.Right = 4
-        DisabledImageIndex = 1
-        Flat = True
-        Images = iButtons
-        ImageIndex = 0
-        ImageWidth = 24
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbInsertRecordClick
-        ThemeManager = DMM.ModernThemes
-      end
-      object sbQuickEntry: TModernButton
-        AnchorSideLeft.Control = sbInsertRecord
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 54
-        Height = 34
-        Hint = 'Quick Entry'
-        Top = 3
-        Width = 34
-        AutoSize = True
-        BorderSpacing.Right = 4
-        DisabledImageIndex = 107
-        Flat = True
-        Images = iButtons
-        ImageIndex = 106
-        ImageWidth = 24
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbQuickEntryClick
-        ThemeManager = DMM.ModernThemes
-      end
-      object sbInsertBatch: TModernButton
-        AnchorSideLeft.Control = sbQuickEntry
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 92
-        Height = 34
-        Hint = 'Add new batch'
-        Top = 3
-        Width = 34
-        AutoSize = True
-        BorderSpacing.Right = 4
-        DisabledImageIndex = 109
-        Flat = True
-        Images = iButtons
-        ImageIndex = 108
-        ImageWidth = 24
-        Visible = False
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbInsertBatchClick
-        ThemeManager = DMM.ModernThemes
-      end
-      object sbEditRecord: TModernButton
-        AnchorSideLeft.Control = sbInsertBatch
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 130
-        Height = 34
-        Hint = 'Edit selected record'
-        Top = 3
-        Width = 34
-        AutoSize = True
-        BorderSpacing.Right = 8
-        DisabledImageIndex = 3
-        Enabled = False
-        Flat = True
-        Images = iButtons
-        ImageIndex = 2
-        ImageWidth = 24
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbEditRecordClick
-        ThemeManager = DMM.ModernThemes
-      end
-      object Separator7: TModernDivider
-        AnchorSideLeft.Control = sbEditRecord
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 172
-        Height = 32
-        Top = 4
-        Width = 4
-        Orientation = mdoVertical
-        LineColor = 12829635
-        ThemeManager = DMM.ModernThemes
-      end
-      object sbMarkRecords: TModernButton
-        AnchorSideLeft.Control = Separator7
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 184
-        Height = 34
-        Hint = 'Mark/unmark all records in the query'
-        Top = 3
-        Width = 50
-        AutoSize = True
-        BorderSpacing.Left = 8
-        BorderSpacing.Right = 16
-        DisabledImageIndex = 84
-        Enabled = False
-        Flat = True
-        Images = iButtons
-        ImageIndex = 83
-        ImageWidth = 24
-        ShowHint = True
-        ParentFont = False
-        ParentShowHint = False
-        OnClick = sbMarkRecordsClick
-        ThemeManager = DMM.ModernThemes
-        DropDownMenu = pmMark
-      end
-      object sbShareRecords: TModernButton
-        AnchorSideLeft.Control = sbMarkRecords
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 250
-        Height = 34
-        Hint = 'Export records'
-        Top = 3
-        Width = 34
-        AutoSize = True
-        BorderSpacing.Right = 8
-        DisabledImageIndex = 13
-        Enabled = False
-        Flat = True
-        Images = iButtons
-        ImageIndex = 12
-        ImageWidth = 24
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbShareRecordsClick
-        ThemeManager = DMM.ModernThemes
-      end
-      object sbPrint: TModernButton
-        AnchorSideLeft.Control = sbShareRecords
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 292
-        Height = 34
-        Hint = 'Print records'
-        Top = 3
-        Width = 50
-        AutoSize = True
-        BorderSpacing.Right = 16
-        DisabledImageIndex = 94
-        Enabled = False
-        Flat = True
-        Images = iButtons
-        ImageIndex = 93
-        ImageWidth = 24
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbPrintClick
-        ThemeManager = DMM.ModernThemes
-        DropDownMenu = pmPrint
-      end
-      object sbMoreOptions: TModernButton
-        AnchorSideLeft.Control = sbPrint
-        AnchorSideLeft.Side = asrBottom
-        AnchorSideTop.Control = pRecordToolbar
-        AnchorSideTop.Side = asrCenter
-        Left = 358
-        Height = 34
-        Hint = 'More options'
-        Top = 3
-        Width = 50
-        AutoSize = True
-        BorderSpacing.Right = 8
-        DisabledImageIndex = 29
-        Flat = True
-        Images = iButtons
-        ImageIndex = 28
-        ImageWidth = 24
-        Visible = False
-        ShowHint = True
-        ParentShowHint = False
-        OnClick = sbMoreOptionsClick
-        ThemeManager = DMM.ModernThemes
-        DropDownMenu = pmMore
-      end
-    end
-    object pGrid: TModernPanel
-      Left = 8
-      Height = 266
-      Top = 49
-      Width = 904
-      Align = alClient
-      Constraints.MinWidth = 650
-      TabOrder = 3
-      ShowBorder = False
-      RoundedCorners = False
-      ThemeManager = DMM.ModernThemes
-      object DBG: TXolmisDBGrid
-        Left = 0
-        Height = 234
-        Top = 0
-        Width = 904
-        Align = alClient
-        Color = clWindow
-        Columns = <>
-        DataSource = dsLink
-        FixedColor = 15987699
-        FixedHotColor = 16448250
-        Options = [dgEditing, dgTitles, dgIndicator, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgAlwaysShowSelection, dgCancelOnExit, dgHeaderHotTracking, dgHeaderPushedLook, dgAnyButtonCanSelect, dgDisableDelete, dgCellEllipsis, dgRowHighlight, dgThumbTracking, dgDisplayMemoText]
-        OptionsExtra = [dgeCheckboxColumn]
-        PopupMenu = pmGrid
-        TabOrder = 1
-        TitleImageList = iHeaders
-        TitleStyle = tsNative
-        OnColEnter = DBGColEnter
-        OnContextPopup = DBGContextPopup
-        OnDrawColumnCell = DBGDrawColumnCell
-        OnDblClick = DBGDblClick
-        OnEditButtonClick = DBGEditButtonClick
-        OnEditingDone = DBGEditingDone
-        OnKeyDown = FormKeyDown
-        OnKeyPress = DBGKeyPress
-        OnMouseDown = DBGMouseDown
-        OnMouseMove = DBGMouseMove
-        OnMouseUp = DBGMouseUp
-        OnMouseWheel = DBGMouseWheel
-        OnPrepareCanvas = DBGPrepareCanvas
-        OnSelectEditor = DBGSelectEditor
-      end
-      object pEmptyQuery: TBCPanel
-        AnchorSideLeft.Control = DBG
-        AnchorSideLeft.Side = asrCenter
-        AnchorSideTop.Control = DBG
-        AnchorSideTop.Side = asrCenter
-        Left = 331
-        Height = 239
-        Top = -2
-        Width = 242
-        AutoSize = True
-        ChildSizing.LeftRightSpacing = 16
-        ChildSizing.TopBottomSpacing = 16
-        ChildSizing.HorizontalSpacing = 8
-        ChildSizing.VerticalSpacing = 4
-        Background.Color = 15987699
-        Background.Gradient1.StartColor = clWhite
-        Background.Gradient1.EndColor = clBlack
-        Background.Gradient1.GradientType = gtLinear
-        Background.Gradient1.Point1XPercent = 0
-        Background.Gradient1.Point1YPercent = 0
-        Background.Gradient1.Point2XPercent = 0
-        Background.Gradient1.Point2YPercent = 100
-        Background.Gradient2.StartColor = clWhite
-        Background.Gradient2.EndColor = clBlack
-        Background.Gradient2.GradientType = gtLinear
-        Background.Gradient2.Point1XPercent = 0
-        Background.Gradient2.Point1YPercent = 0
-        Background.Gradient2.Point2XPercent = 0
-        Background.Gradient2.Point2YPercent = 100
-        Background.Gradient1EndPercent = 35
-        Background.Style = bbsColor
-        BevelInner = bvNone
-        BevelOuter = bvNone
-        BevelWidth = 1
-        Border.Color = 13750737
-        Border.Style = bboSolid
-        BorderBCStyle = bpsBorder
-        Color = clWhite
-        FontEx.Color = clDefault
-        FontEx.FontQuality = fqSystemClearType
-        FontEx.Shadow = False
-        FontEx.ShadowRadius = 5
-        FontEx.ShadowOffsetX = 5
-        FontEx.ShadowOffsetY = 5
-        FontEx.Style = []
-        ParentBackground = False
-        Rounding.RoundX = 8
-        Rounding.RoundY = 8
-        TabOrder = 0
-        object lblEmptyQuery: TLabel
-          Left = 16
-          Height = 15
-          Top = 16
-          Width = 210
-          Align = alTop
-          Alignment = taCenter
-          BorderSpacing.Bottom = 16
-          Caption = 'Result query is empty'
-          Font.Style = [fsBold]
-          ParentFont = False
-        end
-        object sbEmptyNewRecord: TModernChip
-          Left = 16
-          Height = 32
-          Top = 47
-          Width = 210
-          CornerRadius = 4
-          Kind = mckSuggestion
-          ImageWidth = 20
-          Images = iButtons
-          ImageIndex = 0
-          ThemeManager = DMM.ModernThemes
-          Align = alTop
-          Caption = 'Create new record'
-          TabOrder = 0
-          OnClick = sbInsertRecordClick
-        end
-        object sbEmptyQuickEntry: TModernChip
-          Left = 16
-          Height = 32
-          Top = 83
-          Width = 210
-          CornerRadius = 4
-          Kind = mckSuggestion
-          ImageWidth = 20
-          Images = iButtons
-          ImageIndex = 106
-          ThemeManager = DMM.ModernThemes
-          Align = alTop
-          Caption = 'Add records using Quick Entry'
-          TabOrder = 1
-          OnClick = sbQuickEntryClick
-        end
-        object sbEmptyAddCountries: TModernChip
-          Left = 16
-          Height = 32
-          Top = 119
-          Width = 210
-          CornerRadius = 4
-          Kind = mckSuggestion
-          ImageWidth = 20
-          Images = iButtons
-          ImageIndex = 118
-          ThemeManager = DMM.ModernThemes
-          Align = alTop
-          Caption = 'Add countries and states'
-          TabOrder = 2
-          OnClick = pmpAddCountriesAndStatesClick
-        end
-        object sbEmptyImport: TModernChip
-          Left = 16
-          Height = 32
-          Top = 155
-          Width = 210
-          CornerRadius = 4
-          Kind = mckSuggestion
-          ImageWidth = 20
-          Images = iButtons
-          ImageIndex = 114
-          ThemeManager = DMM.ModernThemes
-          Align = alTop
-          Caption = 'Import records from file'
-          TabOrder = 3
-          Visible = False
-        end
-        object sbEmptyClearAll: TModernChip
-          Left = 16
-          Height = 32
-          Top = 191
-          Width = 210
-          CornerRadius = 4
-          Kind = mckSuggestion
-          ImageWidth = 20
-          Images = iButtons
-          ImageIndex = 44
-          ThemeManager = DMM.ModernThemes
-          Align = alTop
-          Caption = 'Clear all filters'
-          TabOrder = 4
-          OnClick = sbEmptyClearAllClick
-        end
-      end
-      object pRecordStatus: TModernPanel
-        AnchorSideTop.Side = asrBottom
-        Left = 0
-        Height = 32
-        Top = 234
-        Width = 904
-        Align = alBottom
-        ChildSizing.LeftRightSpacing = 16
-        ChildSizing.TopBottomSpacing = 4
-        Color = 16250871
-        TabOrder = 2
-        Corners = [mcBottomLeft, mcBottomRight]
-        ThemeManager = DMM.ModernThemes
-        object lblRecordStatus: TModernLabel
-          AnchorSideLeft.Control = pRecordStatus
-          AnchorSideTop.Control = pRecordStatus
-          AnchorSideTop.Side = asrCenter
-          Left = 16
-          Height = 15
-          Top = 9
-          Width = 94
-          Caption = 'Loading records...'
-          Layout = tlCenter
-          ParentFont = False
-          ThemeManager = DMM.ModernThemes
-        end
-        object sbRecordVerifications: TModernButton
-          AnchorSideTop.Control = pRecordStatus
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = sbRecordHistory
-          Left = 650
-          Height = 26
-          Hint = 'Record verifications'
-          Top = 3
-          Width = 26
-          Anchors = [akTop, akRight]
-          AutoSize = True
-          BorderSpacing.Left = 20
-          BorderSpacing.Right = 8
-          DisabledImageIndex = 86
-          Enabled = False
-          Flat = True
-          Images = iButtons
-          ImageIndex = 85
-          Visible = False
-          ShowHint = True
-          ParentShowHint = False
-          OnClick = sbRecordVerificationsClick
-          ThemeManager = DMM.ModernThemes
-        end
-        object sbLastRecord: TModernButton
-          AnchorSideTop.Control = pRecordStatus
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = pRecordStatus
-          AnchorSideRight.Side = asrBottom
-          Left = 858
-          Height = 26
-          Hint = 'Last record'
-          Top = 3
-          Width = 26
-          Anchors = [akTop, akRight]
-          AutoSize = True
-          BorderSpacing.Right = 20
-          DisabledImageIndex = 27
-          Enabled = False
-          Flat = True
-          Images = iButtons
-          ImageIndex = 26
-          ShowCaption = False
-          ShowHint = True
-          ParentShowHint = False
-          OnClick = sbLastRecordClick
-          ThemeManager = DMM.ModernThemes
-        end
-        object sbNextRecord: TModernButton
-          AnchorSideTop.Control = pRecordStatus
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = sbLastRecord
-          Left = 832
-          Height = 26
-          Hint = 'Next record'
-          Top = 3
-          Width = 26
-          Anchors = [akTop, akRight]
-          AutoSize = True
-          DisabledImageIndex = 25
-          Enabled = False
-          Flat = True
-          Images = iButtons
-          ImageIndex = 24
-          ShowCaption = False
-          ShowHint = True
-          ParentShowHint = False
-          OnClick = sbNextRecordClick
-          ThemeManager = DMM.ModernThemes
-        end
-        object sbPriorRecord: TModernButton
-          AnchorSideTop.Control = pRecordStatus
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = sbNextRecord
-          Left = 806
-          Height = 26
-          Hint = 'Previous record'
-          Top = 3
-          Width = 26
-          Anchors = [akTop, akRight]
-          AutoSize = True
-          DisabledImageIndex = 23
-          Enabled = False
-          Flat = True
-          Images = iButtons
-          ImageIndex = 22
-          ShowCaption = False
-          ShowHint = True
-          ParentShowHint = False
-          OnClick = sbPriorRecordClick
-          ThemeManager = DMM.ModernThemes
-        end
-        object sbFirstRecord: TModernButton
-          AnchorSideTop.Control = pRecordStatus
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = sbPriorRecord
-          Left = 780
-          Height = 26
-          Hint = 'First record'
-          Top = 3
-          Width = 26
-          Anchors = [akTop, akRight]
-          AutoSize = True
-          BorderSpacing.Left = 20
-          DisabledImageIndex = 21
-          Enabled = False
-          Flat = True
-          Images = iButtons
-          ImageIndex = 20
-          ShowCaption = False
-          ShowHint = True
-          ParentShowHint = False
-          OnClick = sbFirstRecordClick
-          ThemeManager = DMM.ModernThemes
-        end
-        object sbRefreshRecords: TModernButton
-          AnchorSideTop.Control = pRecordStatus
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = sbFirstRecord
-          Left = 734
-          Height = 26
-          Hint = 'Refresh records'
-          Top = 3
-          Width = 26
-          Anchors = [akTop, akRight]
-          AutoSize = True
-          BorderSpacing.Left = 20
-          BorderSpacing.Right = 20
-          DisabledImageIndex = 19
-          Flat = True
-          Images = iButtons
-          ImageIndex = 18
-          ShowCaption = False
-          ShowHint = True
-          ParentShowHint = False
-          OnClick = sbRefreshRecordsClick
-          ThemeManager = DMM.ModernThemes
-        end
-        object sbRecordHistory: TModernButton
-          AnchorSideTop.Control = pRecordStatus
-          AnchorSideTop.Side = asrCenter
-          AnchorSideRight.Control = sbRefreshRecords
-          Left = 684
-          Height = 30
-          Hint = 'View record history'
-          Top = 1
-          Width = 30
-          Anchors = [akTop, akRight]
-          AutoSize = True
-          BorderSpacing.Right = 20
-          DisabledImageIndex = 11
-          Enabled = False
-          Flat = True
-          Images = iButtons
-          ImageIndex = 10
-          ImageWidth = 20
-          ShowHint = True
-          ParentFont = False
-          ParentShowHint = False
-          OnClick = sbRecordHistoryClick
-          ThemeManager = DMM.ModernThemes
-        end
-      end
-    end
-    object childTabs: TModernTabs
-      Left = 8
-      Height = 39
-      Top = 323
-      Width = 904
-      ThemeManager = DMM.ModernThemes
-      Options = []
-      Tabs = <>
-      Style = mtsBox
-      Border.Style = psSolid
-      TabSizing = mtsContent
       Align = alBottom
-      BorderSpacing.Left = 8
-      BorderSpacing.Top = 8
-      BorderSpacing.Right = 8
-      BorderSpacing.Bottom = 4
-      TabOrder = 4
-      OnTabClick = childTabsTabClick
-    end
-  end
-  object pSideToolbar: TPanel
-    Left = 1384
-    Height = 614
-    Top = 0
-    Width = 50
-    Align = alRight
-    AutoSize = True
-    BevelOuter = bvNone
-    ChildSizing.LeftRightSpacing = 8
-    ChildSizing.TopBottomSpacing = 16
-    ChildSizing.VerticalSpacing = 8
-    ChildSizing.Layout = cclLeftToRightThenTopToBottom
-    ChildSizing.ControlsPerLine = 1
-    ClientHeight = 614
-    ClientWidth = 50
-    Color = clBtnFace
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 2
-    object sbShowRecord: TModernButton
-      Left = 8
-      Height = 34
-      Hint = 'Record details'
-      Top = 16
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      DisabledImageIndex = 31
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 30
-      ImageWidth = 24
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
-      ThemeManager = DMM.ModernThemes
-    end
-    object sbShowQuickFilters: TModernButton
-      Tag = 1
-      Left = 8
-      Height = 34
-      Hint = 'Quick filters'
-      Top = 58
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      DisabledImageIndex = 41
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 40
-      ImageWidth = 24
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
-      ThemeManager = DMM.ModernThemes
-    end
-    object sbShowImages: TModernButton
-      Tag = 2
-      Left = 8
-      Height = 34
-      Hint = 'Images'
-      Top = 100
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      DisabledImageIndex = 47
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 46
-      ImageWidth = 24
+      ResizeAnchor = akBottom
       Visible = False
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
       ThemeManager = DMM.ModernThemes
     end
-    object sbShowAudio: TModernButton
-      Tag = 3
-      Left = 8
-      Height = 34
-      Hint = 'Audio recordings'
-      Top = 142
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      DisabledImageIndex = 57
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 56
-      ImageWidth = 24
-      Visible = False
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
-      ThemeManager = DMM.ModernThemes
-    end
-    object sbShowVideos: TModernButton
-      Tag = 9
-      Left = 8
-      Height = 34
-      Hint = 'Videos'
-      Top = 184
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      DisabledImageIndex = 117
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 116
-      ImageWidth = 24
-      Visible = False
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
-      ThemeManager = DMM.ModernThemes
-    end
-    object sbShowDocs: TModernButton
-      Tag = 4
-      Left = 8
-      Height = 34
-      Hint = 'Documents and links'
-      Top = 226
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      DisabledImageIndex = 39
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 38
-      ImageWidth = 24
-      Visible = False
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
-      ThemeManager = DMM.ModernThemes
-    end
-    object sbShowMap: TModernButton
-      Tag = 8
-      Left = 8
-      Height = 34
-      Hint = 'Map'
-      Top = 268
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      DisabledImageIndex = 90
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 89
-      ImageWidth = 24
-      Visible = False
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
-      ThemeManager = DMM.ModernThemes
-    end
-    object sbShowSummary: TModernButton
-      Tag = 5
-      Left = 8
-      Height = 34
-      Hint = 'Summary'
-      Top = 310
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      DisabledImageIndex = 59
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 58
-      ImageWidth = 24
-      Visible = False
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
-      ThemeManager = DMM.ModernThemes
-    end
-    object sbShowColumns: TModernButton
-      Tag = 6
-      Left = 8
-      Height = 34
-      Hint = 'Columns'
-      Top = 374
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      BorderSpacing.Top = 30
-      DisabledImageIndex = 61
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 60
-      ImageWidth = 24
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
-      ThemeManager = DMM.ModernThemes
-    end
-    object sbShowRecycle: TModernButton
-      Tag = 7
-      Left = 8
-      Height = 34
-      Hint = 'Recycle bin'
-      Top = 438
-      Width = 34
-      AllowAllUp = True
-      AutoSize = True
-      BorderSpacing.Top = 30
-      DisabledImageIndex = 33
-      Flat = True
-      GroupIndex = 10
-      Images = iButtons
-      ImageIndex = 32
-      ImageWidth = 24
-      ShowCaption = False
-      ShowHint = True
-      ParentShowHint = False
-      OnClick = sbShowRecordClick
-      ThemeManager = DMM.ModernThemes
-    end
-  end
-  object lineRight: TShapeLineBGRA
-    Left = 1383
-    Height = 614
-    Top = 0
-    Width = 1
-    Align = alRight
-    Visible = False
-    Direction = drUpDown
-    LineColor = 9276813
-    ArrowColor = clBlack
-    LineWidth = 1
   end
   object TimerRecordUpdate: TTimer
     Enabled = False
@@ -26374,17 +26357,14 @@ object frmCustomGrid: TfrmCustomGrid
     Left = 632
     Top = 179
     object mvMarkerHintPlugin: TMarkerHintPlugin
-      MapView = mapGeo
       Tolerance = 8
       AutoHideHint = True
       HideInterval = 3000
       OnCreateHintWindow = mvMarkerHintPluginCreateHintWindow
     end
     object mvMapScalePlugin: TMapScalePlugin
-      MapView = mapGeo
     end
     object mvLegalNoticePlugin: TLegalNoticePlugin
-      MapView = mapGeo
       BackgroundColor = clWhite
       LegalNotice = 'Map data from [https://www.openstreetmap.org/copyright OpenStreetMap and contributors]'
       Position = lnpTopRight

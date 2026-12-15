@@ -21,9 +21,9 @@ unit uedt_neteffort;
 interface
 
 uses
-  Classes, EditBtn, Spin, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, ExtCtrls, Character, StdCtrls,
-  Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernEditButton, ModernEdit,
-  ModernComboBox, ModernNumberBox, ModernDateEdit, ModernTimeEdit, atshapelinebgra, BCPanel, models_sampling;
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, ExtCtrls, Character, StdCtrls, Menus,
+  ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernEditButton, ModernEdit,
+  ModernComboBox, ModernNumberBox, ModernDateEdit, ModernTimeEdit, models_sampling;
 
 type
 
@@ -94,7 +94,6 @@ type
     sBox: TScrollBox;
     txtTotalOpenTime: TModernLabel;
     procedure btnHelpClick(Sender: TObject);
-    procedure btnNewClick(Sender: TObject);
     procedure eLongitudeButtonClick(Sender: TObject);
     procedure eLongitudeKeyPress(Sender: TObject; var Key: char);
     procedure eNetLengthEditingDone(Sender: TObject);
@@ -196,12 +195,6 @@ begin
   OpenHelp(HELP_SURVEYS);
 end;
 
-procedure TedtNetEffort.btnNewClick(Sender: TObject);
-begin
-  with TBitBtn(Sender).ClientToScreen(point(0, TBitBtn(Sender).Height + 1)) do
-    pmNew.Popup(X, Y);
-end;
-
 procedure TedtNetEffort.eLongitudeButtonClick(Sender: TObject);
 begin
   GeoAssistDlg(TControl(Sender), eLongitude, eLatitude);
@@ -232,19 +225,25 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
     Exit;
   end;
 
-  if (Sender is TEdit) then
-    EditText := TEdit(Sender).Text
+  //if (Sender is TEdit) then
+  //  EditText := TEdit(Sender).Text
+  //else
+  if (Sender is TModernEdit) then
+    EditText := TModernEdit(Sender).Text
   else
-  if (Sender is TEditButton) then
-    EditText := TEditButton(Sender).Text;
+  if (Sender is TModernEditButton) then
+    EditText := TModernEditButton(Sender).Text;
+  //else
+  //if (Sender is TEditButton) then
+  //  EditText := TEditButton(Sender).Text;
   PosDecimal := Pos(FormatSettings.DecimalSeparator, EditText);
 
   // Decimal separator
@@ -268,16 +267,28 @@ begin
           DecimalValue := DecimalValue * -1.0;
         EditText := FloatToStr(DecimalValue);
 
-        if (Sender is TEdit) then
+        //if (Sender is TEdit) then
+        //begin
+        //  TEdit(Sender).Text := EditText;
+        //  TEdit(Sender).SelStart := Length(EditText);
+        //end
+        //else
+        if (Sender is TModernEdit) then
         begin
-          TEdit(Sender).Text := EditText;
-          TEdit(Sender).SelStart := Length(EditText);
+          TModernEdit(Sender).Text := EditText;
+          TModernEdit(Sender).SelStart := Length(EditText);
         end
         else
-        if (Sender is TEditButton) then
+        if (Sender is TModernEditButton) then
         begin
-          TEditButton(Sender).Text := EditText;
-          TEditButton(Sender).SelStart := Length(EditText);
+          TModernEditButton(Sender).Text := EditText;
+          TModernEditButton(Sender).SelStart := Length(EditText);
+        //end
+        //else
+        //if (Sender is TEditButton) then
+        //begin
+        //  TEditButton(Sender).Text := EditText;
+        //  TEditButton(Sender).SelStart := Length(EditText);
         end;
       end;
       Key := #0;
@@ -309,9 +320,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -347,9 +358,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -385,9 +396,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;

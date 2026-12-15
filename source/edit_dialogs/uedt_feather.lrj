@@ -32,6 +32,7 @@
 {"hash":221750298,"name":"tedtfeather.lblgrowthbarwidth.caption","sourcebytes":[71,114,111,119,116,104,32,98,97,114,32,119,105,100,116,104,58],"value":"Growth bar width:"},
 {"hash":80891178,"name":"tedtfeather.lblbarbdensity.caption","sourcebytes":[66,97,114,98,32,100,101,110,115,105,116,121,58],"value":"Barb density:"},
 {"hash":1853,"name":"tedtfeather.egrowthbarwidth.suffixcaption","sourcebytes":[109,109],"value":"mm"},
+{"hash":143221533,"name":"tedtfeather.ebarbdensity.suffixcaption","sourcebytes":[98,97,114,98,115,47,99,109],"value":"barbs/cm"},
 {"hash":46459626,"name":"tedtfeather.lbllength.caption","sourcebytes":[76,101,110,103,116,104,58],"value":"Length:"},
 {"hash":4754250,"name":"tedtfeather.lblarea.caption","sourcebytes":[65,114,101,97,58],"value":"Area:"},
 {"hash":1853,"name":"tedtfeather.elength.suffixcaption","sourcebytes":[109,109],"value":"mm"},

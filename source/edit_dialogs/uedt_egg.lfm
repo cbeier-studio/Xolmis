@@ -674,7 +674,7 @@ object edtEgg: TedtEgg
           Top = 3
           Width = 185
           BorderSpacing.Top = 3
-          Caption = 'Volume:'
+          Caption = 'Volume (mm³):'
           ParentColor = False
           ParentFont = False
           ThemeManager = DMM.ModernThemes
@@ -697,6 +697,7 @@ object edtEgg: TedtEgg
           MessageLabel.Font.Color = clRed
           MessageLabel.ParentFont = False
           MessageLabel.Visible = False
+          SuffixCaption = 'g'
           AutoSize = True
           Border.Color = clBtnShadow
           TabOrder = 0
@@ -780,6 +781,7 @@ object edtEgg: TedtEgg
           MessageLabel.Font.Color = clRed
           MessageLabel.ParentFont = False
           MessageLabel.Visible = False
+          SuffixCaption = 'mm'
           AutoSize = True
           Border.Color = clBtnShadow
           TabOrder = 0
@@ -811,6 +813,7 @@ object edtEgg: TedtEgg
           MessageLabel.Font.Color = clRed
           MessageLabel.ParentFont = False
           MessageLabel.Visible = False
+          SuffixCaption = 'mm'
           AutoSize = True
           Border.Color = clBtnShadow
           TabOrder = 1

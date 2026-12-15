@@ -21,7 +21,7 @@ unit udlg_gazetteerautofill;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, CheckLst, VirtualTrees, LazUtils, Buttons,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, LazUtils, Buttons,
   ModernPanel, ModernBitButton, ModernLabel, ModernCheckList, Translations, fpjson, jsonparser, jsonscanner, utils_gis;
 
 type

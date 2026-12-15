@@ -21,8 +21,8 @@ unit uedt_sighting;
 interface
 
 uses
-  Classes, EditBtn, Spin, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, DateUtils, fpjson, jsonparser,
-  ExtCtrls, Character, StdCtrls, Buttons, Menus, atshapelinebgra, BCPanel, models_sightings, chipspanel,
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, DateUtils, fpjson, jsonparser,
+  ExtCtrls, Character, StdCtrls, Menus, models_sightings, chipspanel,
   ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernComboBox, ModernDateEdit,
   ModernTimeEdit, ModernButton, ModernNumberBox, ModernEdit, ModernCheckBox, ModernMemo;
 
@@ -286,9 +286,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -325,9 +325,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -362,9 +362,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -398,19 +398,25 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
     Exit;
   end;
 
-  if (Sender is TEdit) then
-    EditText := TEdit(Sender).Text
+  //if (Sender is TEdit) then
+  //  EditText := TEdit(Sender).Text
+  //else
+  if (Sender is TModernEdit) then
+    EditText := TModernEdit(Sender).Text
   else
-  if (Sender is TEditButton) then
-    EditText := TEditButton(Sender).Text;
+  if (Sender is TModernEditButton) then
+    EditText := TModernEditButton(Sender).Text;
+  //else
+  //if (Sender is TEditButton) then
+  //  EditText := TEditButton(Sender).Text;
   PosDecimal := Pos(FormatSettings.DecimalSeparator, EditText);
 
   // Decimal separator
@@ -434,16 +440,28 @@ begin
           DecimalValue := DecimalValue * -1.0;
         EditText := FloatToStr(DecimalValue);
 
-        if (Sender is TEdit) then
+        //if (Sender is TEdit) then
+        //begin
+        //  TEdit(Sender).Text := EditText;
+        //  TEdit(Sender).SelStart := Length(EditText);
+        //end
+        //else
+        if (Sender is TModernEdit) then
         begin
-          TEdit(Sender).Text := EditText;
-          TEdit(Sender).SelStart := Length(EditText);
+          TModernEdit(Sender).Text := EditText;
+          TModernEdit(Sender).SelStart := Length(EditText);
         end
         else
-        if (Sender is TEditButton) then
+        if (Sender is TModernEditButton) then
         begin
-          TEditButton(Sender).Text := EditText;
-          TEditButton(Sender).SelStart := Length(EditText);
+          TModernEditButton(Sender).Text := EditText;
+          TModernEditButton(Sender).SelStart := Length(EditText);
+        //end
+        //else
+        //if (Sender is TEditButton) then
+        //begin
+        //  TEditButton(Sender).Text := EditText;
+        //  TEditButton(Sender).SelStart := Length(EditText);
         end;
       end;
       Key := #0;
@@ -478,39 +496,57 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
     Exit;
   end;
 
-  if (Sender is TEdit) then
-    EditText := TEdit(Sender).Text
+  //if (Sender is TEdit) then
+  //  EditText := TEdit(Sender).Text
+  //else
+  if (Sender is TModernEdit) then
+    EditText := TModernEdit(Sender).Text
   else
-  if (Sender is TEditButton) then
-    EditText := TEditButton(Sender).Text;
+  if (Sender is TModernEditButton) then
+    EditText := TModernEditButton(Sender).Text;
+  //else
+  //if (Sender is TEditButton) then
+  //  EditText := TEditButton(Sender).Text;
   PosX := Pos('X', EditText);
 
   if (PosX > 0) and (Key in ['0'..'9']) then
   begin
-    if (Sender is TEdit) then
-      TEdit(Sender).Clear
+    //if (Sender is TEdit) then
+    //  TEdit(Sender).Clear
+    //else
+    if (Sender is TModernEdit) then
+      TModernEdit(Sender).Clear
     else
-    if (Sender is TEditButton) then
-      TEditButton(Sender).Clear;
+    if (Sender is TModernEditButton) then
+      TModernEditButton(Sender).Clear;
+    //else
+    //if (Sender is TEditButton) then
+    //  TEditButton(Sender).Clear;
     //Key := #0;
     Exit;
   end;
 
   if (Key in ['X', 'x']) then
   begin
-    if (Sender is TEdit) then
-      TEdit(Sender).Text := AnsiUpperCase(Key)
+    //if (Sender is TEdit) then
+    //  TEdit(Sender).Text := AnsiUpperCase(Key)
+    //else
+    if (Sender is TModernEdit) then
+      TModernEdit(Sender).Text := AnsiUpperCase(Key)
     else
-    if (Sender is TEditButton) then
-      TEditButton(Sender).Text := AnsiUpperCase(Key);
+    if (Sender is TModernEditButton) then
+      TModernEditButton(Sender).Text := AnsiUpperCase(Key);
+    //else
+    //if (Sender is TEditButton) then
+    //  TEditButton(Sender).Text := AnsiUpperCase(Key);
     Key := #0;
     Exit;
   end;
@@ -550,9 +586,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -589,9 +625,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;
@@ -629,9 +665,9 @@ begin
   { <ENTER/RETURN> Key }
   if (Key = #13) and (xSettings.UseEnterAsTab) then
   begin
-    if (Sender is TEditButton) then
-      Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
-    else
+    //if (Sender is TEditButton) then
+    //  Screen.ActiveForm.SelectNext(Screen.ActiveControl, True, True)
+    //else
       SelectNext(Sender as TWinControl, True, True);
     Key := #0;
   end;

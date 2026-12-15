@@ -859,6 +859,7 @@ object edtFeather: TedtFeather
           MessageLabel.Font.Color = clRed
           MessageLabel.ParentFont = False
           MessageLabel.Visible = False
+          SuffixCaption = 'barbs/cm'
           AutoSize = True
           Border.Color = clBtnShadow
           TabOrder = 1

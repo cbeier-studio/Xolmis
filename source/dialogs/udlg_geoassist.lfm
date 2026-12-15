@@ -85,6 +85,7 @@ object dlgGeoAssist: TdlgGeoAssist
     OKButton.Width = 120
     OKButton.Align = alCustom
     OKButton.Caption = '&Apply'
+    OKButton.Default = True
     OKButton.Images = DMM.iEdits
     OKButton.ModalResult = 1
     OKButton.TabOrder = 3
@@ -122,8 +123,9 @@ object dlgGeoAssist: TdlgGeoAssist
     Width = 440
     ActivePageIndex = 0
     ThemeManager = DMM.ModernThemes
-    Style = mtsLift
+    TabDividers = True
     Align = alLeft
+    Constraints.MinHeight = 339
     TabOrder = 2
     object pgConvert: TModernTabSheet
       Left = 0
@@ -477,17 +479,17 @@ object dlgGeoAssist: TdlgGeoAssist
         Columns = <        
           item
             Title.Caption = 'Name'
-            Width = 135
+            Width = 142
             FieldName = 'coordinate_name'
           end        
           item
             Title.Caption = 'Longitude'
-            Width = 134
+            Width = 141
             FieldName = 'longitude'
           end        
           item
             Title.Caption = 'Latitude'
-            Width = 134
+            Width = 141
             FieldName = 'latitude'
           end>
         Constraints.MinHeight = 230
