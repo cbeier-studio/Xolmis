@@ -41,7 +41,7 @@ type
     icoConverter: TImage;
     imgSBarDark: TImageList;
     lblLineCol: TModernLabel;
-    lblOptions: TLabel;
+    lblOptions: TModernLabel;
     lblUTMHemisphere: TModernLabel;
     lblUTMZone: TModernLabel;
     pAddUnitsZone: TModernPanel;

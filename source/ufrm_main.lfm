@@ -25,22 +25,63 @@ object frmMain: TfrmMain
     BevelOuter = bvNone
     ClientHeight = 825
     ClientWidth = 330
-    TabOrder = 2
+    TabOrder = 1
     Visible = False
-    object pTitleNotifications: TPanel
+    object pEmptyNotifications: TModernPanel
+      AnchorSideLeft.Control = pNotifications
+      AnchorSideLeft.Side = asrCenter
+      AnchorSideTop.Control = pNotifications
+      AnchorSideTop.Side = asrCenter
+      Left = 107
+      Height = 87
+      Top = 369
+      Width = 117
+      AutoSize = True
+      ChildSizing.LeftRightSpacing = 16
+      ChildSizing.TopBottomSpacing = 16
+      ChildSizing.HorizontalSpacing = 8
+      ChildSizing.VerticalSpacing = 8
+      Color = clBtnFace
+      TabOrder = 0
+      ThemeManager = DMM.ModernThemes
+      object icoEmptyNotifications: TImage
+        Left = 16
+        Height = 32
+        Top = 16
+        Width = 85
+        Align = alTop
+        AutoSize = True
+        Center = True
+        ImageIndex = 12
+        ImageWidth = 32
+        Images = iPopup
+        Transparent = True
+      end
+      object lblEmptyNotifications: TModernLabel
+        Left = 16
+        Height = 15
+        Top = 56
+        Width = 85
+        Align = alTop
+        Alignment = taCenter
+        Caption = 'All taken care of'
+        ParentFont = False
+      end
+    end
+    object pTitleNotifications: TModernPanel
       Left = 0
       Height = 50
       Top = 0
       Width = 330
       Align = alTop
       AutoSize = True
-      BevelOuter = bvNone
       ChildSizing.LeftRightSpacing = 8
       ChildSizing.TopBottomSpacing = 8
       ChildSizing.HorizontalSpacing = 8
-      ClientHeight = 50
-      ClientWidth = 330
-      TabOrder = 0
+      TabOrder = 1
+      ShowBorder = False
+      RoundedCorners = False
+      ThemeManager = DMM.ModernThemes
       object sbBackNotifications: TModernButton
         Left = 8
         Height = 34
@@ -68,71 +109,34 @@ object frmMain: TfrmMain
         ShowAccelChar = False
       end
     end
-    object scrollNotifications: TScrollBox
+    object scrollNotifications: TModernScrollBox
       Left = 0
       Height = 775
       Top = 50
       Width = 330
-      HorzScrollBar.Page = 1
-      HorzScrollBar.Visible = False
-      VertScrollBar.Page = 50
       Align = alClient
-      BorderStyle = bsNone
       ClientHeight = 775
       ClientWidth = 330
-      TabOrder = 1
-      object pNotificationList: TPanel
+      HorzScrollBar.Page = 330
+      HorzScrollBar.Visible = False
+      TabOrder = 2
+      VertScrollBar.Page = 775
+      ThemeManager = DMM.ModernThemes
+      ShowBorder = False
+      RoundedCorners = False
+      object pNotificationList: TModernPanel
         Left = 0
         Height = 50
         Top = 0
         Width = 330
         Align = alTop
-        BevelOuter = bvNone
         ChildSizing.LeftRightSpacing = 8
         ChildSizing.TopBottomSpacing = 8
         ChildSizing.VerticalSpacing = 8
+        ParentColor = True
         TabOrder = 0
-      end
-    end
-    object pEmptyNotifications: TModernPanel
-      AnchorSideLeft.Control = pNotifications
-      AnchorSideLeft.Side = asrCenter
-      AnchorSideTop.Control = pNotifications
-      AnchorSideTop.Side = asrCenter
-      Left = 107
-      Height = 87
-      Top = 369
-      Width = 117
-      AutoSize = True
-      ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 16
-      ChildSizing.HorizontalSpacing = 8
-      ChildSizing.VerticalSpacing = 8
-      Color = clBtnFace
-      TabOrder = 2
-      ThemeManager = DMM.ModernThemes
-      object icoEmptyNotifications: TImage
-        Left = 16
-        Height = 32
-        Top = 16
-        Width = 85
-        Align = alTop
-        AutoSize = True
-        Center = True
-        ImageIndex = 12
-        ImageWidth = 32
-        Images = iPopup
-        Transparent = True
-      end
-      object lblEmptyNotifications: TModernLabel
-        Left = 16
-        Height = 15
-        Top = 56
-        Width = 85
-        Align = alTop
-        Alignment = taCenter
-        Caption = 'All taken care of'
-        ParentFont = False
+        ShowBorder = False
+        RoundedCorners = False
       end
     end
   end
@@ -153,49 +157,6 @@ object frmMain: TfrmMain
       Width = 863
       Align = alClient
       TabOrder = 0
-    end
-  end
-  object pSplash: TPanel
-    Left = 440
-    Height = 336
-    Top = 24
-    Width = 376
-    BevelOuter = bvNone
-    ClientHeight = 336
-    ClientWidth = 376
-    Color = clBtnFace
-    ParentBackground = False
-    ParentColor = False
-    TabOrder = 1
-    Visible = False
-    object imgSplash: TImage
-      AnchorSideLeft.Control = pSplash
-      AnchorSideLeft.Side = asrCenter
-      AnchorSideTop.Control = pSplash
-      AnchorSideTop.Side = asrCenter
-      Left = 60
-      Height = 256
-      Top = 40
-      Width = 256
-      AutoSize = True
-      Images = DMM.iLogos
-    end
-    object lblLoading: TModernLabel
-      AnchorSideLeft.Control = imgSplash
-      AnchorSideLeft.Side = asrCenter
-      AnchorSideTop.Control = imgSplash
-      AnchorSideTop.Side = asrBottom
-      Left = 137
-      Height = 35
-      Top = 296
-      Width = 103
-      BorderSpacing.Bottom = 12
-      Caption = 'Welcome'
-      Font.Color = 13066075
-      Font.Height = -25
-      ParentColor = False
-      ParentFont = False
-      ShowAccelChar = False
     end
   end
   object SBar: TModernStatusBar
@@ -252,7 +213,7 @@ object frmMain: TfrmMain
     Width = 1193
     Align = alTop
     Color = clBtnFace
-    TabOrder = 4
+    TabOrder = 3
     ShowBorder = False
     RoundedCorners = False
     ThemeManager = DMM.ModernThemes
@@ -373,7 +334,7 @@ object frmMain: TfrmMain
     ChildSizing.ShrinkHorizontal = crsSameSize
     ChildSizing.ControlsPerLine = 5
     Color = clBtnFace
-    TabOrder = 5
+    TabOrder = 4
     ThemeManager = DMM.ModernThemes
     object sbEmptyOpenSurveys: TModernButton
       AnchorSideLeft.Control = pEmptyTabs
@@ -557,6 +518,47 @@ object frmMain: TfrmMain
       Layout = blGlyphTop
       OnClick = actCoordinatesConverterExecute
       ThemeManager = DMM.ModernThemes
+    end
+  end
+  object pSplash: TModernPanel
+    Left = 440
+    Height = 336
+    Top = 24
+    Width = 376
+    Color = clBtnFace
+    TabOrder = 5
+    Visible = False
+    ShowBorder = False
+    RoundedCorners = False
+    ThemeManager = DMM.ModernThemes
+    object imgSplash: TImage
+      AnchorSideLeft.Control = pSplash
+      AnchorSideLeft.Side = asrCenter
+      AnchorSideTop.Control = pSplash
+      AnchorSideTop.Side = asrCenter
+      Left = 60
+      Height = 256
+      Top = 40
+      Width = 256
+      AutoSize = True
+      Images = DMM.iLogos
+    end
+    object lblLoading: TModernLabel
+      AnchorSideLeft.Control = imgSplash
+      AnchorSideLeft.Side = asrCenter
+      AnchorSideTop.Control = imgSplash
+      AnchorSideTop.Side = asrBottom
+      Left = 137
+      Height = 35
+      Top = 296
+      Width = 103
+      BorderSpacing.Bottom = 12
+      Caption = 'Welcome'
+      Font.Color = 13066075
+      Font.Height = -25
+      ParentColor = False
+      ParentFont = False
+      ShowAccelChar = False
     end
   end
   object ActList: TActionList

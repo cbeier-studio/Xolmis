@@ -47,19 +47,6 @@ object frmGeoConverter: TfrmGeoConverter
     ShowBorder = False
     RoundedCorners = False
     ThemeManager = DMM.ModernThemes
-    object lblOptions: TLabel
-      Left = 16
-      Height = 28
-      Top = 228
-      Width = 277
-      Align = alTop
-      BorderSpacing.Top = 16
-      Caption = 'Options'
-      Font.Color = 13066075
-      Font.Height = -20
-      ParentColor = False
-      ParentFont = False
-    end
     object icoConverter: TImage
       Left = 16
       Height = 264
@@ -380,6 +367,21 @@ object frmGeoConverter: TfrmGeoConverter
         Alignment = taCenter
         Layout = tlCenter
       end
+    end
+    object lblOptions: TModernLabel
+      Left = 16
+      Height = 28
+      Top = 228
+      Width = 277
+      Align = alTop
+      BorderSpacing.Top = 16
+      Caption = 'Options'
+      Font.Color = 13066075
+      Font.Height = -20
+      ParentColor = False
+      ParentFont = False
+      Tone = mltCustom
+      ThemeManager = DMM.ModernThemes
     end
   end
   object pConvertFrom: TModernPanel

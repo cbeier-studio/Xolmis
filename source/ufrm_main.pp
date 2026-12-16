@@ -23,8 +23,8 @@ interface
 uses
   Classes, SysUtils, FileUtil, LCLIntf, Forms, Controls, Graphics, Dialogs, ComCtrls, Menus, DB, SQLDB, Buttons,
   ActnList, ExtCtrls, StdCtrls, BCPanel, BCTypes, DateUtils, Types, ImgList, DefaultTranslator, ufrm_customgrid,
-  TDICardPanel, ModernButton, ModernStatusBar, ModernTabs, ModernPanel, ModernPopupMenu, ModernLabel, udlg_rechistory,
-  data_types, utils_global, utils_media;
+  TDICardPanel, ModernButton, ModernStatusBar, ModernTabs, ModernPanel, ModernPopupMenu, ModernLabel, ModernScrollBox,
+  ModernThemeManager, udlg_rechistory, data_types, utils_global, utils_media;
 
 type
 
@@ -91,6 +91,7 @@ type
     eSkip: TEdit;
     icoEmptyNotifications: TImage;
     iMenuDark: TImageList;
+    imgSplash: TImage;
     iPopupDark: TImageList;
     iSearch: TImageList;
     iMenu: TImageList;
@@ -136,7 +137,9 @@ type
     pmtCloseTab: TMenuItem;
     pmtNextTab: TMenuItem;
     pmtPriorTab: TMenuItem;
-    pNotificationList: TPanel;
+    pNotificationList: TModernPanel;
+    pSplash: TModernPanel;
+    pTitleNotifications: TModernPanel;
     sbBackNotifications: TModernButton;
     sbEmptyOpenBands: TModernButton;
     sbEmptyOpenGazetteer: TModernButton;
@@ -151,6 +154,7 @@ type
     sbHome: TModernButton;
     sbInsertRecord: TModernButton;
     sbNotifications: TModernButton;
+    scrollNotifications: TModernScrollBox;
     Separator11: TMenuItem;
     Separator12: TMenuItem;
     Separator13: TMenuItem;
@@ -203,13 +207,9 @@ type
     mmGeo: TMenuItem;
     mmTaxonomy: TMenuItem;
     mMenu: TMainMenu;
-    pTitleNotifications: TPanel;
     pNotifications: TPanel;
-    imgSplash: TImage;
-    pSplash: TPanel;
     bStatusBar: TImageList;
     pLeftTabs: TPanel;
-    scrollNotifications: TScrollBox;
     Separator16: TMenuItem;
     Separator19: TMenuItem;
     Separator2: TMenuItem;
@@ -1396,7 +1396,7 @@ begin
     case TTableType(PGW.Page[Index].Tag) of
       //tbNone: ;
       tbGazetteer:      fGazetteer := nil;
-      tbSamplingPlots:    fNetStations := nil;
+      tbSamplingPlots:  fNetStations := nil;
       //tbZooTaxa:        fZooTaxa := nil;
       tbBotanicTaxa:    fBotanicTaxa := nil;
       tbInstitutions:   fInstitutions := nil;
@@ -1681,11 +1681,11 @@ procedure TfrmMain.RefreshNotifications;
 var
   i: Integer;
   VisibleCount: Integer;
-  B: TBCPanel;
-  N, S: TLabel;
-  SB: TSpeedButton;
+  B: TModernPanel;
+  N, S: TModernLabel;
+  SB: TModernButton;
 begin
-  //pNotificationList.BeginUpdate;
+  pNotificationList.DisableAlign;
   try
     UpdateNotificationsButtonIcon;
 
@@ -1698,7 +1698,7 @@ begin
 
     // Clear notification list
     for i := (pNotificationList.ComponentCount - 1) downto 0 do
-      if pNotificationList.Components[i] is TBCPanel then
+      if pNotificationList.Components[i] is TModernPanel then
         pNotificationList.Components[i].Free;
 
     // Do not create notification cards if list is empty
@@ -1712,28 +1712,14 @@ begin
         Continue;
 
       // Create card
-      B := TBCPanel.Create(pNotificationList);
+      B := TModernPanel.Create(pNotificationList);
       with B do
       begin
         Top := pNotificationList.Height;
         //Height := 24;
         Align := alTop;
-        Caption := EmptyStr;
-        BorderBCStyle := bpsBorder;
-        Border.Style := TBCBorderStyle.bboSolid;
-        Rounding.RoundX := 8;
-        Rounding.RoundY := 8;
-        if IsDarkModeEnabled then
-        begin
-          Border.Color := clSystemSolidNeutralFGDark;
-          Background.Color := clSolidBGSecondaryDark;
-        end
-        else
-        begin
-          Border.Color := clSolidBGSecondaryLight;
-          Background.Color := clCardBGDefaultLight;
-        end;
-        ParentBackground := True;
+        Tone := TModernSurfaceTone.mstTopSurface;
+        ThemeManager := DMM.ModernThemes;
         ChildSizing.TopBottomSpacing := 16;
         ChildSizing.LeftRightSpacing := 16;
         ChildSizing.HorizontalSpacing := 8;
@@ -1743,7 +1729,7 @@ begin
       end;
 
       // Create card title
-      N := TLabel.Create(B);
+      N := TModernLabel.Create(B);
       with N do
       begin
         //Align := alClient;
@@ -1760,7 +1746,7 @@ begin
       end;
 
       // Create message
-      S := TLabel.Create(B);
+      S := TModernLabel.Create(B);
       with S do
       begin
         //Align := alClient;
@@ -1778,7 +1764,7 @@ begin
       end;
 
       // Create dismiss button
-      SB := TSpeedButton.Create(B);
+      SB := TModernButton.Create(B);
       with SB do
       begin
         Tag := i;
@@ -1799,7 +1785,7 @@ begin
 
       end;
 
-      // Create action buttons
+      // TODO: Create action buttons
 
 
 
@@ -1807,7 +1793,7 @@ begin
     end;
   finally
     pNotificationList.AutoSize := True;
-    //pNotificationList.EndUpdate;
+    pNotificationList.EnableAlign;
   end;
 end;
 
