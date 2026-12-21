@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- UTM conversions now honor the selected north or south hemisphere in the coordinate converter.
 - Date and time values no longer wrap in the middle of the value in simple list reports.
 - Fixed document grid and toolbar being disabled by child dataset state.
 - Centered document type icons in their grid cells.

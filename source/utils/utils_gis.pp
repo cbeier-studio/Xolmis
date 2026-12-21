@@ -420,7 +420,8 @@ begin
   E2S := Sqr(Sqrt(Sqr(DATUM_A) - Sqr(DATUM_B)) / DATUM_B); // 2a Eccentricity
   cPolar := +(Sqr(DATUM_A)) / DATUM_B;                    // Polar radius of curvature
 
-  IsNegative := Ord(aUtm.Band) < Ord('N');
+  IsNegative := (aUtm.Hemisphere = 'S') or
+    ((aUtm.Hemisphere <> 'N') and (Ord(aUtm.Band) < Ord('N')));
   X := aUtm.X;
   Y := aUtm.Y;
   MeridCentral := 6 * aUtm.Zone - 183;
@@ -1469,6 +1470,9 @@ var
   Sep: Char;
 begin
   Result := False;
+  Zone := 0;
+  Band := #0;
+  Hemisphere := #0;
   Sep := SEPARATORS[aSeparator];
   if Sep = #0 then
     raise ECoordinateParseError.Create('Invalid separator for UTM point');
@@ -1482,7 +1486,11 @@ begin
     begin
       Z := StringReplace(ExtractWord(1, aCoord, [Sep]), ' ', '', [rfReplaceAll]);
       Zone := StrToInt(Trim(Copy(Z, 1, Length(Z) - 1)));
-      Band := Z[Length(Z)];
+      Band := UpCase(Z[Length(Z)]);
+      if Band < 'N' then
+        Hemisphere := 'S'
+      else
+        Hemisphere := 'N';
 
       X := StrToFloat(Trim(ExtractWord(2, aCoord, [Sep])));
       Y := StrToFloat(Trim(ExtractWord(3, aCoord, [Sep])));
@@ -1698,6 +1706,7 @@ begin
 
   IsNegative := Sign(P.Y) = NegativeValue;
   FPoint.Band := UTM_BANDS[Trunc(P.Y / 8)];
+  FPoint.Hemisphere := BoolToText(IsNegative, 'S', 'N')[1];
   FPoint.Zone := Trunc((P.X / 6) + 31);
 
   RadX := (P.X * pi) / 180;   // Longitude in radians
@@ -1748,7 +1757,8 @@ begin
   E2S := Sqr(Sqrt(Sqr(DATUM_A) - Sqr(DATUM_B)) / DATUM_B); // 2a Eccentricity
   cPolar := +(Sqr(DATUM_A)) / DATUM_B;                    // Polar radius of curvature
 
-  IsNegative := Ord(FPoint.Band) < Ord('N');
+  IsNegative := (FPoint.Hemisphere = 'S') or
+    ((FPoint.Hemisphere <> 'N') and (Ord(FPoint.Band) < Ord('N')));
   X := FPoint.X;
   Y := FPoint.Y;
   MeridCentral := 6 * FPoint.Zone - 183;

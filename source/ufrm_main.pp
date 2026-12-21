@@ -444,7 +444,6 @@ begin
     CloseAllTabs;
     sbHomeClick(nil);
 
-    UpdateMenu(PGW.ActivePageComponent);
     UpdateStatusBar;
     ScheduleInitialNotificationChecks;
   end;
@@ -463,7 +462,6 @@ begin
       CloseAllTabs;
       sbHomeClick(nil);
 
-      UpdateMenu(PGW.ActivePageComponent);
       UpdateStatusBar;
       ScheduleInitialNotificationChecks;
 
@@ -908,7 +906,6 @@ begin
   if not (isClosing) and (navTabs.Tabs.Count > 0) then
   begin
     navTabs.TabIndex := PGW.PageIndex;
-    UpdateMenu(PGW.ActivePageComponent);
   end;
 end;
 
@@ -935,7 +932,6 @@ begin
   CloseAllTabs(True);
   sbHomeClick(nil);
 
-  UpdateMenu(PGW.ActivePageComponent);
   UpdateStatusBar;
   ScheduleInitialNotificationChecks;
 end;
@@ -1310,7 +1306,6 @@ begin
     ActiveQuery := nil;
     ActiveGrid := nil;
   end;
-  UpdateMenu(PGW.ActivePageComponent);
   pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
 end;
 
@@ -1323,7 +1318,6 @@ procedure TfrmMain.navTabsTabClosed(Sender: TObject; Index: Integer);
 begin
   pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
 
-  UpdateMenu;
 end;
 
 procedure TfrmMain.navTabsTabClosing(Sender: TObject; Index: Integer; var AllowClose: Boolean);
@@ -1369,8 +1363,6 @@ begin
     PGW.CloseTab(Index);
   end;
 
-  if (PGW.PageCount > 0) and not (isClosing) then
-    UpdateMenu(PGW.ActivePageComponent);
 end;
 
 procedure TfrmMain.OpenForm(Sender: TObject; var aForm: TfrmCustomGrid; aTableType: TTableType;
@@ -1430,7 +1422,6 @@ begin
   navTabs.Tabs[PGW.PageIndex].Closable := True;
   navTabs.TabIndex := navTabs.Tabs.Count - 1;
 
-  UpdateMenu(PGW.ActivePageComponent);
   pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
   SBar.Panels[2].Text := EmptyStr;
   Screen.EndTempCursor(crAppStart);
@@ -1483,7 +1474,6 @@ begin
 
   navTabs.Tabs[PGW.PageIndex].Closable := not Pinned;
   pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
-  UpdateMenu(PGW.ActivePageComponent);
   SBar.Panels[2].Text := EmptyStr;
   Screen.EndTempCursor(crAppStart);
   dlgLoading.Hide;

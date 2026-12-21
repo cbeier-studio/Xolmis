@@ -14,6 +14,7 @@ type
     procedure TestMapPointParsing;
     procedure TestDmsParsingAndConversion;
     procedure TestCoordinateClassConversions;
+    procedure TestUtmHemisphereConversion;
   end;
 
 implementation
@@ -67,6 +68,28 @@ begin
   ResultPoint := UtmCoord.ToDecimal;
   CheckEquals(Source.X, ResultPoint.X, 0.001);
   CheckEquals(Source.Y, ResultPoint.Y, 0.001);
+end;
+
+procedure TUtilsGisTest.TestUtmHemisphereConversion;
+var
+  Source, ResultPoint: TMapPoint;
+  UtmPoint: TUTMPoint;
+  UtmCoord: IMapCoordinate;
+begin
+  Source.X := -46.95;
+  Source.Y := -23.55;
+  UtmPoint := DecimalToUtm(Source);
+  UtmPoint.Band := 'N';
+
+  UtmCoord := TUTMCoord.Create(UtmPoint);
+  ResultPoint := UtmCoord.ToDecimal;
+  CheckEquals(Source.X, ResultPoint.X, 0.001);
+  CheckEquals(Source.Y, ResultPoint.Y, 0.001);
+
+  CheckTrue(UtmPoint.FromString('22J; 500000; 7400000'));
+  CheckEquals(Ord('S'), Ord(UtmPoint.Hemisphere));
+  CheckTrue(UtmPoint.FromString('22N; 500000; 7400000'));
+  CheckEquals(Ord('N'), Ord(UtmPoint.Hemisphere));
 end;
 
 initialization

@@ -23,9 +23,9 @@ interface
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ComCtrls, Menus, ModernAlert,
   ModernSplitter, ModernPanel, ModernCheckBox, ModernRadioButton, ModernEdit, ModernLabel, ModernButton, ModernComboBox,
-  ModernBitButton, ModernPopupMenu, ModernProgressBar, SynEdit, SynEditTypes, SynEditMarks, SynGutterBase, SynGutter,
-  SynGutterChanges, SynGutterCodeFolding, SynGutterLineNumber, SynGutterMarks, StrUtils, LConvEncoding, utils_gis,
-  RegExpr;
+  ModernBitButton, ModernPopupMenu, ModernProgressBar, ModernButtonGroup, ModernSwitch, ModernMaskEdit, SynEdit,
+  SynEditTypes, SynEditMarks, SynGutterBase, SynGutter, SynGutterChanges, SynGutterCodeFolding, SynGutterLineNumber,
+  SynGutterMarks, StrUtils, LConvEncoding, utils_gis, RegExpr;
 
 type
 
@@ -34,8 +34,8 @@ type
   TfrmGeoConverter = class(TForm)
     cbConvertFrom: TModernComboBox;
     cbConvertTo: TModernComboBox;
-    ckAddUnitsZone: TModernCheckBox;
-    eUTMZone: TModernEdit;
+    eUTMZone: TModernMaskEdit;
+    lblAddUnitsZone: TModernLabel;
     iButtonsDark: TImageList;
     iButtons: TImageList;
     icoConverter: TImage;
@@ -44,6 +44,8 @@ type
     lblOptions: TModernLabel;
     lblUTMHemisphere: TModernLabel;
     lblUTMZone: TModernLabel;
+    bgUtmHemisphere: TModernButtonGroup;
+    tsAddUnitsZone: TModernSwitch;
     pAddUnitsZone: TModernPanel;
     PBar: TModernProgressBar;
     pCaretPos: TModernPanel;
@@ -68,8 +70,6 @@ type
     pmtSaveFile: TMenuItem;
     pUtmHemisphere: TModernPanel;
     pUtmZone: TModernPanel;
-    rbNorth: TModernRadioButton;
-    rbSouth: TModernRadioButton;
     SaveDlg: TSaveDialog;
     sbAddToGeoEditor: TModernButton;
     sbClear: TModernButton;
@@ -103,6 +103,7 @@ type
     procedure seConvertFromPaste(Sender: TObject; var AText: String; var AMode: TSynSelectionMode;
       ALogStartPos: TPoint; var AnAction: TSynCopyPasteAction);
   private
+    function TryGetUTMZone(out AZone: Integer): Boolean;
     procedure AddMark(aLine: Integer);
     procedure ApplyDarkMode;
     function DetectCoordinateType(const aText: String): TMapCoordinateType;
@@ -141,10 +142,6 @@ procedure TfrmGeoConverter.ApplyDarkMode;
 var
   i: Integer;
 begin
-  pLeft.Color := clSolidBGBaseDark;
-  pConvertFrom.Color := clSolidBGBaseDark;
-  pConverted.Color := clSolidBGBaseDark;
-
   lblOptions.Font.Color := clVioletFG1Dark;
 
   seConvertFrom.Color := clSolidBGSecondaryDark;
@@ -198,7 +195,6 @@ end;
 procedure TfrmGeoConverter.FormResize(Sender: TObject);
 begin
   SplitSynEdit.Left := pLeft.Width + ((ClientWidth - pLeft.Width) div 2) - (SplitSynEdit.Width div 2);
-  //pConvertFrom.Width := ((ClientWidth - pLeft.Width) div 2) - (SplitSynEdit.Width div 2);
 end;
 
 procedure TfrmGeoConverter.FormShow(Sender: TObject);
@@ -297,6 +293,17 @@ begin
   UpdateCurrentCaretPos;
 end;
 
+function TfrmGeoConverter.TryGetUTMZone(out AZone: Integer): Boolean;
+var
+  ZoneText: String;
+begin
+  ZoneText := UpperCase(Trim(eUTMZone.Text));
+  if (Length(ZoneText) > 0) and (ZoneText[Length(ZoneText)] in ['A'..'Z']) then
+    Delete(ZoneText, Length(ZoneText), 1);
+
+  Result := TryStrToInt(ZoneText, AZone) and (AZone >= 1) and (AZone <= 60);
+end;
+
 procedure TfrmGeoConverter.sbAddToGeoEditorClick(Sender: TObject);
 var
   i: Integer;
@@ -364,8 +371,9 @@ end;
 
 procedure TfrmGeoConverter.sbConvertClick(Sender: TObject);
 var
-  i: Integer;
+  i, UTMZone: Integer;
   Line: String;
+  UTMHemisphereBand: Char;
   SourceType, TargetType: TMapCoordinateType;
   Coord, Converted: IMapCoordinate;
   FOptions: TCoordinateFormatOptions;
@@ -382,7 +390,8 @@ begin
   SourceType := TMapCoordinateType(cbConvertFrom.ItemIndex);
   TargetType := TMapCoordinateType(cbConvertTo.ItemIndex);
 
-  if (SourceType = mcUTM) and (eUTMZone.Text = '') then
+  UTMZone := 0;
+  if (SourceType = mcUTM) and not TryGetUTMZone(UTMZone) then
   begin
     MsgDlg('', rsInformUTMZone, mtInformation);
     if eUTMZone.CanSetFocus then
@@ -397,8 +406,8 @@ begin
   end;
 
   FOptions := DefaultCoordinateOptions;
-  FOptions.IncludeZone := ckAddUnitsZone.Checked;
-  FOptions.IncludeSymbols := ckAddUnitsZone.Checked;
+  FOptions.IncludeZone := tsAddUnitsZone.Checked;
+  FOptions.IncludeSymbols := tsAddUnitsZone.Checked;
 
   LogEvent(leaStart, 'Convert coordinates');
 
@@ -424,6 +433,16 @@ begin
 
       try
         Coord := TCoordinateRegistry.CreateInstance(SourceType);
+
+        if (SourceType = mcUTM) and (WordCount(Line, [';']) = 2) then
+        begin
+          if bgUtmHemisphere.ItemIndex = 0 then
+            UTMHemisphereBand := 'N'
+          else
+            // M and N are the last south and first north UTM latitude bands.
+            UTMHemisphereBand := 'M';
+          Line := Format('%d%s; %s', [UTMZone, UTMHemisphereBand, Line]);
+        end;
 
         if not Coord.FromString(Line) then
           raise ECoordinateParseError.Create('Invalid coordinate');

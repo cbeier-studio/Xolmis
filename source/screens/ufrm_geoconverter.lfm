@@ -49,8 +49,8 @@ object frmGeoConverter: TfrmGeoConverter
     ThemeManager = DMM.ModernThemes
     object icoConverter: TImage
       Left = 16
-      Height = 264
-      Top = 390
+      Height = 236
+      Top = 418
       Width = 277
       Align = alClient
       Center = True
@@ -217,7 +217,19 @@ object frmGeoConverter: TfrmGeoConverter
       Corners = [mcTopLeft, mcTopRight]
       Tone = mstTopSurface
       ThemeManager = DMM.ModernThemes
-      object eUTMZone: TModernEdit
+      object lblUTMZone: TModernLabel
+        AnchorSideLeft.Control = pUtmZone
+        AnchorSideTop.Control = pUtmZone
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 15
+        Top = 14
+        Width = 57
+        Caption = 'UTM zone:'
+        Layout = tlCenter
+        ParentColor = False
+      end
+      object eUTMZone: TModernMaskEdit
         AnchorSideTop.Control = pUtmZone
         AnchorSideTop.Side = asrCenter
         AnchorSideRight.Control = pUtmZone
@@ -244,23 +256,13 @@ object frmGeoConverter: TfrmGeoConverter
         Border.Color = clBtnShadow
         Constraints.MaxWidth = 80
         TabOrder = 0
-      end
-      object lblUTMZone: TModernLabel
-        AnchorSideLeft.Control = pUtmZone
-        AnchorSideTop.Control = pUtmZone
-        AnchorSideTop.Side = asrCenter
-        Left = 16
-        Height = 15
-        Top = 14
-        Width = 57
-        Caption = 'UTM zone:'
-        Layout = tlCenter
-        ParentColor = False
+        EditMask = '>00L'
+        BlankChar = '_'
       end
     end
     object pUtmHemisphere: TModernPanel
       Left = 16
-      Height = 34
+      Height = 48
       Top = 306
       Width = 277
       Align = alTop
@@ -280,47 +282,38 @@ object frmGeoConverter: TfrmGeoConverter
         AnchorSideTop.Side = asrCenter
         Left = 16
         Height = 15
-        Top = 10
+        Top = 17
         Width = 67
         Caption = 'Hemisphere:'
         Layout = tlCenter
         ParentColor = False
       end
-      object rbSouth: TModernRadioButton
+      object bgUtmHemisphere: TModernButtonGroup
         AnchorSideTop.Control = pUtmHemisphere
-        AnchorSideTop.Side = asrCenter
         AnchorSideRight.Control = pUtmHemisphere
         AnchorSideRight.Side = asrBottom
-        Left = 198
-        Height = 18
+        Left = 141
+        Height = 32
         Top = 8
-        Width = 63
-        ThemeManager = DMM.ModernThemes
-        Checked = True
-        Caption = 'South'
+        Width = 120
         Anchors = [akTop, akRight]
-        AutoSize = True
+        Items = <        
+          item
+            Caption = 'North'
+          end        
+          item
+            Caption = 'South'
+          end>
+        ItemIndex = 1
+        ParentColor = False
         TabOrder = 0
-      end
-      object rbNorth: TModernRadioButton
-        AnchorSideTop.Control = pUtmHemisphere
-        AnchorSideTop.Side = asrCenter
-        AnchorSideRight.Control = rbSouth
-        Left = 127
-        Height = 18
-        Top = 8
-        Width = 63
         ThemeManager = DMM.ModernThemes
-        Caption = 'North'
-        Anchors = [akTop, akRight]
-        AutoSize = True
-        TabOrder = 1
       end
     end
     object pAddUnitsZone: TModernPanel
       Left = 16
-      Height = 34
-      Top = 348
+      Height = 48
+      Top = 362
       Width = 277
       Align = alTop
       AutoSize = True
@@ -332,15 +325,30 @@ object frmGeoConverter: TfrmGeoConverter
       TabOrder = 4
       Tone = mstTopSurface
       ThemeManager = DMM.ModernThemes
-      object ckAddUnitsZone: TModernCheckBox
-        Left = 16
-        Height = 18
+      object tsAddUnitsZone: TModernSwitch
+        AnchorSideTop.Control = pAddUnitsZone
+        AnchorSideRight.Control = pAddUnitsZone
+        AnchorSideRight.Side = asrBottom
+        Left = 205
+        Height = 32
         Top = 8
-        Width = 179
-        Caption = 'Add units/zone to the result'
-        Align = alLeft
-        AutoSize = True
+        Width = 56
+        ThemeManager = DMM.ModernThemes
+        CaptionChecked = 'On'
+        CaptionUnchecked = 'Off'
+        Anchors = [akTop, akRight]
+        Transparent = True
         TabOrder = 0
+      end
+      object lblAddUnitsZone: TModernLabel
+        AnchorSideLeft.Control = pAddUnitsZone
+        AnchorSideTop.Control = pAddUnitsZone
+        AnchorSideTop.Side = asrCenter
+        Left = 16
+        Height = 15
+        Top = 17
+        Width = 147
+        Caption = 'Add units/zone to the result'
       end
     end
     object pCaretPos: TModernPanel
