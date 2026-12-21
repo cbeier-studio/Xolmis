@@ -21,7 +21,7 @@ unit ulst_multichips;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, chipspanel, ModernPanel,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, LazDark, chipspanel, ModernPanel,
   ModernBitButton, ModernLabel, atshapelinebgra, fpjson, jsonparser, utils_dialogs;
 
 type
@@ -42,7 +42,9 @@ type
   private
     strJson: String;
     dlgType: TMultiSelectionDataType;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property DialogDataType: TMultiSelectionDataType read dlgType write dlgType;
     property JsonString: String read strJson write strJson;
@@ -54,7 +56,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, utils_themes, data_columns, uDarkStyleParams;
+  utils_locale, utils_global, utils_themes, data_columns;
 
 {$R *.lfm}
 
@@ -62,6 +64,7 @@ uses
 
 procedure TlstMultiChips.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pChips.DarkMode := True;
 end;
 
@@ -100,7 +103,7 @@ var
   i: Integer;
   Value: String;
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   pChips.BeginUpdate;

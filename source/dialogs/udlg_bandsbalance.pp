@@ -21,8 +21,8 @@ unit udlg_bandsbalance;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, DB, SQLDB, fpcsvexport, atshapelinebgra,
-  BCPanel, Grids, DBGrids, Menus, StdCtrls, Buttons, ModernPanel, ModernButton, ModernPopupMenu, xrs_renderer;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, DB, SQLDB, fpcsvexport, LazDark,
+  Grids, DBGrids, Menus, StdCtrls, Buttons, ModernPanel, ModernButton, ModernPopupMenu, xrs_renderer;
 
 type
 
@@ -38,7 +38,6 @@ type
     pmgRefresh: TMenuItem;
     pmGrid: TModernPopupMenu;
     pmgSavesAs: TMenuItem;
-    pMsg: TBCPanel;
     pToolbar: TModernPanel;
     qBandsBalance: TSQLQuery;
     qBandsBalanceband_size: TStringField;
@@ -66,7 +65,9 @@ type
   private
     FReportRenderer: TReportRenderer;
     MediaDiasExpedicao: Integer;
+    published
     procedure ApplyDarkMode;
+    private
     procedure UpdateButtons;
   public
 
@@ -79,7 +80,7 @@ implementation
 
 uses
   utils_locale, utils_global, utils_themes, models_users, models_access_control,
-  udm_main, udlg_loading, utils_dialogs, xrs_simplelist, uDarkStyleParams;
+  udm_main, udlg_loading, utils_dialogs, xrs_simplelist;
 
 {$R *.lfm}
 
@@ -133,11 +134,7 @@ end;
 
 procedure TdlgBandsBalance.ApplyDarkMode;
 begin
-  pMsg.Background.Color := ActiveTheme.Background.CardDefault;
-  pMsg.Border.Color := ActiveTheme.Border.Default;
-  pMsg.FontEx.Color := ActiveTheme.Foreground.TextPrimary;
-  pMsg.Color := dbgSaldo.Color;
-
+  EventBus.Publish(evThemeStateCapture);
   pmGrid.Images := iPopupDark;
 
   sbShareRecords.Images := iPopupDark;
@@ -183,7 +180,7 @@ end;
 
 procedure TdlgBandsBalance.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   TimerLoad.Enabled := True;

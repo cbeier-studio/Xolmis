@@ -5,10 +5,10 @@ unit ufrm_taxa;
 interface
 
 uses
-  BCPanel, Buttons, Classes, ComCtrls, DB, fgl, mvDE_BGRA, mvMapViewer, mvTypes, mvGpsObj, SQLDB, DBCtrls, DBGrids,
-  httpprotocol, LCLIntf, LCLType, ExtCtrls, Menus, StdCtrls, ColorSpeedButton, BGRAShape, SysUtils, Forms, RegExpr,
+  Classes, ComCtrls, DB, fgl, mvDE_BGRA, mvMapViewer, mvTypes, mvGpsObj, SQLDB, DBCtrls, DBGrids, Buttons,
+  httpprotocol, LCLIntf, LCLType, ExtCtrls, Menus, StdCtrls, BGRAShape, SysUtils, Forms, RegExpr, LazDark,
   Controls, Graphics, Dialogs, data_types, Grids, ModernChips, ModernLabel, ModernPanel, ModernSearchBox, ModernTabs,
-  ModernBadge, ModernButton, ModernDBText, ModernSegmentedGauge, ModernPopupMenu, attabs, TADbSource, TAGraph,
+  ModernBadge, ModernButton, ModernDBText, ModernSegmentedGauge, ModernPopupMenu, TADbSource, TAGraph,
   TAGUIConnectorBGRA, Translations, TASeries, TASources, Types, mvDrawingEngine, mvPluginCommon, mvMarkerPlugins,
   mvPlugins, mvMapScalePlugin, TACustomSeries, TARadialSeries, TADrawUtils, TAChartUtils, TATools;
 
@@ -223,7 +223,9 @@ type
     FSearch: TCustomSearch;
     FSearchString, OldSearchString: String;
     CanToggle: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure GetSightingsCount;
     procedure GetIndividualsCount;
     procedure GetCapturesCount;
@@ -257,7 +259,7 @@ uses
   data_search, data_getvalue, data_consts,
   models_record_types, models_taxonomy, models_access_control, models_users,
   ufrm_main, udm_main, udm_grid, udm_taxa,
-  uDarkStyleParams, TADrawerSVG, TADrawerBGRA;
+  TADrawerSVG, TADrawerBGRA;
 
 {$R *.lfm}
 
@@ -265,6 +267,7 @@ uses
 
 procedure TfrmTaxa.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pEmptyQuery.Color := Color;
   sbEmptyGotoSearch.Images := iButtonsDark;
   sbEmptyClearAll.Images := iButtonsDark;
@@ -555,7 +558,7 @@ end;
 
 procedure TfrmTaxa.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   navTabs.Tabs[0].Caption := rsTaxonSummary;
@@ -588,7 +591,7 @@ begin
   pEmptyQuery.Anchors := [akLeft, akRight, akTop, akBottom];
   pEmptyQuery.BringToFront;
 
-  //if IsDarkModeEnabled then
+  //if IsDark then
   //begin
   //  pHeader.Background.Color := ActiveTheme.Brand.JacarandaDeep;
   //  pHeader.Border.Color := ActiveTheme.Brand.JacarandaContainer;
@@ -598,7 +601,7 @@ begin
   //  pHeader.Background.Color := ActiveTheme.Brand.JacarandaContainer;
   //  pHeader.Border.Color := ActiveTheme.Brand.JacarandaDeep;
   //end;
-  //if IsDarkModeEnabled then
+  //if IsDark then
   //  txtScientificName.Font.Color := ActiveTheme.Brand.JacarandaContainer
   //else
   //  txtScientificName.Font.Color := ActiveTheme.Brand.JacarandaDeep;
@@ -992,20 +995,20 @@ begin
     if not (gdSelected in AState) then
     begin
       if aRank = trSpecies then
-        if IsDarkModeEnabled then
+        if IsDark then
           TDBGrid(Sender).Canvas.Font.Color := $00FFCD60
         else
           TDBGrid(Sender).Canvas.Font.Color := clNavy;
 
       if aRank in [trMonotypicGroup, trPolitypicGroup, trForm, trSpuh, trHybrid, trIntergrade, trDomestic, trSlash] then
-        if IsDarkModeEnabled then
+        if IsDark then
           TDBGrid(Sender).Canvas.Font.Color := $005FCB6C
         else
           TDBGrid(Sender).Canvas.Font.Color := clGreen;
 
       // Greyed text if not valid taxon
       //if (TDBGrid(Sender).Columns[1].Field.AsInteger > 0) then
-      //  if IsDarkModeEnabled then
+      //  if IsDark then
       //    TDBGrid(Sender).Canvas.Font.Color := $009F9F9F
       //  else
       //    TDBGrid(Sender).Canvas.Font.Color := $00646464;

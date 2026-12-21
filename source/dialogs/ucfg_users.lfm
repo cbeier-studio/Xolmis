@@ -109,6 +109,7 @@ object cfgUsers: TcfgUsers
       Button.Flat = True
       Button.Images = iButtons
       Button.Visible = False
+      ButtonWidth = 28
       ClearOnlyWhenNotEmpty = True
       ClearImageIndex = 11
     end

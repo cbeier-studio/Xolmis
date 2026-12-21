@@ -21,9 +21,9 @@ unit uedt_bands;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Types, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Menus,
+  Classes, EditBtn, SysUtils, Types, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Menus, LazDark,
   ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernEdit, ModernEditButton, ModernMemo,
-  Character, atshapelinebgra, models_bands;
+  Character, models_bands;
 
 type
 
@@ -108,7 +108,9 @@ type
     procedure SetBand(Value: TBand);
     procedure GetRecord;
     procedure SetRecord;
+    published
     procedure ApplyDarkMode;
+    private
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
   public
@@ -125,7 +127,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_editdialogs, utils_validations,
   utils_conversions,
   data_types, data_consts, data_getvalue, data_columns, models_record_types,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -133,6 +135,7 @@ uses
 
 procedure TedtBands.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eSupplier.Images := DMM.iEditsDark;
   eRequester.Images := DMM.iEditsDark;
   eCarrier.Images := DMM.iEditsDark;
@@ -214,7 +217,7 @@ begin
   cbBandType.Canvas.TextStyle := aTextStyle;
   cbBandType.Canvas.TextRect(ARect, 24, ARect.Top, cbBandType.Items[Index]);
   if Index < cbBandType.Items.Count - 1 then
-    if IsDarkModeEnabled then
+    if IsDark then
       DMM.iBandTypesDark.DrawForControl(cbBandType.Canvas, ARect.Left + 1, ARect.Top + 1, Index, 16, cbBandType)
     else
       DMM.iBandTypes.DrawForControl(cbBandType.Canvas, ARect.Left + 1, ARect.Top + 1, Index, 16, cbBandType);
@@ -399,7 +402,7 @@ end;
 
 procedure TedtBands.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if FIsNew then

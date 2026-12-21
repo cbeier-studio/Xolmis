@@ -24,7 +24,7 @@ uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, DBGrids, ComCtrls, Types, DB,
   ModernCheckBox, ModernPanel, ModernLabel, ModernNumberBox, ModernButtonGroup, ModernButtonPanel, ModernPageControl,
   mvMapViewer, mvTypes, mvGpsObj, mvDE_BGRA, mvDrawingEngine,
-  mvPluginCommon, mvMapScalePlugin, mvPlugins, utils_gis;
+  mvPluginCommon, mvMapScalePlugin, mvPlugins, LazDark, utils_gis;
 
 type
 
@@ -75,7 +75,9 @@ type
     FDecPoint: TMapPoint;
     FDmsPoint: TDMSPoint;
     FPointStr: String;
+    published
     procedure ApplyDarkMode;
+    private
     procedure ConvertCoordinate;
     procedure RefreshMap;
     procedure UpdateButtons;
@@ -98,7 +100,7 @@ var
 implementation
 
 uses
-  utils_global, utils_themes, udm_main, uDarkStyleParams;
+  utils_global, utils_themes, udm_main;
 
 {$R *.lfm}
 
@@ -313,6 +315,7 @@ end;
 
 procedure TdlgGeoAssist.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pBottom.Images := DMM.iEditsDark;
 end;
 
@@ -391,7 +394,7 @@ begin
   //SetRoundedCorners(Self.Handle, rcSmall);
   //{$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FOptions := DefaultCoordinateOptions;

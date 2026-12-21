@@ -22,6 +22,12 @@
     </RunParams>
     <RequiredPackages>
       <Item>
+        <PackageName Value="LazDarkRuntime"/>
+      </Item>
+      <Item>
+        <PackageName Value="moderncontrols"/>
+      </Item>
+      <Item>
         <PackageName Value="lazmapviewer_bgra"/>
       </Item>
       <Item>

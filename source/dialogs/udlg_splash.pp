@@ -21,7 +21,8 @@ unit udlg_splash;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ComCtrls, ModernProgressBar, ModernLabel;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ComCtrls, LazDark,
+  ModernProgressBar, ModernLabel;
 
 type
 
@@ -34,7 +35,9 @@ type
     PBar: TModernProgressBar;
     procedure FormShow(Sender: TObject);
   private
+    published
     procedure ApplyDarkMode;
+    private
   public
     procedure UpdateProgress(const Msg: String; Percent: Integer);
   end;
@@ -45,7 +48,7 @@ var
 implementation
 
 uses
-  utils_system, utils_themes, uDarkStyleParams;
+  utils_system, utils_themes;
 
 {$R *.lfm}
 
@@ -53,6 +56,7 @@ uses
 
 procedure TdlgSplash.ApplyDarkMode;
 begin
+  CaptureLightThemeState;
   lblAppName.Font.Color := ActiveTheme.Interactive.WindowTitle;
 end;
 
@@ -62,7 +66,7 @@ begin
   SetRoundedCorners(Self.Handle, rcOn);
   {$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 end;
 

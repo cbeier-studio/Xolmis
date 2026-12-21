@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, DateUtils, StdCtrls, ExtCtrls, Clipbrd,
-  Menus, Buttons, ExtDlgs, ModernPopupMenu, ModernPanel, ModernBitButton, ModernButton, ModernAvatar, ModernLabel,
+  Menus, Buttons, ExtDlgs, LazDark, ModernPopupMenu, ModernPanel, ModernBitButton, ModernButton, ModernAvatar, ModernLabel,
   ModernEdit, ModernComboBox, ModernDateEdit, ModernMaskEdit, ModernMemo, ModernEditButton, models_people;
 
 type
@@ -172,7 +172,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure GetCitationAbbrev;
     procedure GetStateCountry(Sender: TObject);
   public
@@ -189,7 +191,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_themes, utils_editdialogs,
   utils_conversions,
   data_types, data_getvalue, data_consts, data_columns, models_record_types, models_geo,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -197,6 +199,7 @@ uses
 
 procedure TedtPerson.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   sbAddImage.Images := iButtonsDark;
   sbRemoveImage.Images := iButtonsDark;
   pmImage.Images := iButtonsDark;
@@ -436,7 +439,7 @@ end;
 
 procedure TedtPerson.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FPictureChanged := False;

@@ -22,7 +22,8 @@ interface
 
 uses
   Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, DBCtrls, StdCtrls, Buttons,
-  Menus, data_types, Grids, ModernPanel, ModernLabel, ModernDBText, ModernButton, ModernDBCheckBox, ModernButtonPanel;
+  Menus, data_types, Grids, LazDark,
+  ModernPanel, ModernLabel, ModernDBText, ModernButton, ModernDBCheckBox, ModernButtonPanel;
 
 type
 
@@ -69,7 +70,9 @@ type
   private
     FTableType, FChildType: TTableType;
     FId: Integer;
+    published
     procedure ApplyDarkMode;
+    private
     procedure UpdateButtons;
   public
     procedure LoadData;
@@ -87,7 +90,7 @@ implementation
 uses
   utils_locale, utils_global, utils_system, utils_themes, models_access_control, models_users,
   data_columns, data_management, data_consts,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -95,6 +98,7 @@ uses
 
 procedure TdlgRecVerifications.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   sbInsertRecord.Images := iButtonsDark;
   sbDelRecord.Images := iButtonsDark;
   pBottom.Images := DMM.iEditsDark;
@@ -112,7 +116,7 @@ begin
     case Column.Field.AsString of
       'OK':     // Record OK
       begin
-        if IsDarkModeEnabled then
+        if IsDark then
         begin
           TDBGrid(Sender).Canvas.Brush.Color := clSystemSuccessBGDark;
           TDBGrid(Sender).Canvas.Font.Color := clSystemSuccessFGDark;
@@ -125,7 +129,7 @@ begin
       end;
       'WT', 'WL', 'WC', 'WM', 'WV':  // Wrong value
       begin
-        if IsDarkModeEnabled then
+        if IsDark then
         begin
           TDBGrid(Sender).Canvas.Brush.Color := clSystemCriticalBGDark;
           TDBGrid(Sender).Canvas.Font.Color := clSystemCriticalFGDark;
@@ -138,7 +142,7 @@ begin
       end;
       'MD':     // Missing data
       begin
-        if IsDarkModeEnabled then
+        if IsDark then
         begin
           TDBGrid(Sender).Canvas.Brush.Color := clSystemCautionBGDark;
           TDBGrid(Sender).Canvas.Font.Color := clSystemCautionFGDark;
@@ -178,7 +182,7 @@ end;
 
 procedure TdlgRecVerifications.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   TranslateRecordVerifications(qHistory);

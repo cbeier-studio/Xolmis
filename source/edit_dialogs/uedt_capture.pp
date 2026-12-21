@@ -21,7 +21,7 @@ unit uedt_capture;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, Character, DateUtils, Menus,
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, Character, DateUtils, Menus, LazDark,
   ExtCtrls, StdCtrls, ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernEditButton,
   ModernDateEdit, ModernTimeEdit, ModernComboBox, ModernCheckBox, ModernNumberBox, ModernMemo, ModernEdit,
   models_birds, models_record_types;
@@ -279,7 +279,9 @@ type
     function IsRequiredFilled: Boolean;
     function ConfirmOutlierMeasurements: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure PaintColorBands(aLeg: TBodyPart);
     procedure GetCameras;
     procedure GetIndividualData;
@@ -298,7 +300,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_gis, utils_validations, utils_conversions,
   utils_editdialogs, utils_themes, utils_math, data_types, data_consts, data_getvalue, data_columns, models_taxonomy,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -306,6 +308,7 @@ uses
 
 procedure TedtCapture.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eIndividual.Images := DMM.iEditsDark;
   btnNew.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
@@ -1141,7 +1144,7 @@ end;
 
 procedure TedtCapture.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if FIsNew then

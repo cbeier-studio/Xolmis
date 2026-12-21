@@ -21,8 +21,8 @@ unit uedt_site;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ModernPanel,
-  ModernBitButton, ModernEdit, ModernComboBox, ModernEditButton, Character, atshapelinebgra, models_geo;
+  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, LazDark,
+  ModernPanel, ModernBitButton, ModernEdit, ModernComboBox, ModernEditButton, Character, models_geo;
 
 type
 
@@ -74,7 +74,9 @@ type
     procedure GetFullName;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property Site: TSite read FSite write SetSite;
@@ -88,7 +90,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_gis, utils_conversions,
   data_types, data_getvalue, data_consts, data_columns, models_record_types,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -96,6 +98,7 @@ uses
 
 procedure TedtSite.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
   eParentSite.Images := DMM.iEditsDark;
@@ -282,7 +285,7 @@ end;
 
 procedure TedtSite.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FParentSiteId := 0;

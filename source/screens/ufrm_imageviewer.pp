@@ -21,7 +21,7 @@ unit ufrm_imageviewer;
 interface
 
 uses
-  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, StdCtrls, BCButton,
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, StdCtrls, LazDark, BCButton,
   LCLIntf, ExtDlgs, Menus, ModernSlider, ModernLabel, ModernButton, ModernPanel, ModernAlert,
   ModernPopupMenu, LazFileUtils, BGRABitmap, BGRABitmapTypes, Types, Math;
 
@@ -99,7 +99,9 @@ type
     FZoomAnchorClient: TPoint;
     FZoomAnchorRatioX, FZoomAnchorRatioY: Double;
     FNeedRedraw: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure SetImageActionsEnabled(const AEnabled: Boolean);
     procedure SetImageUnavailable(const AMessage: String);
     procedure LoadImage;
@@ -116,7 +118,7 @@ var
 implementation
 
 uses
-  Clipbrd, data_consts, utils_global, utils_locale, utils_themes, uDarkStyleParams, FPImage, FPCanvas,
+  Clipbrd, data_consts, utils_global, utils_locale, utils_themes, FPImage, FPCanvas,
   fpeMetadata, fpeGlobal, fpeExifData;
 
 {$R *.lfm}
@@ -125,6 +127,7 @@ uses
 
 procedure TfrmImageViewer.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   sbOpen.Images := iButtonsDark;
   sbRotateLeft.Images := iButtonsDark;
   sbRotateRight.Images := iButtonsDark;
@@ -246,7 +249,7 @@ end;
 
 procedure TfrmImageViewer.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   LoadImage;

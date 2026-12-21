@@ -24,7 +24,7 @@ interface
 
 uses
   Classes, SysUtils, Contnrs, Forms, Controls, Graphics, Dialogs, StrUtils, RegExpr, DB, SQLDB, DateUtils, Grids, fgl,
-  fpjson, jsonparser, DBGrids, ExtCtrls, StdCtrls, ComCtrls, Menus, LCLIntf, LCLType, Character, DBCtrls,
+  fpjson, jsonparser, DBGrids, ExtCtrls, StdCtrls, ComCtrls, Menus, LCLIntf, LCLType, Character, DBCtrls, LazDark,
   laz.VirtualTrees, TAGraph, TASeries, TADbSource, BCPanel, bctypes, Types, ImgList, XolmisDBGrid, chipspanel,
   ModernSearchBox, ModernPanel, ModernLabel, ModernButton, ModernDivider, ModernBitButton, ModernAlert, ModernComboBox,
   ModernTabs, ModernEdit, ModernChips, ModernEditButton, ModernSwitch, ModernButtonGroup, ModernTimeEdit, ModernBadge,
@@ -1217,7 +1217,11 @@ type
       aUseTablePrefix: Boolean = False);
     procedure AddVideo(aFileName: String; aAttachment: TMediaAttachment);
 
+    published
+
     procedure ApplyDarkMode;
+
+    private
     function AttachMediaDlg(aTableType: TTableType; aMediaType: TAttachMediaTypes = []): TMediaAttachment;
     procedure CellKeyPress(Sender: TObject; var Key: Char);
 
@@ -1348,7 +1352,7 @@ uses
   modules_sightings, modules_specimens, modules_pois,
   udlg_loading, udlg_progress, udlg_exportpreview, udlg_bandsbalance, ucfg_report,
   xrs_renderer, xrs_simplelist,
-  {$IFDEF DEBUG}utils_debug,{$ENDIF} uDarkStyleParams,
+  {$IFDEF DEBUG}utils_debug,{$ENDIF}
   udm_main, udm_grid, udm_individuals, udm_breeding, udm_sampling, udm_reports,
   ufrm_quickentry, udlg_selectrecord, udlg_bandhistory, udlg_gazetteerautofill, udlg_attachmedia,
   ubatch_neteffort, ubatch_feathers, ubatch_bands, ubatch_bandstransfer, ubatch_bandsreceive;
@@ -2067,6 +2071,7 @@ end;
 
 procedure TfrmCustomGrid.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   // Set panels colors
   pClient.Color := ActiveTheme.Background.SolidBase;
   pSide.Color := ActiveTheme.Background.SolidTertiary;
@@ -3734,7 +3739,7 @@ begin
   //  FontColor := clHighlightText;
   //end
   //else
-  //if IsDarkModeEnabled then
+  //if IsDark then
   //begin
     BgColor := ActiveTheme.Categorical.Anil.Background;
     FontColor := ActiveTheme.Categorical.Anil.Foreground;
@@ -4388,7 +4393,7 @@ begin
 
   if eSearch.Text = EmptyStr then
     eSearch.Width := ClientWidth div 4;
-  //if IsDarkModeEnabled then
+  //if IsDark then
   //begin
   //  pSearch.Background.Color := ActiveTheme.Background.SolidBase;
   //  pSearch.Border.Color := ActiveTheme.AccentPalette.Dark1; //clSolidBGTertiaryDark;
@@ -4406,7 +4411,7 @@ procedure TfrmCustomGrid.eSearchExit(Sender: TObject);
 begin
   if eSearch.Text = EmptyStr then
     eSearch.Width := 148;
-  //if IsDarkModeEnabled then
+  //if IsDark then
   //begin
   //  pSearch.Background.Color := ActiveTheme.Background.ControlDefault;
   //  pSearch.Border.Color := ActiveTheme.Background.SolidSecondary;
@@ -4929,7 +4934,7 @@ end;
 procedure TfrmCustomGrid.FormShow(Sender: TObject);
 begin
   {$IFDEF DEBUG}PerfMark('FormShow: start (gap since FormCreate/ShowFormInPage)');{$ENDIF}
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
   {$IFDEF DEBUG}PerfMark('FormShow: ApplyDarkMode');{$ENDIF}
 
@@ -5100,7 +5105,7 @@ begin
       'oth': ImgIndex := 1;
     end;
 
-    if IsDarkModeEnabled then
+    if IsDark then
       ImgList := DMM.iFilesDark
     else
       ImgList := DMM.iFiles;
@@ -5206,7 +5211,7 @@ begin
     Grid.Canvas.Brush.Color := ActiveTheme.Background.CardDefault;
     Grid.Canvas.Pen.Color := ActiveTheme.Border.Default;
     Grid.Canvas.Rectangle(RThumb);
-    if IsDarkModeEnabled then
+    if IsDark then
       iIconsDark.DrawForControl(Grid.Canvas, (RThumb.Right - RThumb.Width div 2) - (IconSize div 2),
         (RThumb.Bottom - RThumb.Height div 2) - (IconSize div 2), 42, 20, Grid)
     else
@@ -5217,7 +5222,7 @@ begin
   // Overlay the error icon when the thumbnail is shown but the original file is missing
   if Item.HasError then
   begin
-    if IsDarkModeEnabled then
+    if IsDark then
       iIconsDark.DrawForControl(Grid.Canvas, RText.Right - IconSize - 2, RText.Bottom - IconSize - 2, 41, 20, Grid)
     else
       iIcons.DrawForControl(Grid.Canvas, RText.Right - IconSize - 2, RText.Bottom - IconSize - 2, 41, 20, Grid);
@@ -5249,7 +5254,7 @@ begin
 
   if Item.HasError then
   begin
-    if (gdSelected in aState) and (not IsDarkModeEnabled) then
+    if (gdSelected in aState) and (not IsDark) then
       Grid.Canvas.Font.Color := ActiveTheme.System.CriticalBG
     else
       Grid.Canvas.Font.Color := ActiveTheme.System.CriticalFG;

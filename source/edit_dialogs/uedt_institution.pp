@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus,
-  ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernEditButton, ModernMemo, atshapelinebgra,
+  ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernEditButton, ModernMemo, LazDark,
   models_institutions;
 
 type
@@ -106,7 +106,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure GetStateCountry(Sender: TObject);
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
@@ -121,7 +123,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_editdialogs,
   data_types, data_getvalue, data_consts, data_columns, models_record_types, models_geo,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -129,6 +131,7 @@ uses
 
 procedure TedtInstitution.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eMunicipality.Images := DMM.iEditsDark;
   eState.Images := DMM.iEditsDark;
   eCountry.Images := DMM.iEditsDark;
@@ -317,7 +320,7 @@ end;
 
 procedure TedtInstitution.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if FIsNew then

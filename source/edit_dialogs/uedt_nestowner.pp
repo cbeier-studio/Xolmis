@@ -21,8 +21,8 @@ unit uedt_nestowner;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus,
-  ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernComboBox, ModernEditButton, atshapelinebgra,
+  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus, LazDark,
+  ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernComboBox, ModernEditButton,
   models_breeding;
 
 type
@@ -65,7 +65,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property NestOwner: TNestOwner read FNestOwner write SetNestOwner;
@@ -80,7 +82,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_editdialogs, utils_conversions,
   data_types, data_getvalue, data_consts, data_columns, models_record_types, models_taxonomy,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -88,6 +90,7 @@ uses
 
 procedure TedtNestOwner.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eIndividual.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
   btnNew.Images := DMM.iEditsDark;
@@ -192,7 +195,7 @@ end;
 
 procedure TedtNestOwner.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FIndividualId := 0;

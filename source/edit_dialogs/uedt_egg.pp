@@ -21,7 +21,7 @@ unit uedt_egg;
 interface
 
 uses
-  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Menus,
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Menus, LazDark,
   ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernEdit, ModernNumberBox,
   ModernDateEdit, ModernButton, ModernComboBox, ModernCheckBox, ModernMemo, DateUtils, Character,
   models_breeding;
@@ -125,7 +125,9 @@ type
     procedure GetVolume;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure UpdateTaxonField;
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
@@ -143,7 +145,7 @@ uses
   utils_conversions,
   data_types, data_getvalue, data_consts, data_columns,
   models_taxonomy, models_record_types,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -151,6 +153,7 @@ uses
 
 procedure TedtEgg.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eNest.Images := DMM.iEditsDark;
   eMeasureDate.Images := DMM.iEditsDark;
   eTaxon.Images := DMM.iEditsDark;
@@ -367,7 +370,7 @@ end;
 
 procedure TedtEgg.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   pNest.Visible := FNestId = 0;

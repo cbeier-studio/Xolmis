@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ModernPanel, ModernBitButton,
-  ModernLabel, ModernEdit, ATShapeLineBGRA;
+  ModernLabel, ModernEdit, LazDark;
 
 type
 
@@ -38,7 +38,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property RoleName: String read FName write FName;
@@ -51,7 +53,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, utils_dialogs, data_columns, udm_main, uDarkStyleParams;
+  utils_locale, utils_global, utils_dialogs, data_columns, udm_main;
 
 {$R *.lfm}
 
@@ -59,6 +61,7 @@ uses
 
 procedure TedtRole.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   btnHelp.Images := DMM.iEditsDark;
 end;
 
@@ -111,7 +114,7 @@ end;
 
 procedure TedtRole.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if FIsNew then

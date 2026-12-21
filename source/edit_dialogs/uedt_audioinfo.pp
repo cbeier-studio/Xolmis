@@ -21,7 +21,7 @@ unit uedt_audioinfo;
 interface
 
 uses
-  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, LazFileUtils, StdCtrls, ExtCtrls, Menus,
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, LazFileUtils, StdCtrls, ExtCtrls, Menus, LazDark,
   ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernMemo, ModernEditButton,
   ModernDateEdit, ModernTimeEdit, ModernComboBox, ModernEdit, ModernNumberBox, ModernCheckBox, Character,
   models_media;
@@ -151,7 +151,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure MediaFileExists;
     function ValidateMediaFile: TModalResult;
   public
@@ -175,7 +177,7 @@ uses
   utils_validations, utils_themes,
   data_types, data_consts, data_getvalue, data_columns,
   models_record_types, models_taxonomy,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -183,6 +185,7 @@ uses
 
 procedure TedtAudioInfo.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   icoFileError.Images := DMM.iEditsDark;
   eAuthor.Images := DMM.iEditsDark;
   eRecordingDate.Images := DMM.iEditsDark;
@@ -485,7 +488,7 @@ end;
 
 procedure TedtAudioInfo.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FAuthorId := 0;

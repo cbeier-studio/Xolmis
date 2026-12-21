@@ -103,6 +103,7 @@ object cfgDatabase: TcfgDatabase
       Button.Flat = True
       Button.Images = iButtons
       Button.Visible = False
+      ButtonWidth = 28
       ClearOnlyWhenNotEmpty = True
       ClearImageIndex = 14
     end

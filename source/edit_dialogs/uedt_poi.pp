@@ -21,9 +21,9 @@ unit uedt_poi;
 interface
 
 uses
-  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus, EditBtn, DateUtils,
-  Character, Spin, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
-  ModernEdit, ModernEditButton, ModernComboBox, ModernNumberBox, ModernMemo, ATShapeLineBGRA, models_geo;
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus, EditBtn, DateUtils, LazDark,
+  Character, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
+  ModernEdit, ModernEditButton, ModernComboBox, ModernNumberBox, ModernMemo, models_geo;
 
 type
 
@@ -110,7 +110,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property Poi: TPoi read FPoi write SetPoi;
@@ -128,7 +130,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations,
   utils_editdialogs, utils_gis, utils_conversions,
   data_types, data_consts, data_getvalue, data_columns, models_record_types, models_taxonomy,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -136,6 +138,7 @@ uses
 
 procedure TedtPoi.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eDate.Images := DMM.iEditsDark;
   eTime.Images := DMM.iEditsDark;
   eObserver.Images := DMM.iEditsDark;
@@ -462,7 +465,7 @@ end;
 
 procedure TedtPoi.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   with cbCoordinatePrecision.Items do

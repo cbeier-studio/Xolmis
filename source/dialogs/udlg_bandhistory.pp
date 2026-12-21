@@ -21,7 +21,7 @@ unit udlg_bandhistory;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, StdCtrls, DBCtrls, Buttons, ModernLabel,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, StdCtrls, LazDark, Buttons, ModernLabel,
   ModernDBText, ModernDBMemo, ModernPanel, ModernButtonPanel;
 
 type
@@ -48,7 +48,9 @@ type
     procedure FormShow(Sender: TObject);
     procedure pBottomHelpButtonClick(Sender: TObject);
   private
+    published
     procedure ApplyDarkMode;
+    private
   public
 
   end;
@@ -59,7 +61,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, utils_themes, udm_grid, udm_main, uDarkStyleParams;
+  utils_locale, utils_global, utils_themes, udm_grid, udm_main;
 
 {$R *.lfm}
 
@@ -67,6 +69,7 @@ uses
 
 procedure TdlgBandHistory.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   SBox.Color := ActiveTheme.Background.CardDefault;
 
   lblBandName.Font.Color := ActiveTheme.Interactive.WindowTitle;
@@ -86,7 +89,7 @@ end;
 
 procedure TdlgBandHistory.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   DBG.Columns.ColumnByFieldname('event_type').PickList.CommaText := rsBandEventTypeList;

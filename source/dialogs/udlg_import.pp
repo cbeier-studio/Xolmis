@@ -22,10 +22,10 @@ interface
 
 uses
   BCPanel, Classes, SysUtils, fpjson, jsonparser, jsonscanner, LCLIntf, fgl, BGRABitmapTypes, Math, dbf, DB, SQLDB,
-  BufDataset, Forms, Controls, Graphics, Dialogs, ExtCtrls, ToggleSwitch, StdCtrls, Grids, Buttons, EditBtn, ComCtrls,
-  Menus, Spin, ModernAlert, ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernButton, ModernEditButton,
+  BufDataset, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Grids, Buttons, EditBtn, ComCtrls, LazDark,
+  Menus, ModernAlert, ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernButton, ModernEditButton,
   ModernProgressBar, ModernMemo, ModernSwitch, ModernPopupMenu, ModernNumberBox, ModernEdit, fpsTypes, fpSpreadsheet,
-  xlsbiff8, xlsxooxml, atshapelinebgra, io_core, io_csv, io_dbf, io_json, io_ods, io_xlsx, io_xml, data_types,
+  xlsbiff8, xlsxooxml, io_core, io_csv, io_dbf, io_json, io_ods, io_xlsx, io_xml, data_types,
   models_record_types;
 
 type
@@ -250,7 +250,9 @@ type
     procedure AddImportRow(const XRow: TXRow);
     procedure AddPreviewRow(const XRow: TXRow);
     procedure AppendLog(const aMsg: String);
+    published
     procedure ApplyDarkMode;
+    private
     procedure DetectCSVSettings;
     procedure CollectColumnStats(const Row: TXRow);
     function CreateRecordForTable(T: TTableType): TXolmisRecord;
@@ -293,7 +295,7 @@ uses
   models_bands, models_birds, models_botany, models_breeding, models_geo, models_institutions, models_methods,
   models_people, models_permits, models_projects, models_sampling, models_sampling_plots, models_sightings,
   models_specimens,
-  udm_main, udm_grid, udm_sampling, udlg_loading, uDarkStyleParams;
+  udm_main, udm_grid, udm_sampling, udlg_loading;
 
 {$R *.lfm}
 
@@ -600,6 +602,7 @@ end;
 
 procedure TdlgImport.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   btnHelp.Images := iButtonsDark;
   eSourceFile.Images := iButtonsDark;
   pmFields.Images := iButtonsDark;
@@ -1204,7 +1207,7 @@ end;
 
 procedure TdlgImport.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   LoadTargetTables;

@@ -172,7 +172,6 @@ object edtEgg: TedtEgg
           OnKeyPress = eFieldNumberKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
         end
         object eMeasureDate: TModernDateEdit
@@ -705,7 +704,6 @@ object edtEgg: TedtEgg
           OnKeyPress = eFieldNumberKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           DecimalPlaces = 2
         end
@@ -790,7 +788,6 @@ object edtEgg: TedtEgg
           OnEditingDone = eWidthEditingDone
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 2
@@ -822,7 +819,6 @@ object edtEgg: TedtEgg
           OnEditingDone = eWidthEditingDone
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 999999
           ValueType = mntFloat
           DecimalPlaces = 2

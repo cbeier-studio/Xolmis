@@ -21,7 +21,7 @@ unit uedt_sighting;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, DateUtils, fpjson, jsonparser,
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, DateUtils, fpjson, jsonparser, LazDark,
   ExtCtrls, Character, StdCtrls, Menus, models_sightings, chipspanel,
   ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernComboBox, ModernDateEdit,
   ModernTimeEdit, ModernButton, ModernNumberBox, ModernEdit, ModernCheckBox, ModernMemo;
@@ -185,7 +185,9 @@ type
     function IsRequiredFilled: Boolean;
     procedure UpdateTaxonField;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property Sighting: TSighting read FSighting write SetSighting;
@@ -202,7 +204,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_themes, utils_editdialogs,
   utils_gis, utils_conversions,
   data_types, data_consts, data_getvalue, data_columns, models_record_types, models_taxonomy,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -210,6 +212,7 @@ uses
 
 procedure TedtSighting.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eSurvey.Images := DMM.iEditsDark;
   eTime.Images := DMM.iEditsDark;
   eMethod.Images := DMM.iEditsDark;
@@ -700,7 +703,7 @@ end;
 
 procedure TedtSighting.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   pSurvey.Visible := FSurveyId = 0;

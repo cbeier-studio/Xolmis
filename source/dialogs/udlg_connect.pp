@@ -21,8 +21,8 @@ unit udlg_connect;
 interface
 
 uses
-  Classes, SysUtils, Forms, DB, SQLDB, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, EditBtn, ATLinkLabel,
-  atshapelinebgra, LCLType, ModernPanel, ModernBitButton, ModernComboBox, ModernHyperlink, ModernEdit, ModernEditButton,
+  Classes, SysUtils, Forms, DB, SQLDB, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, LazDark, LCLType,
+  ModernPanel, ModernBitButton, ModernComboBox, ModernHyperlink, ModernEdit, ModernEditButton,
   ModernLabel;
 
 type
@@ -55,7 +55,9 @@ type
   private
     sConnect: String;
     sUser: Integer;
+    published
     procedure ApplyDarkMode;
+    private
     procedure LoadConnectionList;
     procedure UpdateButtons;
     function IsDevAuthBypassEnabled: Boolean;
@@ -71,7 +73,7 @@ implementation
 
 uses
   utils_locale, utils_global, models_users, utils_dialogs, utils_graphics, utils_themes,
-  udm_main, ucfg_database, uDarkStyleParams, utils_passwords;
+  udm_main, ucfg_database,  utils_passwords;
 
 {$R *.lfm}
 
@@ -79,6 +81,7 @@ uses
 
 procedure TdlgConnect.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pBottom.ParentBackground := True;
   ePassword.Images := iButtonsDark;
 
@@ -167,7 +170,7 @@ procedure TdlgConnect.FormShow(Sender: TObject);
 var
   LastConn: Integer;
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   LoadConnectionList;

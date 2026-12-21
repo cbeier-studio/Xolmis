@@ -21,9 +21,9 @@ unit uedt_specimen;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, LResources, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons,
+  Classes, EditBtn, SysUtils, Character, LResources, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, LazDark,
   Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernComboBox, ModernEditButton,
-  ModernButton, ModernMemo, DB, DateUtils, atshapelinebgra, models_specimens;
+  ModernButton, ModernMemo, DB, DateUtils, models_specimens;
 
 type
 
@@ -124,7 +124,9 @@ type
     procedure GetFullName;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure UpdateTaxonField;
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
@@ -141,12 +143,13 @@ uses
   utils_locale, utils_global, utils_system, utils_dialogs, utils_finddialogs, utils_validations,
   utils_editdialogs, utils_gis, utils_conversions, utils_themes,
   data_types, data_consts, data_getvalue, data_columns, models_record_types, models_taxonomy,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 { TedtSpecimen }
 
 procedure TedtSpecimen.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eLocality.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
@@ -365,11 +368,11 @@ begin
     Exit;
   end;
 
-  if (Sender is TEdit) then
-    EditText := TEdit(Sender).Text
+  if (Sender is TModernEdit) then
+    EditText := TModernEdit(Sender).Text
   else
-  if (Sender is TEditButton) then
-    EditText := TEditButton(Sender).Text;
+  if (Sender is TModernEditButton) then
+    EditText := TModernEditButton(Sender).Text;
   PosDecimal := Pos(FormatSettings.DecimalSeparator, EditText);
 
   // Decimal separator
@@ -393,16 +396,16 @@ begin
           DecimalValue := DecimalValue * -1.0;
         EditText := FloatToStr(DecimalValue);
 
-        if (Sender is TEdit) then
+        if (Sender is TModernEdit) then
         begin
-          TEdit(Sender).Text := EditText;
-          TEdit(Sender).SelStart := Length(EditText);
+          TModernEdit(Sender).Text := EditText;
+          TModernEdit(Sender).SelStart := Length(EditText);
         end
         else
-        if (Sender is TEditButton) then
+        if (Sender is TModernEditButton) then
         begin
-          TEditButton(Sender).Text := EditText;
-          TEditButton(Sender).SelStart := Length(EditText);
+          TModernEditButton(Sender).Text := EditText;
+          TModernEditButton(Sender).SelStart := Length(EditText);
         end;
       end;
       Key := #0;
@@ -517,7 +520,7 @@ end;
 
 procedure TedtSpecimen.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   cbSampleType.Items.Clear;

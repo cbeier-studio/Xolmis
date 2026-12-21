@@ -21,7 +21,7 @@ unit uedt_user;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBCtrls, atshapelinebgra,
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBCtrls, LazDark,
   StdCtrls, Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernDBEdit, ModernComboBox;
 
 type
@@ -53,7 +53,9 @@ type
     procedure FormShow(Sender: TObject);
     procedure sbSaveClick(Sender: TObject);
   private
+    published
     procedure ApplyDarkMode;
+    private
     procedure LoadRoles;
     procedure SyncRoleSelection;
     function IsRequiredFilled: Boolean;
@@ -68,7 +70,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, data_consts, models_access_control, udm_main, uDarkStyleParams;
+  utils_locale, utils_global, data_consts, models_access_control, udm_main;
 
 {$R *.lfm}
 
@@ -76,6 +78,7 @@ uses
 
 procedure TedtUser.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   btnHelp.Images := DMM.iEditsDark;
 end;
 
@@ -146,7 +149,7 @@ end;
 
 procedure TedtUser.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   LoadRoles;

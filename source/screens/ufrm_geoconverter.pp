@@ -21,7 +21,7 @@ unit ufrm_geoconverter;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ComCtrls, Menus, ModernAlert,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ComCtrls, Menus, LazDark, ModernAlert,
   ModernSplitter, ModernPanel, ModernCheckBox, ModernRadioButton, ModernEdit, ModernLabel, ModernButton, ModernComboBox,
   ModernBitButton, ModernPopupMenu, ModernProgressBar, ModernButtonGroup, ModernSwitch, ModernMaskEdit, SynEdit,
   SynEditTypes, SynEditMarks, SynGutterBase, SynGutter, SynGutterChanges, SynGutterCodeFolding, SynGutterLineNumber,
@@ -105,7 +105,9 @@ type
   private
     function TryGetUTMZone(out AZone: Integer): Boolean;
     procedure AddMark(aLine: Integer);
+    published
     procedure ApplyDarkMode;
+    private
     function DetectCoordinateType(const aText: String): TMapCoordinateType;
     function NormalizeCoordinates(const aText: String): String;
     function FormatCoordinates(aText: String): String;
@@ -120,7 +122,7 @@ var
 
 implementation
 
-uses utils_locale, utils_global, utils_dialogs, utils_themes, udm_main, uDarkStyleParams;
+uses utils_locale, utils_global, utils_dialogs, utils_themes, udm_main;
 
 {$R *.lfm}
 
@@ -142,6 +144,7 @@ procedure TfrmGeoConverter.ApplyDarkMode;
 var
   i: Integer;
 begin
+  EventBus.Publish(evThemeStateCapture);
   lblOptions.Font.Color := clVioletFG1Dark;
 
   seConvertFrom.Color := clSolidBGSecondaryDark;
@@ -201,7 +204,7 @@ procedure TfrmGeoConverter.FormShow(Sender: TObject);
 var
   i: Integer;
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   for i := 0 to seConvertFrom.Gutter.Parts.Count - 1 do

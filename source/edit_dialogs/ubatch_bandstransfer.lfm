@@ -198,6 +198,7 @@ object batchBandsTransfer: TbatchBandsTransfer
         OnKeyPress = eTransferDateKeyPress
         OnEditingDone = eTransferDateEditingDone
         ButtonLayout = mnblRight
+        ButtonWidth = 28
         MinValue = 1
         MaxValue = 999999
         Value = 1
@@ -230,6 +231,7 @@ object batchBandsTransfer: TbatchBandsTransfer
         OnKeyPress = eTransferDateKeyPress
         OnEditingDone = eTransferDateEditingDone
         ButtonLayout = mnblRight
+        ButtonWidth = 28
         MinValue = 1
         MaxValue = 999999
         Value = 1

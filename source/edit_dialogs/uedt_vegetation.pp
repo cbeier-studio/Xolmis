@@ -21,7 +21,7 @@ unit uedt_vegetation;
 interface
 
 uses
-  Classes, DB, SysUtils, Forms, DateUtils, Controls, Graphics, StdCtrls, ExtCtrls,
+  Classes, DB, SysUtils, Forms, DateUtils, Controls, Graphics, StdCtrls, ExtCtrls, LazDark,
   Dialogs, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernDateEdit, ModernTimeEdit,
   ModernEditButton, ModernComboBox, ModernNumberBox, models_sampling;
 
@@ -100,7 +100,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property Vegetation: TVegetation read FVegetation write SetVegetation;
@@ -115,7 +117,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_validations, utils_gis, utils_conversions,
   data_columns, models_record_types,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -123,6 +125,7 @@ uses
 
 procedure TedtVegetation.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eSampleDate.Images := DMM.iEditsDark;
   eSampleTime.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
@@ -293,7 +296,7 @@ end;
 
 procedure TedtVegetation.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   with cbCoordinatePrecision.Items do

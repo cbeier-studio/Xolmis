@@ -27,7 +27,7 @@ unit utils_themes;
 interface
 
 uses
-  Classes, SysUtils, Graphics
+  Classes, SysUtils, Graphics, Forms, Themes, TypInfo, LazDark
   {$IFDEF MSWINDOWS}, Win32Proc, Registry {$ENDIF}{$IFDEF DARWIN},
   CocoaAll, CocoaUtils, MacOSAll {$ENDIF};
 
@@ -690,8 +690,311 @@ var
 
   procedure SetupDarkTheme;
   procedure SetupLightTheme;
+  procedure InitializeThemeNotifications;
+  procedure CaptureLightThemeState;
+  procedure NotifyThemeChanged;
 
 implementation
+
+uses
+  utils_global;
+
+type
+  TThemeApplyProc = procedure of object;
+
+  TThemePropertyState = record
+    Owner: TComponent;
+    Instance: TPersistent;
+    PropertyInfo: PPropInfo;
+    OrdinalValue: Int64;
+    ObjectValue: TObject;
+  end;
+
+  TThemePropertyStateArray = array of TThemePropertyState;
+
+  TThemeFormState = record
+    Form: TCustomForm;
+    Properties: TThemePropertyStateArray;
+  end;
+
+  TThemeFormStateArray = array of TThemeFormState;
+
+  TThemeNotifier = class
+  private
+    FForms: TThemeFormStateArray;
+    FLastDark: Boolean;
+    FPreviousThemeChange: TNotifyEvent;
+    function FindForm(AForm: TCustomForm): Integer;
+    function EnsureForm(AForm: TCustomForm): Integer;
+    function IsFormComponent(AForm: TCustomForm; AComponent: TComponent): Boolean;
+    procedure CaptureObject(AObject: TPersistent; AOwner: TComponent; ADepth: Integer;
+      var AProperties: TThemePropertyStateArray);
+    procedure CaptureForm(AForm: TCustomForm);
+    procedure RestoreForm(AForm: TCustomForm);
+    procedure OnFormRemoved(Sender: TObject; AForm: TCustomForm);
+    procedure OnNativeThemeChanged(Sender: TObject);
+    procedure OnThemeStateCapture;
+    procedure ApplyThemeToForms;
+  public
+    constructor Create;
+    destructor Destroy; override;
+  end;
+
+var
+  ThemeNotifier: TThemeNotifier;
+
+function IsThemeProperty(const AName: String): Boolean;
+begin
+  Result := (AName = 'Color') or (AName = 'Images') or
+    (AName = 'TitleImageList') or (AName = 'BackColor') or
+    (AName = 'TreeLineColor') or (AName = 'RightEdgeColor') or
+    (AName = 'ParentBackground') or (AName = 'ColorScheme') or
+    (AName = 'DarkMode') or (AName = 'Foreground') or
+    (AName = 'Background');
+end;
+
+function IsThemeObjectProperty(const AName: String): Boolean;
+begin
+  Result := (AName = 'Font') or (AName = 'FontEx') or
+    (AName = 'Background') or (AName = 'Border') or
+    (AName = 'Marks') or (AName = 'LabelFont') or
+    (AName = 'LeftAxis') or (AName = 'RightAxis') or
+    (AName = 'BottomAxis') or (AName = 'TopAxis');
+end;
+
+function TThemeNotifier.IsFormComponent(AForm: TCustomForm; AComponent: TComponent): Boolean;
+var
+  I: Integer;
+begin
+  if AComponent = AForm then
+    Exit(True);
+
+  for I := 0 to AForm.ComponentCount - 1 do
+    if AForm.Components[I] = AComponent then
+      Exit(True);
+
+  Result := False;
+end;
+
+function TThemeNotifier.FindForm(AForm: TCustomForm): Integer;
+var
+  I: Integer;
+begin
+  for I := 0 to High(FForms) do
+    if FForms[I].Form = AForm then
+      Exit(I);
+
+  Result := -1;
+end;
+
+function TThemeNotifier.EnsureForm(AForm: TCustomForm): Integer;
+begin
+  Result := FindForm(AForm);
+  if Result >= 0 then
+    Exit;
+
+  CaptureForm(AForm);
+  Result := High(FForms);
+end;
+
+procedure TThemeNotifier.CaptureObject(AObject: TPersistent; AOwner: TComponent; ADepth: Integer;
+  var AProperties: TThemePropertyStateArray);
+var
+  I, Count, PropertyCount: Integer;
+  PropList: PPropList;
+  PropertyValue: TPersistent;
+  State: TThemePropertyState;
+begin
+  if not Assigned(AObject) then
+    Exit;
+
+  PropertyCount := GetPropList(AObject, PropList);
+  if PropertyCount = 0 then
+    Exit;
+  try
+    for I := 0 to PropertyCount - 1 do
+    begin
+      if IsThemeProperty(PropList^[I]^.Name) and
+        not ((PropList^[I]^.PropType^.Kind = tkClass) and
+          IsThemeObjectProperty(PropList^[I]^.Name)) then
+      begin
+        State.Owner := AOwner;
+        State.Instance := AObject;
+        State.PropertyInfo := PropList^[I];
+        State.ObjectValue := nil;
+        State.OrdinalValue := 0;
+        case State.PropertyInfo^.PropType^.Kind of
+          tkInteger, tkEnumeration, tkBool, tkChar, tkWChar, tkSet:
+            State.OrdinalValue := GetOrdProp(AObject, State.PropertyInfo);
+          tkClass, tkInterface:
+            State.ObjectValue := GetObjectProp(AObject, State.PropertyInfo);
+        end;
+        Count := Length(AProperties);
+        SetLength(AProperties, Count + 1);
+        AProperties[Count] := State;
+      end
+      else if (ADepth > 0) and IsThemeObjectProperty(PropList^[I]^.Name) and
+        (PropList^[I]^.PropType^.Kind = tkClass) then
+      begin
+        PropertyValue := TPersistent(GetObjectProp(AObject, PropList^[I]));
+        CaptureObject(PropertyValue, AOwner, ADepth - 1, AProperties);
+      end;
+    end;
+  finally
+    FreeMem(PropList);
+  end;
+end;
+
+procedure TThemeNotifier.CaptureForm(AForm: TCustomForm);
+var
+  I, Index: Integer;
+begin
+  if not Assigned(AForm) or (FindForm(AForm) >= 0) then
+    Exit;
+
+  Index := Length(FForms);
+  SetLength(FForms, Index + 1);
+  FForms[Index].Form := AForm;
+  SetLength(FForms[Index].Properties, 0);
+
+  CaptureObject(AForm, AForm, 3, FForms[Index].Properties);
+  for I := 0 to AForm.ComponentCount - 1 do
+    if AForm.Components[I] is TPersistent then
+      CaptureObject(TPersistent(AForm.Components[I]), AForm.Components[I], 3, FForms[Index].Properties);
+end;
+
+procedure TThemeNotifier.RestoreForm(AForm: TCustomForm);
+var
+  I, Index: Integer;
+  State: TThemePropertyState;
+begin
+  Index := FindForm(AForm);
+  if Index < 0 then
+    Exit;
+
+  for I := 0 to High(FForms[Index].Properties) do
+  begin
+    State := FForms[Index].Properties[I];
+    if not IsFormComponent(AForm, State.Owner) then
+      Continue;
+
+    case State.PropertyInfo^.PropType^.Kind of
+      tkInteger, tkEnumeration, tkBool, tkChar, tkWChar, tkSet:
+        SetOrdProp(State.Instance, State.PropertyInfo, State.OrdinalValue);
+      tkClass, tkInterface:
+        SetObjectProp(State.Instance, State.PropertyInfo, State.ObjectValue);
+    end;
+  end;
+end;
+
+procedure TThemeNotifier.OnThemeStateCapture;
+var
+  I: Integer;
+begin
+  for I := 0 to Screen.CustomFormCount - 1 do
+    EnsureForm(Screen.CustomForms[I]);
+end;
+
+procedure CaptureLightThemeState;
+begin
+  if Assigned(EventBus) and Assigned(ThemeNotifier) then
+    EventBus.Publish(evThemeStateCapture);
+end;
+
+procedure InitializeThemeNotifications;
+begin
+  if not Assigned(ThemeNotifier) and Assigned(EventBus) and Assigned(Screen) then
+    ThemeNotifier := TThemeNotifier.Create;
+end;
+
+procedure NotifyThemeChanged;
+begin
+  InitializeThemeNotifications;
+  if not Assigned(ThemeNotifier) then
+    Exit;
+
+  if LazDark.IsDark then
+    SetupDarkTheme
+  else
+    SetupLightTheme;
+
+  if ThemeNotifier.FLastDark = ActiveTheme.IsDark then
+    Exit;
+
+  ThemeNotifier.FLastDark := ActiveTheme.IsDark;
+  EventBus.Publish(evThemeChanged);
+  ThemeNotifier.ApplyThemeToForms;
+end;
+
+procedure TThemeNotifier.OnNativeThemeChanged(Sender: TObject);
+begin
+  NotifyThemeChanged;
+  if Assigned(FPreviousThemeChange) then
+    FPreviousThemeChange(Sender);
+end;
+
+procedure TThemeNotifier.OnFormRemoved(Sender: TObject; AForm: TCustomForm);
+var
+  I, Index: Integer;
+begin
+  Index := FindForm(AForm);
+  if Index < 0 then
+    Exit;
+
+  for I := Index to High(FForms) - 1 do
+    FForms[I] := FForms[I + 1];
+  SetLength(FForms, Length(FForms) - 1);
+end;
+
+procedure TThemeNotifier.ApplyThemeToForms;
+var
+  I: Integer;
+  Address: CodePointer;
+  ApplyTheme: TThemeApplyProc;
+  Form: TCustomForm;
+begin
+  for I := 0 to Screen.CustomFormCount - 1 do
+  begin
+    Form := Screen.CustomForms[I];
+    EnsureForm(Form);
+    if ActiveTheme.IsDark then
+    begin
+      Address := Form.MethodAddress('ApplyDarkMode');
+      if Assigned(Address) then
+      begin
+        TMethod(ApplyTheme).Code := Address;
+        TMethod(ApplyTheme).Data := Form;
+        ApplyTheme;
+      end;
+    end
+    else
+      RestoreForm(Form);
+    Form.Invalidate;
+  end;
+end;
+
+constructor TThemeNotifier.Create;
+begin
+  inherited Create;
+  FLastDark := LazDark.IsDark;
+  FPreviousThemeChange := ThemeServices.OnThemeChange;
+  ThemeServices.OnThemeChange := @OnNativeThemeChanged;
+  EventBus.Subscribe(evThemeStateCapture, @OnThemeStateCapture);
+  Screen.AddHandlerRemoveForm(@OnFormRemoved);
+end;
+
+destructor TThemeNotifier.Destroy;
+begin
+  if Assigned(Screen) then
+    Screen.RemoveHandlerRemoveForm(@OnFormRemoved);
+  if Assigned(ThemeServices) and
+    (TMethod(ThemeServices.OnThemeChange).Code = TMethod(@OnNativeThemeChanged).Code) and
+    (TMethod(ThemeServices.OnThemeChange).Data = TMethod(@OnNativeThemeChanged).Data) then
+    ThemeServices.OnThemeChange := FPreviousThemeChange;
+  if Assigned(EventBus) then
+    EventBus.Unsubscribe(evThemeStateCapture, @OnThemeStateCapture);
+  inherited Destroy;
+end;
 
 {$IFDEF DARWIN}
 // by "trev" from Lazarus forum
@@ -1250,6 +1553,9 @@ begin
       Result := BlendColors(AColor, clBlack, 8);
   end;
 end;
+
+finalization
+  FreeAndNil(ThemeNotifier);
 
 end.
 

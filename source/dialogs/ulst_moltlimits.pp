@@ -21,8 +21,8 @@ unit ulst_moltlimits;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, CheckLst, ExtCtrls, Buttons, ModernPanel, ModernBitButton,
-  ModernCheckList, ModernLabel;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, CheckLst, ExtCtrls, Buttons, LazDark,
+  ModernPanel, ModernBitButton, ModernCheckList, ModernLabel;
 
 type
 
@@ -42,7 +42,9 @@ type
     procedure sbOKClick(Sender: TObject);
   private
     xLimits: String;
+    published
     procedure ApplyDarkMode;
+    private
     function LimitsCode: String;
   public
     property Limites: String read xLimits write xLimits;
@@ -53,7 +55,7 @@ var
 
 implementation
 
-uses utils_locale, utils_global, utils_dialogs, utils_themes, uDarkStyleParams;
+uses utils_locale, utils_global, utils_dialogs, utils_themes;
 
 {$R *.lfm}
 
@@ -61,6 +63,7 @@ uses utils_locale, utils_global, utils_dialogs, utils_themes, uDarkStyleParams;
 
 procedure TlstMoltLimits.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
 
 end;
 
@@ -101,7 +104,7 @@ var
   C: Char;
   i: Integer;
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   cklLimits.Items.CommaText := rsMoltLimitsList;

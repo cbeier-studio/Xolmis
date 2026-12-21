@@ -24,7 +24,7 @@ uses
   {$ENDIF}
   {$IFDEF DARWIN} iosxlocale, {$ENDIF}
   Interfaces, // this includes the LCL widgetset
-  {$IFDEF WINDOWS} uMetaDarkStyle, uDarkStyleParams, uDarkStyleSchemes, {$ENDIF}
+  {$IFDEF WINDOWS} LazDark, {$ENDIF}
   Forms, sdflaz, tachartlazaruspkg, lazdbexport, memdslaz, printer4lazarus, tachartbgra,
   virtualdbgrid_package,
   { Utils }
@@ -70,15 +70,14 @@ begin
   XSettings.LoadFromFile;
   {$IFDEF WINDOWS}
   case xSettings.SelectedTheme of
-    0: PreferredAppMode := pamDefault;
-    1: PreferredAppMode := pamAllowDark;
-    2: PreferredAppMode := pamForceDark;
-    3: PreferredAppMode := pamForceLight;
+    0: LazDark.Initialize(dmSystem);
+    1: LazDark.Initialize(dmDark);
+    2: LazDark.Initialize(dmLight);
   end;
-  uMetaDarkStyle.ApplyMetaDarkStyle(DefaultDark);
   {$ENDIF}
 
   Application.Initialize;
+  InitializeThemeNotifications;
   dlgSplash := TdlgSplash.Create(nil);
   dlgSplash.Show;
   dlgSplash.UpdateProgress(rsStartingXolmis, 0);

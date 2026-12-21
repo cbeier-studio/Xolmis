@@ -21,7 +21,7 @@ unit uedt_nest;
 interface
 
 uses
-  Classes, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Menus,
+  Classes, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Menus, LazDark,
   ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernButton, ModernEditButton, ModernEdit,
   ModernComboBox, ModernDateEdit, ModernMemo, ModernNumberBox, models_breeding;
 
@@ -184,7 +184,9 @@ type
     procedure SetNest(Value: TNest);
     procedure GetRecord;
     procedure SetRecord;
+    published
     procedure ApplyDarkMode;
+    private
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
     procedure UpdateTaxonField;
@@ -202,7 +204,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_editdialogs, utils_gis,
   utils_conversions, utils_themes,
   data_types, data_consts, data_getvalue, data_columns, models_taxonomy, models_record_types,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -210,6 +212,7 @@ uses
 
 procedure TedtNest.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eTaxon.Images := DMM.iEditsDark;
   sbAddCustomTaxon.Images := DMM.iEditsDark;
   eFoundDate.Images := DMM.iEditsDark;
@@ -654,7 +657,7 @@ end;
 
 procedure TedtNest.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if FIsNew then

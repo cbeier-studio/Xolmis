@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, LCLType, StdCtrls, Buttons, Grids,
-  DBGrids, Menus, ModernPanel, ModernSearchBox, ModernPopupMenu, BCPanel, ColorSpeedButton, RegExpr, StrUtils,
+  DBGrids, Menus, ModernPanel, ModernSearchBox, ModernPopupMenu, LazDark, RegExpr, StrUtils,
   utils_system, data_types, models_taxonomy, models_record_types;
 
 type
@@ -32,9 +32,9 @@ type
   TdlgFind = class(TForm)
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    lblEmptyQuery: TLabel;
     EP: TModernSearchBox;
-    pEmptyQuery: TBCPanel;
+    lblEmptyQuery: TLabel;
+    pEmptyQuery: TModernPanel;
     pHeader: TModernPanel;
     pmfShowBandsAvailable: TMenuItem;
     pmOptions: TModernPopupMenu;
@@ -65,7 +65,9 @@ type
     function GetCriteria(aCriteria: TCriteriaType): String;
     function HashtagFilter(aValue: String): Boolean;
     function Search(aValue: String): Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure FindBands(aSQL: TStrings; aFilter: TFilterValue; aCriteria: TCriteriaType);
     procedure FindBotany(aSQL: TStrings; aFilter: TFilterValue; aCriteria: TCriteriaType);
     procedure FindCaptures(aSQL: TStrings; aFilter: TFilterValue; aCriteria: TCriteriaType);
@@ -117,8 +119,7 @@ implementation
 
 uses
   utils_locale, utils_global, utils_conversions, utils_dialogs, utils_themes,
-  data_getvalue, data_providers, data_consts, data_search,
-  uDarkStyleParams;
+  data_getvalue, data_providers, data_consts, data_search;
 
 {$R *.lfm}
 
@@ -126,11 +127,8 @@ uses
 
 procedure TdlgFind.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   EP.Images := iButtonsDark;
-
-  pEmptyQuery.Background.Color := clCardBGDefaultDark;
-  pEmptyQuery.Border.Color := clCardBGSecondaryDark;
-  pEmptyQuery.Color := uList.Color;
 end;
 
 procedure TdlgFind.dsFindStateChange(Sender: TObject);
@@ -748,7 +746,7 @@ begin
   SetRoundedCorners(Self.Handle, rcSmall);
   {$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   //LoadLocaleTablesDict;

@@ -21,7 +21,7 @@ unit udlg_rechistory;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, Buttons, StdCtrls, DBCtrls,
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, Buttons, StdCtrls, LazDark,
   ModernButtonPanel, ModernPanel, ModernDBCheckBox, ModernLabel, ModernDBText, ModernDBMemo, data_types;
 
 type
@@ -64,7 +64,9 @@ type
   private
     FTableType, FChildType: TTableType;
     FId: Integer;
+    published
     procedure ApplyDarkMode;
+    private
   public
     procedure LoadData;
 
@@ -79,7 +81,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, data_management, data_columns, utils_themes, uDarkStyleParams;
+  utils_locale, utils_global, data_management, data_columns, utils_themes;
 
 {$R *.lfm}
 
@@ -87,6 +89,7 @@ uses
 
 procedure TdlgRecHistory.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   SBox.Color := ActiveTheme.Background.CardDefault;
 
   txtRecordId.Font.Color := ActiveTheme.Interactive.WindowTitle;
@@ -114,7 +117,7 @@ end;
 
 procedure TdlgRecHistory.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   TranslateRecordHistory(qHistory);

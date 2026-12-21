@@ -21,8 +21,8 @@ unit uedt_method;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, LResources, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons,
-  ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernComboBox, ModernMemo, atshapelinebgra, models_methods;
+  Classes, SysUtils, DB, SQLDB, LResources, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, LazDark,
+  ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernComboBox, ModernMemo, models_methods;
 
 type
 
@@ -68,7 +68,9 @@ type
     procedure SetMethod(Value: TMethod);
     procedure GetRecord;
     procedure SetRecord;
+    published
     procedure ApplyDarkMode;
+    private
     procedure GetCategories;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
@@ -85,12 +87,13 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs,
   data_columns,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 { TedtMethod }
 
 procedure TedtMethod.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   btnHelp.Images := DMM.iEditsDark;
 end;
 
@@ -143,7 +146,7 @@ end;
 
 procedure TedtMethod.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if FIsNew then

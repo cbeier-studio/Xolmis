@@ -269,7 +269,6 @@ object edtWeatherLog: TedtWeatherLog
           OnKeyPress = eSampleTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 14
         end
         object eWindSpeedKmh: TModernNumberBox

@@ -21,7 +21,7 @@ unit ulst_cyclecode;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, ModernPanel, ModernBitButton,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, LazDark, ModernPanel, ModernBitButton,
   ModernRadioGroup, ModernLabel;
 
 type
@@ -45,7 +45,9 @@ type
     procedure sbOKClick(Sender: TObject);
   private
     xCiclo: String;
+    published
     procedure ApplyDarkMode;
+    private
     function CycleCode: String;
   public
     property Ciclo: String read xCiclo write xCiclo;
@@ -56,7 +58,7 @@ var
 
 implementation
 
-uses utils_locale, utils_global, utils_dialogs, utils_themes, uDarkStyleParams;
+uses utils_locale, utils_global, utils_dialogs, utils_themes;
 
 {$R *.lfm}
 
@@ -64,6 +66,7 @@ uses utils_locale, utils_global, utils_dialogs, utils_themes, uDarkStyleParams;
 
 procedure TlstCycleCode.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
 
 end;
 
@@ -137,7 +140,7 @@ var
   C: Char;
   // i: Integer;
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   rgFirst.Items.CommaText := rsMoltCycles;

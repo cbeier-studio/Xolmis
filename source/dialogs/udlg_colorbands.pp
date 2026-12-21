@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, ModernButton, ModernPanel, ModernBitButton,
-  ModernColorGrid, BCPanel, atshapelinebgra, models_bands, models_record_types;
+  ModernColorGrid, BCPanel, LazDark, models_bands, models_record_types;
 
 type
 
@@ -69,7 +69,9 @@ type
     FLimit, FBandIdx: Integer;
     FBands: TBirdMarks;
     FBodyPart: TBodyPart;
+    published
     procedure ApplyDarkMode;
+    private
     procedure UpdateButtons;
     procedure PaintBand(aBand: TBandColorCode; aPanel: TBCPanel; aButton: TSpeedButton);
     procedure AddBand(aBand: TBandColorCode);
@@ -88,7 +90,7 @@ var
 
 implementation
 
-uses utils_global, utils_themes, utils_system, uDarkStyleParams;
+uses utils_global, utils_themes, utils_system;
 
 {$R *.lfm}
 
@@ -202,7 +204,7 @@ begin
   SetRoundedCorners(Self.Handle, rcSmall);
   {$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if BandsLimit = 0 then
@@ -261,7 +263,7 @@ begin
   end
   else
   begin
-    if IsDarkModeEnabled then
+    if IsDark then
       aPanel.Background.Color := clCardBGSecondaryDark
     else
       aPanel.Background.Color := $00FAFAFA;
@@ -290,6 +292,7 @@ end;
 
 procedure TdlgColorBands.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   Band1.Background.Color := clCardBGSecondaryDark;
   Band2.Background.Color := clCardBGSecondaryDark;
   Band3.Background.Color := clCardBGSecondaryDark;

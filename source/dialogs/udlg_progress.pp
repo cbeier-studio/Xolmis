@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls, Buttons, ModernProgressBar,
-  ModernLabel, ModernButtonPanel, ModernPanel, atshapelinebgra;
+  ModernLabel, ModernButtonPanel, ModernPanel, LazDark;
 
 type
 
@@ -43,7 +43,9 @@ type
     sTitle, sText: String;
     vMin, vMax, vPosition: Integer;
     bAllowCancel, bIndeterminate: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure SetTitle(aTitle: String);
     procedure SetText(aText: String);
     procedure SetMin(aMin: Integer);
@@ -66,7 +68,7 @@ var
 
 implementation
 
-uses utils_global, utils_themes, uDarkStyleParams;
+uses utils_global, utils_themes;
 
 {$R *.lfm}
 
@@ -74,6 +76,7 @@ uses utils_global, utils_themes, uDarkStyleParams;
 
 procedure TdlgProgress.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   lblTitle.Font.Color := ActiveTheme.Interactive.WindowTitle;
 
   pBottom.Images := iButtonsDark;
@@ -86,7 +89,7 @@ end;
 
 procedure TdlgProgress.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 end;
 

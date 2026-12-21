@@ -71,6 +71,7 @@ object edtRole: TedtRole
         MessageLabel.Font.Color = clRed
         MessageLabel.ParentFont = False
         MessageLabel.Visible = False
+        AutoSize = False
         Border.Color = clBtnShadow
         Constraints.MinWidth = 180
         TabOrder = 0
@@ -125,6 +126,7 @@ object edtRole: TedtRole
         MessageLabel.Font.Color = clRed
         MessageLabel.ParentFont = False
         MessageLabel.Visible = False
+        AutoSize = False
         Border.Color = clBtnShadow
         Constraints.MinWidth = 368
         TabOrder = 0

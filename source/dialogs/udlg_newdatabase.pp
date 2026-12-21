@@ -21,8 +21,8 @@ unit udlg_newdatabase;
 interface
 
 uses
-  Buttons, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, DBCtrls, EditBtn, ModernLabel,
-  ModernEditButton, ModernEdit, ModernBitButton, ModernPanel, atshapelinebgra, DB, SQLDB;
+  Buttons, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, DBCtrls, ModernLabel,
+  ModernEditButton, ModernEdit, ModernBitButton, ModernPanel, LazDark, DB, SQLDB;
 
 type
 
@@ -97,7 +97,9 @@ type
     function ValidateDatabase: Boolean;
     function ValidatePassword: Boolean;
     function ValidateUser: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property ConnectionName: String read FConnectionName write FConnectionName;
   end;
@@ -109,7 +111,7 @@ implementation
 
 uses
   utils_global, utils_locale, data_types, data_management, utils_graphics, utils_dialogs, utils_themes,
-  udm_main, uDarkStyleParams, utils_passwords, models_access_control;
+  udm_main, utils_passwords, models_access_control;
 
 {$R *.lfm}
 
@@ -117,6 +119,7 @@ uses
 
 procedure TdlgNewDatabase.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eDBFile.Images := iButtonsDark;
   eNewPass.Images := iButtonsDark;
   eConfirmPass.Images := iButtonsDark;
@@ -242,7 +245,7 @@ end;
 
 procedure TdlgNewDatabase.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 end;
 

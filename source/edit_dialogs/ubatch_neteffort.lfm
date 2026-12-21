@@ -99,7 +99,6 @@ object batchNetEffort: TbatchNetEffort
         OnKeyPress = eStartNumberKeyPress
         ButtonLayout = mnblRight
         ButtonWidth = 23
-        MinValue = -1.79769313486232E308
         MaxValue = 9999
         ValueType = mntFloat
         DecimalPlaces = 1
@@ -131,7 +130,6 @@ object batchNetEffort: TbatchNetEffort
         OnKeyPress = eStartNumberKeyPress
         ButtonLayout = mnblRight
         ButtonWidth = 23
-        MinValue = -1.79769313486232E308
         MaxValue = 9999
         ValueType = mntFloat
         DecimalPlaces = 1
@@ -304,7 +302,6 @@ object batchNetEffort: TbatchNetEffort
         OnKeyPress = eStartNumberKeyPress
         ButtonLayout = mnblRight
         ButtonWidth = 23
-        MinValue = -1.79769313486232E308
         MaxValue = 100
       end
     end

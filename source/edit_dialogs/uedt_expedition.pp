@@ -22,8 +22,8 @@ interface
 
 uses
   Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Character, DateUtils, Buttons,
-  Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernEdit, ModernDateEdit, ModernLabel, ModernEditButton,
-  ModernMemo, atshapelinebgra, models_sampling;
+  Menus, LazDark, ModernPopupMenu, ModernPanel, ModernBitButton, ModernEdit, ModernDateEdit, ModernLabel, ModernEditButton,
+  ModernMemo, models_sampling;
 
 type
 
@@ -72,7 +72,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property Expedition: TExpedition read FExpedition write SetExpedition;
@@ -86,8 +88,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_editdialogs,
   data_types, data_getvalue, data_consts, data_columns,
-  udm_main, udm_grid,
-  uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -95,6 +96,7 @@ uses
 
 procedure TedtExpedition.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eStartDate.Images := DMM.iEditsDark;
   eEndDate.Images := DMM.iEditsDark;
   eProject.Images := DMM.iEditsDark;
@@ -207,7 +209,7 @@ end;
 
 procedure TedtExpedition.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if FIsNew then

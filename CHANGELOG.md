@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Open windows update immediately when the application theme changes, including restoration of their light-theme colors and image lists.
 - Modules open faster.
 - Database statistics are now refreshed (`ANALYZE`) after importing data, avoiding very slow queries (e.g. Sightings) with outdated query planner statistics.
 - Dialog for multi selection now uses `TChipsPanel`.

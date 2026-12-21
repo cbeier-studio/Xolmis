@@ -21,7 +21,7 @@ unit udlg_bigtip;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, ModernLabel, ModernBitButton,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, LazDark, ModernLabel, ModernBitButton,
   utils_dialogs;
 
 type
@@ -41,7 +41,9 @@ type
     FTipType: TBigTipType;
     function GetTitle: String;
     function GetTextHint: String;
+    published
     procedure ApplyDarkMode;
+    private
     procedure SetTitle(aValue: String);
     procedure SetTextHint(aValue: String);
   public
@@ -56,7 +58,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_system, utils_themes, uDarkStyleParams;
+  utils_locale, utils_system, utils_themes;
 
 {$R *.lfm}
 
@@ -64,6 +66,7 @@ uses
 
 procedure TdlgBigTip.ApplyDarkMode;
 begin
+  CaptureLightThemeState;
   Color := ActiveTheme.Interactive.SelectionBackground;
 
   lblTitle.Font.Color := ActiveTheme.Interactive.WindowTitle;
@@ -82,7 +85,7 @@ begin
   SetRoundedCorners(Self.Handle, rcOn);
   {$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   case FTipType of

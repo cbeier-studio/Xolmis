@@ -21,8 +21,9 @@ unit ucfg_database;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, Menus, ModernSearchBox,
-  ModernButton, ModernDivider, ModernButtonPanel, ModernPanel, ModernPopupMenu, VirtualDBGrid, VirtualTrees;
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, Menus, LazDark,
+  ModernSearchBox, ModernButton, ModernDivider, ModernButtonPanel, ModernPanel, ModernPopupMenu,
+  VirtualDBGrid, VirtualTrees;
 
 type
 
@@ -79,7 +80,9 @@ type
     procedure vtConnectionsGetImageIndex(Sender: TBaseVirtualTree; Node: PVirtualNode;
       Kind: TVTImageKind; Column: TColumnIndex; var Ghosted: Boolean; var ImageIndex: Integer);
   private
+    published
     procedure ApplyDarkMode;
+    private
     procedure UpdateButtons;
   public
 
@@ -92,8 +95,7 @@ implementation
 
 uses
   utils_locale, utils_global, utils_dialogs, utils_themes, data_types, data_search, models_users, models_access_control,
-  udm_main, uedt_database,
-  uDarkStyleParams;
+  udm_main, uedt_database;
 
 {$R *.lfm}
 
@@ -101,6 +103,7 @@ uses
 
 procedure TcfgDatabase.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pClient.Color := ActiveTheme.Background.SolidBase;
 
   sbNew.Images := iButtonsDark;
@@ -145,7 +148,7 @@ end;
 
 procedure TcfgDatabase.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if not DMM.sysCon.Connected then

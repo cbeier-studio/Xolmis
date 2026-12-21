@@ -771,7 +771,6 @@ object edtPoi: TedtPoi
         OnKeyPress = eNameKeyPress
         ButtonLayout = mnblRight
         ButtonWidth = 23
-        MinValue = -1.79769313486232E308
         MaxValue = 999999999
         ValueType = mntFloat
         DecimalPlaces = 1

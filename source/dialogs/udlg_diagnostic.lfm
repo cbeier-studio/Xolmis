@@ -33,7 +33,7 @@ object dlgDiagnostic: TdlgDiagnostic
     )
     ColWidths = (
       64
-      507
+      528
     )
   end
   object pBottom: TModernPanel

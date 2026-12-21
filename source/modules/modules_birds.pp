@@ -91,7 +91,7 @@ uses
   utils_locale, utils_global, utils_themes, utils_math, utils_graphics, utils_validations, utils_system,
   data_consts, data_columns, data_filters,
   modules_sightings, modules_breeding, modules_specimens, modules_pois,
-  models_media, models_record_types, uDarkStyleParams,
+  models_media, models_record_types, 
   udm_grid, udm_sampling, udm_individuals, ufrm_customgrid;
 
 { TIndividualsModuleController }

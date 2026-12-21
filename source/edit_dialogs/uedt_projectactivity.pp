@@ -21,7 +21,7 @@ unit uedt_projectactivity;
 interface
 
 uses
-  atshapelinebgra, Classes, DB, EditBtn, ExtCtrls, StdCtrls, SysUtils, Forms, Character, DateUtils, Controls, Graphics,
+  Classes, DB, EditBtn, ExtCtrls, StdCtrls, SysUtils, Forms, Character, DateUtils, Controls, Graphics, LazDark,
   Dialogs, Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernComboBox,
   ModernDateEdit, ModernEditButton, models_projects;
 
@@ -74,7 +74,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property ProjectActivity: TProjectActivity read FActivity write SetActivity;
@@ -90,7 +92,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_validations, utils_conversions, utils_editdialogs, utils_finddialogs,
   data_types, data_consts, data_getvalue, data_columns, models_record_types,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -98,6 +100,7 @@ uses
 
 procedure TedtProjectActivity.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eStartDate.Images := DMM.iEditsDark;
   eTargetDate.Images := DMM.iEditsDark;
   eEndDate.Images := DMM.iEditsDark;
@@ -193,7 +196,7 @@ end;
 
 procedure TedtProjectActivity.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   cbStatus.Items.Clear;

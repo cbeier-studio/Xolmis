@@ -24,7 +24,7 @@ unit udlg_diagnostic;
 interface
 
 uses
-  Classes, ExtCtrls, SysUtils, Forms, Controls, Graphics, StdCtrls, Buttons, Clipbrd,
+  Classes, ExtCtrls, SysUtils, Forms, Controls, Graphics, StdCtrls, Buttons, Clipbrd, LazDark,
   {$IFDEF WINDOWS} Win32Proc,{$ENDIF}{$IFDEF DARWIN} CocoaAll,{$ENDIF}
   Dialogs, ValEdit, Grids, ModernPanel, ModernBitButton, ModernLabel;
 
@@ -45,7 +45,9 @@ type
     procedure sbCopyClick(Sender: TObject);
     procedure vlResultPrepareCanvas(Sender: TObject; aCol, aRow: Integer; aState: TGridDrawState);
   private
+    published
     procedure ApplyDarkMode;
+    private
     procedure RunDiagnostic;
   public
 
@@ -57,7 +59,7 @@ var
 implementation
 
 uses
-  utils_global, data_types, data_management, utils_autoupdate, utils_system, udm_main, utils_themes, uDarkStyleParams;
+  utils_global, data_types, data_management, utils_autoupdate, utils_system, udm_main, utils_themes;
 
 {$R *.lfm}
 
@@ -65,6 +67,7 @@ uses
 
 procedure TdlgDiagnostic.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pTitle.Color := ActiveTheme.Background.SolidBase;
 
   lblAppName.Font.Color := ActiveTheme.Interactive.WindowTitle;
@@ -74,7 +77,7 @@ end;
 
 procedure TdlgDiagnostic.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   RunDiagnostic;

@@ -70,7 +70,9 @@ type
   private
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
 
   end;
@@ -81,7 +83,7 @@ var
 implementation
 
 uses
-  cbs_locale, cbs_global, cbs_datatypes, cbs_dialogs, cbs_finddialogs, cbs_gis, cbs_validations, udm_main,
+  utils_global, cbs_locale, cbs_global, cbs_datatypes, cbs_dialogs, cbs_finddialogs, cbs_gis, cbs_validations, udm_main,
   uDarkStyleParams;
 
 {$R *.lfm}
@@ -90,6 +92,7 @@ uses
 
 procedure TedtNetStation.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eLocality.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;

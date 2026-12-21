@@ -21,7 +21,7 @@ unit udlg_gazetteerautofill;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, LazUtils, Buttons,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, LazUtils, Buttons, LazDark,
   ModernPanel, ModernBitButton, ModernLabel, ModernCheckList, Translations, fpjson, jsonparser, jsonscanner, utils_gis;
 
 type
@@ -42,7 +42,9 @@ type
     FAutofillType: TGazetteerAutofillType;
     FCountryName, FStateName: String;
     FList: TList;
+    published
     procedure ApplyDarkMode;
+    private
     function GetCountryIso(aCountryName: String): String;
     function GetCheckedCount: Integer;
     procedure InsertCitiesFromState(const CountryName, StateName: String);
@@ -60,7 +62,7 @@ implementation
 
 uses
   utils_locale, utils_global, utils_dialogs, utils_themes, data_getvalue, data_consts, models_record_types, models_geo,
-  udm_main, udm_grid, udlg_loading, uDarkStyleParams;
+  udm_main, udm_grid, udlg_loading;
 
 {$R *.lfm}
 
@@ -68,6 +70,7 @@ uses
 
 procedure TdlgGazetteerAutofill.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   lblState.Font.Color := ActiveTheme.Interactive.WindowTitle;
 end;
 
@@ -104,7 +107,7 @@ var
   aCountry: TCountry;
   CountryAbbrev: String;
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   dlgLoading.Show;

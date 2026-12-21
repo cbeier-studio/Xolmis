@@ -21,9 +21,9 @@ unit ubatch_bands;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, DB, SqlDB, DBCtrls, Spin, EditBtn, Buttons,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, DB, SqlDB, EditBtn, Buttons,
   Menus, ModernPanel, ModernPopupMenu, ModernBitButton, ModernLabel, ModernComboBox, ModernNumberBox, ModernEditButton,
-  ModernEdit, ModernDateEdit, atshapelinebgra, Character, DateUtils, Types;
+  ModernEdit, ModernDateEdit, LazDark, Character, DateUtils, Types;
 
 type
 
@@ -99,7 +99,9 @@ type
     //DtRec, DtPed: TDate;
     function ValidateData(aInitial, aFinal: Integer): Boolean;
     procedure AddBandsBatch;
+    published
     procedure ApplyDarkMode;
+    private
     function IsRequiredFilled: Boolean;
   public
 
@@ -115,7 +117,7 @@ uses
   utils_conversions, utils_fullnames, utils_validations,
   data_types, data_getvalue, data_consts,
   models_record_types, models_bands,
-  udm_main, udm_grid, udlg_loading, uDarkStyleParams;
+  udm_main, udm_grid, udlg_loading;
 
 {$R *.lfm}
 
@@ -332,6 +334,7 @@ end;
 
 procedure TbatchBands.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   //pEdit.Color := clVioletBG1Dark;
 
   eProject.Images := DMM.iEditsDark;
@@ -462,7 +465,7 @@ begin
   cbBandType.Canvas.FillRect(ARect);
   cbBandType.Canvas.TextRect(ARect, 24, ARect.Top, cbBandType.Items[Index]);
   if Index < cbBandType.Items.Count - 1 then
-    if IsDarkModeEnabled then
+    if IsDark then
       DMM.iBandTypesDark.DrawForControl(cbBandType.Canvas, ARect.Left + 1, ARect.Top + 1, Index, 16, cbBandType)
     else
       DMM.iBandTypes.DrawForControl(cbBandType.Canvas, ARect.Left + 1, ARect.Top + 1, Index, 16, cbBandType);
@@ -519,7 +522,7 @@ end;
 
 procedure TbatchBands.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   { Load default values }

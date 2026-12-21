@@ -21,7 +21,7 @@ unit uedt_projectmember;
 interface
 
 uses
-  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, atshapelinebgra, Buttons, StdCtrls, Character,
+  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, Buttons, StdCtrls, Character, LazDark,
   Dialogs, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernCheckBox,
   models_projects;
 
@@ -70,7 +70,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property ProjectMember: TProjectMember read FMember write SetMember;
@@ -85,7 +87,7 @@ implementation
 uses
   utils_locale, utils_global, utils_finddialogs, utils_dialogs, utils_editdialogs,
   data_types, data_getvalue, data_consts, data_columns,
-  udm_grid, udm_main, uDarkStyleParams;
+  udm_grid, udm_main;
 
 {$R *.lfm}
 
@@ -93,6 +95,7 @@ uses
 
 procedure TedtProjectMember.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   ePerson.Images := DMM.iEditsDark;
   eInstitution.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
@@ -223,7 +226,7 @@ end;
 
 procedure TedtProjectMember.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FMemberId := 0;

@@ -21,7 +21,7 @@ unit uedt_collector;
 interface
 
 uses
-  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, atshapelinebgra, Buttons, StdCtrls, Character,
+  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, Buttons, StdCtrls, Character, LazDark,
   Dialogs, Menus, ModernEditButton, ModernLabel, ModernPanel, ModernBitButton, ModernPopupMenu, models_specimens;
 
 type
@@ -59,7 +59,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property SpecimenCollector: TSpecimenCollector read FCollector write SetCollector;
@@ -74,7 +76,7 @@ implementation
 uses
   utils_locale, utils_global, utils_finddialogs, utils_dialogs, utils_editdialogs,
   data_types, data_getvalue, data_consts, data_columns,
-  udm_sampling, udm_main, udm_grid, uDarkStyleParams;
+  udm_sampling, udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -82,6 +84,7 @@ uses
 
 procedure TedtCollector.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eCollector.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
   btnNew.Images := DMM.iEditsDark;
@@ -163,7 +166,7 @@ end;
 
 procedure TedtCollector.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FCollectorId := 0;

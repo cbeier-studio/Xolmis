@@ -21,7 +21,7 @@ unit ucfg_report;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, xrs_core,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, LazDark, xrs_core,
   LCLType, ModernButtonPanel, ModernButtonGroup, ModernComboBox, ModernPanel, ModernLabel, data_types;
 
 type
@@ -57,7 +57,9 @@ type
     FGroupingField: String;
     FReportProfile: String;
     FColorTheme: TXolmisReportTheme;
+    published
     procedure ApplyDarkMode;
+    private
     procedure GetSettings;
     procedure LoadProfiles;
     procedure SetSettings;
@@ -78,7 +80,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, utils_themes, data_schema, uDarkStyleParams;
+  utils_locale, utils_global, utils_themes, data_schema;
 
 {$R *.lfm}
 
@@ -86,6 +88,7 @@ uses
 
 procedure TdlgReportSettings.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
 
 end;
 
@@ -148,7 +151,7 @@ end;
 
 procedure TdlgReportSettings.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   pGroupingField.Visible := FHasGroupingFields;

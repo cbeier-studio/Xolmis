@@ -21,7 +21,7 @@ unit ulst_howsexedaged;
 interface
 
 uses
-  Classes, laz.VirtualTrees, SysUtils, Forms, Controls, Graphics, Dialogs,
+  Classes, laz.VirtualTrees, SysUtils, Forms, Controls, Graphics, Dialogs, LazDark,
   ExtCtrls, Buttons, ModernPanel, ModernBitButton, ModernLabel;
 
 type
@@ -50,7 +50,9 @@ type
       var InitialStates: TVirtualNodeInitStates);
   private
     FHowAged: String;
+    published
     procedure ApplyDarkMode;
+    private
     procedure UpdateHowAgedCode;
     procedure UpdateCheckedByCode;
   public
@@ -62,7 +64,7 @@ var
 
 implementation
 
-uses utils_locale, utils_global, utils_dialogs, utils_themes, uDarkStyleParams;
+uses utils_locale, utils_global, utils_dialogs, utils_themes;
 
 {$R *.lfm}
 
@@ -77,6 +79,7 @@ type
 
 procedure TlstHowSexedAged.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
 
 end;
 
@@ -113,7 +116,7 @@ end;
 
 procedure TlstHowSexedAged.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if Length(FHowAged) > 0 then

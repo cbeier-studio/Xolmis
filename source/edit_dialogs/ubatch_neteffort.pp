@@ -21,7 +21,7 @@ unit ubatch_neteffort;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, StdCtrls, Graphics, Dialogs, DB, SQLDB, ExtCtrls,
+  Classes, SysUtils, Forms, Controls, StdCtrls, Graphics, Dialogs, DB, SQLDB, ExtCtrls, LazDark,
   ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernNumberBox, ModernTimeEdit,
   Character, models_sampling;
 
@@ -88,7 +88,9 @@ type
     function IsRequiredFilled: Boolean;
     function ValidateData: Boolean;
     procedure AddNetsBatch;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property SurveyId: Integer read FSurveyId write FSurveyId;
   end;
@@ -101,8 +103,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_themes, utils_validations,
   data_types, data_columns,
-  udm_main,
-  uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -194,6 +195,7 @@ end;
 
 procedure TbatchNetEffort.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eSurvey.Images := DMM.iEditsDark;
   eOpenTime1.Images := DMM.iEditsDark;
   eCloseTime1.Images := DMM.iEditsDark;
@@ -291,7 +293,7 @@ end;
 
 procedure TbatchNetEffort.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 end;
 

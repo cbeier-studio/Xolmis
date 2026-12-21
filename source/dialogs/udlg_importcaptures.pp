@@ -104,7 +104,9 @@ type
   private
     FImportSettings: TImportOptions;
     procedure AppendLog(const aMsg: String);
+    published
     procedure ApplyDarkMode;
+    private
     procedure GetImportSettings;
     procedure SetImportSettings;
     procedure UpdateButtons;
@@ -146,6 +148,7 @@ end;
 
 procedure TdlgImportCaptures.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eJournalFile.Images := iButtonsDark;
   eWeatherFile.Images := iButtonsDark;
   eEffortFile.Images := iButtonsDark;

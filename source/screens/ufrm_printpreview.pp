@@ -24,7 +24,7 @@ interface
 
 uses
   Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls, Buttons, LCLIntf,
-  Printers, Menus, ModernLabel, ModernButton, ModernSlider, ModernProgressBar, ModernPanel, BCFluentSlider,
+  Printers, Menus, ModernLabel, ModernButton, ModernSlider, ModernProgressBar, ModernPanel, LazDark,
   uCEFChromium, uCEFWindowParent, uCEFInterfaces, PrintersDlgs;
 
 type
@@ -91,7 +91,9 @@ type
     procedure SetDetailSource6(AValue: TDataSource);
     procedure SetDetailSource7(AValue: TDataSource);
     procedure SetReportName(AValue: String);
+    published
     procedure ApplyDarkMode;
+    private
   public
     property DataSource: TDataSource read FDataSource write SetDataSource;
     property DetailSource1: TDataSource read FDetailSource1 write SetDetailSource1;
@@ -111,7 +113,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, uDarkStyleParams;
+  utils_locale, utils_global;
 
 {$R *.lfm}
 
@@ -119,6 +121,7 @@ uses
 
 procedure TfrmPrintPreview.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   sbPrint.Images := iButtonsDark;
   sbPrintSettings.Images := iButtonsDark;
   sbSavePDF.Images := iButtonsDark;
@@ -138,7 +141,7 @@ end;
 
 procedure TfrmPrintPreview.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   sbPrint.Visible := False;

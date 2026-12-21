@@ -44,7 +44,7 @@ implementation
 uses
   utils_locale, utils_graphics, utils_themes, utils_validations, utils_system,
   data_consts, data_columns, data_filters, models_media,
-  udm_grid, ufrm_customgrid, uDarkStyleParams;
+  udm_grid, ufrm_customgrid;
 
 { TPermitsModuleController }
 

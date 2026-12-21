@@ -98,7 +98,9 @@ type
   private
     FImportSettings: TImportOptions;
     procedure AppendLog(const aMsg: String);
+    published
     procedure ApplyDarkMode;
+    private
     procedure GetImportSettings;
     procedure SetImportSettings;
     procedure UpdateButtons;
@@ -140,6 +142,7 @@ end;
 
 procedure TdlgImportNests.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eNestFile.Images := iButtonsDark;
   eRevisionFile.Images := iButtonsDark;
   eEggFile.Images := iButtonsDark;

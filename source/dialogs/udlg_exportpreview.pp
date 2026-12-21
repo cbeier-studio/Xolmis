@@ -44,7 +44,9 @@ type
   private
     FReportRenderer: TReportRenderer;
     FReportTitle: String;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property ReportTitle: String read FReportTitle write FReportTitle;
   end;
@@ -63,6 +65,7 @@ uses
 
 procedure TdlgExportPreview.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   sbPrint.Images := iButtonsDark;
   sbExport.Images := iButtonsDark;
   sbClose.Images := iButtonsDark;

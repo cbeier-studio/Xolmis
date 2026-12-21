@@ -21,7 +21,7 @@ unit uedt_neteffort;
 interface
 
 uses
-  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, ExtCtrls, Character, StdCtrls, Menus,
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, DateUtils, ExtCtrls, Character, StdCtrls, Menus, LazDark,
   ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernEditButton, ModernEdit,
   ModernComboBox, ModernNumberBox, ModernDateEdit, ModernTimeEdit, models_sampling;
 
@@ -119,7 +119,9 @@ type
     procedure AutoCalcFields;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property NetEffort: TNetEffort read FNetEffort write SetNetEffort;
@@ -135,7 +137,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_gis, utils_validations, utils_editdialogs,
   utils_conversions, utils_fullnames, utils_themes,
   data_types, data_columns, data_getvalue, data_consts, models_record_types,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -143,6 +145,7 @@ uses
 
 procedure TedtNetEffort.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eSurvey.Images := DMM.iEditsDark;
   ePermanentNet.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
@@ -433,7 +436,7 @@ end;
 
 procedure TedtNetEffort.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   with cbCoordinatePrecision.Items do

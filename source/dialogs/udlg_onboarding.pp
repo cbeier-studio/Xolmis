@@ -99,7 +99,9 @@ type
   private
     FConnectionName: String;
     FNewDB: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
 
   end;
@@ -110,7 +112,7 @@ var
 implementation
 
 uses
-  utils_global, utils_locale, utils_themes, utils_dialogs, data_types, uDarkStyleParams,
+  utils_global, utils_locale, utils_themes, utils_dialogs, data_types, 
   udm_main, udlg_newdatabase, uedt_database;
 
 {$R *.lfm}
@@ -119,6 +121,7 @@ uses
 
 procedure TdlgOnboarding.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   btnHelp.Images := iButtonsDark;
   btnStart.Images := iButtonsDark;
   btnSaveBackup.Images := iButtonsDark;

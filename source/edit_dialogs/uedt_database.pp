@@ -21,9 +21,9 @@ unit uedt_database;
 interface
 
 uses
-  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, EditBtn, ComCtrls, DBCtrls,
-  DBEditButton, ModernButtonPanel, ModernDBEdit, ModernDBComboBox, ModernCheckBox, ModernDBEditButton, ModernLabel,
-  ModernEditButton, atshapelinebgra;
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ComCtrls, LazDark,
+  ModernButtonPanel, ModernDBEdit, ModernDBComboBox, ModernCheckBox, ModernDBEditButton, ModernLabel,
+  ModernEditButton;
 
 type
 
@@ -61,7 +61,9 @@ type
   private
     FConnectionName: String;
     function IsRequiredFilled: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property ConnectionName: String read FConnectionName write FConnectionName;
   end;
@@ -71,7 +73,7 @@ var
 
 implementation
 
-uses utils_locale, utils_global, utils_graphics, data_types, udm_main, uDarkStyleParams;
+uses utils_locale, utils_global, utils_graphics, data_types, udm_main;
 
 {$R *.lfm}
 
@@ -79,6 +81,7 @@ uses utils_locale, utils_global, utils_graphics, data_types, udm_main, uDarkStyl
 
 procedure TedtDatabase.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eDBFile.Images := DMM.iEditsDark;
   eDBPass.Images := iButtonsDark;
 end;
@@ -251,7 +254,7 @@ end;
 
 procedure TedtDatabase.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   OpenDlg.InitialDir := InstallDir;

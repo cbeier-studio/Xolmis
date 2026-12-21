@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, ComCtrls, ModernPanel,
-  ModernBitButton, ModernButton, ModernLabel, DateUtils, DB, SQLDB, attabs, atshapelinebgra, BCPanel;
+  ModernBitButton, ModernButton, ModernLabel, DateUtils, DB, SQLDB, LazDark;
 
 type
 
@@ -101,7 +101,9 @@ type
     procedure sbRestoreSettingsClick(Sender: TObject);
     procedure TimerOpenTimer(Sender: TObject);
   private
+    published
     procedure ApplyDarkMode;
+    private
     procedure CheckDatabaseBackup;
     procedure CheckDatabaseIntegrity;
     procedure CheckSystemLogs;
@@ -118,7 +120,7 @@ implementation
 
 uses
   utils_locale, utils_global, utils_dialogs, utils_backup, data_blobs, utils_system,
-  utils_themes, udlg_diagnostic, udlg_loading, udm_main, uDarkStyleParams;
+  utils_themes, udlg_diagnostic, udlg_loading, udm_main;
 
 {$R *.lfm}
 
@@ -126,6 +128,7 @@ uses
 
 procedure TfrmMaintenance.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   icoDatabaseBackup.Images := iCheckDark;
   icoDatabaseIntegrity.Images := iCheckDark;
   icoOptimizeDatabase.Images := iCheckDark;
@@ -318,7 +321,7 @@ begin
   //ScreenScale := Screen.PixelsPerInch / 96;
   //IconWidth := Round(iIcons.Width * ScreenScale);
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   //icoDatabaseBackup.ImageWidth := IconWidth;

@@ -21,8 +21,8 @@ unit ubatch_bandsreceive;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Buttons, ExtCtrls, Spin, EditBtn, ModernPanel,
-  ModernBitButton, ModernDateEdit, ModernComboBox, ModernNumberBox, ATShapeLineBGRA, DateUtils;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, Buttons, ExtCtrls, EditBtn, ModernPanel,
+  ModernBitButton, ModernDateEdit, ModernComboBox, ModernNumberBox, LazDark, DateUtils;
 
 type
 
@@ -49,7 +49,9 @@ type
     procedure FormShow(Sender: TObject);
     procedure sbSaveClick(Sender: TObject);
   private
+    published
     procedure ApplyDarkMode;
+    private
     function IsRequiredFilled: Boolean;
     procedure ReceiveBands;
     function ValidateData(aInitial, aFinal: Integer): Boolean;
@@ -65,7 +67,6 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_validations, utils_conversions,
   data_services, models_record_types, models_bands,
-  uDarkStyleParams,
   udm_main, udlg_loading;
 
 {$R *.lfm}
@@ -74,6 +75,7 @@ uses
 
 procedure TbatchBandsReceive.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eReceiptDate.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
 end;
@@ -133,7 +135,7 @@ end;
 
 procedure TbatchBandsReceive.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   eReceiptDate.Text := DateToStr(Today);

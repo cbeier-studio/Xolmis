@@ -21,7 +21,7 @@ unit uedt_projectrubric;
 interface
 
 uses
-  atshapelinebgra, Classes, DB, StdCtrls, ExtCtrls, Spin, SysUtils, Forms, Controls, EditBtn,
+  Classes, DB, StdCtrls, ExtCtrls, SysUtils, Forms, Controls, EditBtn, LazDark,
   Graphics, Dialogs, Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernNumberBox, models_projects;
 
 type
@@ -63,7 +63,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property ProjectRubric: TProjectRubric read FRubric write SetRubric;
@@ -78,7 +80,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs,
   data_columns,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -86,6 +88,7 @@ uses
 
 procedure TedtProjectRubric.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   btnHelp.Images := DMM.iEditsDark;
 end;
 
@@ -142,7 +145,7 @@ end;
 
 procedure TedtProjectRubric.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if FIsNew then

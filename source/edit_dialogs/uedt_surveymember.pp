@@ -21,7 +21,7 @@ unit uedt_surveymember;
 interface
 
 uses
-  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, atshapelinebgra, Buttons, StdCtrls, Character,
+  Classes, DB, ExtCtrls, SysUtils, Forms, Controls, Graphics, EditBtn, Buttons, StdCtrls, Character, LazDark,
   Dialogs, Menus, ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernEditButton, ModernCheckBox,
   models_sampling;
 
@@ -63,7 +63,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property SurveyMember: TSurveyMember read FMember write SetMember;
@@ -78,7 +80,7 @@ implementation
 uses
   utils_locale, utils_global, utils_finddialogs, utils_dialogs, utils_editdialogs,
   data_types, data_getvalue, data_consts, data_columns,
-  udm_sampling, udm_main, udm_grid, uDarkStyleParams;
+  udm_sampling, udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -86,6 +88,7 @@ uses
 
 procedure TedtSurveyMember.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   ePerson.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
   btnNew.Images := DMM.iEditsDark;
@@ -182,7 +185,7 @@ end;
 
 procedure TedtSurveyMember.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FMemberId := 0;

@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, EditBtn, Buttons, ComCtrls, lclintf,
-  LazFileUtils, Character, FileUtil, FileCtrl, ModernSwitch,
+  LazFileUtils, Character, FileUtil, FileCtrl, SQLDB, LazDark, ModernSwitch,
   ModernBitButton, ModernButtonPanel, ModernNavDrawer, ModernSlider, ModernDirectoryEdit, ModernComboBox, ModernPanel,
   ModernLabel, ModernEditButton, utils_media;
 
@@ -238,7 +238,9 @@ type
   private
     FLoadingConfig: Boolean;
     FThumbManager: TThumbnailManager;
+    published
     procedure ApplyDarkMode;
+    private
     function IsLikelyUrl(const aValue: String): Boolean;
     function MigrateMediaPaths(const aTableName, aOldBaseFolder, aNewBaseFolder: String; MustMoveFiles: Boolean = True;
       aSkipUrls: Boolean = True): Integer;
@@ -258,8 +260,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_backup, utils_autoupdate, utils_themes,
   utils_finddialogs, utils_conversions,
   data_getvalue, data_types, data_consts, data_management,
-  models_users, udm_main,
-  uDarkStyleParams, SQLDB;
+  models_users, udm_main;
 
 {$R *.lfm}
 
@@ -267,6 +268,7 @@ uses
 
 procedure TcfgOptions.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   navMenu.Images := iIconsDark;
   icoStartPage.Images := iIconsDark;
   icoEnterAsTab.Images := iIconsDark;
@@ -390,7 +392,32 @@ end;
 procedure TcfgOptions.cbSelectedThemeChange(Sender: TObject);
 begin
   xSettings.SelectedTheme := cbSelectedTheme.ItemIndex;
-  lblSelectedThemeRestart.Visible := True;
+  case xSettings.SelectedTheme of
+    0:
+    begin
+      LazDark.SetMode(dmSystem);
+      if IsDark then
+        DMM.ModernThemes.ActiveTheme := 'Dark'
+      else
+        DMM.ModernThemes.ActiveTheme := 'Light';
+    end;
+    1:
+    begin
+      LazDark.SetMode(dmDark);
+      DMM.ModernThemes.ActiveTheme := 'Dark';
+    end;
+    2:
+    begin
+      LazDark.SetMode(dmLight);
+      DMM.ModernThemes.ActiveTheme := 'Light';
+    end;
+  end;
+  if IsDark then
+    SetupDarkTheme
+  else
+    SetupLightTheme;
+  NotifyThemeChanged;
+  //lblSelectedThemeRestart.Visible := True;
 end;
 
 procedure TcfgOptions.cbStartPageChange(Sender: TObject);
@@ -632,7 +659,7 @@ end;
 
 procedure TcfgOptions.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   // Show button to force media folder migration
@@ -671,7 +698,6 @@ begin
   cbCheckUpdates.Items.Add(rsMonthly);
 
   cbSelectedTheme.Items.Clear;
-  cbSelectedTheme.Items.Add(rsDefault);
   cbSelectedTheme.Items.Add(rsAuto);
   cbSelectedTheme.Items.Add(rsDark);
   cbSelectedTheme.Items.Add(rsLight);

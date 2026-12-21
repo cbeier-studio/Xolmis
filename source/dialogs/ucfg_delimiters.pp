@@ -57,7 +57,9 @@ type
   private
     FDelimiter, FDecimalSeparator: Char;
     FQuotedAsText, FHaveHeader: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure SetQuotedAsText(aValue: Boolean);
     procedure SetDelimiter(aValue: Char);
     procedure SetDecimalSeparator(aValue: Char);
@@ -74,7 +76,7 @@ var
 
 implementation
 
-uses utils_global, utils_locale, utils_themes, uDarkStyleParams;
+uses utils_global, utils_locale, utils_themes;
 
 {$R *.lfm}
 
@@ -82,6 +84,7 @@ uses utils_global, utils_locale, utils_themes, uDarkStyleParams;
 
 procedure TcfgDelimiters.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   lblTitleFields.Font.Color := clVioletFG1Dark;
   lblTitleNumbers.Font.Color := clVioletFG1Dark;
 end;
@@ -112,7 +115,7 @@ end;
 
 procedure TcfgDelimiters.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   // Get values from settings

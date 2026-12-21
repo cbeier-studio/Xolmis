@@ -21,7 +21,7 @@ unit udlg_authorship;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, LCLType, ModernPanel,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, LCLType, LazDark, ModernPanel,
   ModernListBox, ModernLabel, ModernButton, ModernBitButton, Character, utils_system, models_sampling,
   models_record_types;
 
@@ -57,7 +57,9 @@ type
     xLinha: String;
     xLimite: Integer;
     xAutores: TAuthors;
+    published
     procedure ApplyDarkMode;
+    private
     procedure HabilitaBotoes;
   public
     procedure SetDialogPosition(X, Y: Integer; ControlWidth, ControlHeight: Integer);
@@ -74,7 +76,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, data_types, data_getvalue, data_consts, utils_themes, udlg_find, uDarkStyleParams;
+  utils_locale, utils_global, data_types, data_getvalue, data_consts, utils_themes, udlg_find;
 
 {$R *.lfm}
 
@@ -82,6 +84,7 @@ uses
 
 procedure TdlgAuthorship.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   sbAdd.Images := iButtonsDark;
   sbDel.Images := iButtonsDark;
   sbUp.Images := iButtonsDark;
@@ -131,7 +134,7 @@ begin
   SetRoundedCorners(Self.Handle, rcSmall);
   {$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if Length(Linha) > 0 then

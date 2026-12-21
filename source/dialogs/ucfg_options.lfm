@@ -18,7 +18,7 @@ object cfgOptions: TcfgOptions
     Height = 422
     Top = 0
     Width = 651
-    PageIndex = 0
+    PageIndex = 1
     Align = alClient
     TabOrder = 0
     object pgGeneral: TPage
@@ -570,7 +570,6 @@ object cfgOptions: TcfgOptions
               ButtonWidth = 23
               Style = csDropDownList
               Items.Strings = (
-                'Default'
                 'Auto'
                 'Dark'
                 'Light'

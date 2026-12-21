@@ -21,8 +21,8 @@ unit udlg_export;
 interface
 
 uses
-  Classes, SysUtils, Forms, DB, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, CheckLst, StdCtrls, Buttons, ComboEx,
-  Spin, Menus, atshapelinebgra, BCPanel, ToggleSwitch, ModernComboBoxEx, ModernCheckList, ModernPopupMenu, ModernLabel,
+  Classes, SysUtils, Forms, DB, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, StdCtrls, Buttons, Menus, LazDark,
+  ModernComboBoxEx, ModernCheckList, ModernPopupMenu, ModernLabel,
   ModernComboBox, ModernPanel, ModernSwitch, ModernEdit, ModernNumberBox, ModernButtonPanel, io_core;
 
 type
@@ -112,7 +112,9 @@ type
     FFileName: String;
     FExportSettings: TExportOptions;
     function IsRequiredFilled: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure ExportToCSV;
     procedure ExportToJSON;
     procedure ExportToODS;
@@ -130,7 +132,7 @@ implementation
 
 uses
   {$IFDEF WINDOWS}Windows,{$ENDIF}
-  utils_global, utils_dialogs, utils_locale, utils_themes, udm_main, uDarkStyleParams, io_json,
+  utils_global, utils_dialogs, utils_locale, utils_themes, udm_main,  io_json,
   io_xml, io_csv, io_ods, io_xlsx;
 
 {$R *.lfm}
@@ -139,6 +141,7 @@ uses
 
 procedure TdlgExport.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pmMark.Images := iButtonsDark;
   cbFiletype.Images := iIconsDark;
   pBottom.Images := DMM.iEditsDark;
@@ -598,7 +601,7 @@ procedure TdlgExport.FormShow(Sender: TObject);
 var
   i: Integer;
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   // Translate comboboxes' items

@@ -21,7 +21,7 @@ unit ulst_breedingstatus;
 interface
 
 uses
-  Classes, laz.VirtualTrees, SysUtils, Forms, Controls, Graphics, Dialogs,
+  Classes, laz.VirtualTrees, SysUtils, Forms, Controls, Graphics, Dialogs, LazDark,
   ExtCtrls, Buttons, ModernPanel, ModernBitButton, ModernLabel;
 
 type
@@ -51,7 +51,9 @@ type
       var InitialStates: TVirtualNodeInitStates);
   private
     FBreedingStatus: String;
+    published
     procedure ApplyDarkMode;
+    private
     procedure UpdateBreedingCode;
     procedure UpdateCheckedByCode;
   public
@@ -63,7 +65,7 @@ var
 
 implementation
 
-uses utils_locale, utils_global, utils_dialogs, utils_themes, uDarkStyleParams;
+uses utils_locale, utils_global, utils_dialogs, utils_themes;
 
 {$R *.lfm}
 
@@ -78,6 +80,7 @@ type
 
 procedure TlstBreedingStatus.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
 
 end;
 
@@ -118,7 +121,7 @@ end;
 
 procedure TlstBreedingStatus.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if Length(FBreedingStatus) > 0 then

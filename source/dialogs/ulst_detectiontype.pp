@@ -45,7 +45,9 @@ type
   private
     strJson: String;
     dlgType: TMultiSelectionDataType;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property DialogDataType: TMultiSelectionDataType read dlgType write dlgType;
     property JsonString: String read strJson write strJson;
@@ -65,6 +67,7 @@ uses
 
 procedure TlstMultiChips.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pChips.DarkMode := True;
 end;
 

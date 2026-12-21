@@ -94,7 +94,7 @@ implementation
 uses
   utils_locale, utils_global, utils_graphics, utils_themes, utils_validations, utils_system,
   data_consts, data_columns, data_filters, models_media, models_record_types,
-  uDarkStyleParams,
+  
   udm_grid, ufrm_customgrid;
 
 { TProjectsModuleController }

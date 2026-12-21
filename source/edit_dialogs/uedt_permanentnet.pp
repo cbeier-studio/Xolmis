@@ -21,8 +21,8 @@ unit uedt_permanentnet;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, ModernPanel,
-  ModernBitButton, ModernLabel, ModernEdit, ModernEditButton, ModernComboBox, ModernMemo, atshapelinebgra,
+  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, LazDark,
+  ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernEditButton, ModernComboBox, ModernMemo,
   models_sampling_plots;
 
 type
@@ -69,7 +69,9 @@ type
     procedure GetFullName;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property PermanentNet: TPermanentNet read FNet write SetPermanentNet;
@@ -84,7 +86,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_gis, utils_validations, utils_fullnames, utils_conversions,
   data_columns, models_record_types,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -92,6 +94,7 @@ uses
 
 procedure TedtPermanentNet.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
@@ -239,7 +242,7 @@ end;
 
 procedure TedtPermanentNet.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   with cbCoordinatePrecision.Items do

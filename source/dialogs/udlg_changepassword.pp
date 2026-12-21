@@ -21,8 +21,8 @@ unit udlg_changepassword;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, EditBtn,
-  DBCtrls, atshapelinebgra, StdCtrls, ModernEditButton, ModernDBText, ModernPanel, ModernBitButton;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, LazDark, StdCtrls,
+  ModernEditButton, ModernDBText, ModernPanel, ModernBitButton;
 
 type
 
@@ -48,7 +48,9 @@ type
     procedure sbSaveClick(Sender: TObject);
   private
     xPass: String;
+    published
     procedure ApplyDarkMode;
+    private
     function ValidatePassword: Boolean;
   public
     property Pass: String read xPass write xPass;
@@ -61,7 +63,7 @@ implementation
 
 uses
   utils_locale, utils_global, utils_graphics, utils_dialogs, utils_themes,
-  uDarkStyleParams, utils_passwords;
+  utils_passwords;
 
 {$R *.lfm}
 
@@ -87,7 +89,7 @@ end;
 
 procedure TdlgChangePassword.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   sbSave.Enabled := False;
@@ -95,6 +97,7 @@ end;
 
 procedure TdlgChangePassword.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eNewPassword.Images := iButtonsDark;
   eConfirmPassword.Images := iButtonsDark;
 
@@ -104,8 +107,8 @@ end;
 procedure TdlgChangePassword.eNewPasswordButtonClick(Sender: TObject);
 begin
   GravaStat(Name, TComponent(Sender).Name, 'buttonclick');
-  if Sender is TEditButton then
-    TogglePassView(TEditButton(Sender));
+  if Sender is TModernEditButton then
+    TogglePassView(TModernEditButton(Sender));
 end;
 
 procedure TdlgChangePassword.eNewPasswordChange(Sender: TObject);

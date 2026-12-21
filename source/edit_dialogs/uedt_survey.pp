@@ -21,7 +21,7 @@ unit uedt_survey;
 interface
 
 uses
-  Classes, SysUtils, Character, DB, SQLDB, Forms, Controls, Graphics, DateUtils, Dialogs, ExtCtrls, Menus,
+  Classes, SysUtils, Character, DB, SQLDB, Forms, Controls, Graphics, DateUtils, Dialogs, ExtCtrls, Menus, LazDark,
   StdCtrls, ModernPopupMenu, ModernBitButton, ModernPanel, ModernLabel, ModernEditButton,
   ModernDateEdit, ModernNumberBox, ModernTimeEdit, ModernComboBox, ModernEdit, ModernMemo,
   models_sampling;
@@ -146,7 +146,9 @@ type
     procedure AutoCalcFields;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property Survey: TSurvey read FSurvey write SetSurvey;
@@ -163,7 +165,7 @@ uses
   utils_fullnames, utils_editdialogs, utils_conversions,
   data_types, data_getvalue, data_consts, data_columns,
   models_record_types,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -171,6 +173,7 @@ uses
 
 procedure TedtSurvey.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eExpedition.Images := DMM.iEditsDark;
   eDate.Images := DMM.iEditsDark;
   eStartTime.Images := DMM.iEditsDark;
@@ -606,7 +609,7 @@ end;
 
 procedure TedtSurvey.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   pExpedition.Visible := FExpeditionId = 0;

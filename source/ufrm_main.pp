@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, LCLIntf, Forms, Controls, Graphics, Dialogs, ComCtrls, Menus, DB, SQLDB, Buttons,
-  ActnList, ExtCtrls, StdCtrls, DateUtils, Types, ImgList, DefaultTranslator, ufrm_customgrid,
+  ActnList, ExtCtrls, StdCtrls, DateUtils, Types, ImgList, DefaultTranslator, LazDark, ufrm_customgrid,
   TDICardPanel, ModernButton, ModernStatusBar, ModernTabs, ModernPanel, ModernPopupMenu, ModernLabel, ModernScrollBox,
   ModernThemeManager, udlg_rechistory, data_types, utils_global, utils_media;
 
@@ -328,7 +328,9 @@ type
       aCaption: String; aIcon: Integer = -1); overload;
     procedure CloseAllTabs(ClosePinned: Boolean = False; ExceptIndex: Integer = -1);
     procedure OnDatabaseRestored;
+    published
     procedure ApplyDarkMode;
+    private
     function FindScheduledNotificationCheck(const CheckName: String): Integer;
     procedure RemoveScheduledNotificationCheck(Index: Integer);
 
@@ -391,7 +393,6 @@ uses
   models_access_control, models_users, models_taxonomy, models_record_types,
   data_management, data_schema,
   io_ebird_csv,
-  uDarkStyleParams,
   udm_main, udm_lookup, udm_grid, udm_sampling, udm_individuals, udm_breeding, udm_reports,
   ucfg_database, ucfg_users, ucfg_options,
   ubatch_bands, ubatch_feathers,
@@ -813,6 +814,7 @@ end;
 
 procedure TfrmMain.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pSplash.Color := clSmokeBGDefaultDark;
   pMainMenu.Color := clSolidBGQuaternaryDark;
 
@@ -1040,7 +1042,7 @@ begin
   LogDebug('Opening the main form');
   {$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     SetupDarkTheme
   else
     SetupLightTheme;
@@ -1099,7 +1101,7 @@ end;
 procedure TfrmMain.FormShow(Sender: TObject);
 begin
   // Apply dark mode if enabled
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   // Load version in status bar
@@ -1129,7 +1131,7 @@ begin
   dlgTourTip := TdlgTourTip.Create(nil);
   with dlgTourTip do
   begin
-    if IsDarkModeEnabled then
+    if IsDark then
       IconImages := DMM.iTipsDark
     else
       IconImages := DMM.iTips;
@@ -1689,7 +1691,7 @@ begin
       with SB do
       begin
         Tag := i;
-        if IsDarkModeEnabled then
+        if IsDark then
           Images := iSearchDark
         else
           Images := iSearch;

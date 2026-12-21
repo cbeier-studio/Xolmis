@@ -100,7 +100,9 @@ type
     function ValidateDatabase: Boolean;
     function ValidatePassword: Boolean;
     function ValidateUser: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
 
   end;
@@ -111,7 +113,7 @@ var
 implementation
 
 uses
-  cbs_global, cbs_locale, cbs_datatypes, cbs_data, cbs_graphics, cbs_dialogs,
+  utils_global, cbs_global, cbs_locale, cbs_datatypes, cbs_data, cbs_graphics, cbs_dialogs,
   udm_main, uDarkStyleParams, utils_passwords;
 
 {$R *.lfm}
@@ -120,6 +122,7 @@ uses
 
 procedure TdlgNewDatabase.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eDBFile.Images := iButtonsDark;
   eNewPass.Images := iButtonsDark;
   eConfirmPass.Images := iButtonsDark;

@@ -5,7 +5,7 @@ unit uedt_feather;
 interface
 
 uses
-  Classes, DB, StdCtrls, SysUtils, Forms, Character, Controls, Graphics, ExtCtrls, Menus,
+  Classes, DB, StdCtrls, SysUtils, Forms, Character, Controls, Graphics, ExtCtrls, Menus, LazDark,
   Dialogs, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
   ModernEditButton, ModernComboBox, ModernNumberBox, ModernMemo, models_birds;
 
@@ -100,7 +100,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property Feather: TFeather read FFeather write SetFeather;
@@ -118,7 +120,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_conversions, utils_editdialogs,
   data_types, data_consts, data_getvalue, data_columns,
   models_record_types, models_taxonomy,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -126,6 +128,7 @@ uses
 
 procedure TedtFeather.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eDate.Images := DMM.iEditsDark;
   eTime.Images := DMM.iEditsDark;
   eTaxon.Images := DMM.iEditsDark;
@@ -304,7 +307,7 @@ end;
 
 procedure TedtFeather.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   cbSource.Items.Clear;

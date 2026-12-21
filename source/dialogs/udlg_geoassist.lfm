@@ -189,7 +189,6 @@ object dlgGeoAssist: TdlgGeoAssist
           OnEditingDone = eLongDegEditingDone
           ButtonLayout = mnblStacked
           ButtonWidth = 19
-          MinValue = -1.79769313486232E308
           MaxValue = 180
         end
         object eLongMin: TModernNumberBox
@@ -220,7 +219,6 @@ object dlgGeoAssist: TdlgGeoAssist
           OnEditingDone = eLongDegEditingDone
           ButtonLayout = mnblStacked
           ButtonWidth = 19
-          MinValue = -1.79769313486232E308
           MaxValue = 60
         end
         object eLongSec: TModernNumberBox
@@ -254,7 +252,6 @@ object dlgGeoAssist: TdlgGeoAssist
           OnEditingDone = eLongDegEditingDone
           ButtonLayout = mnblStacked
           ButtonWidth = 19
-          MinValue = -1.79769313486232E308
           MaxValue = 60
           DecimalPlaces = 2
           DecimalSeparator = ','
@@ -356,7 +353,6 @@ object dlgGeoAssist: TdlgGeoAssist
           OnEditingDone = eLongDegEditingDone
           ButtonLayout = mnblStacked
           ButtonWidth = 19
-          MinValue = -1.79769313486232E308
           MaxValue = 90
         end
         object eLatMin: TModernNumberBox
@@ -387,7 +383,6 @@ object dlgGeoAssist: TdlgGeoAssist
           OnEditingDone = eLongDegEditingDone
           ButtonLayout = mnblStacked
           ButtonWidth = 19
-          MinValue = -1.79769313486232E308
           MaxValue = 60
         end
         object eLatSec: TModernNumberBox
@@ -421,7 +416,6 @@ object dlgGeoAssist: TdlgGeoAssist
           OnEditingDone = eLongDegEditingDone
           ButtonLayout = mnblStacked
           ButtonWidth = 19
-          MinValue = -1.79769313486232E308
           MaxValue = 60
           DecimalPlaces = 2
           DecimalSeparator = ','

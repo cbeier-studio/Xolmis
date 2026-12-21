@@ -23,7 +23,7 @@ interface
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Grids, Buttons, ComCtrls, StdCtrls, Menus, Character,
   DB, SQLDB, fpjson, jsonparser, Clipbrd, LCLType, ModernMemo, ModernProgressBar, ModernBitButton, ModernLabel,
-  ModernPanel, ModernStatusBar, ModernComboBox, ModernButton, ModernPopupMenu, BCPanel, data_types, data_schema,
+  ModernPanel, ModernStatusBar, ModernComboBox, ModernButton, ModernPopupMenu, LazDark, data_types, data_schema,
   io_core, Types;
 
 type
@@ -102,7 +102,9 @@ type
     FColumnsLoaded: Boolean;
     FSampleDate: TDate;
     procedure AppendLog(const aMsg: String);
+    published
     procedure ApplyDarkMode;
+    private
     function CellValue(const FieldName: String; Row: Integer): String;
     function ColIsMultiSelection(ACol: Integer): Boolean;
     function ColIsSearchable(aCol: Integer): Boolean;
@@ -194,7 +196,7 @@ uses
   models_record_types, models_taxonomy, models_bands, models_botany, models_birds, models_breeding,
   models_geo, models_sampling, models_institutions, models_methods, models_sampling_plots, models_permits,
   models_projects, models_people, models_specimens, models_sightings,
-  uDarkStyleParams,
+  
   udm_main;
 
 {$R *.lfm}
@@ -220,6 +222,7 @@ end;
 
 procedure TfrmQuickEntry.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   sbOpen.Images := iButtonsDark;
   sbSaveAs.Images := iButtonsDark;
   sbAddRows.Images := iButtonsDark;
@@ -419,7 +422,7 @@ procedure TfrmQuickEntry.FormShow(Sender: TObject);
 var
   filePath: String;
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   with cbExistingRecordPolicy.Items do

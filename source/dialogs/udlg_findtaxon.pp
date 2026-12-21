@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Math, DB, SQLDB, LCLType, Forms, Controls, Graphics, Dialogs, ExtCtrls,
-  StdCtrls, Buttons, BCPanel, ColorSpeedButton, RegExpr, StrUtils,
+  StdCtrls, Buttons, LazDark, RegExpr, StrUtils,
   utils_system, models_taxonomy, data_types, Grids, ModernSearchBox, ModernPanel, models_record_types, Types;
 
 type
@@ -31,13 +31,13 @@ type
 
   TdlgFindTaxon = class(TForm)
     EP: TModernSearchBox;
+    lblEmptyQuery: TLabel;
+    pEmptyQuery: TModernPanel;
     pSearchBar: TModernPanel;
     uList: TDrawGrid;
     iButtons: TImageList;
     iButtonsDark: TImageList;
-    lblEmptyQuery: TLabel;
     dsFind: TDataSource;
-    pEmptyQuery: TBCPanel;
     qFind: TSQLQuery;
     TimerFind: TTimer;
     procedure dsFindStateChange(Sender: TObject);
@@ -63,7 +63,9 @@ type
     FTaxonList: TTaxonList;
     function Pesquisar(aValor: String): Boolean;
     function PesquisarHashtag(aValor: String): Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure MoveGridRow(Delta: Integer);
     procedure GetRankFilter(const aSQL: TStrings; aFilter: TTaxonFilters);
     procedure SetSelect(const aSQL: TStrings; aFilter: TFilterValue; aCriteria: TCriteriaType);
@@ -86,7 +88,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, data_getvalue, data_consts, data_search, utils_conversions, utils_themes, uDarkStyleParams;
+  utils_locale, utils_global, data_getvalue, data_consts, data_search, utils_conversions, utils_themes;
 
 {$R *.lfm}
 
@@ -94,11 +96,8 @@ uses
 
 procedure TdlgFindTaxon.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   EP.Images := iButtonsDark;
-
-  pEmptyQuery.Background.Color := clCardBGDefaultDark;
-  pEmptyQuery.Border.Color := clCardBGSecondaryDark;
-  pEmptyQuery.Color := uList.Color;
 end;
 
 procedure TdlgFindTaxon.dsFindStateChange(Sender: TObject);
@@ -230,7 +229,7 @@ begin
   SetRoundedCorners(Self.Handle, rcSmall);
   {$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   oOrder := COL_SCIENTIFIC_NAME;

@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Character, StdCtrls, ExtCtrls, Buttons,
-  EditBtn, ModernButtonPanel, ModernLabel, ModernRadioButton, ModernEditButton, ATShapeLineBGRA;
+  EditBtn, ModernButtonPanel, ModernLabel, ModernRadioButton, ModernEditButton, LazDark;
 
 type
 
@@ -47,7 +47,9 @@ type
     FTaxonName: String;
     FSelectedOption, FTaxonId: Integer;
     FShowCustomTaxonOption: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property TaxonName: String read FTaxonName write FTaxonName;
     property TaxonId: Integer read FTaxonId write FTaxonId;
@@ -61,7 +63,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, utils_dialogs, utils_finddialogs, models_record_types, udm_main, uDarkStyleParams;
+  utils_locale, utils_global, utils_dialogs, utils_finddialogs, models_record_types, udm_main;
 
 {$R *.lfm}
 
@@ -69,6 +71,7 @@ uses
 
 procedure TdlgTaxonNotFound.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eTaxon.Images := DMM.iEditsDark;
 end;
 
@@ -114,7 +117,7 @@ end;
 
 procedure TdlgTaxonNotFound.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   txtTaxonName.Caption := FTaxonName;

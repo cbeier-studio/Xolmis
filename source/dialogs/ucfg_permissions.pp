@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ComCtrls, ExtCtrls, StdCtrls, Buttons, Menus,
-  ModernSearchBox, ModernButtonPanel, ModernPanel, ModernButton, ModernDivider,
+  ModernSearchBox, ModernButtonPanel, ModernPanel, ModernButton, ModernDivider, LazDark,
   laz.VirtualTrees;
 
 type
@@ -75,7 +75,9 @@ type
       TextType: TVSTTextType; var CellText: String);
   private
     FLoadingPermissions: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     function CurrentRoleId: Integer;
     function CurrentRoleName: String;
     function CurrentRoleDescription: String;
@@ -96,7 +98,7 @@ var
 implementation
 
 uses
-  models_access_control, utils_locale, utils_dialogs, utils_global, utils_themes, udm_main, uedt_role, uDarkStyleParams;
+  models_access_control, utils_locale, utils_dialogs, utils_global, utils_themes, udm_main, uedt_role;
 
 {$R *.lfm}
 
@@ -112,6 +114,7 @@ type
 
 procedure TcfgPermissions.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pBottom.Images := DMM.iEditsDark;
   sbNew.Images := iButtonsDark;
   sbEdit.Images := iButtonsDark;
@@ -157,7 +160,7 @@ end;
 
 procedure TcfgPermissions.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   vtPermissions.NodeDataSize := SizeOf(TPermissionNodeData);

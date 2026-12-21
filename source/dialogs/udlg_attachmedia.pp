@@ -21,7 +21,7 @@ unit udlg_attachmedia;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Menus, StdCtrls, Character, ATShapeLineBGRA, Buttons,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Menus, StdCtrls, Character, LazDark, Buttons,
   EditBtn, ModernPanel, ModernBitButton, ModernPopupMenu, ModernEditButton, ModernLabel, models_media;
 
 type
@@ -132,7 +132,9 @@ type
     FExpeditionId, FSurveyId, FSightingId, FNestId, FNestRevisionId, FEggId, FSpecimenId: Integer;
     FProjectId, FPermitId, FSamplingPlotId, FMethodId: Integer;
     FAttachmentType: TAttachMediaTypes;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property AttachmentType: TAttachMediaTypes read FAttachmentType write FAttachmentType;
     property AuthorId: Integer read FAuthorId write FAuthorId;
@@ -162,7 +164,7 @@ implementation
 uses
   utils_global, utils_finddialogs, models_record_types,
   data_types, data_getvalue, data_consts,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -170,6 +172,7 @@ uses
 
 procedure TdlgAttachMedia.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eAuthor.Images := DMM.iEditsDark;
   eLocality.Images := DMM.iEditsDark;
   eTaxon.Images := DMM.iEditsDark;
@@ -784,7 +787,7 @@ end;
 
 procedure TdlgAttachMedia.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   // Show fields by attachment type

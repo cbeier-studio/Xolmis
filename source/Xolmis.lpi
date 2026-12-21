@@ -275,7 +275,7 @@
       <UseVersionInfo Value="True"/>
       <AutoIncrementBuild Value="True"/>
       <MinorVersionNr Value="1"/>
-      <BuildNr Value="555"/>
+      <BuildNr Value="560"/>
       <Attributes pvaPreRelease="True"/>
       <StringTable CompanyName="Christian Beier" LegalCopyright="© 2023-2026 Christian Beier" ProductName="Xolmis" ProductVersion="0.1"/>
     </VersionInfo>
@@ -395,7 +395,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="utils;models;data;dialogs;edit_dialogs;data_modules;screens;io;modules;metadarkstyle\src;providers;reports"/>
+            <OtherUnitFiles Value="utils;models;data;dialogs;edit_dialogs;data_modules;screens;io;modules;providers;reports"/>
             <UnitOutputDirectory Value="..\lib\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <CodeGeneration>
@@ -572,6 +572,12 @@
       <FormatVersion Value="2"/>
     </RunParams>
     <RequiredPackages>
+      <Item>
+        <PackageName Value="LazDarkRuntime"/>
+      </Item>
+      <Item>
+        <PackageName Value="LazDarkDsgn"/>
+      </Item>
       <Item>
         <PackageName Value="moderncontrols"/>
       </Item>
@@ -1788,6 +1794,7 @@
         <Filename Value="dialogs\udlg_markdown.pp"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="dlgMarkdown"/>
+        <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit>
       <Unit>
@@ -1814,10 +1821,6 @@
         <ResourceBaseClass Value="Form"/>
       </Unit>
     </Units>
-    <Debugger>
-      <StoreDebuggerClassConfInSession Value="True"/>
-      <StoreBackendConverterConfigInSession Value="True"/>
-    </Debugger>
   </ProjectOptions>
   <CompilerOptions>
     <Version Value="11"/>
@@ -1841,17 +1844,4 @@
       </Options>
     </Linking>
   </CompilerOptions>
-  <Debugging>
-    <Exceptions>
-      <Item>
-        <Name Value="EAbort"/>
-      </Item>
-      <Item>
-        <Name Value="ECodetoolError"/>
-      </Item>
-      <Item>
-        <Name Value="EFOpenError"/>
-      </Item>
-    </Exceptions>
-  </Debugging>
 </CONFIG>

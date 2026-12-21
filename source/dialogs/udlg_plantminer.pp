@@ -22,7 +22,7 @@ unit udlg_plantminer;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ValEdit, ExtCtrls, Buttons, Types, Grids,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ValEdit, ExtCtrls, Buttons, Types, Grids, LazDark,
   fphttpclient, openssl, opensslsockets, LCLIntf, StdCtrls, ModernButtonPanel, ModernAlert, fpjson;
 
 type
@@ -88,7 +88,9 @@ type
     RegPM: String;
     xNome, xFam, xGen, xSp, xAut, xNvInfra, xInfra: String;
     PM: TPlantList;
+    published
     procedure ApplyDarkMode;
+    private
     procedure GetPlantminer;
   public
     procedure SetDialogPosition(X, Y: Integer; ControlWidth, ControlHeight: Integer);
@@ -109,7 +111,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, utils_system, utils_dialogs, utils_themes, uDarkStyleParams;
+  utils_locale, utils_global, utils_system, utils_dialogs, utils_themes;
 
 {$R *.lfm}
 
@@ -203,6 +205,7 @@ end;
 
 procedure TdlgPlantminer.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
 end;
 
 procedure TdlgPlantminer.FormKeyPress(Sender: TObject; var Key: char);
@@ -225,7 +228,7 @@ begin
   SetRoundedCorners(Self.Handle, rcSmall);
   {$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   // Busca no Plantminer

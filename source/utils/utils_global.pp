@@ -191,7 +191,7 @@ type
   TLogEventAction = (leaStarting, leaEnd, leaStart, leaFinish, leaOpen, leaClose, leaActiveTab,
     leaExecute, leaCommit, leaRollback);
   TAppEvent = (evGazetteerChanged, evMethodCategoryChanged, evAutoAdjustColumnsChanged, evDefaultRowHeightChanged,
-    evDatabaseRestored);
+    evDatabaseRestored, evThemeChanged, evThemeStateCapture);
 
 
 const

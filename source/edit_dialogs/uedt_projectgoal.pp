@@ -21,7 +21,7 @@ unit uedt_projectgoal;
 interface
 
 uses
-  atshapelinebgra, Classes, DB, ExtCtrls, StdCtrls, SysUtils, Forms, Controls, EditBtn,
+  Classes, DB, ExtCtrls, StdCtrls, SysUtils, Forms, Controls, EditBtn, LazDark,
   Graphics, Dialogs, Buttons, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernComboBox, models_projects;
 
 type
@@ -57,7 +57,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property ProjectGoal: TProjectGoal read FGoal write SetGoal;
@@ -72,7 +74,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_conversions,
   data_columns, models_record_types,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -80,6 +82,7 @@ uses
 
 procedure TedtProjectGoal.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   btnHelp.Images := DMM.iEditsDark;
 end;
 
@@ -130,7 +133,7 @@ end;
 
 procedure TedtProjectGoal.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   cbStatus.Items.Clear;

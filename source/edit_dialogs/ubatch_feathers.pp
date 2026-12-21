@@ -21,7 +21,7 @@ unit ubatch_feathers;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, StdCtrls, Character, Graphics, Dialogs, ExtCtrls, Menus,
+  Classes, SysUtils, Forms, Controls, StdCtrls, Character, Graphics, Dialogs, ExtCtrls, Menus, LazDark,
   ModernPanel, ModernBitButton, ModernPopupMenu, ModernLabel, ModernNumberBox, ModernEditButton,
   ModernDateEdit, ModernTimeEdit, ModernComboBox, DateUtils;
 
@@ -164,7 +164,9 @@ type
     FCaptureId, FSightingId, FIndividualId: Integer;
     FTaxonId, FLocalityId, FObserverId: Integer;
     procedure AddFeathersBatch;
+    published
     procedure ApplyDarkMode;
+    private
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
   public
@@ -181,7 +183,7 @@ implementation
 uses
   utils_locale, utils_global, utils_finddialogs, utils_dialogs, utils_editdialogs, utils_validations, utils_conversions,
   data_types, data_getvalue, data_columns, data_consts, models_record_types, models_birds, models_taxonomy,
-  udlg_loading, udm_main, udm_grid, uDarkStyleParams;
+  udlg_loading, udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -460,6 +462,7 @@ end;
 
 procedure TbatchFeathers.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eCapture.Images := DMM.iEditsDark;
   eSighting.Images := DMM.iEditsDark;
   eIndividual.Images := DMM.iEditsDark;
@@ -796,7 +799,7 @@ end;
 
 procedure TbatchFeathers.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   cbSource.Items.Clear;

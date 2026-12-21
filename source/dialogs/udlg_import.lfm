@@ -1531,6 +1531,7 @@ object dlgImport: TdlgImport
               TabOrder = 1
               OnChange = eScaleChange
               ButtonLayout = mnblStacked
+              ButtonWidth = 28
               Value = 1
               DecimalPlaces = 2
               DecimalSeparator = ','
@@ -1643,6 +1644,7 @@ object dlgImport: TdlgImport
               TabOrder = 1
               OnChange = eRoundPrecisionChange
               ButtonLayout = mnblStacked
+              ButtonWidth = 28
               Value = 2
             end
             object lblRoundValue: TModernLabel

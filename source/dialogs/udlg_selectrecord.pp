@@ -21,7 +21,7 @@ unit udlg_selectrecord;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, EditBtn, ExtCtrls, ATShapeLineBGRA, Buttons,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, EditBtn, ExtCtrls, LazDark, Buttons,
   ModernButtonPanel, ModernEditButton, Character;
 
 type
@@ -40,7 +40,9 @@ type
   private
     FPromptStr: String;
     FRecordKey: Integer;
+    published
     procedure ApplyDarkMode;
+    private
     procedure SetPromptString(Value: String);
   public
     property PromptString: String read FPromptStr write SetPromptString;
@@ -53,7 +55,7 @@ var
 implementation
 
 uses
-  utils_global, data_types, utils_finddialogs, udm_main, uDarkStyleParams;
+  utils_global, data_types, utils_finddialogs, udm_main;
 
 {$R *.lfm}
 
@@ -61,6 +63,7 @@ uses
 
 procedure TdlgSelectRecord.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eSelected.Images := DMM.iEditsDark;
 end;
 
@@ -115,7 +118,7 @@ end;
 
 procedure TdlgSelectRecord.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 end;
 

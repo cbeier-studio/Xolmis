@@ -939,7 +939,6 @@ object edtAudioInfo: TedtAudioInfo
           OnKeyPress = eRecordingTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 100
           ValueType = mntFloat
           DecimalPlaces = 1
@@ -1060,7 +1059,6 @@ object edtAudioInfo: TedtAudioInfo
           OnKeyPress = eRecordingTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 12
         end
       end
@@ -1162,7 +1160,6 @@ object edtAudioInfo: TedtAudioInfo
           OnKeyPress = eRecordingTimeKeyPress
           ButtonLayout = mnblRight
           ButtonWidth = 23
-          MinValue = -1.79769313486232E308
           MaxValue = 100
         end
       end

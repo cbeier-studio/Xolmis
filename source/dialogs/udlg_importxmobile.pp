@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, ComCtrls, DBCtrls, Buttons, DateUtils, StdCtrls,
-  EditBtn, atshapelinebgra, BCPanel, DB, SQLDB, fpjson, jsonparser, LCLIntf, Grids, Menus, ModernPopupMenu, ModernPanel,
+  EditBtn, LazDark, DB, SQLDB, fpjson, jsonparser, LCLIntf, Grids, Menus, ModernPopupMenu, ModernPanel,
   ModernBitButton, ModernLabel, ModernEditButton, ModernButton, ModernComboBox, ModernProgressBar, ModernMemo, StrUtils,
   Character, io_core, models_sampling, models_breeding, models_xmobile, models_record_types;
 
@@ -123,7 +123,9 @@ type
     RevisionObject, EggObject: TJSONObject;
     JSONArray, SpeciesArray, PoisArray, VegetationArray, WeatherArray: TJSONArray;
     RevisionArray, EggArray: TJSONArray;
+    published
     procedure ApplyDarkMode;
+    private
     function AddNestOwner(aNestId, aIndividualId: Integer; aRole: TNestRole): Integer;
     procedure AppendLog(const aMsg: String);
     function GetContentType: TMobileContentType;
@@ -166,7 +168,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_themes, utils_editdialogs,
   data_types, data_getvalue, data_consts,
   models_geo, models_sightings, models_specimens,
-  udm_main, udm_grid, udm_sampling, udlg_loading, udlg_taxonnotfound, uDarkStyleParams;
+  udm_main, udm_grid, udm_sampling, udlg_loading, udlg_taxonnotfound;
 
 {$R *.lfm}
 
@@ -209,6 +211,7 @@ end;
 
 procedure TdlgImportXMobile.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   //pContentFinished.Background.Color := ;
 
   btnHelp.Images := iButtonsDark;
@@ -424,7 +427,7 @@ end;
 
 procedure TdlgImportXMobile.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   with cbExistingRecordPolicy.Items do

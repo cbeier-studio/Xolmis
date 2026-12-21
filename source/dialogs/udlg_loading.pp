@@ -35,7 +35,9 @@ type
     procedure BackupProgress(Sender: TObject; Remaining, PageCount: integer);
     procedure ZipperProgress(Sender: TObject; const Pct: Double);
   private
+    published
     procedure ApplyDarkMode;
+    private
     function GetMin: Integer;
     function GetMax: Integer;
     function GetProgress: Integer;
@@ -103,6 +105,7 @@ end;
 
 procedure TdlgLoading.ApplyDarkMode;
 begin
+  CaptureLightThemeState;
 end;
 
 procedure TdlgLoading.BackupProgress(Sender: TObject; Remaining, PageCount: integer);

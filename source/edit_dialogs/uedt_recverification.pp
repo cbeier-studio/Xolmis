@@ -21,7 +21,7 @@ unit uedt_recverification;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, DateUtils, StdCtrls, ExtCtrls, atshapelinebgra, EditBtn,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, DateUtils, StdCtrls, ExtCtrls, EditBtn, LazDark,
   Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernEditButton,
   ModernMemo, DB, SQLDB, Character, data_types;
 
@@ -61,7 +61,9 @@ type
     FTableType, FChildType: TTableType;
     FId, FPersonId: Integer;
     procedure AddVerification;
+    published
     procedure ApplyDarkMode;
+    private
     function ValidateData: Boolean;
   public
     property TableType: TTableType read FTableType write FTableType default tbNone;
@@ -76,8 +78,7 @@ implementation
 
 uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_editdialogs,
-  udm_main, udm_grid, udm_sampling,
-  uDarkStyleParams;
+  udm_main, udm_grid, udm_sampling;
 
 {$R *.lfm}
 
@@ -125,6 +126,7 @@ end;
 
 procedure TedtRecVerification.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   //eDate.Images := DMM.iEditsDark;
   eResearcher.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
@@ -209,7 +211,7 @@ end;
 
 procedure TedtRecVerification.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   cbStatus.Items.Clear;

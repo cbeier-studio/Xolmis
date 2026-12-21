@@ -21,9 +21,9 @@ unit ubatch_bandstransfer;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, EditBtn, Spin, StdCtrls, Buttons, Menus, ModernPanel,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, EditBtn, StdCtrls, Buttons, Menus, ModernPanel,
   ModernBitButton, ModernPopupMenu, ModernDateEdit, ModernComboBox, ModernNumberBox, ModernEditButton, ModernLabel,
-  ATShapeLineBGRA, DateUtils, Character;
+  LazDark, DateUtils, Character;
 
 type
 
@@ -61,7 +61,9 @@ type
     procedure sbSaveClick(Sender: TObject);
   private
     FRequesterId, FSenderId: Integer;
+    published
     procedure ApplyDarkMode;
+    private
     function IsRequiredFilled: Boolean;
     procedure TransferBands;
     function ValidateData(aInitial, aFinal: Integer): Boolean;
@@ -77,7 +79,7 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_conversions, utils_editdialogs,
   data_types, data_columns, data_services, models_record_types, models_bands,
-  udm_main, udm_grid, udlg_loading, uDarkStyleParams;
+  udm_main, udm_grid, udlg_loading;
 
 {$R *.lfm}
 
@@ -85,6 +87,7 @@ uses
 
 procedure TbatchBandsTransfer.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eTransferDate.Images := DMM.iEditsDark;
   eRequester.Images := DMM.iEditsDark;
   btnHelp.Images := DMM.iEditsDark;
@@ -182,7 +185,7 @@ end;
 
 procedure TbatchBandsTransfer.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   eTransferDate.Text := DateToStr(Today);

@@ -21,7 +21,7 @@ unit ucfg_users;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, Menus,
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, Menus, LazDark,
   DBCtrls, DBGrids, ModernButtonPanel, ModernSearchBox, ModernDivider, ModernButton, ModernPanel, DB, SQLDB;
 
 type
@@ -69,7 +69,9 @@ type
     procedure sbRefreshRecordsClick(Sender: TObject);
     procedure TimerFindTimer(Sender: TObject);
   private
+    published
     procedure ApplyDarkMode;
+    private
   public
 
   end;
@@ -82,7 +84,7 @@ implementation
 uses
   utils_global, models_users, data_types, data_management, utils_editdialogs, utils_themes, data_search, data_consts,
   models_access_control, ucfg_permissions,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -90,6 +92,7 @@ uses
 
 procedure TcfgUsers.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pClient.Color := clSolidBGBaseDark;
 
   sbNew.Images := iButtonsDark;
@@ -193,7 +196,7 @@ end;
 
 procedure TcfgUsers.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if not ActiveUser.HasPermission(PERM_USERS_MANAGE) then

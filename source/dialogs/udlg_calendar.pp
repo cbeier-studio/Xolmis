@@ -21,9 +21,9 @@ unit udlg_calendar;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Calendar, DBCtrls, StdCtrls, Spin, ExtCtrls, Buttons,
-  ModernCalendar, ModernPanel, ModernBitButton, ModernButton, ModernLabel, ModernNumberBox, SpinEx, DateUtils,
-  utils_system, atshapelinebgra, BCPanel;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, DBCtrls, StdCtrls, ExtCtrls, Buttons, LazDark,
+  ModernCalendar, ModernPanel, ModernBitButton, ModernButton, ModernLabel, ModernNumberBox, DateUtils,
+  utils_system;
 
 type
 
@@ -40,11 +40,11 @@ type
     lblMonths: TModernLabel;
     lblYears: TModernLabel;
     pBottom: TModernPanel;
-    pCalendar: TBCPanel;
+    pCalendar: TModernPanel;
     pDays: TModernPanel;
     pMonths: TModernPanel;
     pOperations: TModernPanel;
-    pRight: TBCPanel;
+    pRight: TModernPanel;
     pYears: TModernPanel;
     rbAdd: TModernButton;
     rbSubtract: TModernButton;
@@ -60,7 +60,9 @@ type
   private
     xData, BaseDate: TDate;
     xDataStr: String;
+    published
     procedure ApplyDarkMode;
+    private
   public
     procedure SetDialogPosition(X, Y: Integer; ControlWidth, ControlHeight: Integer);
 
@@ -74,7 +76,7 @@ var
 implementation
 
 uses
-  utils_global, utils_themes, uDarkStyleParams;
+  utils_global, utils_themes;
 
 {$R *.lfm}
 
@@ -82,6 +84,7 @@ uses
 
 procedure TdlgCalendar.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   rbAdd.Images := iCalendarDark;
   rbSubtract.Images := iCalendarDark;
 end;
@@ -161,7 +164,7 @@ begin
   SetRoundedCorners(Self.Handle, rcSmall);
   {$ENDIF}
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if (Length(DateString) > 0) then

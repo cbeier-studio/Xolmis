@@ -21,9 +21,9 @@ unit uedt_nestrevision;
 interface
 
 uses
-  BCPanel, Classes, EditBtn, Spin, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls,
+  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, LazDark,
   Buttons, Menus, ModernPopupMenu, ModernPanel, ModernLabel, ModernEditButton, ModernBitButton, ModernDateEdit,
-  ModernTimeEdit, ModernComboBox, ModernNumberBox, ModernCheckBox, ModernMemo, DateUtils, atshapelinebgra,
+  ModernTimeEdit, ModernComboBox, ModernNumberBox, ModernCheckBox, ModernMemo, DateUtils,
   models_breeding;
 
 type
@@ -104,7 +104,9 @@ type
     procedure SetRevision(Value: TNestRevision);
     procedure GetRecord;
     procedure SetRecord;
+    published
     procedure ApplyDarkMode;
+    private
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
   public
@@ -122,7 +124,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_themes, utils_validations, utils_editdialogs,
   utils_conversions,
   data_types, data_getvalue, data_consts, data_columns, models_record_types, models_taxonomy,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -130,6 +132,7 @@ uses
 
 procedure TedtNestRevision.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eNest.Images := DMM.iEditsDark;
   eRevisionDate.Images := DMM.iEditsDark;
   eRevisionTime.Images := DMM.iEditsDark;
@@ -347,7 +350,7 @@ end;
 
 procedure TedtNestRevision.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   pNest.Visible := FNestId = 0;

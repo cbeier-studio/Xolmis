@@ -21,8 +21,8 @@ unit uedt_botanictaxon;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons,
-  ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernEdit, ModernComboBox, atshapelinebgra,
+  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, LazDark,
+  ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernEdit, ModernComboBox,
   models_botany;
 
 type
@@ -73,7 +73,9 @@ type
     procedure SetTaxon(Value: TBotanicalTaxon);
     procedure GetRecord;
     procedure SetRecord;
+    published
     procedure ApplyDarkMode;
+    private
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
   public
@@ -89,7 +91,7 @@ implementation
 uses
   utils_locale, utils_global, utils_finddialogs, utils_dialogs, utils_validations,
   data_types, data_getvalue, data_consts, data_columns, models_record_types, models_taxonomy,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -97,6 +99,7 @@ uses
 
 procedure TedtBotanicTaxon.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eName.Images := DMM.iEditsDark;
   eParentTaxon.Images := DMM.iEditsDark;
   eValidName.Images := DMM.iEditsDark;
@@ -226,7 +229,7 @@ end;
 
 procedure TedtBotanicTaxon.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FillComboBox(cbRank, 'taxon_ranks', COL_RANK_NAME, COL_RANK_SEQUENCE, COL_ICBN);

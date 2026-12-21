@@ -5,7 +5,7 @@ unit udlg_markdown;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Pixie.MarkdownView, Pixie.Types;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, LazDark, Pixie.MarkdownView, Pixie.Types;
 
 const
   CDefaultDarkCss =
@@ -151,16 +151,13 @@ var
 
 implementation
 
-uses
-  uDarkStyleParams;
-
 {$R *.lfm}
 
 { TdlgMarkdown }
 
 procedure TdlgMarkdown.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     MdView.UserCss := CDefaultDarkCss;
 end;
 

@@ -21,9 +21,9 @@ unit uedt_permit;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, LResources, DateUtils, Character, Forms, Controls, Graphics, Dialogs, ExtCtrls,
+  Classes, EditBtn, SysUtils, DB, LResources, DateUtils, Character, Forms, Controls, Graphics, Dialogs, ExtCtrls, LazDark,
   StdCtrls, Buttons, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernEdit,
-  ModernComboBox, ModernDateEdit, ModernMemo, atshapelinebgra, BCPanel, models_permits;
+  ModernComboBox, ModernDateEdit, ModernMemo, models_permits;
 
 type
 
@@ -82,7 +82,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property Permit: TPermit read FPermit write SetPermit;
@@ -98,12 +100,13 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_themes, utils_editdialogs,
   utils_conversions,
   data_types, data_getvalue, data_consts, data_columns,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 { TedtPermit }
 
 procedure TedtPermit.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eProject.Images := DMM.iEditsDark;
   eDispatchDate.Images := DMM.iEditsDark;
   eExpireDate.Images := DMM.iEditsDark;
@@ -201,7 +204,7 @@ end;
 
 procedure TedtPermit.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   with cbPermitType.Items do

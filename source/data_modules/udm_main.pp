@@ -21,9 +21,9 @@ unit udm_main;
 interface
 
 uses
-  Classes, SysUtils, Forms, Dialogs, ExtDlgs, Controls, fpsexport, UniqueInstance, DB,
-  SdfData, SQLDB, SQLDBLib, SQLite3Conn, fpjson, eventlog, models_users,
-  fpcsvexport, fpSimpleXMLExport, fpDBExport, memds, ImgList, ModernThemeManager, mvPluginCommon, mvPlugins;
+  Classes, SysUtils, Forms, Dialogs, ExtDlgs, Controls, fpsexport, UniqueInstance, DB, SdfData, SQLDB, SQLDBLib,
+  SQLite3Conn, fpjson, eventlog, models_users, fpcsvexport, fpSimpleXMLExport, fpDBExport, memds, ImgList, LazDark,
+  LazDarkComponent, ModernThemeManager, mvPluginCommon, mvPlugins;
 
 type
 
@@ -51,6 +51,7 @@ type
     iCheckbox: TImageList;
     iTreesDark: TImageList;
     iWebDark: TImageList;
+    LazDark1: TLazDark;
     ModernThemes: TModernThemeManager;
     OpenAudios: TOpenDialog;
     OpenVideos: TOpenDialog;
@@ -154,6 +155,7 @@ type
     UID: TGUID;
     OldUser: TUser;
     FWaitingConnection: Boolean;
+    procedure OnThemeChanged;
     procedure OpenSystemDatabase;
   public
     property WaitingConnection: Boolean read FWaitingConnection write FWaitingConnection;
@@ -165,7 +167,7 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, utils_dialogs, uDarkStyleParams,
+  utils_locale, utils_global, utils_dialogs,
   data_types, data_management, data_columns, data_schema, data_providers, models_access_control;
 
 {$R *.lfm}
@@ -176,6 +178,7 @@ procedure TDMM.DataModuleCreate(Sender: TObject);
 var
   logFull: Boolean;
 begin
+  EventBus.Subscribe(evThemeChanged, @OnThemeChanged);
   FWaitingConnection := False;
   sysCon.DatabaseName := EmptyStr;
   sqlCon.DatabaseName := EmptyStr;
@@ -225,12 +228,13 @@ begin
 
   //RegisterDatabaseSchema;
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ModernThemes.ActiveTheme := 'Dark';
 end;
 
 procedure TDMM.DataModuleDestroy(Sender: TObject);
 begin
+  EventBus.Unsubscribe(evThemeChanged, @OnThemeChanged);
   if Assigned(DBSchema) then
     DBSchema.Free;
 
@@ -263,6 +267,14 @@ begin
   begin
     xSettings.Free;
   end;
+end;
+
+procedure TDMM.OnThemeChanged;
+begin
+  if LazDark.IsDark then
+    ModernThemes.ActiveTheme := 'Dark'
+  else
+    ModernThemes.ActiveTheme := 'Light';
 end;
 
 procedure TDMM.iCheckboxGetWidthForPPI(Sender: TCustomImageList; AImageWidth, APPI: Integer;

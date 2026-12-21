@@ -21,7 +21,8 @@ unit udlg_tourtip;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, ImgList, ModernLabel, ModernBitButton;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, ImgList, LazDark,
+  ModernLabel, ModernBitButton;
 
 type
   TOnboardingSide = (olTop, olBottom, olLeft, olRight);
@@ -60,7 +61,9 @@ type
     procedure SetPosition(aValue: TPoint);
     procedure SetTipText(aValue: String);
   public
+    published
     procedure ApplyDarkMode;
+    public
 
     procedure AddTip(ATarget: TControl; const AImageIndex: Integer; const AText: string; ASide: TOnboardingSide);
     procedure ShowTip(ATarget: TControl; const AImageIndex: Integer; const AText: string; ASide: TOnboardingSide);
@@ -78,7 +81,7 @@ var
 implementation
 
 uses
-  utils_system, utils_themes, uDarkStyleParams;
+  utils_system, utils_themes;
 
 {$R *.lfm}
 
@@ -102,6 +105,7 @@ end;
 
 procedure TdlgTourTip.ApplyDarkMode;
 begin
+  CaptureLightThemeState;
   lineLeft.Brush.Color := ActiveTheme.Interactive.WindowTitle;
   Color := ActiveTheme.Interactive.SelectionBackground;
 end;
@@ -129,7 +133,7 @@ begin
 
   Color := ActiveTheme.Interactive.WindowTitle;
 
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   //icoTip.Visible := IconImages <> nil;

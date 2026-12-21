@@ -21,7 +21,7 @@ unit udlg_login;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls,
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, LCLType, LazDark,
   StdCtrls, Buttons, ModernLabel, ModernEdit, ModernEditButton, ModernPanel, ModernBitButton;
 
 type
@@ -51,7 +51,9 @@ type
     xCodUser, uForce: Integer;
     xNome, xUser: String;
     nAdmin, LoginOK: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     function ValidatePassword: Boolean;
   public
     property NeedAdmin: Boolean read nAdmin write nAdmin;
@@ -67,8 +69,8 @@ var
 implementation
 
 uses
-  utils_locale, utils_global, utils_graphics, utils_themes, utils_dialogs, data_getvalue, data_consts, udm_main, LCLType,
-  uDarkStyleParams, utils_passwords;
+  utils_locale, utils_global, utils_graphics, utils_themes, utils_dialogs, data_getvalue, data_consts, udm_main,
+  utils_passwords;
 
 {$R *.lfm}
 
@@ -94,6 +96,7 @@ end;
 
 procedure TdlgLogin.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   ePassword.Images := iButtonsDark;
 
   lblLogin.Font.Color := ActiveTheme.Interactive.WindowTitle;
@@ -150,7 +153,7 @@ end;
 
 procedure TdlgLogin.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   eUsername.ReadOnly := False;

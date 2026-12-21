@@ -21,7 +21,7 @@ unit uedt_documentinfo;
 interface
 
 uses
-  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, DateUtils, LazFileUtils, ExtCtrls,
+  Classes, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, DateUtils, LazFileUtils, ExtCtrls, LazDark,
   ModernPanel, ModernBitButton, ModernLabel, ModernComboBox, ModernEdit, ModernEditButton, ModernDateEdit,
   ModernTimeEdit, Character, models_media;
 
@@ -88,7 +88,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure MediaFileExists;
     function ValidateMediaFile: TModalResult;
   public
@@ -117,7 +119,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_conversions, utils_validations, utils_themes,
   data_types, data_consts, data_getvalue, data_columns,
   models_record_types, models_taxonomy,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 {$R *.lfm}
 
@@ -125,6 +127,7 @@ uses
 
 procedure TedtDocumentInfo.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   icoFileError.Images := DMM.iEditsDark;
   eDocumentDate.Images := DMM.iEditsDark;
   eDocumentTime.Images := DMM.iEditsDark;
@@ -223,7 +226,7 @@ end;
 
 procedure TedtDocumentInfo.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   cbDocumentType.Items.Clear;

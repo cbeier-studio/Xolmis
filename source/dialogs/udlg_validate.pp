@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, ModernButtonPanel, Pixie.HtmlView,
-  atshapelinebgra;
+  LazDark;
 
 type
 
@@ -40,7 +40,9 @@ type
     FMsgList: TStrings;
     FHtml: TStrings;
     FHeader: String;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property Header: String read FHeader write FHeader;
     property MessageList: TStrings read FMsgList write FMsgList;
@@ -51,7 +53,7 @@ var
 
 implementation
 
-uses utils_locale, utils_global, uDarkStyleParams, Pixie.Types;
+uses utils_locale, utils_global, Pixie.Types;
 
 {$R *.lfm}
 
@@ -65,6 +67,7 @@ end;
 
 procedure TdlgValidate.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   LV.ColorScheme := pcsDark;
 end;
 
@@ -95,7 +98,7 @@ procedure TdlgValidate.FormShow(Sender: TObject);
 var
   i: Integer;
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   FHtml.Add('<!DOCTYPE html>');
@@ -103,7 +106,7 @@ begin
   FHtml.Add('  body {');
   FHtml.Add('    font-family: Segoe UI, Arial, sans-serif;');
   FHtml.Add('    font-size: 14px;');
-  if IsDarkModeEnabled then
+  if IsDark then
   begin
     FHtml.Add('    background-color: #1c1c1c;');
     FHtml.Add('    color: #ffffff;');
@@ -115,7 +118,7 @@ begin
   end;
   FHtml.Add('  }');
   FHtml.Add('  .alert {');
-  if IsDarkModeEnabled then
+  if IsDark then
   begin
     FHtml.Add('    background-color: #433519;');
     FHtml.Add('    color: #fce100;');

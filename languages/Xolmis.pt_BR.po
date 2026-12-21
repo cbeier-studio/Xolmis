@@ -4411,11 +4411,6 @@ msgctxt "tdlgbandsbalance.pmgsavesas.caption"
 msgid "Export CSV"
 msgstr "Exportar CSV"
 
-#: tdlgbandsbalance.pmsg.caption
-msgctxt "tdlgbandsbalance.pmsg.caption"
-msgid "Calculating band balance..."
-msgstr "Calculando o saldo das anilhas..."
-
 #: tdlgbandsbalance.sbclose.caption
 msgctxt "tdlgbandsbalance.sbclose.caption"
 msgid "Close"

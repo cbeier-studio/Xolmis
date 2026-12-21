@@ -1359,7 +1359,7 @@ object dlgExport: TdlgExport
       TabOrder = 1
       OnChange = cbFileTypeChange
       Button.Left = 293
-      Button.Height = 26
+      Button.Height = 10
       Button.Top = 21
       Button.Width = 23
       Button.Caption = ''

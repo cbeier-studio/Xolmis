@@ -21,7 +21,7 @@ unit uedt_weatherlog;
 interface
 
 uses
-  Classes, SysUtils, DB, LResources, Forms, Controls, DateUtils, Character, Graphics, Dialogs,
+  Classes, SysUtils, DB, LResources, Forms, Controls, DateUtils, Character, Graphics, Dialogs, LazDark,
   ExtCtrls, StdCtrls, ModernPanel, ModernBitButton, ModernLabel, ModernDateEdit, ModernTimeEdit,
   ModernComboBox, ModernEditButton, ModernNumberBox, ModernMemo, models_sampling;
 
@@ -91,7 +91,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property WeatherLog: TWeatherLog read FWeather write SetWeather;
@@ -106,12 +108,13 @@ implementation
 uses
   utils_locale, utils_global, utils_dialogs, utils_validations, utils_conversions, utils_finddialogs,
   data_types, data_columns, data_consts, data_getvalue, models_record_types,
-  udm_main, uDarkStyleParams;
+  udm_main;
 
 { TedtWeatherLog }
 
 procedure TedtWeatherLog.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eSampleDate.Images := DMM.iEditsDark;
   eSampleTime.Images := DMM.iEditsDark;
   eObserver.Images := DMM.iEditsDark;
@@ -203,7 +206,7 @@ end;
 
 procedure TedtWeatherLog.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   cbSampleMoment.Items.CommaText := rsMomentStart + ',' + rsMomentMiddle + ',' + rsMomentEnd;

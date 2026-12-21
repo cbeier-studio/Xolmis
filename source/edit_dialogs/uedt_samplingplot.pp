@@ -21,9 +21,9 @@ unit uedt_samplingplot;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus,
+  Classes, EditBtn, SysUtils, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, Buttons, Menus, LazDark,
   ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEdit, ModernEditButton, ModernComboBox, ModernMemo,
-  Character, atshapelinebgra, models_sampling_plots;
+  Character, models_sampling_plots;
 
 type
 
@@ -85,7 +85,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property SamplingPlot: TSamplingPlot read FSamplingPlot write SetSamplingPlot;
@@ -100,8 +102,7 @@ uses
   utils_locale, utils_global, utils_dialogs, utils_finddialogs, utils_validations, utils_editdialogs, utils_gis,
   utils_conversions,
   data_types, data_getvalue, data_consts, data_columns, models_record_types,
-  udm_main, udm_grid,
-  uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -109,6 +110,7 @@ uses
 
 procedure TedtSamplingPlot.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eLocality.Images := DMM.iEditsDark;
   eLongitude.Images := DMM.iEditsDark;
   eLatitude.Images := DMM.iEditsDark;
@@ -304,7 +306,7 @@ end;
 
 procedure TedtSamplingPlot.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   with cbCoordinatePrecision.Items do

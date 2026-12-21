@@ -21,7 +21,7 @@ unit uedt_imageinfo;
 interface
 
 uses
-  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, StdCtrls, DateUtils, LazFileUtils, Menus,
+  Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, StdCtrls, DateUtils, LazFileUtils, Menus, LazDark,
   ExtCtrls, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernMemo, ModernEditButton,
   ModernDateEdit, ModernTimeEdit, ModernComboBox, ModernEdit, Character, models_media;
 
@@ -118,7 +118,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
     procedure LoadThumbnail;
     procedure MediaFileExists;
     function ValidateMediaFile: TModalResult;
@@ -146,7 +148,7 @@ uses
   utils_global, utils_locale, utils_dialogs, utils_finddialogs, utils_conversions, utils_editdialogs, utils_gis,
   utils_validations, utils_themes,
   data_types, data_consts, data_getvalue, data_columns, models_record_types, models_taxonomy,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -154,6 +156,7 @@ uses
 
 procedure TedtImageInfo.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   icoFileError.Images := DMM.iEditsDark;
   eAuthor.Images := DMM.iEditsDark;
   eImageDate.Images := DMM.iEditsDark;
@@ -461,7 +464,7 @@ end;
 
 procedure TedtImageInfo.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   with cbImageType.Items do

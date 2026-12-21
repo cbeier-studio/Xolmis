@@ -129,7 +129,9 @@ type
     procedure AddBirthday(aName, aBirthday: String);
     procedure AddLifer(aType, aName, aDate: String);
     procedure AddPermit(aName, aExpireDate: String);
+    published
     procedure ApplyDarkMode;
+    private
     procedure RefreshBandBalance;
     procedure RefreshBirthday;
     procedure RefreshPermits;
@@ -153,7 +155,7 @@ var
 implementation
 
 uses
-  cbs_global, cbs_themes, udm_main, ufrm_main,
+  utils_global, cbs_global, cbs_themes, udm_main, ufrm_main,
   {$IFDEF DEBUG}cbs_debug,{$ENDIF}
   uDarkStyleParams;
 
@@ -383,6 +385,7 @@ end;
 
 procedure TfrmDashboard.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   sBox.Color := clSolidBGBaseDark;
   pNumbers.Background.Color := clSolidBGBaseDark;
   pFlow.Color := clSolidBGBaseDark;

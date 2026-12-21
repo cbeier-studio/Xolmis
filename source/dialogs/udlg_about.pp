@@ -21,8 +21,8 @@ unit udlg_about;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Clipbrd, lclintf, ModernDivider,
-  ModernHyperlink, ModernPanel, ModernBitButton;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, Buttons, Clipbrd, lclintf, LazDark,
+  ModernDivider, ModernHyperlink, ModernPanel, ModernBitButton;
 
 type
 
@@ -61,7 +61,9 @@ type
     procedure linkThirdPartyClick(Sender: TObject);
     procedure sbCopyClick(Sender: TObject);
   private
+    published
     procedure ApplyDarkMode;
+    private
   public
 
   end;
@@ -72,7 +74,7 @@ var
 implementation
 
 uses
-  utils_global, utils_taxonomy, utils_autoupdate, utils_themes, uDarkStyleParams;
+  utils_global, utils_taxonomy, utils_autoupdate, utils_themes;
 
 {$R *.lfm}
 
@@ -80,6 +82,7 @@ uses
 
 procedure TdlgAbout.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   pTitle.Color := ActiveTheme.Background.SolidBase;
   //pContent.Color := clVioletBG1Dark;
 
@@ -93,7 +96,7 @@ end;
 
 procedure TdlgAbout.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   pAppVersion.Caption := GetBuildInfoAsString;

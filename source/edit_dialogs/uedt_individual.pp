@@ -21,7 +21,7 @@ unit uedt_individual;
 interface
 
 uses
-  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, atshapelinebgra,
+  Classes, EditBtn, SysUtils, Character, DB, Forms, Controls, Graphics, Dialogs, StdCtrls, ExtCtrls, LazDark,
   Buttons, LCLType, Menus, ModernPopupMenu, ModernPanel, ModernBitButton, ModernLabel, ModernEditButton, ModernDateEdit,
   ModernEdit, ModernComboBox, ModernMemo, models_birds;
 
@@ -138,7 +138,9 @@ type
     procedure SetRecord;
     function IsRequiredFilled: Boolean;
     function ValidateFields: Boolean;
+    published
     procedure ApplyDarkMode;
+    private
   public
     property IsNewRecord: Boolean read FIsNew write FIsNew default False;
     property Individual: TIndividual read FIndividual write SetIndividual;
@@ -153,7 +155,7 @@ uses
   utils_locale, utils_global, utils_system, utils_dialogs, utils_finddialogs, utils_validations, utils_editdialogs,
   utils_conversions,
   data_types, data_getvalue, data_consts, data_columns, models_taxonomy, models_record_types,
-  udm_main, udm_grid, uDarkStyleParams;
+  udm_main, udm_grid;
 
 {$R *.lfm}
 
@@ -161,6 +163,7 @@ uses
 
 procedure TedtIndividual.ApplyDarkMode;
 begin
+  EventBus.Publish(evThemeStateCapture);
   eTaxon.Images := DMM.iEditsDark;
   eBand.Images := DMM.iEditsDark;
   eBandingDate.Images := DMM.iEditsDark;
@@ -521,7 +524,7 @@ end;
 
 procedure TedtIndividual.FormShow(Sender: TObject);
 begin
-  if IsDarkModeEnabled then
+  if IsDark then
     ApplyDarkMode;
 
   if FIsNew then
