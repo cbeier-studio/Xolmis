@@ -42,6 +42,7 @@ object dlgExport: TdlgExport
       TabOrder = 0
       Border.Color = clBtnShadow
       Columns = 2
+      IntegralHeight = True
       OnClickCheck = cklbColumnsClickCheck
     end
     object lblColumns: TModernLabel
@@ -1104,7 +1105,6 @@ object dlgExport: TdlgExport
           TabOrder = 0
           ButtonLayout = mnblRight
           ButtonWidth = 24
-          MinValue = -1.79769313486232E308
           MaxValue = 20
           Value = 2
         end
@@ -1357,13 +1357,15 @@ object dlgExport: TdlgExport
       Border.Color = clBtnShadow
       ReadOnly = True
       TabOrder = 1
-      Button.Left = 288
+      OnChange = cbFileTypeChange
+      Button.Left = 293
       Button.Height = 26
       Button.Top = 21
-      Button.Width = 28
+      Button.Width = 23
       Button.Caption = ''
       Button.Flat = True
       Button.Images = iIcons
+      ButtonWidth = 23
       ItemIndex = 0
       ItemsEx = <      
         item
@@ -1402,10 +1404,11 @@ object dlgExport: TdlgExport
     ThemeManager = DMM.ModernThemes
     Border.Color = clDefault
     CancelButton.Left = 686
-    CancelButton.Height = 26
-    CancelButton.Top = 11
+    CancelButton.Height = 30
+    CancelButton.Top = 9
     CancelButton.Width = 120
     CancelButton.Align = alCustom
+    CancelButton.Cancel = True
     CancelButton.Caption = 'Cancel'
     CancelButton.Images = DMM.iEdits
     CancelButton.ModalResult = 2
@@ -1434,8 +1437,8 @@ object dlgExport: TdlgExport
     HelpButton.ThemeManager = DMM.ModernThemes
     HelpButton.OnClick = pBottomHelpButtonClick
     OKButton.Left = 558
-    OKButton.Height = 26
-    OKButton.Top = 11
+    OKButton.Height = 30
+    OKButton.Top = 9
     OKButton.Width = 120
     OKButton.Align = alCustom
     OKButton.Caption = '&Export'

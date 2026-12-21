@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, FileUtil, LCLIntf, Forms, Controls, Graphics, Dialogs, ComCtrls, Menus, DB, SQLDB, Buttons,
-  ActnList, ExtCtrls, StdCtrls, BCPanel, BCTypes, DateUtils, Types, ImgList, DefaultTranslator, ufrm_customgrid,
+  ActnList, ExtCtrls, StdCtrls, DateUtils, Types, ImgList, DefaultTranslator, ufrm_customgrid,
   TDICardPanel, ModernButton, ModernStatusBar, ModernTabs, ModernPanel, ModernPopupMenu, ModernLabel, ModernScrollBox,
   ModernThemeManager, udlg_rechistory, data_types, utils_global, utils_media;
 
@@ -239,13 +239,10 @@ type
     procedure actDBSettingsExecute(Sender: TObject);
     procedure actExitExecute(Sender: TObject);
     procedure actGiveFeedbackExecute(Sender: TObject);
-    procedure actImportCapturesExecute(Sender: TObject);
     procedure actImportCoordinatesExecute(Sender: TObject);
     procedure actImportEbirdExecute(Sender: TObject);
-    procedure actImportNestsExecute(Sender: TObject);
     procedure actImportWizardExecute(Sender: TObject);
     procedure actImportXolmisMobileExecute(Sender: TObject);
-    procedure actInsertRecordExecute(Sender: TObject);
     procedure actLogoffExecute(Sender: TObject);
     procedure actMaintenanceExecute(Sender: TObject);
     procedure actManageUsersExecute(Sender: TObject);
@@ -313,11 +310,8 @@ type
     procedure sbBackNotificationsClick(Sender: TObject);
     procedure sbHomeClick(Sender: TObject);
     procedure sbNotificationsClick(Sender: TObject);
-    procedure SBarDrawPanel(StatusBar: TStatusBar; Panel: TStatusPanel; const Rect: TRect);
-    procedure TimerFindTimer(Sender: TObject);
     procedure TimerScreenTimer(Sender: TObject);
   private
-    //ActiveQuery: TSQLQuery;
     ActiveGrid: TfrmCustomGrid;
     FBandStockCheckDone: Boolean;
     FPermitExpiringCheckDone: Boolean;
@@ -332,8 +326,6 @@ type
       Pinned: Boolean);
     procedure OpenForm(Sender: TObject; var aForm: TfrmCustomGrid; aTableType: TTableType;
       aCaption: String; aIcon: Integer = -1); overload;
-    //procedure OpenIndividuals(Sender: TObject; var aForm: TfrmIndividuals; aTableType: TTableType;
-    //  aCaption: String; aIcon: Integer = -1); overload;
     procedure CloseAllTabs(ClosePinned: Boolean = False; ExceptIndex: Integer = -1);
     procedure OnDatabaseRestored;
     procedure ApplyDarkMode;
@@ -353,7 +345,6 @@ type
     procedure ApplyFormSettings;
     procedure RefreshNotifications;
     procedure UpdateStatusBar;
-    procedure UpdateMenu(aTab: TPage = nil);
     procedure DoPurgeCache;
 
     procedure ScheduleCachePurge;
@@ -503,17 +494,6 @@ begin
   OpenUrl('https://github.com/cbeier-studio/Xolmis/issues');
 end;
 
-procedure TfrmMain.actImportCapturesExecute(Sender: TObject);
-begin
-  //dlgImportCaptures := TdlgImportCaptures.Create(nil);
-  //with dlgImportCaptures do
-  //try
-  //  ShowModal;
-  //finally
-  //  FreeAndNil(dlgImportCaptures);
-  //end;
-end;
-
 procedure TfrmMain.actImportCoordinatesExecute(Sender: TObject);
 var
   Ext: String;
@@ -545,17 +525,6 @@ begin
   begin
     ImportEbirdData(DMM.OpenCsvDlg.Filename);
   end;
-end;
-
-procedure TfrmMain.actImportNestsExecute(Sender: TObject);
-begin
-  //dlgImportNests := TdlgImportNests.Create(nil);
-  //with dlgImportNests do
-  //try
-  //  ShowModal;
-  //finally
-  //  FreeAndNil(dlgImportNests);
-  //end;
 end;
 
 procedure TfrmMain.actImportWizardExecute(Sender: TObject);
@@ -592,12 +561,6 @@ begin
   finally
     FreeAndNil(dlgImportXMobile);
   end;
-end;
-
-procedure TfrmMain.actInsertRecordExecute(Sender: TObject);
-begin
-  //with sbInsertRecord.ClientToScreen(point(0, sbInsertRecord.Height + 1)) do
-  //  pmAddMenu.Popup(X, Y);
 end;
 
 procedure TfrmMain.actLogoffExecute(Sender: TObject);
@@ -854,12 +817,6 @@ procedure TfrmMain.ApplyDarkMode;
 begin
   pSplash.Color := clSmokeBGDefaultDark;
   pMainMenu.Color := clSolidBGQuaternaryDark;
-  //navTabs.ColorBg := clSolidBGQuaternaryDark;
-  //navTabs.ColorTabActive := clSolidBGQuaternaryDark;
-  //navTabs.ColorTabOver := clSolidBGQuaternaryDark;
-  //navTabs.ColorTabPassive := clSolidBGBaseDark;
-  //navTabs.ColorFontActive := clTextPrimaryDark;
-  //navTabs.ColorFontHot := clTextPrimaryDark;
 
   sbEmptyOpenSurveys.Images := iMenuDark;
   sbEmptyOpenSpecimens.Images := iMenuDark;
@@ -1151,7 +1108,6 @@ begin
 
   // Load version in status bar
   SBar.Panels[6].Text := GetBuildInfoAsString;
-  //lblSbarVersion.Caption := GetBuildInfoAsString;
 
   ScheduleCachePurge;
 
@@ -1165,10 +1121,6 @@ begin
 
   // Adjust to screen resolution
   oldPPI := Self.PixelsPerInch;
-  //if oldPPI <> 96 then
-  //begin
-  //  navTabs.OptScalePercents := (oldPPI * 100) div 96;
-  //end;
 
   // Show beta version onboarding
   if xSettings.FirstBetaVersion then
@@ -1360,16 +1312,6 @@ begin
   end;
   UpdateMenu(PGW.ActivePageComponent);
   pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
-
-  //if (ActiveGrid <> nil) then
-  //begin
-  //  eSearch.Text := ActiveGrid.SearchString;
-  //  TimerFind.Enabled := False;
-  //end else
-  //begin
-  //  eSearch.Text := EmptyStr;
-  //  TimerFind.Enabled := False;
-  //end;
 end;
 
 procedure TfrmMain.navTabsContextPopup(Sender: TObject; MousePos: TPoint; var Handled: Boolean);
@@ -1469,10 +1411,8 @@ begin
   pSplash.Top := PGW.Top + pMainMenu.Height + 1;
   pSplash.Height :=  PGW.Height;
   pSplash.Width :=  PGW.Width;
-  //pSplash.Visible := True;
   Screen.BeginTempCursor(crAppStart);
   SBar.Panels[2].Text := Format(rsLoadingForm, [LowerCase(aCaption)]);
-  //sbarStatus.Caption := Format(rsLoadingForm, [LowerCase(aCaption)]);
   {$IFDEF DEBUG}PerfReset('Open grid ' + aCaption);{$ENDIF}
   aForm := TfrmCustomGrid.Create(Application);
   {$IFDEF DEBUG}PerfMark('TfrmCustomGrid.Create (LFM streaming + FormCreate)');{$ENDIF}
@@ -1489,18 +1429,14 @@ begin
   Tab.Caption := PGW.ActivePageComponent.Caption;
   navTabs.Tabs[PGW.PageIndex].Closable := True;
   navTabs.TabIndex := navTabs.Tabs.Count - 1;
-  //atTabsTabChanged(Sender);
 
-  //mMenu.TabIndex := 3;
   UpdateMenu(PGW.ActivePageComponent);
   pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
   SBar.Panels[2].Text := EmptyStr;
-  //sbarStatus.Caption := EmptyStr;
   Screen.EndTempCursor(crAppStart);
   pSplash.Visible := False;
   {$IFDEF DEBUG}PerfMark('Main tab/menu update');{$ENDIF}
 
-  //dlgLoading.Hide;
   isOpening := False;
 end;
 
@@ -1536,7 +1472,6 @@ begin
   { If form is not open, create it }
   Screen.BeginTempCursor(crAppStart);
   SBar.Panels[2].Text := Format(rsLoadingForm, [LowerCase(aCaption)]);;
-  //sbarStatus.Caption := Format(rsLoadingForm, [LowerCase(aCaption)]);
   Application.CreateForm(aFormClass, aForm);
   aForm.Caption := aCaption;
   LogEvent(leaOpen, aForm.Caption);
@@ -1546,14 +1481,10 @@ begin
   Tab.Caption := PGW.ActivePageComponent.Caption;
   navTabs.TabIndex := navTabs.Tabs.Count - 1;
 
-  //if Pinned then
-  //begin
-    navTabs.Tabs[PGW.PageIndex].Closable := not Pinned;
-  //end;
+  navTabs.Tabs[PGW.PageIndex].Closable := not Pinned;
   pEmptyTabs.Visible := navTabs.Tabs.Count = 0;
   UpdateMenu(PGW.ActivePageComponent);
   SBar.Panels[2].Text := EmptyStr;
-  //sbarStatus.Caption := EmptyStr;
   Screen.EndTempCursor(crAppStart);
   dlgLoading.Hide;
   isOpening := False;
@@ -1841,8 +1772,6 @@ begin
 end;
 
 procedure TfrmMain.sbHomeClick(Sender: TObject);
-//var
-//  i: Integer;
 begin
   { Load the start page }
   case xSettings.StartPage of
@@ -1861,13 +1790,6 @@ begin
    12: actCoordinatesConverterExecute(nil);
   end;
   navTabsChange(nil);
-
-  //for i := 0 to navTabs.TabCount - 1 do
-  //  if navTabs.GetTabData(i).TabCaption = rsHome then
-  //  begin
-  //    navTabs.TabIndex := i;
-  //    Break;
-  //  end;
 end;
 
 procedure TfrmMain.sbNotificationsClick(Sender: TObject);
@@ -1893,38 +1815,6 @@ begin
   end;
 end;
 
-procedure TfrmMain.SBarDrawPanel(StatusBar: TStatusBar; Panel: TStatusPanel; const Rect: TRect);
-//var
-//  textTop: Integer;
-//  iconTop: LongInt;
-begin
-  //with StatusBar.Canvas do
-  //begin
-  //  iconTop := (Rect.Height div 2) - Scale96ToForm(7);
-  //  if IsDarkModeEnabled then
-  //    bStatusBarDark.DrawForControl(StatusBar.Canvas, Rect.Left + Scale96ToForm(4), iconTop, Panel.Index, 16, StatusBar)
-  //  else
-  //    bStatusBar.DrawForControl(StatusBar.Canvas, Rect.Left + Scale96ToForm(4), iconTop, Panel.Index, 16, StatusBar);
-  //
-  //  textTop := (Rect.Height div 2) - (TextHeight('Plq') div 2) + Scale96ToForm(1);
-  //  Brush.Style := bsClear;
-  //  TextOut(Rect.Left + 28, textTop, Panel.Text);
-  //end;
-end;
-
-procedure TfrmMain.TimerFindTimer(Sender: TObject);
-begin
-  //TimerFind.Enabled := False;
-  //
-  //if TTDIPage(PGW.ActivePageComponent).FormInPage is TfrmCustomGrid then
-  //  ActiveGrid.SearchString := eSearch.Text
-  //else
-  //if TTDIPage(PGW.ActivePageComponent).FormInPage is TfrmTaxa then
-  //  (TTDIPage(PGW.ActivePageComponent).FormInPage as TfrmTaxa).SearchString := eSearch.Text
-  //else
-  //  Exit;
-end;
-
 procedure TfrmMain.TimerScreenTimer(Sender: TObject);
 begin
   Self.AutoScale;
@@ -1933,18 +1823,6 @@ begin
 
   oldPPI := Self.PixelsPerInch;
   LogDebug('DPI changed: ' + IntToStr(oldPPI) + '; Monitor: ' + IntToStr(Self.Monitor.MonitorNum));
-  //Self.PixelsPerInch := oldPPI;
-  //Self.AutoScale;
-  //if Self.PixelsPerInch <> 96 then
-  //begin
-  //  navTabs.OptScalePercents := (oldPPI * 100) div 96;
-  //  navTabs.OptFontScale := (oldPPI * 100) div 96;
-  //end
-  //else
-  //begin
-  //  navTabs.OptScalePercents := 100;
-  //  navTabs.OptFontScale := 100;
-  //end;
 end;
 
 function TfrmMain.FindScheduledNotificationCheck(const CheckName: String): Integer;
@@ -2635,25 +2513,6 @@ begin
   end;
 
   FreeAndNil(Qry);
-end;
-
-procedure TfrmMain.UpdateMenu(aTab: TPage);
-begin
-  //if PGW.PageCount = 0 then
-  //begin
-  //  pSearch.Visible := False;
-  //  Exit;
-  //end;
-
-  //if (TTDIPage(aTab).FormInPage is TfrmCustomGrid) then
-  //begin
-  //  pSearch.Visible := True;
-    //actOpenBandHistory.Visible := ActiveQuery = DMG.qBands;
-  //end else
-  //begin
-  //  pSearch.Visible := False;
-    //actOpenBandHistory.Visible := False;
-  //end;
 end;
 
 procedure TfrmMain.UpdateStatusBar;

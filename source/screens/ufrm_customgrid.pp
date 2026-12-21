@@ -10251,7 +10251,10 @@ begin
   pmpBandHistory.Enabled := sbRecordHistory.Enabled;
   pmpBandsBalance.Enabled := sbRecordHistory.Enabled;
   pmpAddCountriesAndStates.Enabled := sbInsertRecord.Enabled;
-  pmpAddMunicipalities.Enabled := sbInsertRecord.Enabled;
+
+  if FTableType = tbGazetteer then
+    pmpAddMunicipalities.Enabled := (sbInsertRecord.Enabled) and
+      (dsLink.DataSet.FieldByName(COL_SITE_RANK).AsString = SITE_RANKS[srState]);
 
   // aDataSet is the master dataset at every call site.
   if aDataSet.State <> dsBrowse then

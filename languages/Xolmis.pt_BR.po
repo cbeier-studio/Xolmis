@@ -12466,13 +12466,14 @@ msgstr "Formato de origem"
 msgid "Formato de destino"
 msgstr "Formato de destino"
 
-#: tfrmgeoconverter.ckaddunitszone.caption
-msgid "Add units/zone to the result"
-msgstr "Adicionar unidades/zonas"
-
 #: tfrmgeoconverter.eutmzone.texthint
 msgid "e.g.: 22J"
 msgstr "p.ex.: 22J"
+
+#: tfrmgeoconverter.lbladdunitszone.caption
+msgctxt "tfrmgeoconverter.lbladdunitszone.caption"
+msgid "Add units/zone to the result"
+msgstr "Adicionar unidades/zonas"
 
 #: tfrmgeoconverter.lbloptions.caption
 msgctxt "tfrmgeoconverter.lbloptions.caption"
@@ -12540,14 +12541,6 @@ msgstr "Copiar"
 #: tfrmgeoconverter.pmtsavefile.caption
 msgid "Save file"
 msgstr "Salvar arquivo"
-
-#: tfrmgeoconverter.rbnorth.caption
-msgid "North"
-msgstr "Norte"
-
-#: tfrmgeoconverter.rbsouth.caption
-msgid "South"
-msgstr "Sul"
 
 #: tfrmgeoconverter.sbaddtogeoeditor.caption
 msgctxt "tfrmgeoconverter.sbaddtogeoeditor.caption"
@@ -13162,6 +13155,16 @@ msgstr "Amostragens"
 msgctxt "tfrmmain.sbhome.hint"
 msgid "Home"
 msgstr "Início"
+
+#: tfrmmain.sbinsertrecord.caption
+msgctxt "tfrmmain.sbinsertrecord.caption"
+msgid "New"
+msgstr "Novo"
+
+#: tfrmmain.sbinsertrecord.hint
+msgctxt "tfrmmain.sbinsertrecord.hint"
+msgid "New record"
+msgstr "Novo registro"
 
 #: tfrmmain.sbnotifications.hint
 msgctxt "tfrmmain.sbnotifications.hint"
@@ -19586,9 +19589,17 @@ msgstr "Todas colunas"
 msgid "Molt and breeding condition"
 msgstr "Muda e condição reprodutiva"
 
+#: utils_locale.rsreportprofilecontact
+msgid "Contact and address"
+msgstr "Contato e endereço"
+
 #: utils_locale.rsreportprofiledetection
 msgid "Detection and ecology"
 msgstr "Detecção e ecologia"
+
+#: utils_locale.rsreportprofileeffort
+msgid "Sampling effort"
+msgstr "Esforço amostral"
 
 #: utils_locale.rsreportprofilelocation
 msgid "Location and status"
@@ -19598,6 +19609,10 @@ msgstr "Localização e status"
 msgid "Morphometry"
 msgstr "Morfometria"
 
+#: utils_locale.rsreportprofilepersonal
+msgid "Personal details and profiles"
+msgstr "Dados pessoais e perfis"
+
 #: utils_locale.rsreportprofilesamples
 msgid "Samples and photos"
 msgstr "Amostras e fotos"
@@ -19606,6 +19621,10 @@ msgstr "Amostras e fotos"
 msgctxt "utils_locale.rsreportprofilesummary"
 msgid "Summary"
 msgstr "Resumo"
+
+#: utils_locale.rsreportprofilesupport
+msgid "Support and vegetation"
+msgstr "Suporte e vegetação"
 
 #: utils_locale.rsreportprofiletitle
 #, object-pascal-format

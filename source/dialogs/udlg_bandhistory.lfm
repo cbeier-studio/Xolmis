@@ -16,10 +16,12 @@ object dlgBandHistory: TdlgBandHistory
   OnShow = FormShow
   object DBG: TDBGrid
     AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = pHeader
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = SBox
+    AnchorSideBottom.Control = pBottom
     Left = 0
-    Height = 222
+    Height = 221
     Top = 41
     Width = 336
     Anchors = [akTop, akLeft, akRight, akBottom]
@@ -163,9 +165,11 @@ object dlgBandHistory: TdlgBandHistory
     TitleStyle = tsNative
   end
   object SBox: TScrollBox
+    AnchorSideTop.Control = pHeader
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = pBottom
     Left = 336
     Height = 223
     Top = 41

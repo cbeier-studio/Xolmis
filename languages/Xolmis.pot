@@ -12480,12 +12480,13 @@ msgstr ""
 msgid "Formato de destino"
 msgstr ""
 
-#: tfrmgeoconverter.ckaddunitszone.caption
-msgid "Add units/zone to the result"
-msgstr ""
-
 #: tfrmgeoconverter.eutmzone.texthint
 msgid "e.g.: 22J"
+msgstr ""
+
+#: tfrmgeoconverter.lbladdunitszone.caption
+msgctxt "tfrmgeoconverter.lbladdunitszone.caption"
+msgid "Add units/zone to the result"
 msgstr ""
 
 #: tfrmgeoconverter.lbloptions.caption
@@ -12553,14 +12554,6 @@ msgstr ""
 
 #: tfrmgeoconverter.pmtsavefile.caption
 msgid "Save file"
-msgstr ""
-
-#: tfrmgeoconverter.rbnorth.caption
-msgid "North"
-msgstr ""
-
-#: tfrmgeoconverter.rbsouth.caption
-msgid "South"
 msgstr ""
 
 #: tfrmgeoconverter.sbaddtogeoeditor.caption
@@ -13176,6 +13169,16 @@ msgstr ""
 #: tfrmmain.sbhome.hint
 msgctxt "tfrmmain.sbhome.hint"
 msgid "Home"
+msgstr ""
+
+#: tfrmmain.sbinsertrecord.caption
+msgctxt "tfrmmain.sbinsertrecord.caption"
+msgid "New"
+msgstr ""
+
+#: tfrmmain.sbinsertrecord.hint
+msgctxt "tfrmmain.sbinsertrecord.hint"
+msgid "New record"
 msgstr ""
 
 #: tfrmmain.sbnotifications.hint
@@ -19386,8 +19389,16 @@ msgstr ""
 msgid "Molt and breeding condition"
 msgstr ""
 
+#: utils_locale.rsreportprofilecontact
+msgid "Contact and address"
+msgstr ""
+
 #: utils_locale.rsreportprofiledetection
 msgid "Detection and ecology"
+msgstr ""
+
+#: utils_locale.rsreportprofileeffort
+msgid "Sampling effort"
 msgstr ""
 
 #: utils_locale.rsreportprofilelocation
@@ -19398,6 +19409,10 @@ msgstr ""
 msgid "Morphometry"
 msgstr ""
 
+#: utils_locale.rsreportprofilepersonal
+msgid "Personal details and profiles"
+msgstr ""
+
 #: utils_locale.rsreportprofilesamples
 msgid "Samples and photos"
 msgstr ""
@@ -19405,6 +19420,10 @@ msgstr ""
 #: utils_locale.rsreportprofilesummary
 msgctxt "utils_locale.rsreportprofilesummary"
 msgid "Summary"
+msgstr ""
+
+#: utils_locale.rsreportprofilesupport
+msgid "Support and vegetation"
 msgstr ""
 
 #: utils_locale.rsreportprofiletitle

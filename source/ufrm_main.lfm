@@ -251,11 +251,12 @@ object frmMain: TfrmMain
       AnchorSideTop.Side = asrCenter
       Left = 66
       Height = 42
+      Hint = 'New record'
       Top = 1
       Width = 42
-      Action = actInsertRecord
       AutoSize = True
       BorderSpacing.Right = 8
+      Caption = 'New'
       Flat = True
       Images = iMenu
       ImageIndex = 1
@@ -263,7 +264,6 @@ object frmMain: TfrmMain
       ShowCaption = False
       ShowHint = True
       ParentShowHint = False
-      OnClick = actInsertRecordExecute
       DropDownMenu = pmAddMenu
       ShowDropDownArrow = False
     end
@@ -600,7 +600,6 @@ object frmMain: TfrmMain
       Caption = 'New'
       Hint = 'New record'
       ImageIndex = 1
-      OnExecute = actInsertRecordExecute
     end
     object actOpenInstitutions: TAction
       Category = 'Management'
@@ -783,12 +782,10 @@ object frmMain: TfrmMain
     object actImportCaptures: TAction
       Category = 'Import'
       Caption = '&Banding data'
-      OnExecute = actImportCapturesExecute
     end
     object actImportNests: TAction
       Category = 'Import'
       Caption = '&Nests data'
-      OnExecute = actImportNestsExecute
     end
     object actImportCoordinates: TAction
       Category = 'Import'
@@ -1000,7 +997,6 @@ object frmMain: TfrmMain
   object TimerFind: TTimer
     Enabled = False
     Interval = 300
-    OnTimer = TimerFindTimer
     Left = 312
     Top = 184
   end

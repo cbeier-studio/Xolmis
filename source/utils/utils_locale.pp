@@ -1768,6 +1768,10 @@ function TranslateSightingJsonValue(const AValue: String): String;
     rsReportProfileSamples = 'Samples and photos';
     rsReportProfileDetection = 'Detection and ecology';
     rsReportProfileLocation = 'Location and status';
+    rsReportProfileEffort = 'Sampling effort';
+    rsReportProfileSupport = 'Support and vegetation';
+    rsReportProfileContact = 'Contact and address';
+    rsReportProfilePersonal = 'Personal details and profiles';
 
     rsPageSizeLetter = 'Letter';
     rsPageOrientationLandscape = 'Landscape';

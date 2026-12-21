@@ -225,6 +225,7 @@ var
   procedure RegisterWeatherLogsSchema(DB: TDatabaseSchema);
   procedure RegisterZooTaxaSchema(DB: TDatabaseSchema);
 
+  procedure StackReportField(DB: TDatabaseSchema; ATable: TTableType; const AField, APrimary: String);
   procedure RegisterDatabaseSchema;
 
 implementation
@@ -2779,6 +2780,7 @@ begin
   T.Fields.Last.QuickEntryVisible := False;
   T.Fields.Last.SummaryKind := skCount;
   T.Fields.Last.SummaryMetrics := [smCount, smPercent];
+  T.Fields.Last.ReportVisible := False;
   // Description
   AddField(T, 'description', rscDescription, sdtText);
   T.Fields.Last.Aliases.CommaText := DESCRIPTION_ALIASES;
@@ -3374,6 +3376,15 @@ begin
   T.Fields.Last.ReportVisible := False;
 
   DB.Tables.Add(T);
+
+  // Institutions: values shown one below the other in the same report column
+  StackReportField(DB, tbInstitutions, 'abbreviation', 'full_name');
+  StackReportField(DB, tbInstitutions, 'email_addr', 'manager_name');
+  StackReportField(DB, tbInstitutions, 'phone_num', 'manager_name');
+  StackReportField(DB, tbInstitutions, 'address_2', 'address_1');
+  StackReportField(DB, tbInstitutions, 'neighborhood', 'address_1');
+  StackReportField(DB, tbInstitutions, 'state_name', 'municipality_name');
+  StackReportField(DB, tbInstitutions, 'country_name', 'municipality_name');
 end;
 
 
@@ -8600,6 +8611,9 @@ const
   CAPTURE_IDENTIFICATION = 'locality_name,capture_date,capture_time,bander_name,annotator_name,capture_type,' +
     'taxon_name,band_name,removed_band_name';
   SIGHTING_IDENTIFICATION = 'survey_name,observers_list,locality_name,sighting_date,sighting_time,taxon_name';
+  SURVEY_IDENTIFICATION = 'survey_date,start_time,end_time,method_name,locality_name,sample_id';
+  NEST_IDENTIFICATION = 'field_number,taxon_name,locality_name';
+  PERSON_IDENTIFICATION = 'full_name,abbreviation,citation';
 var
   T: TTableSchema;
 begin
@@ -8633,6 +8647,45 @@ begin
     T.AddReportProfile('location', rsReportProfileLocation, SIGHTING_IDENTIFICATION +
       ',longitude,latitude,coordinate_precision,custom_taxon_name,individual_name,ebird_available,out_of_sample,' +
       'is_doubtful,notes');
+  end;
+
+  T := DB.GetTable(tbSurveys);
+  if Assigned(T) then
+  begin
+    T.AddReportProfile('summary', rsReportProfileSummary, SURVEY_IDENTIFICATION +
+      ',expedition_name,project_name,duration,transport_mode,net_station_name,discarded,notes');
+    T.AddReportProfile('effort', rsReportProfileEffort, SURVEY_IDENTIFICATION +
+      ',duration,transport_mode,observers_tally,nets_total,max_species,area_total,distance_total,net_rounds');
+    T.AddReportProfile('location', rsReportProfileLocation, SURVEY_IDENTIFICATION +
+      ',net_station_name,start_longitude,start_latitude,end_longitude,end_latitude,coordinate_precision,habitat,' +
+      'discarded,notes');
+  end;
+
+  T := DB.GetTable(tbNests);
+  if Assigned(T) then
+  begin
+    T.AddReportProfile('summary', rsReportProfileSummary, NEST_IDENTIFICATION +
+      ',project_name,observer_name,found_date,last_date,nest_fate,loss_cause,nest_productivity,building_days,' +
+      'incubation_days,nestling_days,active_days,notes');
+    T.AddReportProfile('support', rsReportProfileSupport, NEST_IDENTIFICATION +
+      ',longitude,latitude,coordinate_precision,support_type,support_plant_1_name,support_plant_2_name,other_support,' +
+      'height_above_ground,plant_height,plant_dbh,plant_max_diameter,plant_min_diameter');
+    T.AddReportProfile('morphometry', rsReportProfileMorphometry, NEST_IDENTIFICATION +
+      ',nest_shape,description,internal_min_diameter,internal_max_diameter,external_min_diameter,' +
+      'external_max_diameter,internal_height,external_height,edge_distance,center_distance,nest_cover');
+  end;
+
+  T := DB.GetTable(tbPeople);
+  if Assigned(T) then
+  begin
+    T.AddReportProfile('summary', rsReportProfileSummary, PERSON_IDENTIFICATION +
+      ',title_treatment,institution_name,department,job_role,email_addr,phone_1,phone_2,notes');
+    T.AddReportProfile('contact', rsReportProfileContact, PERSON_IDENTIFICATION +
+      ',institution_name,department,job_role,email_addr,phone_1,phone_2,postal_code,address_1,address_2,' +
+      'neighborhood,municipality_name,state_name,country_name');
+    T.AddReportProfile('personal', rsReportProfilePersonal, PERSON_IDENTIFICATION +
+      ',title_treatment,gender,birth_date,death_date,id_document_1,id_document_2,lattes_uri,orcid_uri,twitter_uri,' +
+      'instagram_uri,website_uri,notes');
   end;
 end;
 
@@ -8681,14 +8734,7 @@ begin
   RegisterSpecimenCollectorsSchema(DBSchema);
   RegisterSamplePrepsSchema(DBSchema);
 
-  // Institutions: values shown one below the other in the same report column
-  StackReportField(DBSchema, tbInstitutions, 'abbreviation', 'full_name');
-  StackReportField(DBSchema, tbInstitutions, 'email_addr', 'manager_name');
-  StackReportField(DBSchema, tbInstitutions, 'phone_num', 'manager_name');
-  StackReportField(DBSchema, tbInstitutions, 'address_2', 'address_1');
-  StackReportField(DBSchema, tbInstitutions, 'neighborhood', 'address_1');
-  StackReportField(DBSchema, tbInstitutions, 'state_name', 'municipality_name');
-  StackReportField(DBSchema, tbInstitutions, 'country_name', 'municipality_name');
+
   // People
   StackReportField(DBSchema, tbPeople, 'abbreviation', 'full_name');
   StackReportField(DBSchema, tbPeople, 'citation', 'full_name');
@@ -8716,8 +8762,10 @@ begin
   StackReportField(DBSchema, tbPermits, 'dispatcher_name', 'project_name');
   // Gazetteer
   StackReportField(DBSchema, tbGazetteer, 'abbreviation', 'site_name');
+  StackReportField(DBSchema, tbGazetteer, 'ebird_name', 'site_name');
   //StackReportField(DBSchema, tbGazetteer, 'parent_site_name', 'site_name');
   StackReportField(DBSchema, tbGazetteer, 'latitude', 'longitude');
+  StackReportField(DBSchema, tbGazetteer, 'altitude', 'longitude');
   StackReportField(DBSchema, tbGazetteer, 'coordinate_precision', 'longitude');
   StackReportField(DBSchema, tbGazetteer, 'state_name', 'municipality_name');
   StackReportField(DBSchema, tbGazetteer, 'country_name', 'municipality_name');
@@ -8817,16 +8865,20 @@ begin
   StackReportField(DBSchema, tbNestRevisions, 'revision_time', 'revision_date');
   StackReportField(DBSchema, tbNestRevisions, 'observer_2_name', 'observer_1_name');
   StackReportField(DBSchema, tbNestRevisions, 'nidoparasite_eggs_tally', 'host_eggs_tally');
+  StackReportField(DBSchema, tbNestRevisions, 'nidoparasite_nestlings_tally', 'host_nestlings_tally');
+  StackReportField(DBSchema, tbNestRevisions, 'have_philornis_larvae', 'nidoparasite_name');
   // Eggs
   StackReportField(DBSchema, tbEggs, 'egg_width', 'egg_length');
   StackReportField(DBSchema, tbEggs, 'egg_mass', 'egg_length');
   StackReportField(DBSchema, tbEggs, 'egg_volume', 'egg_length');
+  StackReportField(DBSchema, tbEggs, 'eggshell_pattern', 'eggshell_color');
+  StackReportField(DBSchema, tbEggs, 'eggshell_texture', 'eggshell_color');
   // Taxa
   StackReportField(DBSchema, tbZooTaxa, 'taxon_concept_id', 'scientific_name');
   // Botanical taxa
   StackReportField(DBSchema, tbBotanicTaxa, 'authorship', 'scientific_name');
   StackReportField(DBSchema, tbBotanicTaxa, 'vernacular_name', 'scientific_name');
-  StackReportField(DBSchema, tbBotanicTaxa, 'rank_name', 'scientific_name');
+  //StackReportField(DBSchema, tbBotanicTaxa, 'rank_name', 'scientific_name');
 
   RegisterReportProfiles(DBSchema);
 end;

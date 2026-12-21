@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Database documentation in HTML using `database.dbml` file.
 - Added report profiles (column subsets) to the simple list report, selectable in the report settings dialog. Captures have Summary, Morphometry, Molt and breeding condition, and Samples and photos profiles.
 - Added Summary, Detection and ecology, and Location and status report profiles to Sightings.
+- Added report profiles to Surveys, Nests, and Researchers.
 - Report settings dialog (page size, orientation and color theme) shown before generating XRS reports.
 
 ### Changed

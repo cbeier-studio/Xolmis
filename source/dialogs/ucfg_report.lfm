@@ -79,7 +79,6 @@ object dlgReportSettings: TdlgReportSettings
         Button.Flat = True
         ButtonWidth = 23
         Style = csDropDownList
-        ItemHeight = 15
       end
       object lblReportProfile: TModernLabel
         AnchorSideLeft.Control = pReportProfile
@@ -239,7 +238,6 @@ object dlgReportSettings: TdlgReportSettings
         Button.Flat = True
         ButtonWidth = 23
         Style = csDropDownList
-        ItemHeight = 15
       end
       object lblGroupingField: TModernLabel
         AnchorSideLeft.Control = pGroupingField
@@ -269,6 +267,8 @@ object dlgReportSettings: TdlgReportSettings
       TabOrder = 4
       ThemeManager = DMM.ModernThemes
       object bgTheme: TModernButtonGroup
+        AnchorSideTop.Control = pColorTheme
+        AnchorSideRight.Control = pColorTheme
         AnchorSideRight.Side = asrBottom
         Left = 205
         Height = 32
@@ -322,6 +322,7 @@ object dlgReportSettings: TdlgReportSettings
     CancelButton.Top = 9
     CancelButton.Width = 100
     CancelButton.Align = alCustom
+    CancelButton.Cancel = True
     CancelButton.Caption = 'Cancel'
     CancelButton.Images = DMM.iEdits
     CancelButton.ModalResult = 2
@@ -354,6 +355,7 @@ object dlgReportSettings: TdlgReportSettings
     OKButton.Width = 100
     OKButton.Align = alCustom
     OKButton.Caption = '&Apply'
+    OKButton.Default = True
     OKButton.Images = DMM.iEdits
     OKButton.ModalResult = 1
     OKButton.TabOrder = 3

@@ -505,7 +505,7 @@ Coordinate
 
 ### 7.1.1 Perfis de Relatório
 
-Um perfil de relatório é um subconjunto nomeado das colunas de uma tabela na listagem simples, usado para dividir listagens com muitas colunas (ex.: capturas) em relatórios mais legíveis. O mecanismo é genérico (`TTableSchema.ReportProfiles`), mas hoje só a tabela de capturas registra perfis.
+Um perfil de relatório é um subconjunto nomeado das colunas de uma tabela na listagem simples, usado para dividir listagens com muitas colunas (ex.: capturas) em relatórios mais legíveis. O mecanismo é genérico (`TTableSchema.ReportProfiles`) e há perfis para capturas, observações, amostragens, ninhos e pessoas.
 
 ```pascal
 T.AddReportProfile('morphometry', rsReportProfileMorphometry, 'locality_name,capture_date,...,weight');
@@ -516,6 +516,10 @@ T.AddReportProfile('morphometry', rsReportProfileMorphometry, 'locality_name,cap
 - **Cada perfil deve repetir os campos de identificação** (ex.: em capturas: localidade, data/hora, anilhador, tipo, táxon, anilha) para que cada linha mantenha o contexto.
 - A ordem das colunas continua definida por `ReportOrder` e o empilhamento por `ReportStackWith`; o perfil apenas filtra os campos. `ReportVisible = False` continua excluindo o campo mesmo que listado no perfil.
 - Perfis de capturas: `summary`, `morphometry`, `condition`, `samples`.
+- Perfis de observações: `summary`, `detection`, `location`.
+- Perfis de amostragens: `summary`, `effort`, `location`.
+- Perfis de ninhos: `summary`, `support`, `morphometry`.
+- Perfis de pessoas: `summary`, `contact`, `personal`.
 - Seleção: `dlgReportSettings` (`ucfg_report`) lista "Todas as colunas" (sem perfil) e os perfis da tabela (`TableType` deve ser definido antes de `ShowModal`); o resultado vai em `TXolmisReportSettings.ReportProfile`. `TReportSimpleList.ApplySettings` chama `SetProfile`, que filtra as colunas e acrescenta a legenda ao título do relatório. Nome vazio ou desconhecido mostra todas as colunas.
 
 Para ativar perfis em outra tabela, basta registrar os perfis em `RegisterReportProfiles` e adicionar as `resourcestring` correspondentes; o diálogo exibe o seletor automaticamente.
