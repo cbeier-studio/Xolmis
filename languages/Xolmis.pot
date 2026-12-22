@@ -3512,9 +3512,18 @@ msgstr ""
 msgid "Change folder"
 msgstr ""
 
+#: tcfgoptions.btncheckdatabaseintegrity.caption
+msgid "Check database integrity"
+msgstr ""
+
 #: tcfgoptions.btnclearbandsupplier.caption
 msgctxt "tcfgoptions.btnclearbandsupplier.caption"
 msgid "Clear"
+msgstr ""
+
+#: tcfgoptions.btncleartemporaryfiles.caption
+msgctxt "tcfgoptions.btncleartemporaryfiles.caption"
+msgid "Clear temporary files"
 msgstr ""
 
 #: tcfgoptions.btnclearthumbnailcache.caption
@@ -3525,6 +3534,10 @@ msgstr ""
 msgid "Set default"
 msgstr ""
 
+#: tcfgoptions.btnfactoryreset.caption
+msgid "Reset settings"
+msgstr ""
+
 #: tcfgoptions.btnforcemediamigration.caption
 msgid "Force migration"
 msgstr ""
@@ -3533,8 +3546,17 @@ msgstr ""
 msgid "Backup settings"
 msgstr ""
 
+#: tcfgoptions.btnoptimizedatabase.caption
+msgctxt "tcfgoptions.btnoptimizedatabase.caption"
+msgid "Optimize database"
+msgstr ""
+
 #: tcfgoptions.btnrestoresettingsbackup.caption
 msgid "Restore settings"
+msgstr ""
+
+#: tcfgoptions.btnrundiagnostic.caption
+msgid "Run diagnostic"
 msgstr ""
 
 #: tcfgoptions.caption
@@ -3584,12 +3606,36 @@ msgstr ""
 msgid "Confirm data insert/edit cancelation"
 msgstr ""
 
+#: tcfgoptions.lbldatabaseintegrity.caption
+msgctxt "tcfgoptions.lbldatabaseintegrity.caption"
+msgid "Database integrity"
+msgstr ""
+
+#: tcfgoptions.lbldatabaseoptimization.caption
+msgid "Database optimization"
+msgstr ""
+
 #: tcfgoptions.lbldeletemedia.caption
 msgid "Delete media file when deleting media record"
 msgstr ""
 
+#: tcfgoptions.lbldiagnostic.caption
+msgctxt "tcfgoptions.lbldiagnostic.caption"
+msgid "Diagnostic"
+msgstr ""
+
 #: tcfgoptions.lblenterastab.caption
 msgid "Use <Enter/Return> keys to jump to the next control"
+msgstr ""
+
+#: tcfgoptions.lblfactoryreset.caption
+msgctxt "tcfgoptions.lblfactoryreset.caption"
+msgid "Factory reset"
+msgstr ""
+
+#: tcfgoptions.lblfactoryresetinfo.caption
+msgctxt "tcfgoptions.lblfactoryresetinfo.caption"
+msgid "Data will NOT be affected."
 msgstr ""
 
 #: tcfgoptions.lblmanagebackups.caption
@@ -3632,10 +3678,6 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#: tcfgoptions.lblselectedthemerestart.caption
-msgid "Xolmis need to be restarted to apply changes"
-msgstr ""
-
 #: tcfgoptions.lblsettingsbackup.caption
 msgctxt "tcfgoptions.lblsettingsbackup.caption"
 msgid "Settings backup"
@@ -3657,6 +3699,10 @@ msgstr ""
 #: tcfgoptions.lblstartupbackup.caption
 msgctxt "tcfgoptions.lblstartupbackup.caption"
 msgid "Create data backup when Xolmis closes"
+msgstr ""
+
+#: tcfgoptions.lbltemporaryfiles.caption
+msgid "Temporary files"
 msgstr ""
 
 #: tcfgoptions.lblthumbnailcache.caption
@@ -3691,6 +3737,11 @@ msgstr ""
 #: tcfgoptions.lbltitlesecurity.caption
 msgctxt "tcfgoptions.lbltitlesecurity.caption"
 msgid "Security and privacy"
+msgstr ""
+
+#: tcfgoptions.lbltitletrobleshooting.caption
+msgctxt "tcfgoptions.lbltitletrobleshooting.caption"
+msgid "Trobleshooting"
 msgstr ""
 
 #: tcfgoptions.lbluseconditionalformatting.caption
@@ -3748,12 +3799,12 @@ msgid "Clear usage data"
 msgstr ""
 
 #: tcfgoptions.sbnewbackup.caption
-msgid "Create backup"
+msgid "Backup data"
 msgstr ""
 
 #: tcfgoptions.sbrestorebackup.caption
 msgctxt "tcfgoptions.sbrestorebackup.caption"
-msgid "Restore"
+msgid "Restore data"
 msgstr ""
 
 #: tcfgpermissions.caption
@@ -12786,11 +12837,6 @@ msgstr ""
 msgid "Logoff"
 msgstr ""
 
-#: tfrmmain.actmaintenance.caption
-msgctxt "tfrmmain.actmaintenance.caption"
-msgid "Main&tenance"
-msgstr ""
-
 #: tfrmmain.actmanageusers.caption
 msgctxt "tfrmmain.actmanageusers.caption"
 msgid "Manage &users"
@@ -13199,6 +13245,7 @@ msgid "Run a diagnostic of Xolmis app."
 msgstr ""
 
 #: tfrmmaintenance.lblfactoryreset.caption
+msgctxt "tfrmmaintenance.lblfactoryreset.caption"
 msgid "Data will NOT be affected."
 msgstr ""
 
@@ -13276,6 +13323,7 @@ msgid "Restore"
 msgstr ""
 
 #: tfrmmaintenance.titlecleartemporaryfiles.caption
+msgctxt "tfrmmaintenance.titlecleartemporaryfiles.caption"
 msgid "Clear temporary files"
 msgstr ""
 
@@ -13284,6 +13332,7 @@ msgid "Database backup"
 msgstr ""
 
 #: tfrmmaintenance.titledatabaseintegrity.caption
+msgctxt "tfrmmaintenance.titledatabaseintegrity.caption"
 msgid "Database integrity"
 msgstr ""
 
@@ -13293,6 +13342,7 @@ msgid "Diagnostic"
 msgstr ""
 
 #: tfrmmaintenance.titlefactoryreset.caption
+msgctxt "tfrmmaintenance.titlefactoryreset.caption"
 msgid "Factory reset"
 msgstr ""
 
@@ -19774,6 +19824,11 @@ msgstr ""
 #: utils_locale.rssettingssecurityandprivacy
 msgctxt "utils_locale.rssettingssecurityandprivacy"
 msgid "Security and privacy"
+msgstr ""
+
+#: utils_locale.rssettingstrobleshooting
+msgctxt "utils_locale.rssettingstrobleshooting"
+msgid "Trobleshooting"
 msgstr ""
 
 #: utils_locale.rssevereweatheralert

@@ -840,12 +840,6 @@ object frmMain: TfrmMain
       ShortCut = 49235
       OnExecute = actSettingsExecute
     end
-    object actMaintenance: TAction
-      Category = 'File'
-      Caption = 'Main&tenance'
-      ImageIndex = 39
-      OnExecute = actMaintenanceExecute
-    end
     object actManageUsers: TAction
       Category = 'File'
       Caption = 'Manage &users'
@@ -8733,9 +8727,6 @@ object frmMain: TfrmMain
       end
       object mmfSettings: TMenuItem
         Action = actSettings
-      end
-      object mmfMaintenance: TMenuItem
-        Action = actMaintenance
       end
       object Separator29: TMenuItem
         Caption = '-'

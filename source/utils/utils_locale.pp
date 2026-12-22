@@ -1008,6 +1008,7 @@ function TranslateSightingJsonValue(const AValue: String): String;
     rsSettingsMedia = 'Media';
     rsSettingsSecurityAndPrivacy = 'Security and privacy';
     rsSettingsBackup = 'Backup and restore';
+    rsSettingsTrobleshooting = 'Trobleshooting';
     rsNever = 'Never';
     rsDaily = 'Daily';
     rsWeekly = 'Weekly';

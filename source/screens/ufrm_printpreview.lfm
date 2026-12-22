@@ -1746,8 +1746,14 @@ object frmPrintPreview: TfrmPrintPreview
     Left = 168
     Top = 160
   end
-  object pmReport: TPopupMenu
+  object Chromium: TChromium
+    Left = 647
+    Top = 229
+  end
+  object pmReport: TModernPopupMenu
     Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
     Left = 168
     Top = 272
     object pmSavePdf: TMenuItem
@@ -1806,9 +1812,5 @@ object frmPrintPreview: TfrmPrintPreview
         ImageIndex = 2
       end
     end
-  end
-  object Chromium: TChromium
-    Left = 647
-    Top = 229
   end
 end

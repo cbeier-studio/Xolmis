@@ -24,7 +24,7 @@ interface
 
 uses
   Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, StdCtrls, ComCtrls, ExtCtrls, Buttons, LCLIntf,
-  Printers, Menus, ModernLabel, ModernButton, ModernSlider, ModernProgressBar, ModernPanel, LazDark,
+  Printers, Menus, ModernLabel, ModernButton, ModernSlider, ModernProgressBar, ModernPanel, ModernPopupMenu, LazDark,
   uCEFChromium, uCEFWindowParent, uCEFInterfaces, PrintersDlgs;
 
 type
@@ -37,21 +37,21 @@ type
     lblPage: TModernLabel;
     lblZoom: TModernLabel;
     PBar: TModernProgressBar;
+    iButtons: TImageList;
+    iButtonsDark: TImageList;
+    pmFirstPage: TMenuItem;
+    pmLastPage: TMenuItem;
+    pmNextPage: TMenuItem;
+    pmPrint: TMenuItem;
+    pmPriorPage: TMenuItem;
+    pmReport: TModernPopupMenu;
     pmSavePdf: TMenuItem;
+    pmZoom: TMenuItem;
     pmZoomActualSize: TMenuItem;
     pmZoomIn: TMenuItem;
     pmZoomOut: TMenuItem;
-    pmPrint: TMenuItem;
-    pmFirstPage: TMenuItem;
-    pmPriorPage: TMenuItem;
-    pmNextPage: TMenuItem;
-    pmLastPage: TMenuItem;
-    pmZoom: TMenuItem;
-    pmZoomPageWidth: TMenuItem;
     pmZoomPageFit: TMenuItem;
-    pmReport: TPopupMenu;
-    iButtons: TImageList;
-    iButtonsDark: TImageList;
+    pmZoomPageWidth: TMenuItem;
     PrintDlg: TPrintDialog;
     PrinterSetupDlg: TPrinterSetupDialog;
     pStatusBar: TModernPanel;

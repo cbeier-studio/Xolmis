@@ -22,6 +22,7 @@ object dlgGeoAssist: TdlgGeoAssist
     Top = 0
     Width = 377
     Align = alClient
+    CacheLocation = clCustom
     CachePath = 'map-cache'
     DefaultTrackColor = 12482250
     DownloadEngine = mapGeo.BuiltInDLE

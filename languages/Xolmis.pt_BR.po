@@ -3489,10 +3489,19 @@ msgstr "Aplicar"
 msgid "Change folder"
 msgstr "Trocar pasta"
 
+#: tcfgoptions.btncheckdatabaseintegrity.caption
+msgid "Check database integrity"
+msgstr "Verificar integridade do banco de dados"
+
 #: tcfgoptions.btnclearbandsupplier.caption
 msgctxt "tcfgoptions.btnclearbandsupplier.caption"
 msgid "Clear"
 msgstr "Limpar"
+
+#: tcfgoptions.btncleartemporaryfiles.caption
+msgctxt "tcfgoptions.btncleartemporaryfiles.caption"
+msgid "Clear temporary files"
+msgstr "Limpar arquivos temporários"
 
 #: tcfgoptions.btnclearthumbnailcache.caption
 msgid "Clear cache"
@@ -3502,6 +3511,10 @@ msgstr "Limpar cache"
 msgid "Set default"
 msgstr "Usar padrão"
 
+#: tcfgoptions.btnfactoryreset.caption
+msgid "Reset settings"
+msgstr "Redefinir configurações"
+
 #: tcfgoptions.btnforcemediamigration.caption
 msgid "Force migration"
 msgstr "Forçar migração"
@@ -3510,9 +3523,18 @@ msgstr "Forçar migração"
 msgid "Backup settings"
 msgstr "Criar backup das configurações"
 
+#: tcfgoptions.btnoptimizedatabase.caption
+msgctxt "tcfgoptions.btnoptimizedatabase.caption"
+msgid "Optimize database"
+msgstr "Otimizar banco de dados"
+
 #: tcfgoptions.btnrestoresettingsbackup.caption
 msgid "Restore settings"
 msgstr "Restaurar configurações"
+
+#: tcfgoptions.btnrundiagnostic.caption
+msgid "Run diagnostic"
+msgstr "Rodar diagnóstico"
 
 #: tcfgoptions.caption
 msgid "Settings"
@@ -3561,13 +3583,37 @@ msgstr "Limpar os registros apagados automaticamente (em dias)"
 msgid "Confirm data insert/edit cancelation"
 msgstr "Confirmar cancelamento de inserção/edição"
 
+#: tcfgoptions.lbldatabaseintegrity.caption
+msgctxt "tcfgoptions.lbldatabaseintegrity.caption"
+msgid "Database integrity"
+msgstr "Integridade do banco de dados"
+
+#: tcfgoptions.lbldatabaseoptimization.caption
+msgid "Database optimization"
+msgstr "Otimização do banco de dados"
+
 #: tcfgoptions.lbldeletemedia.caption
 msgid "Delete media file when deleting media record"
 msgstr "Apagar arquivo de mídia ao apagar o registro da mídia"
 
+#: tcfgoptions.lbldiagnostic.caption
+msgctxt "tcfgoptions.lbldiagnostic.caption"
+msgid "Diagnostic"
+msgstr "Diagnóstico"
+
 #: tcfgoptions.lblenterastab.caption
 msgid "Use <Enter/Return> keys to jump to the next control"
 msgstr "Usar tecla <Enter/Return> para ir para o próximo controle"
+
+#: tcfgoptions.lblfactoryreset.caption
+msgctxt "tcfgoptions.lblfactoryreset.caption"
+msgid "Factory reset"
+msgstr "Restauração de fábrica"
+
+#: tcfgoptions.lblfactoryresetinfo.caption
+msgctxt "tcfgoptions.lblfactoryresetinfo.caption"
+msgid "Data will NOT be affected."
+msgstr "Os dados NÃO serão afetados."
 
 #: tcfgoptions.lblmanagebackups.caption
 msgid "Manage data backups"
@@ -3609,10 +3655,6 @@ msgstr "Altura da linha de grade"
 msgid "Theme"
 msgstr "Tema"
 
-#: tcfgoptions.lblselectedthemerestart.caption
-msgid "Xolmis need to be restarted to apply changes"
-msgstr "Xolmis precisa ser reiniciado para aplicar as mudanças"
-
 #: tcfgoptions.lblsettingsbackup.caption
 msgctxt "tcfgoptions.lblsettingsbackup.caption"
 msgid "Settings backup"
@@ -3635,6 +3677,10 @@ msgstr "Página de início"
 msgctxt "tcfgoptions.lblstartupbackup.caption"
 msgid "Create data backup when Xolmis closes"
 msgstr "Criar backup de dados quando o Xolmis encerrar"
+
+#: tcfgoptions.lbltemporaryfiles.caption
+msgid "Temporary files"
+msgstr "Arquivos temporários"
 
 #: tcfgoptions.lblthumbnailcache.caption
 msgid "Image thumbnail cache"
@@ -3669,6 +3715,11 @@ msgstr "Mídias"
 msgctxt "tcfgoptions.lbltitlesecurity.caption"
 msgid "Security and privacy"
 msgstr "Segurança e privacidade"
+
+#: tcfgoptions.lbltitletrobleshooting.caption
+msgctxt "tcfgoptions.lbltitletrobleshooting.caption"
+msgid "Trobleshooting"
+msgstr "Solução de problemas"
 
 #: tcfgoptions.lbluseconditionalformatting.caption
 msgid "Use conditional formatting in grids"
@@ -3725,13 +3776,13 @@ msgid "Clear usage data"
 msgstr "Limpar dados de uso"
 
 #: tcfgoptions.sbnewbackup.caption
-msgid "Create backup"
-msgstr "Criar backup"
+msgid "Backup data"
+msgstr "Criar backup dos dados"
 
 #: tcfgoptions.sbrestorebackup.caption
 msgctxt "tcfgoptions.sbrestorebackup.caption"
-msgid "Restore"
-msgstr "Restaurar"
+msgid "Restore data"
+msgstr "Restaurar dados"
 
 #: tcfgpermissions.caption
 msgid "Roles and permissions"
@@ -12771,11 +12822,6 @@ msgstr "Novo registro"
 msgid "Logoff"
 msgstr "Sair"
 
-#: tfrmmain.actmaintenance.caption
-msgctxt "tfrmmain.actmaintenance.caption"
-msgid "Main&tenance"
-msgstr "Manu&tenção"
-
 #: tfrmmain.actmanageusers.caption
 msgctxt "tfrmmain.actmanageusers.caption"
 msgid "Manage &users"
@@ -13184,6 +13230,7 @@ msgid "Run a diagnostic of Xolmis app."
 msgstr "Rodar um diagnóstico do Xolmis."
 
 #: tfrmmaintenance.lblfactoryreset.caption
+msgctxt "tfrmmaintenance.lblfactoryreset.caption"
 msgid "Data will NOT be affected."
 msgstr "Os dados NÃO serão afetados."
 
@@ -13261,6 +13308,7 @@ msgid "Restore"
 msgstr "Restaurar"
 
 #: tfrmmaintenance.titlecleartemporaryfiles.caption
+msgctxt "tfrmmaintenance.titlecleartemporaryfiles.caption"
 msgid "Clear temporary files"
 msgstr "Limpar arquivos temporários"
 
@@ -13269,6 +13317,7 @@ msgid "Database backup"
 msgstr "Backup do banco de dados"
 
 #: tfrmmaintenance.titledatabaseintegrity.caption
+msgctxt "tfrmmaintenance.titledatabaseintegrity.caption"
 msgid "Database integrity"
 msgstr "Integridade do banco de dados"
 
@@ -13278,6 +13327,7 @@ msgid "Diagnostic"
 msgstr "Diagnóstico"
 
 #: tfrmmaintenance.titlefactoryreset.caption
+msgctxt "tfrmmaintenance.titlefactoryreset.caption"
 msgid "Factory reset"
 msgstr "Restauração de fábrica"
 
@@ -19979,6 +20029,11 @@ msgstr "Mídias"
 msgctxt "utils_locale.rssettingssecurityandprivacy"
 msgid "Security and privacy"
 msgstr "Segurança e privacidade"
+
+#: utils_locale.rssettingstrobleshooting
+msgctxt "utils_locale.rssettingstrobleshooting"
+msgid "Trobleshooting"
+msgstr "Solução de problemas"
 
 #: utils_locale.rssevereweatheralert
 msgctxt "utils_locale.rssevereweatheralert"

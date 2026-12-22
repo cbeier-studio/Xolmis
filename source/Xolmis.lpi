@@ -24,7 +24,7 @@
     <i18n>
       <EnableI18N Value="True"/>
       <OutDir Value="..\languages"/>
-      <ExcludedIdentifiers Count="244">
+      <ExcludedIdentifiers Count="245">
         <Item1 Value="tfrmCustomGrid.Caption"/>
         <Item2 Value="tdlgProgress.lblTitle.Caption"/>
         <Item3 Value="tdlgProgress.lStatus.Caption"/>
@@ -265,10 +265,11 @@
         <Item238 Value="tfrmQuickEntry.cbErrorHandling.Text"/>
         <Item239 Value="tcfgOptions.txtMediaPath.Caption"/>
         <Item240 Value="tcfgOptions.txtThumbnailCacheSize.Caption"/>
-        <Item241 Value="tdlgMarkdown.Caption"/>
-        <Item242 Value="tdlgReportSettings.cbPageSize.Text"/>
-        <Item243 Value="tdlgReportSettings.cbPageOrientation.Text"/>
-        <Item244 Value="tdlgReportSettings.cbTheme.Text"/>
+        <Item241 Value="tcfgOptions.lblTemporaryFilesInfo.Caption"/>
+        <Item242 Value="tdlgMarkdown.Caption"/>
+        <Item243 Value="tdlgReportSettings.cbPageSize.Text"/>
+        <Item244 Value="tdlgReportSettings.cbPageOrientation.Text"/>
+        <Item245 Value="tdlgReportSettings.cbTheme.Text"/>
       </ExcludedIdentifiers>
     </i18n>
     <VersionInfo>
@@ -647,9 +648,6 @@
       </Item>
       <Item>
         <PackageName Value="bgracontrols"/>
-      </Item>
-      <Item>
-        <PackageName Value="atflatcontrols_package"/>
       </Item>
       <Item>
         <PackageName Value="LazUtils"/>

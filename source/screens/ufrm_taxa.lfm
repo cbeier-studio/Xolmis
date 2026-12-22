@@ -47,7 +47,7 @@ object frmTaxa: TfrmTaxa
       Columns = <      
         item
           Title.Caption = 'Taxon'
-          Width = 308
+          Width = 287
           FieldName = 'scientific_name'
         end      
         item
@@ -234,7 +234,7 @@ object frmTaxa: TfrmTaxa
       Height = 465
       Top = 226
       Width = 853
-      PageIndex = 0
+      PageIndex = 1
       Anchors = [akTop, akLeft, akRight, akBottom]
       TabOrder = 0
       object pgSummary: TPage
@@ -1278,7 +1278,7 @@ object frmTaxa: TfrmTaxa
           ChildSizing.TopBottomSpacing = 16
           ChildSizing.VerticalSpacing = 8
           ClientHeight = 465
-          ClientWidth = 853
+          ClientWidth = 836
           ParentBackground = False
           TabOrder = 0
           object pMapLocalities: TPanel
@@ -1329,6 +1329,7 @@ object frmTaxa: TfrmTaxa
                 Width = 366
                 Anchors = [akTop, akLeft, akRight]
                 BorderSpacing.Bottom = 8
+                CacheLocation = clCustom
                 DownloadEngine = mapView.BuiltInDLE
                 DrawingEngine = MvBGRA
                 Layers = <>

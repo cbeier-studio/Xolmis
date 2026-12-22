@@ -52,7 +52,6 @@ type
     actWebsite: TAction;
     actReleaseNotes: TAction;
     actOpenFeathers: TAction;
-    actMaintenance: TAction;
     actOpenBandHistory: TAction;
     actOpenTaxonRanks: TAction;
     actViewBandsBalance: TAction;
@@ -200,7 +199,6 @@ type
     mmfImportWizard: TMenuItem;
     mmEntities: TMenuItem;
     mmfSettings: TMenuItem;
-    mmfMaintenance: TMenuItem;
     mmfManageUsers: TMenuItem;
     mmfLogoff: TMenuItem;
     mmfExit: TMenuItem;
@@ -244,7 +242,6 @@ type
     procedure actImportWizardExecute(Sender: TObject);
     procedure actImportXolmisMobileExecute(Sender: TObject);
     procedure actLogoffExecute(Sender: TObject);
-    procedure actMaintenanceExecute(Sender: TObject);
     procedure actManageUsersExecute(Sender: TObject);
     procedure actNewBandsExecute(Sender: TObject);
     procedure actOpenBandHistoryExecute(Sender: TObject);
@@ -398,7 +395,7 @@ uses
   ubatch_bands, ubatch_feathers,
   udlg_about, udlg_bandsbalance, udlg_bandhistory,
   udlg_importxmobile, udlg_import, udlg_loading, udlg_tourtip, udlg_onboarding,
-  ufrm_geoconverter, ufrm_maintenance, ufrm_taxa;
+  ufrm_geoconverter, ufrm_taxa;
 
 {$R *.lfm}
 
@@ -580,11 +577,6 @@ begin
   finally
     FreeAndNil(OldUser);
   end;
-end;
-
-procedure TfrmMain.actMaintenanceExecute(Sender: TObject);
-begin
-  AbreForm(TfrmMaintenance, frmMaintenance);
 end;
 
 procedure TfrmMain.actManageUsersExecute(Sender: TObject);
@@ -842,7 +834,7 @@ procedure TfrmMain.ApplyFormSettings;
 begin
   // Get user permissions
   actDBNew.Enabled := ActiveUser.HasPermission(PERM_DATABASE_CREATE);
-  actMaintenance.Enabled := ActiveUser.HasPermission(PERM_SYSTEM_MAINTENANCE);
+  //actMaintenance.Enabled := ActiveUser.HasPermission(PERM_SYSTEM_MAINTENANCE);
   //actManageUsers.Enabled := ActiveUser.HasPermission(PERM_USERS_MANAGE);
 
   actImport.Enabled := ActiveUser.HasPermission(PERM_IMPORT_WIZARD) or

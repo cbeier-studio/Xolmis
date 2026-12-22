@@ -24,7 +24,7 @@ uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, StdCtrls, EditBtn, Buttons, ComCtrls, lclintf,
   LazFileUtils, Character, FileUtil, FileCtrl, SQLDB, LazDark, ModernSwitch,
   ModernBitButton, ModernButtonPanel, ModernNavDrawer, ModernSlider, ModernDirectoryEdit, ModernComboBox, ModernPanel,
-  ModernLabel, ModernEditButton, utils_media;
+  ModernLabel, ModernEditButton, ModernButtonGroup, utils_media;
 
 type
 
@@ -35,13 +35,15 @@ type
     btnClearBandSupplier: TModernBitButton;
     btnClearThumbnailCache: TModernBitButton;
     btnDefaultRowHeight: TModernBitButton;
+    btnClearTemporaryFiles: TModernBitButton;
+    btnFactoryReset: TModernBitButton;
     btnForceMediaMigration: TModernBitButton;
     btnNewSettingsBackup: TModernBitButton;
     btnRestoreSettingsBackup: TModernBitButton;
+    btnRunDiagnostic: TModernBitButton;
+    btnCheckDatabaseIntegrity: TModernBitButton;
     cbCheckUpdates: TModernComboBox;
     cbClearDeleted: TModernComboBox;
-    cbMoveMediaFile: TModernComboBox;
-    cbSelectedTheme: TModernComboBox;
     cbStartPage: TModernComboBox;
     cbStartupBackup: TModernComboBox;
     cbVernacularNames: TModernComboBox;
@@ -52,12 +54,16 @@ type
     icoAutoFillCoordinates: TImage;
     icoAutoSizeColumns: TImage;
     icoBackupPath: TImage;
+    icoDatabaseIntegrity: TImage;
+    icoDatabaseOptimization: TImage;
     icoBandSupplier: TImage;
     icoCheckUpdates: TImage;
     icoClearDeleted: TImage;
     icoConfirmCancel: TImage;
     icoDeleteMedia: TImage;
     icoEnterAsTab: TImage;
+    icoFactoryReset: TImage;
+    icoTemporaryFiles: TImage;
     icoMediaPath: TImage;
     icoMoveMedia: TImage;
     icoOpenAfterExport: TImage;
@@ -67,6 +73,7 @@ type
     icoRowHeight: TImage;
     icoSelectedTheme: TImage;
     icoSettingsBackup: TImage;
+    icoDiagnostic: TImage;
     icoShowOutliers: TImage;
     icoShowSynonyms: TImage;
     icoStartPage: TImage;
@@ -81,6 +88,7 @@ type
     lblAutoFillCoordinates: TModernLabel;
     lblAutoSizeColumns: TModernLabel;
     lblBackupPath: TModernLabel;
+    lblDatabaseIntegrity: TModernLabel;
     lblBandSupplier: TModernLabel;
     lblBandSupplierInfo: TModernLabel;
     lblCheckUpdates: TModernLabel;
@@ -88,7 +96,12 @@ type
     lblConfirmCancel: TModernLabel;
     lblDeleteMedia: TModernLabel;
     lblEnterAsTab: TModernLabel;
+    lblFactoryReset: TModernLabel;
+    lblFactoryResetInfo: TModernLabel;
+    lblTemporaryFiles: TModernLabel;
+    lblTemporaryFilesInfo: TModernLabel;
     lblManageBackups: TModernLabel;
+    lblDatabaseOptimization: TModernLabel;
     lblMediaPath: TModernLabel;
     lblMoveMedia: TModernLabel;
     lblOpenAfterExport: TModernLabel;
@@ -98,17 +111,25 @@ type
     lblRememberUser: TModernLabel;
     lblRowHeight: TModernLabel;
     lblSelectedTheme: TModernLabel;
-    lblSelectedThemeRestart: TModernLabel;
     lblSettingsBackup: TModernLabel;
+    lblDiagnostic: TModernLabel;
     lblShowOutliers: TModernLabel;
     lblShowSynonyms: TModernLabel;
     lblStartPage: TModernLabel;
     lblStartupBackup: TModernLabel;
     lblThumbnailCache: TModernLabel;
+    lblTitleTrobleshooting: TLabel;
     lblUseConditionalFormatting: TModernLabel;
     lblVernacularNames: TModernLabel;
     lblWriteDetailedLogs: TModernLabel;
+    bgSelectedTheme: TModernButtonGroup;
+    bgMoveMediaFile: TModernButtonGroup;
     navMenu: TModernNavDrawer;
+    pDatabaseIntegrity: TModernPanel;
+    pContentTrobleshooting: TPanel;
+    pFactoryReset: TModernPanel;
+    pTemporaryFiles: TModernPanel;
+    pgTrobleshooting: TPage;
     pAllowUsageData: TModernPanel;
     pAllowWriteLog: TModernPanel;
     pAutoFillCoordinates: TModernPanel;
@@ -122,6 +143,7 @@ type
     pDeleteMedia: TModernPanel;
     pEnterAsTab: TModernPanel;
     pManageBackups: TModernPanel;
+    pDatabaseOptimization: TModernPanel;
     pMediaPath: TModernPanel;
     pMoveMedia: TModernPanel;
     pOpenAfterExport: TModernPanel;
@@ -132,6 +154,7 @@ type
     pRowHeight: TModernPanel;
     pSelectedTheme: TModernPanel;
     pSettingsBackup: TModernPanel;
+    pDiagnostic: TModernPanel;
     pShowOutliers: TModernPanel;
     pShowSynonyms: TModernPanel;
     pStartPage: TModernPanel;
@@ -145,6 +168,8 @@ type
     sbClearUsageData: TModernBitButton;
     sbNewBackup: TModernBitButton;
     sbRestoreBackup: TModernBitButton;
+    btnOptimizeDatabase: TModernBitButton;
+    scrollTrobleshooting: TScrollBox;
     sliderRowHeight: TModernSlider;
     tsAllowUsageData: TModernSwitch;
     tsAutoFillCoordinates: TModernSwitch;
@@ -192,17 +217,22 @@ type
     scrollBackup: TScrollBox;
     txtMediaPath: TModernLabel;
     txtThumbnailCacheSize: TModernLabel;
+    procedure bgMoveMediaFileChange(Sender: TObject);
+    procedure bgSelectedThemeChange(Sender: TObject);
     procedure btnChangeMediaPathClick(Sender: TObject);
+    procedure btnCheckDatabaseIntegrityClick(Sender: TObject);
     procedure btnClearBandSupplierClick(Sender: TObject);
+    procedure btnClearTemporaryFilesClick(Sender: TObject);
     procedure btnClearThumbnailCacheClick(Sender: TObject);
     procedure btnDefaultRowHeightClick(Sender: TObject);
+    procedure btnFactoryResetClick(Sender: TObject);
     procedure btnForceMediaMigrationClick(Sender: TObject);
     procedure btnNewSettingsBackupClick(Sender: TObject);
+    procedure btnOptimizeDatabaseClick(Sender: TObject);
     procedure btnRestoreSettingsBackupClick(Sender: TObject);
+    procedure btnRunDiagnosticClick(Sender: TObject);
     procedure cbCheckUpdatesChange(Sender: TObject);
     procedure cbClearDeletedChange(Sender: TObject);
-    procedure cbMoveMediaFileChange(Sender: TObject);
-    procedure cbSelectedThemeChange(Sender: TObject);
     procedure cbStartPageChange(Sender: TObject);
     procedure cbStartupBackupSelect(Sender: TObject);
     procedure cbVernacularNamesChange(Sender: TObject);
@@ -238,17 +268,17 @@ type
   private
     FLoadingConfig: Boolean;
     FThumbManager: TThumbnailManager;
-    published
-    procedure ApplyDarkMode;
-    private
     function IsLikelyUrl(const aValue: String): Boolean;
     function MigrateMediaPaths(const aTableName, aOldBaseFolder, aNewBaseFolder: String; MustMoveFiles: Boolean = True;
       aSkipUrls: Boolean = True): Integer;
     function ConfirmAndMigrateMediaPaths(aOldBaseFolder, aNewBaseFolder: String): Integer;
     procedure LoadConfig;
     procedure RefreshCacheSizeDisplay;
+    procedure RefreshTemporaryFilesSize;
   public
 
+  published
+    procedure ApplyDarkMode;
   end;
 
 var
@@ -258,9 +288,9 @@ implementation
 
 uses
   utils_locale, utils_global, utils_dialogs, utils_backup, utils_autoupdate, utils_themes,
-  utils_finddialogs, utils_conversions,
+  utils_finddialogs, utils_conversions, utils_system,
   data_getvalue, data_types, data_consts, data_management,
-  models_users, udm_main;
+  models_users, udm_main, udlg_diagnostic;
 
 {$R *.lfm}
 
@@ -299,6 +329,11 @@ begin
   icoStartupBackup.Images := iIconsDark;
   icoSettingsBackup.Images := iIconsDark;
   icoOpenAfterExport.Images := iIconsDark;
+  icoFactoryReset.Images := iIconsDark;
+  icoDiagnostic.Images := iIconsDark;
+  icoDatabaseIntegrity.Images := iIconsDark;
+  icoDatabaseOptimization.Images := iIconsDark;
+  icoTemporaryFiles.Images := iIconsDark;
 
   lblTitleInterface.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleAppearance.Font.Color := ActiveTheme.Interactive.WindowTitle;
@@ -306,11 +341,47 @@ begin
   lblTitleMedia.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleSecurity.Font.Color := ActiveTheme.Interactive.WindowTitle;
   lblTitleBackup.Font.Color := ActiveTheme.Interactive.WindowTitle;
+  lblTitleTrobleshooting.Font.Color := ActiveTheme.Interactive.WindowTitle;
 
   eBandSupplier.Images := DMM.iEditsDark;
   eBackupPath.Images := DMM.iEditsDark;
 
   //tvMenu.SelectionColor := clVioletBrand1Dark;
+end;
+
+procedure TcfgOptions.bgMoveMediaFileChange(Sender: TObject);
+begin
+  xSettings.MoveOriginalFile := TMoveMediaType(bgMoveMediaFile.ItemIndex);
+end;
+
+procedure TcfgOptions.bgSelectedThemeChange(Sender: TObject);
+begin
+  xSettings.SelectedTheme := bgSelectedTheme.ItemIndex;
+  case xSettings.SelectedTheme of
+    0:
+    begin
+      LazDark.SetMode(dmSystem);
+      if IsDark then
+        DMM.ModernThemes.ActiveTheme := 'Dark'
+      else
+        DMM.ModernThemes.ActiveTheme := 'Light';
+    end;
+    1:
+    begin
+      LazDark.SetMode(dmDark);
+      DMM.ModernThemes.ActiveTheme := 'Dark';
+    end;
+    2:
+    begin
+      LazDark.SetMode(dmLight);
+      DMM.ModernThemes.ActiveTheme := 'Light';
+    end;
+  end;
+  if IsDark then
+    SetupDarkTheme
+  else
+    SetupLightTheme;
+  NotifyThemeChanged;
 end;
 
 procedure TcfgOptions.btnChangeMediaPathClick(Sender: TObject);
@@ -340,10 +411,50 @@ begin
   txtMediaPath.Caption := MinimizeName(xSettings.MediaStorageFolder, txtMediaPath.Canvas, txtMediaPath.Width);
 end;
 
+procedure TcfgOptions.btnCheckDatabaseIntegrityClick(Sender: TObject);
+begin
+  databaseConnection.IntegrityCheck;
+end;
+
 procedure TcfgOptions.btnClearBandSupplierClick(Sender: TObject);
 begin
   xSettings.DefaultBandSupplier := 0;
   eBandSupplier.Clear;
+end;
+
+procedure TcfgOptions.btnClearTemporaryFilesClick(Sender: TObject);
+var
+  FileInfo: TSearchRec;
+  Dir, FilePath: string;
+begin
+  Dir := ConcatPaths([AppDataDir, 'map-cache\']);
+
+  // Check if directory exists
+  if not DirectoryExists(Dir) then
+    raise EDirectoryNotFoundException.CreateFmt(rsErrorFolderNotFound, [Dir]);
+
+  // Find files in directory
+  if FindFirst(IncludeTrailingPathDelimiter(Dir) + '*', faAnyFile, FileInfo) = 0 then
+  try
+    repeat
+      // Ignore "." and ".."
+      if (FileInfo.Name <> '.') and (FileInfo.Name <> '..') then
+      begin
+        FilePath := IncludeTrailingPathDelimiter(Dir) + FileInfo.Name;
+
+        // Check if is a file and delete it
+        if (FileInfo.Attr and faDirectory) = 0 then
+        begin
+          if not DeleteFile(FilePath) then
+            raise Exception.CreateFmt(rsErrorDeletingFile, [FilePath]);
+        end;
+      end;
+    until FindNext(FileInfo) <> 0;
+  finally
+    FindClose(FileInfo);
+  end;
+
+  MsgDlg(rsTitleInformation, rsSuccessfulClearTemporaryFiles, mtInformation);
 end;
 
 procedure TcfgOptions.btnClearThumbnailCacheClick(Sender: TObject);
@@ -367,6 +478,14 @@ begin
   sliderRowHeight.Value := (DEFAULT_ROW_HEIGHT - MIN_ROW_HEIGHT) div 2;
 end;
 
+procedure TcfgOptions.btnFactoryResetClick(Sender: TObject);
+begin
+  if MsgDlg(rsTitleConfirmation, rsFactoryResetPrompt, mtConfirmation) then
+  begin
+    xSettings.Reset;
+  end;
+end;
+
 procedure TcfgOptions.btnForceMediaMigrationClick(Sender: TObject);
 begin
   MigrateMediaToManagedFolder;
@@ -375,6 +494,11 @@ end;
 procedure TcfgOptions.btnNewSettingsBackupClick(Sender: TObject);
 begin
   BackupSettings;
+end;
+
+procedure TcfgOptions.btnOptimizeDatabaseClick(Sender: TObject);
+begin
+  databaseConnection.Optimize;
 end;
 
 procedure TcfgOptions.btnRestoreSettingsBackupClick(Sender: TObject);
@@ -389,35 +513,14 @@ begin
       xSettings.LoadFromFile;
 end;
 
-procedure TcfgOptions.cbSelectedThemeChange(Sender: TObject);
+procedure TcfgOptions.btnRunDiagnosticClick(Sender: TObject);
 begin
-  xSettings.SelectedTheme := cbSelectedTheme.ItemIndex;
-  case xSettings.SelectedTheme of
-    0:
-    begin
-      LazDark.SetMode(dmSystem);
-      if IsDark then
-        DMM.ModernThemes.ActiveTheme := 'Dark'
-      else
-        DMM.ModernThemes.ActiveTheme := 'Light';
-    end;
-    1:
-    begin
-      LazDark.SetMode(dmDark);
-      DMM.ModernThemes.ActiveTheme := 'Dark';
-    end;
-    2:
-    begin
-      LazDark.SetMode(dmLight);
-      DMM.ModernThemes.ActiveTheme := 'Light';
-    end;
+  dlgDiagnostic := TdlgDiagnostic.Create(nil);
+  try
+    dlgDiagnostic.ShowModal;
+  finally
+    FreeAndNil(dlgDiagnostic);
   end;
-  if IsDark then
-    SetupDarkTheme
-  else
-    SetupLightTheme;
-  NotifyThemeChanged;
-  //lblSelectedThemeRestart.Visible := True;
 end;
 
 procedure TcfgOptions.cbStartPageChange(Sender: TObject);
@@ -433,11 +536,6 @@ end;
 procedure TcfgOptions.cbClearDeletedChange(Sender: TObject);
 begin
   xSettings.ClearDeletedPeriod := cbClearDeleted.ItemIndex;
-end;
-
-procedure TcfgOptions.cbMoveMediaFileChange(Sender: TObject);
-begin
-  xSettings.MoveOriginalFile := TMoveMediaType(cbMoveMediaFile.ItemIndex);
 end;
 
 procedure TcfgOptions.cbCheckUpdatesChange(Sender: TObject);
@@ -594,6 +692,28 @@ begin
   end;
 end;
 
+procedure TcfgOptions.RefreshTemporaryFilesSize;
+const
+  KB = 1024;         // 1 KB = 1024 bytes
+  MB = 1024 * KB;    // 1 MB = 1024 KB
+  GB = 1024 * MB;    // 1 GB = 1024 MB
+var
+  SizeInBytes: Int64;
+begin
+  if not DirectoryExists(ConcatPaths([AppDataDir, 'map-cache'])) then
+    CreateDir(ConcatPaths([AppDataDir, 'map-cache']));
+  SizeInBytes := GetDirectorySize(ConcatPaths([AppDataDir, 'map-cache']));
+
+  if SizeInBytes >= GB then
+    lblTemporaryFilesInfo.Caption := Format('%.2f GB', [SizeInBytes / GB])
+  else if SizeInBytes >= MB then
+    lblTemporaryFilesInfo.Caption := Format('%.2f MB', [SizeInBytes / MB])
+  else if SizeInBytes >= KB then
+    lblTemporaryFilesInfo.Caption := Format('%.2f KB', [SizeInBytes / KB])
+  else
+    lblTemporaryFilesInfo.Caption := Format('%d bytes', [SizeInBytes]);
+end;
+
 function TcfgOptions.ConfirmAndMigrateMediaPaths(aOldBaseFolder, aNewBaseFolder: String): Integer;
 var
   ImgMovedCount, AudMovedCount, VidMovedCount, DocMovedCount, TotalMovedCount: Integer;
@@ -673,6 +793,7 @@ begin
   navMenu.Items[3].Caption := rsSettingsMedia;
   navMenu.Items[4].Caption := rsSettingsSecurityAndPrivacy;
   navMenu.Items[5].Caption := rsSettingsBackup;
+  navMenu.Items[6].Caption := rsSettingsTrobleshooting;
 
   cbStartPage.Items.Clear;
   cbStartPage.Items.Add(rsCaptionExpeditions);
@@ -697,19 +818,17 @@ begin
   cbCheckUpdates.Items.Add(rsWeekly);
   cbCheckUpdates.Items.Add(rsMonthly);
 
-  cbSelectedTheme.Items.Clear;
-  cbSelectedTheme.Items.Add(rsAuto);
-  cbSelectedTheme.Items.Add(rsDark);
-  cbSelectedTheme.Items.Add(rsLight);
+  bgSelectedTheme.Items[0].Caption := rsAuto;
+  bgSelectedTheme.Items[1].Caption := rsDark;
+  bgSelectedTheme.Items[2].Caption := rsLight;
 
   cbVernacularNames.Items.Clear;
   cbVernacularNames.Items.Add(rsEnglish);
   cbVernacularNames.Items.Add(rsPortuguese);
   cbVernacularNames.Items.Add(rsSpanish);
 
-  cbMoveMediaFile.Items.Clear;
-  cbMoveMediaFile.Items.Add(rsMoveMediaFiles);
-  cbMoveMediaFile.Items.Add(rsCopyMediaFiles);
+  bgMoveMediaFile.Items[0].Caption := rsMoveMediaFiles;
+  bgMoveMediaFile.Items[1].Caption := rsCopyMediaFiles;
 
   cbStartupBackup.Items.Assign(cbCheckUpdates.Items);
 
@@ -723,6 +842,7 @@ begin
   tsWriteDetailedLogs.Enabled := tsWriteLogs.Checked;
 
   RefreshCacheSizeDisplay;
+  RefreshTemporaryFilesSize;
 end;
 
 procedure TcfgOptions.lblPrivacyTermsClick(Sender: TObject);
@@ -741,7 +861,7 @@ begin
   tsEnterAsTab.Checked := xSettings.UseEnterAsTab;
 
   { APPEARANCE }
-  cbSelectedTheme.ItemIndex := xSettings.SelectedTheme;
+  bgSelectedTheme.ItemIndex := xSettings.SelectedTheme;
   tsAutoSizeColumns.Checked := xSettings.AutoAdjustColumns;
   sliderRowHeight.Value := (xSettings.DefaultRowHeight - MIN_ROW_HEIGHT) div 2;
   tsUseConditionalFormatting.Checked := xSettings.UseConditionalFormatting;
@@ -758,7 +878,7 @@ begin
 
   { MEDIA }
   txtMediaPath.Caption := MinimizeName(xSettings.MediaStorageFolder, txtMediaPath.Canvas, txtMediaPath.Width);
-  cbMoveMediaFile.ItemIndex := Ord(xSettings.MoveOriginalFile);
+  bgMoveMediaFile.ItemIndex := Ord(xSettings.MoveOriginalFile);
   tsDeleteMediaFile.Checked := xSettings.DeleteMediaFile;
   tsOpenAfterExport.Checked := xSettings.OpenFileAfterExport;
 

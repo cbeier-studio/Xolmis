@@ -49,8 +49,8 @@ object frmGeoConverter: TfrmGeoConverter
     ThemeManager = DMM.ModernThemes
     object icoConverter: TImage
       Left = 16
-      Height = 236
-      Top = 418
+      Height = 220
+      Top = 434
       Width = 277
       Align = alClient
       Center = True
@@ -63,7 +63,7 @@ object frmGeoConverter: TfrmGeoConverter
     object pFormatInfo: TModernAlert
       Left = 16
       Height = 64
-      Top = 148
+      Top = 164
       Width = 277
       Align = alTop
       TabOrder = 0
@@ -74,7 +74,7 @@ object frmGeoConverter: TfrmGeoConverter
     end
     object pConvert: TModernPanel
       Left = 16
-      Height = 132
+      Height = 148
       Top = 8
       Width = 277
       Align = alTop
@@ -82,7 +82,7 @@ object frmGeoConverter: TfrmGeoConverter
       BorderSpacing.Top = 8
       BorderSpacing.Bottom = 8
       ChildSizing.LeftRightSpacing = 16
-      ChildSizing.TopBottomSpacing = 8
+      ChildSizing.TopBottomSpacing = 16
       ChildSizing.HorizontalSpacing = 8
       ChildSizing.VerticalSpacing = 8
       TabOrder = 1
@@ -95,7 +95,7 @@ object frmGeoConverter: TfrmGeoConverter
         AnchorSideRight.Side = asrBottom
         Left = 16
         Height = 25
-        Top = 8
+        Top = 16
         Width = 245
         ThemeManager = DMM.ModernThemes
         EditLabel.Left = 0
@@ -140,7 +140,7 @@ object frmGeoConverter: TfrmGeoConverter
         AnchorSideRight.Side = asrBottom
         Left = 16
         Height = 25
-        Top = 41
+        Top = 49
         Width = 245
         ThemeManager = DMM.ModernThemes
         EditLabel.Left = 0
@@ -186,7 +186,7 @@ object frmGeoConverter: TfrmGeoConverter
         AnchorSideRight.Side = asrBottom
         Left = 16
         Height = 42
-        Top = 82
+        Top = 90
         Width = 245
         Anchors = [akTop, akLeft, akRight]
         AutoSize = True
@@ -205,7 +205,7 @@ object frmGeoConverter: TfrmGeoConverter
     object pUtmZone: TModernPanel
       Left = 16
       Height = 42
-      Top = 264
+      Top = 280
       Width = 277
       Align = alTop
       AutoSize = True
@@ -263,7 +263,7 @@ object frmGeoConverter: TfrmGeoConverter
     object pUtmHemisphere: TModernPanel
       Left = 16
       Height = 48
-      Top = 306
+      Top = 322
       Width = 277
       Align = alTop
       AutoSize = True
@@ -313,7 +313,7 @@ object frmGeoConverter: TfrmGeoConverter
     object pAddUnitsZone: TModernPanel
       Left = 16
       Height = 48
-      Top = 362
+      Top = 378
       Width = 277
       Align = alTop
       AutoSize = True
@@ -379,7 +379,7 @@ object frmGeoConverter: TfrmGeoConverter
     object lblOptions: TModernLabel
       Left = 16
       Height = 28
-      Top = 228
+      Top = 244
       Width = 277
       Align = alTop
       BorderSpacing.Top = 16
@@ -1077,7 +1077,7 @@ object frmGeoConverter: TfrmGeoConverter
       TabOrder = 0
       Gutter.Color = clWhite
       Gutter.RightOffset = 16
-      Gutter.Width = 71
+      Gutter.Width = 61
       Gutter.MouseActions = <>
       RightGutter.Width = 0
       RightGutter.MouseActions = <>
