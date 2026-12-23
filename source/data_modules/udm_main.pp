@@ -51,7 +51,6 @@ type
     iCheckbox: TImageList;
     iTreesDark: TImageList;
     iWebDark: TImageList;
-    LazDark1: TLazDark;
     ModernThemes: TModernThemeManager;
     OpenAudios: TOpenDialog;
     OpenVideos: TOpenDialog;
@@ -228,8 +227,23 @@ begin
 
   //RegisterDatabaseSchema;
 
-  if IsDark then
-    ModernThemes.ActiveTheme := 'Dark';
+  case xSettings.SelectedTheme of
+    0:
+    begin
+      if IsDark then
+        ModernThemes.ActiveTheme := 'Dark'
+      else
+        ModernThemes.ActiveTheme := 'Light';
+    end;
+    1:
+    begin
+      ModernThemes.ActiveTheme := 'Dark';
+    end;
+    2:
+    begin
+      ModernThemes.ActiveTheme := 'Light';
+    end;
+  end;
 end;
 
 procedure TDMM.DataModuleDestroy(Sender: TObject);

@@ -1065,6 +1065,10 @@ function TranslateSightingJsonValue(const AValue: String): String;
     rsDecimalDegrees = 'Decimal degrees';
     rsDegreesMinutesSeconds = 'Degrees, minutes and seconds';
     rsUTM = 'UTM';
+    rsNorth = 'North';
+    rsSouth = 'South';
+    rsEast = 'East';
+    rsWest = 'West';
 
     { Colored bands }
     rsColorBandsRightLeft = 'r %s / l %s';

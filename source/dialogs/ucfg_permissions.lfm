@@ -106,7 +106,7 @@ object cfgPermissions: TcfgPermissions
     Button.Height = 0
     Button.Top = 0
     Button.Width = 0
-    Button.Caption = '⋯'
+    Button.Caption = ''
     Button.Flat = True
     Button.Images = iButtons
     Button.Visible = False
@@ -1384,8 +1384,10 @@ object cfgPermissions: TcfgPermissions
     Left = 168
     Top = 322
   end
-  object pmRoles: TPopupMenu
+  object pmRoles: TModernPopupMenu
     Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
     Left = 139
     Top = 235
     object pmrNew: TMenuItem
@@ -1415,8 +1417,10 @@ object cfgPermissions: TcfgPermissions
       OnClick = sbDeleteClick
     end
   end
-  object pmPermissions: TPopupMenu
+  object pmPermissions: TModernPopupMenu
     Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
     Left = 368
     Top = 251
     object pmpExpandAll: TMenuItem

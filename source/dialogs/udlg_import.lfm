@@ -419,7 +419,7 @@ object dlgImport: TdlgImport
         Anchors = [akTop, akLeft, akRight, akBottom]
         BorderStyle = bsNone
         ClientHeight = 347
-        ClientWidth = 920
+        ClientWidth = 903
         TabOrder = 1
         object pRecordXPath: TModernPanel
           Left = 16
@@ -1209,7 +1209,7 @@ object dlgImport: TdlgImport
             item
               ReadOnly = True
               Title.Caption = 'Source field'
-              Width = 216
+              Width = 214
             end          
             item
               Alignment = taCenter
@@ -1221,7 +1221,7 @@ object dlgImport: TdlgImport
             item
               ButtonStyle = cbsPickList
               Title.Caption = 'Target field'
-              Width = 216
+              Width = 214
             end>
           Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goEditing, goTabs, goThumbTracking, goSmoothScroll, goFixedRowNumbering, goCellEllipsis, goRowHighlight]
           PopupMenu = pmFields
@@ -1233,9 +1233,9 @@ object dlgImport: TdlgImport
           OnSelectCell = gridFieldsSelectCell
           ColWidths = (
             64
-            216
+            214
             60
-            216
+            214
           )
           Cells = (
             2
@@ -1263,8 +1263,8 @@ object dlgImport: TdlgImport
           Anchors = [akTop, akRight, akBottom]
           ChildSizing.LeftRightSpacing = 8
           ChildSizing.TopBottomSpacing = 8
-          ClientHeight = 331
-          ClientWidth = 328
+          ClientHeight = 327
+          ClientWidth = 307
           TabOrder = 2
           object pConvertCoordinates: TModernPanel
             Left = 8
@@ -3814,6 +3814,7 @@ object dlgImport: TdlgImport
   end
   object pmFields: TModernPopupMenu
     Images = iButtons
+    ThemeManager = DMM.ModernThemes
     Font.Color = clMenuText
     Left = 329
     Top = 224

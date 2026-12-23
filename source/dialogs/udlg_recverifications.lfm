@@ -29,17 +29,17 @@ object dlgRecVerifications: TdlgRecVerifications
       end    
       item
         Title.Caption = 'Status'
-        Width = 217
+        Width = 216
         FieldName = 'verification_status'
       end    
       item
         Title.Caption = 'Researcher'
-        Width = 217
+        Width = 216
         FieldName = 'person_name'
       end    
       item
         Title.Caption = 'Notes'
-        Width = 217
+        Width = 215
         FieldName = 'notes'
       end>
     DataSource = dsHistory
@@ -807,8 +807,10 @@ object dlgRecVerifications: TdlgRecVerifications
       76926F32BE36E038C9459E11BDEEFF4BF907AE3D8243
     }
   end
-  object pmGrid: TPopupMenu
+  object pmGrid: TModernPopupMenu
     Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
     Left = 353
     Top = 124
     object pmmNewVerification: TMenuItem

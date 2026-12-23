@@ -40,6 +40,7 @@ object dlgExport: TdlgExport
       Align = alClient
       Constraints.MinWidth = 440
       TabOrder = 0
+      PopupMenu = pmMark
       Border.Color = clBtnShadow
       Columns = 2
       IntegralHeight = True
@@ -1359,7 +1360,7 @@ object dlgExport: TdlgExport
       TabOrder = 1
       OnChange = cbFileTypeChange
       Button.Left = 293
-      Button.Height = 10
+      Button.Height = 26
       Button.Top = 21
       Button.Width = 23
       Button.Caption = ''

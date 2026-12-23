@@ -22,7 +22,7 @@ interface
 
 uses
   Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ComCtrls, ExtCtrls, StdCtrls, Buttons, Menus,
-  ModernSearchBox, ModernButtonPanel, ModernPanel, ModernButton, ModernDivider, LazDark,
+  ModernSearchBox, ModernButtonPanel, ModernPanel, ModernButton, ModernDivider, ModernPopupMenu, LazDark,
   laz.VirtualTrees;
 
 type
@@ -35,16 +35,16 @@ type
     iButtonsDark: TImageList;
     lvRoles: TListView;
     pBottom: TModernButtonPanel;
-    pmpExpandAll: TMenuItem;
     pmpCollapseAll: TMenuItem;
+    pmPermissions: TModernPopupMenu;
+    pmpExpandAll: TMenuItem;
     pmpMarkAll: TMenuItem;
     pmpUnmarkAll: TMenuItem;
-    pmrNew: TMenuItem;
-    pmrEdit: TMenuItem;
-    pmrRefresh: TMenuItem;
     pmrDelete: TMenuItem;
-    pmRoles: TPopupMenu;
-    pmPermissions: TPopupMenu;
+    pmrEdit: TMenuItem;
+    pmrNew: TMenuItem;
+    pmRoles: TModernPopupMenu;
+    pmrRefresh: TMenuItem;
     pToolbar: TModernPanel;
     sbDelete: TModernButton;
     sbEdit: TModernButton;

@@ -124,6 +124,7 @@ type
     lblWriteDetailedLogs: TModernLabel;
     bgSelectedTheme: TModernButtonGroup;
     bgMoveMediaFile: TModernButtonGroup;
+    sbOpenLog: TModernBitButton;
     navMenu: TModernNavDrawer;
     pDatabaseIntegrity: TModernPanel;
     pContentTrobleshooting: TPanel;
@@ -187,12 +188,7 @@ type
     tsWriteDetailedLogs: TModernSwitch;
     tsWriteLogs: TModernSwitch;
     SelectDirDlg: TSelectDirectoryDialog;
-    lblTitleAppearance: TLabel;
     lblTitleBackup: TLabel;
-    lblTitleCollection: TLabel;
-    lblTitleInterface: TLabel;
-    lblTitleMedia: TLabel;
-    lblTitleSecurity: TLabel;
     iIconsDark: TImageList;
     iIcons: TImageList;
     nbPages: TNotebook;
@@ -248,6 +244,7 @@ type
     procedure sbCheckUpdatesNowClick(Sender: TObject);
     procedure sbClearLogFilesClick(Sender: TObject);
     procedure sbNewBackupClick(Sender: TObject);
+    procedure sbOpenLogClick(Sender: TObject);
     procedure sbRestoreBackupClick(Sender: TObject);
     procedure sliderRowHeightChangeValue(Sender: TObject);
     procedure tsAllowUsageDataChange(Sender: TObject);
@@ -299,6 +296,7 @@ uses
 procedure TcfgOptions.ApplyDarkMode;
 begin
   EventBus.Publish(evThemeStateCapture);
+
   navMenu.Images := iIconsDark;
   icoStartPage.Images := iIconsDark;
   icoEnterAsTab.Images := iIconsDark;
@@ -311,7 +309,6 @@ begin
   icoUseConditionalFormatting.Images := iIconsDark;
   icoShowOutliers.Images := iIconsDark;
   icoVernacularNames.Images := iIconsDark;
-  //icoMainTaxonomy.Images := iIconsDark;
   icoShowSynonyms.Images := iIconsDark;
   icoBandSupplier.Images := iIconsDark;
   icoRememberCollectionInfo.Images := iIconsDark;
@@ -335,18 +332,8 @@ begin
   icoDatabaseOptimization.Images := iIconsDark;
   icoTemporaryFiles.Images := iIconsDark;
 
-  lblTitleInterface.Font.Color := ActiveTheme.Interactive.WindowTitle;
-  lblTitleAppearance.Font.Color := ActiveTheme.Interactive.WindowTitle;
-  lblTitleCollection.Font.Color := ActiveTheme.Interactive.WindowTitle;
-  lblTitleMedia.Font.Color := ActiveTheme.Interactive.WindowTitle;
-  lblTitleSecurity.Font.Color := ActiveTheme.Interactive.WindowTitle;
-  lblTitleBackup.Font.Color := ActiveTheme.Interactive.WindowTitle;
-  lblTitleTrobleshooting.Font.Color := ActiveTheme.Interactive.WindowTitle;
-
   eBandSupplier.Images := DMM.iEditsDark;
   eBackupPath.Images := DMM.iEditsDark;
-
-  //tvMenu.SelectionColor := clVioletBrand1Dark;
 end;
 
 procedure TcfgOptions.bgMoveMediaFileChange(Sender: TObject);
@@ -930,6 +917,15 @@ begin
   GravaStat(Name, TComponent(Sender).Name, 'click');
 
   VacuumIntoBackup; //NewBackup;
+end;
+
+procedure TcfgOptions.sbOpenLogClick(Sender: TObject);
+var
+  FLog: String;
+begin
+  FLog := ConcatPaths([AppDataDir, LOG_FILE]);
+  if FileExists(FLog) then
+    OpenDocument(FLog);
 end;
 
 procedure TcfgOptions.sbRestoreBackupClick(Sender: TObject);

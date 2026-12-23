@@ -1887,6 +1887,7 @@ object frmQuickEntry: TfrmQuickEntry
   end
   object PMGrid: TModernPopupMenu
     Images = iButtons
+    ThemeManager = DMM.ModernThemes
     Font.Color = clMenuText
     Left = 202
     Top = 144

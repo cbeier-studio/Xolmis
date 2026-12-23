@@ -78,6 +78,7 @@ begin
 
   Application.Initialize;
   InitializeThemeNotifications;
+  NotifyThemeChanged;
   dlgSplash := TdlgSplash.Create(nil);
   dlgSplash.Show;
   dlgSplash.UpdateProgress(rsStartingXolmis, 0);

@@ -3686,35 +3686,10 @@ msgstr "Arquivos temporários"
 msgid "Image thumbnail cache"
 msgstr "Cache de miniaturas de imagens"
 
-#: tcfgoptions.lbltitleappearance.caption
-msgctxt "tcfgoptions.lbltitleappearance.caption"
-msgid "Appearance"
-msgstr "Aparência"
-
 #: tcfgoptions.lbltitlebackup.caption
 msgctxt "tcfgoptions.lbltitlebackup.caption"
 msgid "Backup and restore"
 msgstr "Backup e restauração"
-
-#: tcfgoptions.lbltitlecollection.caption
-msgctxt "tcfgoptions.lbltitlecollection.caption"
-msgid "Collection"
-msgstr "Coleção"
-
-#: tcfgoptions.lbltitleinterface.caption
-msgctxt "tcfgoptions.lbltitleinterface.caption"
-msgid "General"
-msgstr "Geral"
-
-#: tcfgoptions.lbltitlemedia.caption
-msgctxt "tcfgoptions.lbltitlemedia.caption"
-msgid "Media"
-msgstr "Mídias"
-
-#: tcfgoptions.lbltitlesecurity.caption
-msgctxt "tcfgoptions.lbltitlesecurity.caption"
-msgid "Security and privacy"
-msgstr "Segurança e privacidade"
 
 #: tcfgoptions.lbltitletrobleshooting.caption
 msgctxt "tcfgoptions.lbltitletrobleshooting.caption"
@@ -3778,6 +3753,10 @@ msgstr "Limpar dados de uso"
 #: tcfgoptions.sbnewbackup.caption
 msgid "Backup data"
 msgstr "Criar backup dos dados"
+
+#: tcfgoptions.sbopenlog.caption
+msgid "Open log"
+msgstr "Abrir log"
 
 #: tcfgoptions.sbrestorebackup.caption
 msgctxt "tcfgoptions.sbrestorebackup.caption"
@@ -13217,139 +13196,6 @@ msgctxt "tfrmmain.titlenotifications.caption"
 msgid "Notifications"
 msgstr "Notificações"
 
-#: tfrmmaintenance.caption
-msgid "Maintenance"
-msgstr "Manutenção"
-
-#: tfrmmaintenance.lbldatabaseintegrity.caption
-msgid "Check database integrity and try to fix it, if possible."
-msgstr "Verificar integridade do banco de dados e tentar corrigir, se possível."
-
-#: tfrmmaintenance.lbldiagnostic.caption
-msgid "Run a diagnostic of Xolmis app."
-msgstr "Rodar um diagnóstico do Xolmis."
-
-#: tfrmmaintenance.lblfactoryreset.caption
-msgctxt "tfrmmaintenance.lblfactoryreset.caption"
-msgid "Data will NOT be affected."
-msgstr "Os dados NÃO serão afetados."
-
-#: tfrmmaintenance.lbloptimizedatabase.caption
-msgid "Reindex and optimize the database."
-msgstr "Reindexar e otimizar o banco de dados."
-
-#: tfrmmaintenance.lblsettingsbackup.caption
-msgid "Create and restore settings backups."
-msgstr "Criar e restaurar backups das configurações."
-
-#: tfrmmaintenance.opendlg.title
-msgctxt "tfrmmaintenance.opendlg.title"
-msgid "Open backup file"
-msgstr "Abrir arquivo de backup"
-
-#: tfrmmaintenance.sbbackupdatabase.hint
-msgctxt "tfrmmaintenance.sbbackupdatabase.hint"
-msgid "Backup"
-msgstr "Backup"
-
-#: tfrmmaintenance.sbbackupsettings.hint
-msgctxt "tfrmmaintenance.sbbackupsettings.hint"
-msgid "Backup"
-msgstr "Backup"
-
-#: tfrmmaintenance.sbcheckdatabaseintegrity.hint
-msgctxt "tfrmmaintenance.sbcheckdatabaseintegrity.hint"
-msgid "Check"
-msgstr "Verificar"
-
-#: tfrmmaintenance.sbclearlogs.hint
-msgctxt "tfrmmaintenance.sbclearlogs.hint"
-msgid "Clear"
-msgstr "Limpar"
-
-#: tfrmmaintenance.sbcleartemporaryfiles.hint
-msgctxt "tfrmmaintenance.sbcleartemporaryfiles.hint"
-msgid "Clear"
-msgstr "Limpar"
-
-#: tfrmmaintenance.sbclose.caption
-msgctxt "tfrmmaintenance.sbclose.caption"
-msgid "Close"
-msgstr "Fechar"
-
-#: tfrmmaintenance.sbdiagnostic.hint
-msgctxt "tfrmmaintenance.sbdiagnostic.hint"
-msgid "Run"
-msgstr "Executar"
-
-#: tfrmmaintenance.sbfactoryreset.hint
-msgctxt "tfrmmaintenance.sbfactoryreset.hint"
-msgid "Reset"
-msgstr "Restaurar"
-
-#: tfrmmaintenance.sboptimizedatabase.hint
-msgctxt "tfrmmaintenance.sboptimizedatabase.hint"
-msgid "Optimize"
-msgstr "Otimizar"
-
-#: tfrmmaintenance.sbrecreateimagethumbnails.hint
-msgctxt "tfrmmaintenance.sbrecreateimagethumbnails.hint"
-msgid "Recreate"
-msgstr "Recriar"
-
-#: tfrmmaintenance.sbrestoredatabase.hint
-msgctxt "tfrmmaintenance.sbrestoredatabase.hint"
-msgid "Restore"
-msgstr "Restaurar"
-
-#: tfrmmaintenance.sbrestoresettings.hint
-msgctxt "tfrmmaintenance.sbrestoresettings.hint"
-msgid "Restore"
-msgstr "Restaurar"
-
-#: tfrmmaintenance.titlecleartemporaryfiles.caption
-msgctxt "tfrmmaintenance.titlecleartemporaryfiles.caption"
-msgid "Clear temporary files"
-msgstr "Limpar arquivos temporários"
-
-#: tfrmmaintenance.titledatabasebackup.caption
-msgid "Database backup"
-msgstr "Backup do banco de dados"
-
-#: tfrmmaintenance.titledatabaseintegrity.caption
-msgctxt "tfrmmaintenance.titledatabaseintegrity.caption"
-msgid "Database integrity"
-msgstr "Integridade do banco de dados"
-
-#: tfrmmaintenance.titlediagnostic.caption
-msgctxt "tfrmmaintenance.titlediagnostic.caption"
-msgid "Diagnostic"
-msgstr "Diagnóstico"
-
-#: tfrmmaintenance.titlefactoryreset.caption
-msgctxt "tfrmmaintenance.titlefactoryreset.caption"
-msgid "Factory reset"
-msgstr "Restauração de fábrica"
-
-#: tfrmmaintenance.titlemanagelogs.caption
-msgid "System logs"
-msgstr "Logs do sistema"
-
-#: tfrmmaintenance.titleoptimizedatabase.caption
-msgctxt "tfrmmaintenance.titleoptimizedatabase.caption"
-msgid "Optimize database"
-msgstr "Otimizar banco de dados"
-
-#: tfrmmaintenance.titlerecreatethumbnails.caption
-msgctxt "tfrmmaintenance.titlerecreatethumbnails.caption"
-msgid "Recreate thumbnails"
-msgstr "Recriar miniaturas"
-
-#: tfrmmaintenance.titlesettingsbackup.caption
-msgctxt "tfrmmaintenance.titlesettingsbackup.caption"
-msgid "Settings backup"
-msgstr "Backup das configurações"
-
 #: tfrmprintpreview.caption
 msgctxt "tfrmprintpreview.caption"
 msgid "Print preview"
@@ -15779,6 +15625,10 @@ msgctxt "utils_locale.rsdropfileshere"
 msgid "Drop files here"
 msgstr "Solte os arquivos aqui"
 
+#: utils_locale.rseast
+msgid "East"
+msgstr "Leste"
+
 #: utils_locale.rsectoparasite
 msgctxt "utils_locale.rsectoparasite"
 msgid "Ectoparasite"
@@ -18137,6 +17987,10 @@ msgctxt "utils_locale.rsnorecordsfound"
 msgid "No records found!"
 msgstr "Nenhum registro encontrado!"
 
+#: utils_locale.rsnorth
+msgid "North"
+msgstr "Norte"
+
 #: utils_locale.rsnosynonyms
 msgid "This taxon do not have synonyms."
 msgstr "Este táxon não possui sinônimos."
@@ -20080,6 +19934,10 @@ msgctxt "utils_locale.rssourcereference"
 msgid "Reference source"
 msgstr "Fonte de referência"
 
+#: utils_locale.rssouth
+msgid "South"
+msgstr "Sul"
+
 #: utils_locale.rsspanish
 msgctxt "utils_locale.rsspanish"
 msgid "Spanish"
@@ -21348,6 +21206,10 @@ msgstr "grafia incorreta"
 msgctxt "utils_locale.rsweekly"
 msgid "Weekly"
 msgstr "Semanalmente"
+
+#: utils_locale.rswest
+msgid "West"
+msgstr "Oeste"
 
 #: utils_locale.rswrongcoordinates
 msgctxt "utils_locale.rswrongcoordinates"

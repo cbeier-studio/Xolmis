@@ -21,8 +21,8 @@ unit ucfg_users;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, Menus, LazDark,
-  DBCtrls, DBGrids, ModernButtonPanel, ModernSearchBox, ModernDivider, ModernButton, ModernPanel, DB, SQLDB;
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ExtCtrls, Buttons, StdCtrls, Menus, LazDark, DBCtrls, DBGrids,
+  ModernButtonPanel, ModernSearchBox, ModernDivider, ModernButton, ModernPanel, ModernPopupMenu, DB, SQLDB;
 
 type
 
@@ -36,13 +36,13 @@ type
     iButtonsDark: TImageList;
     pBottom: TModernButtonPanel;
     pChildToolbar: TModernPanel;
-    pmgRefresh: TMenuItem;
-    pmgNew: TMenuItem;
-    pmgEdit: TMenuItem;
-    pmgDelete: TMenuItem;
-    pmgChangePassword: TMenuItem;
     pClient: TPanel;
-    pmGrid: TPopupMenu;
+    pmgChangePassword: TMenuItem;
+    pmgDelete: TMenuItem;
+    pmgEdit: TMenuItem;
+    pmgNew: TMenuItem;
+    pmgRefresh: TMenuItem;
+    pmGrid: TModernPopupMenu;
     sbChangePassword: TModernButton;
     sbDelete: TModernButton;
     sbEdit: TModernButton;

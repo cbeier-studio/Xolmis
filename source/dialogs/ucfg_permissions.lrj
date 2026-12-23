@@ -3,7 +3,7 @@
 {"hash":366117,"name":"tcfgpermissions.lvroles.columns[0].caption","sourcebytes":[82,111,108,101],"value":"Role"},
 {"hash":156067838,"name":"tcfgpermissions.lvroles.columns[1].caption","sourcebytes":[68,101,115,99,114,105,112,116,105,111,110],"value":"Description"},
 {"hash":200559694,"name":"tcfgpermissions.esearch.texthint","sourcebytes":[83,101,97,114,99,104,32,112,101,114,109,105,115,115,105,111,110],"value":"Search permission"},
-{"hash":60255,"name":"tcfgpermissions.esearch.button.caption","sourcebytes":[226,139,175],"value":"\u22EF"},
+{"hash":4294967295,"name":"tcfgpermissions.esearch.button.caption","sourcebytes":[],"value":""},
 {"hash":77089212,"name":"tcfgpermissions.pbottom.cancelbutton.caption","sourcebytes":[67,97,110,99,101,108],"value":"Cancel"},
 {"hash":44709525,"name":"tcfgpermissions.pbottom.closebutton.caption","sourcebytes":[38,67,108,111,115,101],"value":"&Close"},
 {"hash":2812976,"name":"tcfgpermissions.pbottom.helpbutton.caption","sourcebytes":[38,72,101,108,112],"value":"&Help"},

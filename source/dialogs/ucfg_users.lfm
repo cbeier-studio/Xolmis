@@ -46,7 +46,7 @@ object cfgUsers: TcfgUsers
       Columns = <      
         item
           Title.Caption = 'Username'
-          Width = 184
+          Width = 182
           FieldName = 'user_name'
         end      
         item
@@ -57,7 +57,7 @@ object cfgUsers: TcfgUsers
             'Visitante'
           )
           Title.Caption = 'Access level'
-          Width = 184
+          Width = 182
           FieldName = 'user_rank'
         end>
       DataSource = dsUsers
@@ -343,42 +343,6 @@ object cfgUsers: TcfgUsers
     PreviousButton.Visible = False
     ShowButtons = [mpbClose]
     ButtonWidth = 110
-  end
-  object pmGrid: TPopupMenu
-    Images = iButtons
-    Left = 135
-    Top = 178
-    object pmgRefresh: TMenuItem
-      Caption = 'Refresh'
-      ImageIndex = 2
-      OnClick = sbRefreshRecordsClick
-    end
-    object Separator2: TMenuItem
-      Caption = '-'
-    end
-    object pmgNew: TMenuItem
-      Caption = 'New'
-      ImageIndex = 0
-      OnClick = sbNewClick
-    end
-    object pmgEdit: TMenuItem
-      Caption = 'Edit'
-      ImageIndex = 1
-      OnClick = sbEditClick
-    end
-    object pmgChangePassword: TMenuItem
-      Caption = 'Change password'
-      ImageIndex = 3
-      OnClick = sbChangePasswordClick
-    end
-    object Separator1: TMenuItem
-      Caption = '-'
-    end
-    object pmgDelete: TMenuItem
-      Caption = 'Delete'
-      ImageIndex = 4
-      OnClick = sbDeleteClick
-    end
   end
   object dsUsers: TDataSource
     DataSet = DMM.qUsers
@@ -1521,5 +1485,43 @@ object cfgUsers: TcfgUsers
     OnTimer = TimerFindTimer
     Left = 140
     Top = 294
+  end
+  object pmGrid: TModernPopupMenu
+    Images = iButtons
+    ThemeManager = DMM.ModernThemes
+    Font.Color = clMenuText
+    Left = 135
+    Top = 178
+    object pmgRefresh: TMenuItem
+      Caption = 'Refresh'
+      ImageIndex = 2
+      OnClick = sbRefreshRecordsClick
+    end
+    object Separator2: TMenuItem
+      Caption = '-'
+    end
+    object pmgNew: TMenuItem
+      Caption = 'New'
+      ImageIndex = 0
+      OnClick = sbNewClick
+    end
+    object pmgEdit: TMenuItem
+      Caption = 'Edit'
+      ImageIndex = 1
+      OnClick = sbEditClick
+    end
+    object pmgChangePassword: TMenuItem
+      Caption = 'Change password'
+      ImageIndex = 3
+      OnClick = sbChangePasswordClick
+    end
+    object Separator1: TMenuItem
+      Caption = '-'
+    end
+    object pmgDelete: TMenuItem
+      Caption = 'Delete'
+      ImageIndex = 4
+      OnClick = sbDeleteClick
+    end
   end
 end

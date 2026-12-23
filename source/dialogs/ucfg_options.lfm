@@ -24,14 +24,14 @@ object cfgOptions: TcfgOptions
     object pgGeneral: TPage
       object scrollGeneral: TScrollBox
         Left = 0
-        Height = 374
-        Top = 48
+        Height = 422
+        Top = 0
         Width = 651
         HorzScrollBar.Page = 368
         VertScrollBar.Page = 282
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 374
+        ClientHeight = 422
         ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
@@ -459,35 +459,18 @@ object cfgOptions: TcfgOptions
           end
         end
       end
-      object lblTitleInterface: TLabel
-        Left = 16
-        Height = 28
-        Top = 12
-        Width = 619
-        Align = alTop
-        BorderSpacing.Left = 16
-        BorderSpacing.Top = 12
-        BorderSpacing.Right = 16
-        BorderSpacing.Bottom = 8
-        Caption = 'General'
-        Font.Color = 13066075
-        Font.Height = -20
-        ParentColor = False
-        ParentFont = False
-        Visible = False
-      end
     end
     object pgAppearance: TPage
       object scrollAppearance: TScrollBox
         Left = 0
-        Height = 374
-        Top = 48
+        Height = 422
+        Top = 0
         Width = 651
         HorzScrollBar.Page = 321
         VertScrollBar.Page = 287
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 374
+        ClientHeight = 422
         ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
@@ -833,35 +816,18 @@ object cfgOptions: TcfgOptions
           end
         end
       end
-      object lblTitleAppearance: TLabel
-        Left = 16
-        Height = 28
-        Top = 12
-        Width = 619
-        Align = alTop
-        BorderSpacing.Left = 16
-        BorderSpacing.Top = 12
-        BorderSpacing.Right = 16
-        BorderSpacing.Bottom = 8
-        Caption = 'Appearance'
-        Font.Color = 13066075
-        Font.Height = -20
-        ParentColor = False
-        ParentFont = False
-        Visible = False
-      end
     end
     object pgCollection: TPage
       object scrollCollection: TScrollBox
         Left = 0
-        Height = 374
-        Top = 48
+        Height = 422
+        Top = 0
         Width = 651
         HorzScrollBar.Page = 641
         VertScrollBar.Page = 311
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 374
+        ClientHeight = 422
         ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
@@ -1267,35 +1233,18 @@ object cfgOptions: TcfgOptions
           end
         end
       end
-      object lblTitleCollection: TLabel
-        Left = 16
-        Height = 28
-        Top = 12
-        Width = 619
-        Align = alTop
-        BorderSpacing.Left = 16
-        BorderSpacing.Top = 12
-        BorderSpacing.Right = 16
-        BorderSpacing.Bottom = 8
-        Caption = 'Collection'
-        Font.Color = 13066075
-        Font.Height = -20
-        ParentColor = False
-        ParentFont = False
-        Visible = False
-      end
     end
     object pgMedia: TPage
       object scrollMedia: TScrollBox
         Left = 0
-        Height = 374
-        Top = 48
+        Height = 422
+        Top = 0
         Width = 651
         HorzScrollBar.Page = 403
         VertScrollBar.Page = 291
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 374
+        ClientHeight = 422
         ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
@@ -1667,35 +1616,18 @@ object cfgOptions: TcfgOptions
           end
         end
       end
-      object lblTitleMedia: TLabel
-        Left = 16
-        Height = 28
-        Top = 12
-        Width = 619
-        Align = alTop
-        BorderSpacing.Left = 16
-        BorderSpacing.Top = 12
-        BorderSpacing.Right = 16
-        BorderSpacing.Bottom = 8
-        Caption = 'Media'
-        Font.Color = 13066075
-        Font.Height = -20
-        ParentColor = False
-        ParentFont = False
-        Visible = False
-      end
     end
     object pgSecurity: TPage
       object scrollSecurity: TScrollBox
         Left = 0
-        Height = 374
-        Top = 48
+        Height = 422
+        Top = 0
         Width = 651
         HorzScrollBar.Page = 345
         VertScrollBar.Page = 303
         Align = alClient
         BorderStyle = bsNone
-        ClientHeight = 374
+        ClientHeight = 422
         ClientWidth = 651
         ParentBackground = False
         TabOrder = 0
@@ -1962,6 +1894,21 @@ object cfgOptions: TcfgOptions
               ParentColor = False
               ThemeManager = DMM.ModernThemes
             end
+            object sbOpenLog: TModernBitButton
+              AnchorSideTop.Control = pAllowWriteLog
+              AnchorSideTop.Side = asrCenter
+              AnchorSideRight.Control = sbClearLogFiles
+              Left = 377
+              Height = 26
+              Top = 10
+              Width = 69
+              Anchors = [akTop, akRight]
+              AutoSize = True
+              Caption = 'Open log'
+              TabOrder = 2
+              ThemeManager = DMM.ModernThemes
+              OnClick = sbOpenLogClick
+            end
           end
           object pWriteDetailedLogs: TModernPanel
             Left = 16
@@ -2104,23 +2051,6 @@ object cfgOptions: TcfgOptions
           end
         end
       end
-      object lblTitleSecurity: TLabel
-        Left = 16
-        Height = 28
-        Top = 12
-        Width = 619
-        Align = alTop
-        BorderSpacing.Left = 16
-        BorderSpacing.Top = 12
-        BorderSpacing.Right = 16
-        BorderSpacing.Bottom = 8
-        Caption = 'Security and privacy'
-        Font.Color = 13066075
-        Font.Height = -20
-        ParentColor = False
-        ParentFont = False
-        Visible = False
-      end
     end
     object pgBackup: TPage
       object scrollBackup: TScrollBox
@@ -2190,6 +2120,7 @@ object cfgOptions: TcfgOptions
               Caption = 'Restore settings'
               TabOrder = 0
               ThemeManager = DMM.ModernThemes
+              Tone = mbtError
               OnClick = btnRestoreSettingsBackupClick
             end
             object btnNewSettingsBackup: TModernBitButton
@@ -2420,6 +2351,7 @@ object cfgOptions: TcfgOptions
               Caption = 'Restore data'
               TabOrder = 0
               ThemeManager = DMM.ModernThemes
+              Tone = mbtError
               OnClick = sbRestoreBackupClick
             end
             object sbNewBackup: TModernBitButton

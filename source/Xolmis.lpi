@@ -276,7 +276,7 @@
       <UseVersionInfo Value="True"/>
       <AutoIncrementBuild Value="True"/>
       <MinorVersionNr Value="1"/>
-      <BuildNr Value="560"/>
+      <BuildNr Value="562"/>
       <Attributes pvaPreRelease="True"/>
       <StringTable CompanyName="Christian Beier" LegalCopyright="© 2023-2026 Christian Beier" ProductName="Xolmis" ProductVersion="0.1"/>
     </VersionInfo>
@@ -1317,13 +1317,6 @@
         <Filename Value="screens\ufrm_imageviewer.pp"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="frmImageViewer"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
-      </Unit>
-      <Unit>
-        <Filename Value="screens\ufrm_maintenance.pp"/>
-        <IsPartOfProject Value="True"/>
-        <ComponentName Value="frmMaintenance"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
       </Unit>

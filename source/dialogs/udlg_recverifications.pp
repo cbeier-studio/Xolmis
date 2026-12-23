@@ -23,7 +23,7 @@ interface
 uses
   Classes, SysUtils, DB, SQLDB, Forms, Controls, Graphics, Dialogs, ExtCtrls, DBGrids, DBCtrls, StdCtrls, Buttons,
   Menus, data_types, Grids, LazDark,
-  ModernPanel, ModernLabel, ModernDBText, ModernButton, ModernDBCheckBox, ModernButtonPanel;
+  ModernPanel, ModernLabel, ModernDBText, ModernButton, ModernDBCheckBox, ModernButtonPanel, ModernPopupMenu;
 
 type
 
@@ -39,13 +39,12 @@ type
     iButtonsDark: TImageList;
     lblRecordId: TModernLabel;
     pBottom: TModernButtonPanel;
-    pmmNewVerification: TMenuItem;
+    pmGrid: TModernPopupMenu;
     pmmDelVerification: TMenuItem;
-    pmGrid: TPopupMenu;
+    pmmNewVerification: TMenuItem;
     pTop: TModernPanel;
     sbDelRecord: TModernButton;
     sbInsertRecord: TModernButton;
-    Separator1: TMenuItem;
     qHistory: TSQLQuery;
     qHistorynotes: TMemoField;
     qHistoryperson_id: TLongintField;
@@ -55,6 +54,7 @@ type
     qHistoryverification_date: TDateTimeField;
     qHistoryverification_id: TLongintField;
     qHistoryverification_status: TStringField;
+    Separator1: TMenuItem;
     txtRecordId: TModernDBText;
     procedure dbgHistoryPrepareCanvas(sender: TObject; DataCol: Integer; Column: TColumn; AState: TGridDrawState
       );

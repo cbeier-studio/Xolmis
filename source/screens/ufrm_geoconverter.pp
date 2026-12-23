@@ -207,6 +207,9 @@ begin
   if IsDark then
     ApplyDarkMode;
 
+  bgUtmHemisphere.Items[0].Caption := rsNorth;
+  bgUtmHemisphere.Items[1].Caption := rsSouth;
+
   for i := 0 to seConvertFrom.Gutter.Parts.Count - 1 do
     seConvertFrom.Gutter.Parts[i].MarkupInfo.Background := seConvertFrom.Color;
   for i := 0 to seConverted.Gutter.Parts.Count - 1 do

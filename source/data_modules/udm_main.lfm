@@ -16281,8 +16281,4 @@ object DMM: TDMM
     Left = 262
     Top = 304
   end
-  object LazDark1: TLazDark
-    Left = 262
-    Top = 360
-  end
 end

@@ -976,7 +976,7 @@ end;
 constructor TThemeNotifier.Create;
 begin
   inherited Create;
-  FLastDark := LazDark.IsDark;
+  FLastDark := ActiveTheme.IsDark;
   FPreviousThemeChange := ThemeServices.OnThemeChange;
   ThemeServices.OnThemeChange := @OnNativeThemeChanged;
   EventBus.Subscribe(evThemeStateCapture, @OnThemeStateCapture);
