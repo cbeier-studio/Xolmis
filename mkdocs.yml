@@ -40,7 +40,6 @@ nav:
     - Record verifications: record-verifications.md
     - Record history: record-history.md
     - Print data: print-data.md
-    - Maintenance: maintenance.md
   - Modules:
     - Geo:
       - Gazetteer: gazetteer.md
@@ -160,7 +159,6 @@ plugins:
               - Verificações do registro: record-verifications.md
               - Histórico do registro: record-history.md
               - Imprimir dados: print-data.md
-              - Manutenção: maintenance.md
             - Módulos:
               - Geo:
                 - Gazetteer: gazetteer.md

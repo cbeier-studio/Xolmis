@@ -23,7 +23,7 @@ interface
 uses
   Classes, SysUtils, Forms, Dialogs, ExtDlgs, Controls, fpsexport, UniqueInstance, DB, SdfData, SQLDB, SQLDBLib,
   SQLite3Conn, fpjson, eventlog, models_users, fpcsvexport, fpSimpleXMLExport, fpDBExport, memds, ImgList, LazDark,
-  LazDarkComponent, ModernThemeManager, mvPluginCommon, mvPlugins;
+  ModernThemeManager, mvPluginCommon, mvPlugins;
 
 type
 

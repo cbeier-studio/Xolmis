@@ -82,11 +82,11 @@ Esta seção gerencia opções de backup e restauração dos seus dados. Backups
 
 Além das opções automáticas acima, dois botões estão disponíveis para controle manual:
 
-### Criar backup
+### Criar backup dos dados
 
 Gera imediatamente um backup do banco de dados atual e o salva na pasta definida em **Pasta de arquivos de backup**. Use esta opção antes de realizar grandes edições, importações ou tarefas de manutenção para garantir um ponto de restauração seguro.
 
-### Restaurar
+### Restaurar dados
 
 Permite selecionar um arquivo de backup previamente criado e restaurá-lo como banco de dados ativo. Essa opção é útil se você precisar reverter alterações, recuperar de corrupção ou retornar a um estado estável conhecido.
 
@@ -110,6 +110,14 @@ Há duas opções disponíveis:
 !!! warning
     As configurações não estão incluídas no backup de dados atualmente e não é realizado automaticamente. O backup das configurações deve ser feito manualmente quando necessário ou desejado.
 
+## Solução de problemas
+
+- **Diagnóstico** - Fornece informações detalhadas sobre o estado atual do Xolmis, incluindo logs e configurações, para auxiliar na identificação de problemas.
+- **Integridade do banco de dados** - Verifica a consistência e integridade do banco de dados para identificar possíveis problemas.
+- **Otimização do banco de dados** - Realiza operações de manutenção para melhorar o desempenho e a eficiência do banco de dados.
+- **Arquivos temporários** - Gerencia a limpeza de arquivos temporários gerados pelo Xolmis para liberar espaço e manter a organização.
+- **Redefinição de fábrica** - Restaura as configurações do Xolmis para os valores padrão, útil para resolver problemas causados por configurações incorretas.
+
 ## Boas práticas
 
 - **Revise as configurações periodicamente**: ajuste preferências conforme seu fluxo de trabalho evolui.  
@@ -127,6 +135,7 @@ As configurações afetam o comportamento de todos os módulos do Xolmis:
 - **Coleção** – Influencia buscas de táxons e curadoria de dados.  
 - **Mídia** – Gerencia como imagens, áudios, vídeos e documentos são vinculados aos registros.  
 - **Segurança e privacidade** – Impacta login e solução de problemas.  
-- **Backup e restauração** – Garante segurança e recuperação dos dados.  
+- **Backup e restauração** – Garante segurança e recuperação dos dados.
+- **Solução de problemas** – Fornece ferramentas e registros para diagnosticar e resolver problemas no Xolmis.
 
 Ao configurar corretamente as opções, os pesquisadores podem adaptar o Xolmis ao seu fluxo de trabalho, garantindo **eficiência, consistência e segurança dos dados**.
