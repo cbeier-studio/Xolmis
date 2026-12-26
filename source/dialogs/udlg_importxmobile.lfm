@@ -813,6 +813,7 @@ object dlgImportXMobile: TdlgImportXMobile
       AnchorSideLeft.Control = btnHelp
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
       Left = 97
       Height = 26
       Top = 8
@@ -1856,6 +1857,7 @@ object dlgImportXMobile: TdlgImportXMobile
     Top = 8
   end
   object pmNew: TModernPopupMenu
+    ThemeManager = DMM.ModernThemes
     Font.Color = clMenuText
     Left = 104
     Top = 376

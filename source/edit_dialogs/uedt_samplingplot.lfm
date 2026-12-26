@@ -540,6 +540,7 @@ object edtSamplingPlot: TedtSamplingPlot
       Constraints.MinWidth = 100
       ModalResult = 2
       TabOrder = 0
+      ThemeManager = DMM.ModernThemes
       OnKeyDown = FormKeyDown
       OnKeyPress = FormKeyPress
     end
@@ -557,6 +558,7 @@ object edtSamplingPlot: TedtSamplingPlot
       Constraints.MinWidth = 100
       Enabled = False
       TabOrder = 1
+      ThemeManager = DMM.ModernThemes
       OnClick = sbSaveClick
       OnKeyDown = FormKeyDown
       OnKeyPress = FormKeyPress
@@ -573,12 +575,14 @@ object edtSamplingPlot: TedtSamplingPlot
       ImageIndex = 9
       Images = DMM.iEdits
       TabOrder = 2
+      ThemeManager = DMM.ModernThemes
       OnClick = btnHelpClick
     end
     object btnNew: TModernBitButton
       AnchorSideLeft.Control = btnHelp
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
       Left = 68
       Height = 26
       Top = 8
@@ -590,6 +594,7 @@ object edtSamplingPlot: TedtSamplingPlot
       ImageIndex = 8
       Images = DMM.iEdits
       TabOrder = 3
+      ThemeManager = DMM.ModernThemes
       OnClick = btnNewClick
     end
   end

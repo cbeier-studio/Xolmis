@@ -8,6 +8,7 @@ object dlgAttachMedia: TdlgAttachMedia
   Caption = 'Attach media'
   ClientHeight = 504
   ClientWidth = 482
+  Constraints.MinWidth = 460
   PopupMode = pmAuto
   Position = poScreenCenter
   LCLVersion = '4.8.0.0'
@@ -19,7 +20,7 @@ object dlgAttachMedia: TdlgAttachMedia
     Height = 383
     Top = 39
     Width = 482
-    HorzScrollBar.Page = 460
+    HorzScrollBar.Page = 107
     VertScrollBar.Page = 383
     Align = alTop
     BorderStyle = bsNone
@@ -37,7 +38,6 @@ object dlgAttachMedia: TdlgAttachMedia
       ChildSizing.TopBottomSpacing = 8
       ClientHeight = 856
       ClientWidth = 465
-      Constraints.MinWidth = 460
       TabOrder = 0
       object pAuthor: TPanel
         Left = 0
@@ -1079,6 +1079,7 @@ object dlgAttachMedia: TdlgAttachMedia
       AnchorSideLeft.Control = btnHelp
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
       Left = 68
       Height = 26
       Top = 8
@@ -1148,6 +1149,7 @@ object dlgAttachMedia: TdlgAttachMedia
     ThemeManager = DMM.ModernThemes
   end
   object pmNew: TModernPopupMenu
+    ThemeManager = DMM.ModernThemes
     Font.Color = clMenuText
     Left = 152
     Top = 384

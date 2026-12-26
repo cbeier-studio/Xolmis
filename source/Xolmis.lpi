@@ -574,6 +574,9 @@
     </RunParams>
     <RequiredPackages>
       <Item>
+        <PackageName Value="moderndbcontrols"/>
+      </Item>
+      <Item>
         <PackageName Value="LazDarkRuntime"/>
       </Item>
       <Item>

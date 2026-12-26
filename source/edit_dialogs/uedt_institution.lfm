@@ -6,7 +6,7 @@ object edtInstitution: TedtInstitution
   AutoSize = True
   Caption = 'New institution'
   ClientHeight = 689
-  ClientWidth = 413
+  ClientWidth = 416
   Constraints.MinWidth = 416
   Font.Height = -12
   PopupMode = pmAuto
@@ -917,6 +917,7 @@ object edtInstitution: TedtInstitution
       AnchorSideLeft.Control = btnHelp
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
       Left = 68
       Height = 26
       Top = 8

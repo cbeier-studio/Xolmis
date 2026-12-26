@@ -1302,6 +1302,7 @@ object edtVideoInfo: TedtVideoInfo
       AnchorSideLeft.Control = btnHelp
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
       Left = 68
       Height = 26
       Top = 8

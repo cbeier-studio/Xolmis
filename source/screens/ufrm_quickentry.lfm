@@ -343,6 +343,7 @@ object frmQuickEntry: TfrmQuickEntry
         Alignment = taCenter
       end    
       item
+        AutoSize = True
         Width = 250
       end    
       item

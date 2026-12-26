@@ -6,7 +6,7 @@ object edtSurvey: TedtSurvey
   AutoSize = True
   Caption = 'New survey'
   ClientHeight = 691
-  ClientWidth = 413
+  ClientWidth = 416
   Constraints.MinWidth = 416
   Font.Height = -12
   PopupMode = pmAuto
@@ -1431,6 +1431,7 @@ object edtSurvey: TedtSurvey
       AnchorSideLeft.Control = btnHelp
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
       Left = 68
       Height = 26
       Top = 8

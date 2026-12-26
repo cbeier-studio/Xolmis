@@ -122,12 +122,13 @@ object dlgGeoAssist: TdlgGeoAssist
     Height = 339
     Top = 0
     Width = 440
-    ActivePageIndex = 0
+    ActivePageIndex = 1
     ThemeManager = DMM.ModernThemes
     TabDividers = True
     Align = alLeft
     Constraints.MinHeight = 339
     TabOrder = 2
+    OnChange = PGChange
     object pgConvert: TModernTabSheet
       Left = 0
       Height = 307
@@ -474,17 +475,17 @@ object dlgGeoAssist: TdlgGeoAssist
         Columns = <        
           item
             Title.Caption = 'Name'
-            Width = 142
+            Width = 135
             FieldName = 'coordinate_name'
           end        
           item
             Title.Caption = 'Longitude'
-            Width = 141
+            Width = 134
             FieldName = 'longitude'
           end        
           item
             Title.Caption = 'Latitude'
-            Width = 141
+            Width = 134
             FieldName = 'latitude'
           end>
         Constraints.MinHeight = 230

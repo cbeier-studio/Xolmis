@@ -1021,6 +1021,7 @@ object edtVegetation: TedtVegetation
       Constraints.MinWidth = 100
       ModalResult = 2
       TabOrder = 0
+      ThemeManager = DMM.ModernThemes
       OnKeyDown = FormKeyDown
       OnKeyPress = FormKeyPress
     end
@@ -1038,6 +1039,7 @@ object edtVegetation: TedtVegetation
       Constraints.MinWidth = 100
       Enabled = False
       TabOrder = 1
+      ThemeManager = DMM.ModernThemes
       OnClick = sbSaveClick
       OnKeyDown = FormKeyDown
       OnKeyPress = FormKeyPress
@@ -1054,6 +1056,7 @@ object edtVegetation: TedtVegetation
       ImageIndex = 9
       Images = DMM.iEdits
       TabOrder = 2
+      ThemeManager = DMM.ModernThemes
       OnClick = btnHelpClick
     end
   end

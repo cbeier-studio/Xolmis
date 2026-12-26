@@ -283,6 +283,7 @@ object frmImageViewer: TfrmImageViewer
       Max = 400
       Value = 100
       ThemeManager = DMM.ModernThemes
+      OnChange = tbZoomChangeValue
     end
     object lblZoom: TModernLabel
       AnchorSideTop.Control = pStatusBar

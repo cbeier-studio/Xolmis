@@ -172,6 +172,7 @@ object edtCollector: TedtCollector
       AnchorSideLeft.Control = btnHelp
       AnchorSideLeft.Side = asrBottom
       AnchorSideTop.Control = pBottom
+      AnchorSideTop.Side = asrCenter
       Left = 68
       Height = 26
       Top = 8
@@ -188,6 +189,7 @@ object edtCollector: TedtCollector
     end
   end
   object pmNew: TModernPopupMenu
+    ThemeManager = DMM.ModernThemes
     Font.Color = clMenuText
     Left = 133
     Top = 62
