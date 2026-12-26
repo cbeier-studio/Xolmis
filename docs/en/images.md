@@ -6,6 +6,11 @@ Open the images side panel by clicking the image icon :material-image: on the ri
 
 ![Images view](img/images-view.png)
 
+!!! tip
+    If image thumbnails are not appearing, check if the image files are correctly linked using the folder defined in the [Settings](settings.md#media) and if the format is supported by Xolmis.
+
+    ![Images not found view](img/images-not-found-view.png)
+
 ## Toolbar
 
 | Icon | Button | Function |
@@ -37,6 +42,13 @@ You can add images in two ways:
 This flexibility allows quick integration of field photographs into the database.
 
 ## Editing image info
+
+![Edit image info dialog](img/edit-image-dialog.png)
+
+!!! tip
+    If the original image file is not available or has been moved, the top panel will be displayed in red with an error icon. Check if the file is accessible and in the correct location.
+
+    ![Edit image not found dialog](img/edit-image-not-found-dialog.png)
 
 To edit image information:
 

@@ -25,6 +25,8 @@ Batch entry is useful when dealing with large datasets, such as multiple capture
 
 The **Quick Entry** tool (under development) allows users to insert records in a **spreadsheet-like interface**, enabling fast typing and bulk data input. This feature is designed especially for field teams digitizing large amounts of data at once.
 
+![Quick Entry](img/quick-entry.png)
+
 #### Options
 
 Click the **Options** button in the top toolbar to open or close the insert options panel. In the panel there are two options that control the insert behavior:
@@ -92,16 +94,15 @@ Fields with a search button :fontawesome-solid-search: open the **Find dialog**.
 
 When searching for taxa, both **scientific** and **vernacular names** are displayed.
 
-### Calendar dialog
+### Calendar
 
-![Calendar dialog](img/calendar-dialog.png)
+Fields with a calendar button :material-calendar-month: open a mini calendar. Use it to navigate days, months, and years.  
 
-Fields with a calendar button :material-calendar-month: open the **Calendar dialog**. Features include:
+This tool ensures precise date entry.
 
-- A calendar control to navigate days, months, and years.  
-- A calculator to add or subtract a specified number of days, months, or years.  
+### Time
 
-This tool ensures precise date entry, especially for long-term monitoring.
+Fields with a time button :material-access-time: open a time picker. Use it to select hours and minutes accurately.
 
 ### GeoAssist
 
@@ -136,6 +137,24 @@ For fields that allow multiple selections:
 - Click the **Apply** button to confirm.  
 
 This is commonly used for selecting multiple observers, taxa, or categorical attributes.
+
+### Molt cycle dialog
+
+![Molt cycle dialog](img/molt-cycle-dialog.png)
+
+Fields related to the molt cycle open the **Molt cycle dialog**, allowing you to record information about the plumage condition and molt sequence of individuals. It generates a code representing the recorded molt stage.
+
+### Molt limits dialog
+
+![Molt limits dialog](img/molt-limits-dialog.png)
+
+Fields related to molt limits open the **Molt limits dialog**, allowing you to record information about feather groups that have molt limits.
+
+### Sexing and aging dialog
+
+![Sexing and aging dialog](img/how-sexed-aged-dialog.png)
+
+Fields related to sexing and aging open the **Sexing and aging dialog**, allowing you to record information about the sex and age of individuals. It helps ensure that sexing and aging data are consistent and accurate.
 
 ## Data validation
 

@@ -6,6 +6,8 @@ Open the Researchers module in the main menu: **Management → Researchers**.
 
 ## Adding or editing a researcher
 
+![Edit researcher dialog](img/edit-person-dialog.png)
+
 When creating or editing a researcher record, the following fields are available:
 
 | Field | Required | Description |

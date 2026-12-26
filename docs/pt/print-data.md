@@ -39,6 +39,8 @@ Exportar para PDF é recomendado para compartilhar relatórios digitalmente ou a
 
 Antes de gerar o relatório, o **diálogo de configurações do relatório** permite escolher o tamanho e a orientação da página e o tema de cores. Em módulos com muitas colunas, como **Capturas**, ele também oferece um **Perfil do relatório** para manter a listagem legível:
 
+![Diálogo de configurações do relatório](img/report-settings1.png)
+
 | Perfil | Conteúdo |
 |--------|----------|
 | **Todas as colunas** | Todas as colunas disponíveis para o relatório. |

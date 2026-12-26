@@ -87,6 +87,8 @@ A janela **Adicionar novo lote** é usada para inserir múltiplos registros de p
 | **S1 a S9** |  | Percentual de crescimento de cada pena secundária (de S1 a S9). |
 | **R1 a R6** |  | Percentual de crescimento de cada retriz (de R1 a R6). |
 
+![Novo lote de penas](img/batch-feathers-dialog2.png)
+
 Para cada pena de voo com valor de percentual de crescimento inserido no formulário, o Xolmis cria automaticamente um registro correspondente no banco de dados. Isso agiliza o processo de documentação do progresso da muda em aves individuais, tornando a entrada de dados mais rápida e consistente.
 
 ## Boas práticas

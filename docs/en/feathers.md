@@ -87,6 +87,8 @@ The **Add new batch** dialog is used to insert multiple feather records at once,
 | **S1 to S9** |  | Percent growth of each secondary feather (from S1 to S9). |
 | **R1 to R6** |  | Percent growth of each rectrix feather (from R1 to R6). |
 
+![New batch of feathers dialog](img/batch-feathers-dialog2.png)
+
 For each flight feather with a percent growth value entered in the form, Xolmis automatically creates a corresponding feather record in the database. This streamlines the process of documenting molt progress for individual birds, making data entry faster and more consistent.
 
 ## Best practices

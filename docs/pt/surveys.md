@@ -65,8 +65,8 @@ As redes de neblina usadas durante as amostragens podem ser registradas com info
 | **Área da rede** |  | Área total da rede (calculada automaticamente) |
 | **Data do levantamento** | Sim | Data em que a rede foi aberta |
 | **Tempo total aberta** |  | Tempo total em que a rede ficou aberta (calculado automaticamente) |
-| **Horário de abertura 1–4** | Sim | Horários em que a rede foi aberta |
-| **Horário de fechamento 1–4** | Sim | Horários em que a rede foi fechada |
+| **Horário de abertura 1-4** | Sim | Horários em que a rede foi aberta |
+| **Horário de fechamento 1-4** | Sim | Horários em que a rede foi fechada |
 | **Notas** |  | Qualquer outra informação sobre a rede de neblina |
 
 ### Adicionando redes em lote
@@ -80,8 +80,8 @@ A janela **Adicionar redes em lote** foi projetada para simplificar o registro d
 | **Copiar redes da amostragem** |  | Se preenchido, os dados da rede permanente e coordenadas de longitude e latitude serão copiados do respectivo número de rede na amostragem informada. |
 | **Número inicial** | Sim | Identificador da primeira rede de neblina na sequência. |
 | **Número final** | Sim | Identificador da última rede de neblina na sequência. |
-| **Horário de abertura 1–4** | Sim | Horários em que a rede foi aberta (até quatro intervalos). |
-| **Horário de fechamento 1–4** | Sim | Horários em que a rede foi fechada (até quatro intervalos). |
+| **Horário de abertura 1-4** | Sim | Horários em que a rede foi aberta (até quatro intervalos). |
+| **Horário de fechamento 1-4** | Sim | Horários em que a rede foi fechada (até quatro intervalos). |
 | **Comprimento da rede** |  | Comprimento da rede, em metros. |
 | **Altura da rede** |  | Altura da rede, em metros. |
 | **Tamanho da malha** |  | Tamanho da malha, em milímetros. |

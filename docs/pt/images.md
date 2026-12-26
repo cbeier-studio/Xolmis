@@ -15,6 +15,11 @@ Abra o painel lateral de imagens clicando no ícone de imagem :material-image: n
 | :material-image-search: | Visualizar imagem | Abre a imagem selecionada no visualizador |
 | :material-delete: | Excluir imagem | Exclui a imagem selecionada |
 
+!!! tip "Dica"
+    Se as miniaturas das imagens não estiverem aparecendo, verifique se os arquivos de imagem estão corretamente vinculados usando a pasta definida nas [Configurações](settings.md#midia) e se o formato é suportado pelo Xolmis.
+
+    ![Visualização de imagens não encontradas](img/images-not-found-view.png)
+
 ## Adicionando imagens
 
 Você pode adicionar imagens de duas maneiras:
@@ -37,6 +42,13 @@ Você pode adicionar imagens de duas maneiras:
 Essa flexibilidade permite integrar rapidamente fotografias de campo ao banco de dados.
 
 ## Editando informações da imagem
+
+![Editar informações da imagem](img/edit-image-dialog.png)
+
+!!! tip "Dica"
+    Se o arquivo original da imagem não estiver disponível ou tiver sido movido, o painel superior será exibido em vermelho e com um ícone de erro. Verifique se o arquivo está acessível e no local correto.
+    
+    ![Erro de arquivo de imagem](img/edit-image-not-found-dialog.png)
 
 Para editar informações da imagem:
 

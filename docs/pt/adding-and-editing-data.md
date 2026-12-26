@@ -25,6 +25,8 @@ A entrada em lote é útil ao lidar com grandes conjuntos de dados, como múltip
 
 A ferramenta **Entrada rápida** (em desenvolvimento) permite inserir registros em uma **interface semelhante a uma planilha**, possibilitando digitação rápida e entrada de dados em massa. Esse recurso foi projetado especialmente para equipes de campo que digitalizam grandes quantidades de dados de uma só vez.
 
+![Entrada rápida](img/quick-entry.png)
+
 #### Opções
 
 Clique no botão de **Opções** na barra de ferramentas do topo para abrir ou fechar o painel de opções de inserção. No painel há duas opções que controlam como será o comportamento da inserção de registros:
@@ -92,16 +94,15 @@ Campos com botão de busca :fontawesome-solid-search: abrem o **Diálogo de busc
 
 Ao buscar táxons, são exibidos tanto **nomes científicos** quanto **vernáculos**.
 
-### Diálogo de calendário
+### Calendário
 
-![Diálogo de calendário](img/calendar-dialog.png)
+Campos com botão de calendário :material-calendar-month: abrem um mini calendário. Nele é possível navegar por dias, meses e anos.  
 
-Campos com botão de calendário :material-calendar-month: abrem o **Diálogo de calendário**. Recursos incluem:
+Essa ferramenta garante precisão na entrada de datas.
 
-- Um controle de calendário para navegar por dias, meses e anos.  
-- Uma calculadora para adicionar ou subtrair um número específico de dias, meses ou anos.  
+### Hora
 
-Essa ferramenta garante precisão na entrada de datas, especialmente para monitoramentos de longo prazo.
+Campos com botão de hora :material-access-time: abrem um seletor de hora. Use-o para selecionar horas e minutos com precisão.
 
 ### GeoAssist
 
@@ -109,8 +110,8 @@ Essa ferramenta garante precisão na entrada de datas, especialmente para monito
 
 Campos com marcador de mapa :material-map-marker: e botão de lápis abrem o **Diálogo GeoAssist**. O GeoAssist fornece duas abas:
 
-- **Aba Converter**: Insira coordenadas em formato DMS e converta para graus decimais. Clique em **Aplicar** para usar a coordenada convertida.  
-- **Aba Importado**: Exibe coordenadas importadas de arquivos ou convertidas usando o [Conversor de coordenadas](coordinates-converter.md). Selecione uma coordenada e clique em **Aplicar** para utilizá-la.  
+- **Converter**: Insira coordenadas em formato DMS e converta para graus decimais. Clique em **Aplicar** para usar a coordenada convertida.  
+- **Importado**: Exibe coordenadas importadas de arquivos ou convertidas usando o [Conversor de coordenadas](coordinates-converter.md). Selecione uma coordenada e clique em **Aplicar** para utilizá-la.  
 
 O GeoAssist garante que os dados geográficos sejam padronizados e precisos.
 
@@ -136,6 +137,24 @@ Para campos que permitem múltiplas seleções:
 - Clique no botão **Aplicar** para confirmar.  
 
 Isso é comumente usado para selecionar múltiplos observadores, táxons ou atributos categóricos.
+
+### Diálogo de ciclo de muda
+
+![Diálogo de ciclo de muda](img/molt-cycle-dialog.png)
+
+Campos relacionados ao ciclo de muda abrem o **Diálogo de ciclo de muda**, permitindo registrar informações sobre o estado de plumagem e a sequência de muda dos indivíduos. Ele gera uma sigla que representa o estágio de muda registrado.
+
+### Diálogo de limites de muda
+
+![Diálogo de limites de muda](img/molt-limits-dialog.png)
+
+Campos relacionados aos limites de muda abrem o **Diálogo de limites de muda**, permitindo registrar informações sobre os grupos de penas que apresentam limites de muda.
+
+### Diálogo de sexagem e idade
+
+![Diálogo de sexagem e idade](img/how-sexed-aged-dialog.png)
+
+Campos relacionados à sexagem e idade abrem o **Diálogo de sexagem e idade**, permitindo registrar informações sobre o sexo e a idade dos indivíduos. Ele ajuda a garantir que os dados de sexagem e idade sejam consistentes e precisos.
 
 ## Validação de dados
 

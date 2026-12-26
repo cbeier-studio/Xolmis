@@ -10,6 +10,8 @@ Abra o diálogo de conexões no menu: **Arquivo → Gerenciar conexões**. Esse 
 
 ### Criando um novo banco de dados
 
+![Diálogo de novo banco de dados](img/new-database-dialog.png)
+
 Para criar um novo arquivo de banco de dados e conexão:
 
 1. Clique no botão **Adicionar** :material-plus-circle: e selecione **Novo banco de dados**.  
@@ -26,6 +28,8 @@ Crie um **usuário administrador**:
 
 ### Adicionando uma conexão para um banco de dados existente
 
+![Diálogo de editar conexão](img/edit-connection-dialog.png)
+
 Para adicionar uma conexão a um banco já existente:
 
 1. Clique no botão **Adicionar** :material-plus-circle:.  
@@ -35,12 +39,8 @@ Para adicionar uma conexão a um banco já existente:
 | Campo | Obrigatório | Descrição |  
 | --- | --- | --- |  
 | **Nome da conexão** | Sim | Nome curto para identificar a conexão |  
-| **Tipo de banco de dados** | Sim | Atualmente apenas SQLite é suportado (futuras versões podem adicionar outros bancos) |  
-| **Banco remoto** |  | Marque se o banco está hospedado em outro computador |  
-| **Servidor** |  | Endereço IP ou nome do host do computador remoto (padrão: localhost) |  
-| **Porta** |  | Porta de comunicação do servidor remoto |  
-| **Arquivo do banco de dados** | Sim | Caminho para o arquivo do banco ou nome do banco no servidor |  
-| **Usuário e senha** |  | Credenciais de autenticação, se necessário |  
+| **Tipo de banco de dados** | Sim | Atualmente apenas SQLite é suportado (futuras versões podem adicionar outros bancos) |
+| **Arquivo do banco de dados** | Sim | Caminho para o arquivo do banco ou nome do banco no servidor |
 
 Clique em **Salvar** para confirmar a conexão ou em **Cancelar** para descartar alterações.
 
@@ -67,6 +67,8 @@ Para excluir uma conexão:
 ## Abrindo uma conexão
 
 Quando o Xolmis inicia, ele exibe o **Diálogo de conexão**.
+
+![Diálogo de conexão](img/connect-database-dialog.png)
 
 - Selecione uma conexão da lista.  
 - Insira seu **nome de usuário e senha** para a conexão selecionada.  

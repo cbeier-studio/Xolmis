@@ -2,9 +2,9 @@
 
 O módulo **Configurações** permite personalizar a aparência, o comportamento e as preferências de gerenciamento de dados do Xolmis. Ele está acessível no menu principal: **Arquivo → Configurações**. Abrir esta opção exibe um diálogo com uma lista de categorias à esquerda. Cada categoria contém configurações específicas que podem ser ajustadas de acordo com seu fluxo de trabalho.
 
-![Diálogo de configurações](img/settings-dialog1.png)
-
 ## Geral
+
+![Diálogo de configurações](img/settings-dialog1.png)
 
 Esta seção contém configurações gerais do sistema que afetam o comportamento global do Xolmis.
 
@@ -23,6 +23,8 @@ Esta seção contém configurações gerais do sistema que afetam o comportament
 
 ## Aparência
 
+![Aparência](img/settings-dialog2.png)
+
 Esta seção controla os aspectos visuais do Xolmis.
 
 | Configuração | Descrição | Padrão |
@@ -34,6 +36,8 @@ Esta seção controla os aspectos visuais do Xolmis.
 | **Destacar medições discrepantes em capturas** | Se a formatação condicional estiver habilitada, destaca possíveis outliers nas medições de capturas. | Habilitado |
 
 ## Coleção
+
+![Coleção](img/settings-dialog3.png)
 
 Esta seção gerencia como os dados coletados são exibidos e curados.
 
@@ -47,6 +51,8 @@ Esta seção gerencia como os dados coletados são exibidos e curados.
 
 ## Mídia
 
+![Mídia](img/settings-dialog4.png)
+
 Esta seção define como arquivos de mídia (imagens, áudio, vídeo, documentos) são armazenados e gerenciados.
 
 | Configuração | Descrição | Padrão |
@@ -58,6 +64,8 @@ Esta seção define como arquivos de mídia (imagens, áudio, vídeo, documentos
 | **Abrir arquivos após exportar** | Se habilitado, abre arquivos exportados no aplicativo padrão. | Desabilitado |
 
 ## Segurança e privacidade
+
+![Segurança e privacidade](img/settings-dialog5.png)
 
 Esta seção contém configurações relacionadas ao login e ao suporte técnico.
 
@@ -72,6 +80,8 @@ Esta seção contém configurações relacionadas ao login e ao suporte técnico
     Se você enfrentar erros ou falhas, habilite **Permitir que o Xolmis registre eventos para suporte técnico**. Isso registrará detalhes técnicos que podem ser enviados ao suporte. **Nenhum dado pessoal ou sensível é registrado ou transmitido.** Se o Xolmis estiver funcionando normalmente, mantenha essa configuração desabilitada.
 
 ## Backup e restauração
+
+![Backup e restauração](img/settings-dialog6.png)
 
 Esta seção gerencia opções de backup e restauração dos seus dados. Backups são essenciais para proteger contra perda de dados e garantir que seus registros ornitológicos permaneçam seguros e recuperáveis.
 
@@ -111,6 +121,10 @@ Há duas opções disponíveis:
     As configurações não estão incluídas no backup de dados atualmente e não é realizado automaticamente. O backup das configurações deve ser feito manualmente quando necessário ou desejado.
 
 ## Solução de problemas
+
+![Solução de problemas](img/settings-dialog7.png)
+
+![Diálogo de diagnóstico](img/diagnostic-dialog.png)
 
 - **Diagnóstico** - Fornece informações detalhadas sobre o estado atual do Xolmis, incluindo logs e configurações, para auxiliar na identificação de problemas.
 - **Integridade do banco de dados** - Verifica a consistência e integridade do banco de dados para identificar possíveis problemas.

@@ -40,6 +40,8 @@ Exporting to PDF is recommended for sharing reports digitally or archiving them 
 
 Before a report is generated, the **report settings dialog** lets you choose the page size, page orientation and color theme. For modules with many columns, such as **Captures**, it also offers a **Report profile** to keep the list readable:
 
+![Report settings dialog](img/report-settings1.png)
+
 | Profile | Content |
 |---------|---------|
 | **All columns** | Every column available for the report. |

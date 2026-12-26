@@ -6,17 +6,46 @@ Esta seção documenta as mudanças, novas funcionalidades e melhorias introduzi
 
 ### Novas funcionalidades
 
-- Novos campos em Métodos, Amostragens e Observações.
+- Fotos de perfil podem ser adicionadas, alteradas e removidas no editor de pesquisadores.
+- Pesquisas por abreviação de nome científico usando as duas ou três primeiras letras do gênero e do epíteto específico.
+- Novos campos em Métodos: permite repetição de espécies, possui limite de tempo, possui limite de espécies, requer dados espaciais e permite modo de transporte.
+- Novos campos em Amostragens: modo de transporte, tempo total pausado, total de intervalos, limite de espécies e descartado.
+- Novos campos em Observações: modos de detecção, evidências, habitats, atividades e registro duvidoso.
+- Perfis de relatório (subconjuntos de colunas) adicionados ao relatório de lista simples, selecionáveis no diálogo de configurações do relatório. Capturas têm os perfis Resumo, Morfometria, Condição de muda e reprodução, e Amostras e fotos.
+- Perfis de relatório Resumo, Detecção e ecologia, e Localização e status adicionados a Observações.
+- Perfis de relatório adicionados a Amostragens, Ninhos e Pesquisadores.
+- Diálogo de configurações do relatório (tamanho da página, orientação e tema de cores) exibido antes de gerar relatórios XRS.
 
 ### Melhorias
 
-- Mõdulos abrem mais rãpido.
-- Adicionados links para o website do Xolmis.
-- Revisados os Métodos pré-carregados para reduzir ambiguidade e confusão.
+- Ferramentas de manutenção movidas para o diálogo de Configurações.
+- Janelas abertas atualizam imediatamente quando o tema do aplicativo é alterado, incluindo a restauração de suas cores e listas de imagens no tema claro.
+- Interface visual aprimorada.
+- Módulos abrem mais rápido.
+- Estatísticas do banco de dados agora são atualizadas após a importação de dados, evitando consultas muito lentas (por exemplo, Avistamentos) com estatísticas de planejador de consultas desatualizadas.
+- O diálogo de seleção múltipla agora usa "chips".
+- Métodos pré-carregados revisados para reduzir ambiguidade e confusão.
+- Links para o site do Xolmis atualizados.
+- **Countries States Cities Database** atualizado para v3.2-export.8.
+- Interface do módulo de Táxons reformulada.
 
 ### Remoções
 
 - Campos ambíguos removidos de Observações.
+
+### Correções
+
+- Conversões UTM agora respeitam o hemisfério norte ou sul selecionado no conversor de coordenadas.
+- Valores de data e hora não quebram mais no meio do valor em relatórios de lista simples.
+- Corrigido o problema de grade de documentos e barra de ferramentas sendo desativados pelo estado do conjunto de dados filho.
+- Ícones de tipo de documento centralizados em suas células da grade.
+- Opções selecionadas ilegíveis nas caixas de combinação de configurações do relatório no modo escuro corrigidas.
+- Erro de campo não encontrado no diálogo de login.
+- Corrigido erro de verificação de intervalo ao clicar em abas filhas em módulos de grade.
+
+### Atualizações técnicas
+
+- **SQLite** atualizado para v3.55.0 (motor de banco de dados).
 
 ## v0.1.0 (2026-09-19)
 
@@ -82,7 +111,7 @@ Primeiro lançamento do Xolmis.
 
 - **Personalização e manutenção**
     - Diálogo de [Configurações](settings.md) para personalizar aparência e comportamento.
-    - Ferramentas de [Manutenção](maintenance.md) para manter bancos de dados e a aplicação funcionando sem problemas.
+    - Ferramentas de Manutenção para manter bancos de dados e a aplicação funcionando sem problemas.
     - Suporte adicionado para **modo escuro** (experimental).
 
 ### Melhorias

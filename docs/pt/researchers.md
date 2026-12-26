@@ -6,6 +6,8 @@ Abra o módulo Pesquisadores no menu principal: **Gestão → Pesquisadores**.
 
 ## Adicionando ou editando um pesquisador
 
+![Diálogo de edição de pesquisador](img/edit-person-dialog.png)
+
 Ao criar ou editar um registro de pesquisador, os seguintes campos estão disponíveis:
 
 | Campo | Obrigatório | Descrição |

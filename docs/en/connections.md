@@ -10,6 +10,8 @@ Open the connections dialog in the menu: **File → Manage connections**. This d
 
 ### Creating a new database
 
+![New database dialog](img/new-database-dialog.png)
+
 To create a new database file and connection:
 
 1. Click the **Add** button :material-plus-circle: and select **New database**.
@@ -26,6 +28,8 @@ Create a **administrator user**:
 
 ### Adding a connection for an existing database
 
+![Edit connection dialog](img/edit-connection-dialog.png)
+
 To add a connection to an existing database:
 
 1. Click the **Add** button :material-plus-circle:.
@@ -36,11 +40,7 @@ To add a connection to an existing database:
 | --- | --- | --- |
 | **Connection name** | Yes | Short name to identify the connection |
 | **Database type** | Yes | Currently only SQLite is supported (future versions may add other databases) |
-| **Remote database** |  | Check if the database is hosted on another computer |
-| **Server** |  | IP address or hostname of the remote computer (default: localhost) |
-| **Port** |  | Communication port of the remote server |
 | **Database file** | Yes | Path to the database file or database name on the server |
-| **Username and password** |  | Authentication credentials, if required |
 
 Click **Save** to confirm the connection or **Cancel** to discard changes.
 
@@ -67,6 +67,8 @@ To delete a connection:
 ## Opening a connection
 
 When Xolmis starts, it displays the **Connection dialog**.
+
+![Connection dialog](img/connect-database-dialog.png)
 
 - Select a connection from the list.  
 - Enter your **username and password** for the selected connection.  

@@ -52,6 +52,8 @@ No lado direito, a **barra lateral de ferramentas** abre painéis que enriquecem
     - Restaurar selecionado :material-delete-restore: – Restaura o registro selecionado (reativa o registro).  
     - Excluir permanentemente :material-delete-forever: – Remove o registro selecionado do banco de dados de forma definitiva.  
 
+![Painel da lixeira](img/recycle-bin-view.png)
+
 Cada painel possui sua própria mini-barra de ferramentas (ex.: visualizar imagens, limpar filtros, restaurar registros).
 
 ## Feedback do sistema

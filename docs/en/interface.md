@@ -52,6 +52,8 @@ On the right side, the **side toolbar** opens panels that enrich your work:
     - Restore selected :material-delete-restore: - Restores the selected record (reactivates record).
     - Delete permanently :material-delete-forever: - Delete the selected record from the database permanently.
 
+![Recycle bin panel](img/recycle-bin-view.png)
+
 Each panel has its own mini-toolbar (e.g., view images, clear filters, restore records).
 
 ## System feedback
